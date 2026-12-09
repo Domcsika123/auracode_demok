@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kati Szalon Makó</title>
+<meta name="claude:search" content="Egy makói egészség- és szépségszalon honlapja: gyógypedikűr, masszázs, BEMER-kezelés és halpedikűr bemutatása fotókkal, étlapszerű árlista, termékek és elérhetőség. Elegáns, magazinos spa-hangulatú oldal mélyzöld, krém és arany színekkel, nagy fotókkal és kézírásos logóval. Szalon weboldal, wellness bemutatkozó oldal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: csendes, meleg, prémium – mint egy jó hotel spa-jának nyomtatott brosúrája
+   IDEA: nyomtatott szalon-brosúra / spa-menü: nagy fotók, sok levegő, étlapszerű árlista pontozott vonallal
+   PICTURE: teljes szélességű szalonfotó a nyitóképen, váltakozó fotó-szöveg sorok a kezeléseknél
+   COLOUR and TYPE: krém alap, mélyzöld sávok, finom arany; Cormorant Garamond címek, Jost light szöveg, Pinyon Script a névnek
+   LAYOUT: hero → bemutató sor → kezelések cikcakkban → árlista → termékek → idézet → Kati → elérhetőség */
+:root{color-scheme:light;--cream:#f7f2e8;--paper:#fbf8f2;--ink:#23302a;--mute:#6b7069;--green:#16342a;--green2:#1f4536;--gold:#b8955a;--gold-l:#d9bf8c;--rule:#d9cdb5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.75 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,54px)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.kicker{font:400 15px Jost,sans-serif;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:36px;height:1px;background:currentColor}
+.link{font-weight:400;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;font:400 16px Jost,sans-serif;text-decoration:none;border:1px solid var(--gold-l);color:#f7efe0;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold-l);color:var(--green)}
+.btn.solid{background:var(--gold-l);color:var(--green)}.btn.solid:hover{background:#e8d4ab}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,box-shadow .4s}
+.top .wrap{display:flex;align-items:center;gap:28px;height:74px;max-width:none}
+.top .logo{font:400 34px "Pinyon Script",cursive;color:#f3e6c9;text-decoration:none;line-height:1;margin-right:auto}
+.top nav{display:flex;gap:30px}
+.top nav a{color:#efe6d4;text-decoration:none;font-size:15px;opacity:.9}
+.top nav a:hover{color:var(--gold-l)}
+.top .tel{color:#f3e6c9;text-decoration:none;font-size:15px;border:1px solid rgba(217,191,140,.6);padding:9px 18px}
+.top.solid{background:rgba(22,52,42,.97);box-shadow:0 1px 0 rgba(217,191,140,.25)}
+@media(max-width:860px){.top nav{display:none}}
+</style>
+<header class="top" id="topbar"><div class="wrap">
+  <a class="logo" href="#">Kati Szalon</a>
+  <nav><a href="#kezelesek">Kezelések</a><a href="#arak">Árak</a><a href="#termekek">Termékek</a><a href="#rolam">Rólam</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  <a class="tel" href="tel:+36304083074">+36 30 408 3074</a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;color:#f7efe0;overflow:hidden}
+.hero>img{position:absolute;inset:0;animation:zoom 18s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,36,28,.86) 0%,rgba(14,36,28,.55) 45%,rgba(14,36,28,.1) 80%),linear-gradient(0deg,rgba(14,36,28,.55),transparent 40%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:140px;padding-bottom:clamp(56px,9vh,110px)}
+.hero h1{font:400 clamp(76px,12vw,150px)/.9 "Pinyon Script",cursive;color:#f1dfb5}
+.hero .sub{font:400 clamp(20px,2.2vw,26px) "Cormorant Garamond",serif;margin:18px 0 0;color:#efe4cc}
+.hero .sub span{color:var(--gold-l)}
+.hero p{max-width:44ch;margin:18px 0 0;color:#dcd8cb;font-size:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+</style>
+<section class="hero">
+  <img src="img/szalon.jpg" alt="Kezelőszoba meleg fényben">
+  <div class="wrap">
+    <h1>Kati Szalon</h1>
+    <div class="sub">Makó <span>·</span> egészség és szépség szalon</div>
+    <p>Gyógypedikűr, masszázs, BEMER-kezelés és halpedikűr nyugodt, családias hangulatban. Jöjjön el, és szánjon egy órát magára.</p>
+    <div class="ctas"><a class="btn solid" href="#kapcsolat">Időpontot kérek</a><a class="btn" href="#arak">Árlista</a></div>
+  </div>
+</section>
+
+<style>
+.intro{padding:clamp(80px,11vw,140px) 0;text-align:center}
+.intro .orn{width:64px;margin:0 auto 26px;color:var(--gold)}
+.intro h2{max-width:20ch;margin:0 auto}
+.intro p{max-width:58ch;margin:24px auto 0;color:var(--mute);font-size:18px}
+</style>
+<section class="intro"><div class="wrap">
+  <svg class="orn" viewBox="0 0 64 34" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M32 2c6 7 6 16 0 24-6-8-6-17 0-24Z"/><path d="M32 26c-3-8-10-14-18-16 0 9 7 15 18 16Zm0 0c3-8 10-14 18-16 0 9-7 15-18 16Z"/><path d="M32 27C24 22 13 21 4 23c6 6 17 7 28 4Zm0 0c8-5 19-6 28-4-6 6-17 7-28 4Z"/></svg>
+  <h2>Az egészség a legnagyobb szépség</h2>
+  <p>A szalonban a láb, a test és a lélek ápolása egyformán fontos. Minden kezelést személyesen végzek, előre egyeztetett időpontban, sietség nélkül, hogy valóban kikapcsolódhasson.</p>
+</div></section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,96px);margin-bottom:clamp(72px,10vw,130px)}
+.tr .ph{aspect-ratio:4/5;overflow:hidden}
+.tr .ph img{transition:transform 1.2s ease}.tr:hover .ph img{transform:scale(1.03)}
+.tr:nth-child(even) .ph{order:2}
+.tr h3{font-size:clamp(36px,4.2vw,50px)}
+.tr p{color:var(--mute);margin:18px 0 0;max-width:46ch}
+.tr ul{list-style:none;margin:20px 0 0;padding:0;columns:2;column-gap:28px;font-size:16px}
+.tr li{padding:6px 0 6px 18px;position:relative;break-inside:avoid}
+.tr li::before{content:"";position:absolute;left:0;top:1.05em;width:7px;height:1px;background:var(--gold)}
+.pr{margin-top:28px;display:grid;gap:10px;max-width:440px}
+.pr div{display:flex;align-items:baseline;gap:10px;font-size:17px}
+.pr div::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-5px)}
+.pr span{order:1}
+.pr b{order:3;font:500 24px "Cormorant Garamond",serif;white-space:nowrap}
+.pr s{order:3;color:#a7a397;font-size:15px;white-space:nowrap}
+@media(max-width:760px){.tr{grid-template-columns:1fr;gap:26px}.tr:nth-child(even) .ph{order:0}.tr .ph{aspect-ratio:4/3}.tr ul{columns:1}}
+</style>
+<section id="kezelesek"><div class="wrap">
+  <article class="tr">
+    <div class="ph"><img src="img/gyogypedikur.jpg" alt="Gyógypedikűr kezelés" loading="lazy"></div>
+    <div>
+      <div class="kicker">Lábápolás</div>
+      <h3>Gyógypedikűr</h3>
+      <p>Alapos, kíméletes lábápolás a problémás körmökre és bőrre. Steril eszközökkel, gondos odafigyeléssel dolgozom, hogy a lába újra könnyű legyen.</p>
+      <ul><li>Benőtt köröm kezelése</li><li>Tyúkszem eltávolítása</li><li>Gombás köröm kezelése</li><li>Bőrkeményedés eltávolítása</li></ul>
+      <div class="pr"><div><span>Gyógypedikűr</span><s>15.000 Ft</s><b>12.000 Ft</b></div></div>
+    </div>
+  </article>
+  <article class="tr">
+    <div class="ph"><img src="img/masszazs.jpg" alt="Hátmasszázs" loading="lazy"></div>
+    <div>
+      <div class="kicker">Testkezelés</div>
+      <h3>Masszázs</h3>
+      <p>Oldja a nap feszültségét egy ellazító masszázzsal, vagy válassza az ASEA termékekkel végzett kezelést a fáradt, fájó izmokra.</p>
+      <ul><li>Izomfeszültség oldása</li><li>Teljes testi ellazulás</li><li>Feltöltő energia</li><li>ASEA termékekkel is</li></ul>
+      <div class="pr"><div><span>Masszázs</span><b>10.000 Ft</b></div><div><span>ASEA fájdalomcsillapító masszázs</span><s>45.000 Ft</s><b>38.000 Ft</b></div></div>
+    </div>
+  </article>
+  <article class="tr">
+    <div class="ph"><img src="img/bemer.jpg" alt="Pihenés kezelés közben" loading="lazy"></div>
+    <div>
+      <div class="kicker">Terápia</div>
+      <h3>BEMER-kezelés</h3>
+      <p>Kényelmes, fekve végzett kezelés, amely alatt csak pihennie kell. Rendszeres használatra kedvezményes tízalkalmas bérletet is kínálok.</p>
+      <ul><li>Keringés támogatása</li><li>Nyugodt, kíméletes kezelés</li><li>Minden korosztálynak</li><li>Rugalmas időpontok</li></ul>
+      <div class="pr"><div><span>BEMER-kezelés</span><s>20.000 Ft</s><b>15.000 Ft</b></div><div><span>10 alkalmas bérlet</span><b>35.000 Ft</b></div></div>
+    </div>
+  </article>
+  <article class="tr">
+    <div class="ph"><img src="img/halpedikur.jpg" alt="Halpedikűr" loading="lazy"></div>
+    <div>
+      <div class="kicker">Élmény</div>
+      <h3>Halpedikűr</h3>
+      <p>Különleges, természetes bőrradírozás apró halakkal. Kellemes, csiklandós élmény, utána puha, ápolt lábakkal távozhat.</p>
+      <ul><li>Természetes hámlasztás</li><li>Puha, ápolt bőr</li><li>Relaxáló élmény</li><li>Ajándéknak is ideális</li></ul>
+      <div class="pr"><div><span>Halpedikűr</span><b>10.000 Ft</b></div></div>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.menu{background:var(--cream);padding:clamp(80px,10vw,130px) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.menu .head{text-align:center;margin-bottom:56px}
+.menu .head .kicker{justify-content:center}.menu .head .kicker::after{content:"";width:36px;height:1px;background:currentColor}
+.menu .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(40px,7vw,110px);max-width:1000px;margin:0 auto}
+.menu .grp h3{font-size:30px;margin:0 0 10px;color:var(--green2)}
+.menu .grp{margin-bottom:40px}
+.menu .pr{max-width:none;margin-top:0;gap:14px}
+.menu .note{text-align:center;color:var(--mute);font-size:15px;margin-top:20px}
+@media(max-width:760px){.menu .cols{grid-template-columns:1fr}}
+</style>
+<section class="menu" id="arak"><div class="wrap">
+  <div class="head"><div class="kicker">Árlista</div><h2>Kezelések és árak</h2></div>
+  <div class="cols">
+    <div>
+      <div class="grp"><h3>Lábápolás</h3><div class="pr"><div><span>Gyógypedikűr</span><s>15.000 Ft</s><b>12.000 Ft</b></div><div><span>Halpedikűr</span><b>10.000 Ft</b></div></div></div>
+      <div class="grp"><h3>Masszázs</h3><div class="pr"><div><span>Masszázs</span><b>10.000 Ft</b></div><div><span>ASEA fájdalomcsillapító masszázs</span><s>45.000 Ft</s><b>38.000 Ft</b></div></div></div>
+    </div>
+    <div>
+      <div class="grp"><h3>BEMER</h3><div class="pr"><div><span>BEMER-kezelés</span><s>20.000 Ft</s><b>15.000 Ft</b></div><div><span>10 alkalmas bérlet</span><b>35.000 Ft</b></div></div></div>
+      <div class="grp"><h3>Termékek</h3><div class="pr"><div><span>AVON és Zepter termékek</span><b>érdeklődjön</b></div></div></div>
+    </div>
+  </div>
+  <p class="note">Az áthúzott ár a korábbi árat jelöli. Időpont egyeztetés telefonon.</p>
+</div></section>
+
+<style>
+.prod{background:#f3e3df;padding:clamp(80px,10vw,120px) 0}
+.prod .head{text-align:center;margin-bottom:50px}
+.prod .kicker{color:#a87268;justify-content:center}.prod .kicker::after{content:"";width:36px;height:1px;background:currentColor}
+.prod .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);max-width:900px;margin:0 auto;text-align:center}
+.prod h3{font:500 40px "Cormorant Garamond",serif;letter-spacing:.08em;color:#5b3a37}
+.prod p{margin:12px auto 0;color:#6d5a57;max-width:36ch}
+.prod .script{font:400 32px "Pinyon Script",cursive;color:#a87268;display:block;margin-top:16px}
+@media(max-width:700px){.prod .cols{grid-template-columns:1fr}}
+</style>
+<section class="prod" id="termekek"><div class="wrap">
+  <div class="head"><div class="kicker">A szalonban kapható</div><h2>Termékek</h2></div>
+  <div class="cols">
+    <div><h3>AVON</h3><p>Illatszerek, smink, bőr- és testápolás. Szívesen segítek választani.</p><span class="script">Szépség minden alkalomra!</span></div>
+    <div><h3>ZEPTER</h3><p>Prémium konyhai edények és otthoni egészségtermékek, amelyek évekig kitartanak.</p><span class="script">A minőség életet ad!</span></div>
+  </div>
+</div></section>
+
+<style>
+.quote{background:var(--green);color:#efe6d4;text-align:center;padding:clamp(80px,10vw,130px) 0}
+.quote blockquote{margin:0 auto;max-width:22ch;font:400 clamp(52px,7vw,88px)/1.05 "Pinyon Script",cursive;color:#ead6a6}
+.quote p{margin:22px 0 0;color:#bfc6b9;font-size:16px}
+</style>
+<section class="quote"><div class="wrap">
+  <blockquote>Szánjon időt magára</blockquote>
+  <p>Mert aki jól érzi magát a bőrében, az ragyog.</p>
+</div></section>
+
+<style>
+.about{padding:clamp(80px,11vw,140px) 0;text-align:center}
+.about .port{width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 30px;box-shadow:0 0 0 1px var(--gold),0 0 0 8px var(--paper),0 0 0 9px var(--rule)}
+.about .kicker{justify-content:center}.about .kicker::after{content:"";width:36px;height:1px;background:currentColor}
+.about p{color:var(--mute);max-width:58ch;margin:20px auto 0}
+.about .sig{font:400 50px "Pinyon Script",cursive;color:var(--gold);margin-top:22px;display:block}
+</style>
+<section class="about" id="rolam"><div class="wrap">
+  <div class="kicker">Bemutatkozás</div>
+  <h2>Kedves Vendégem!</h2>
+  <p>Kati vagyok, a szalon vezetője. Hiszem, hogy a jó közérzet apró figyelmességekből áll össze: egy kényelmes fotelből, egy csésze teából és abból, hogy van idő meghallgatni egymást.</p>
+  <p>Legyen szó gyógypedikűrről, masszázsról vagy BEMER-kezelésről, minden alkalommal az Ön igényeihez igazítom a kezelést. Szeretettel várom Makón, a Kálvária utcában.</p>
+  <span class="sig">Széll Kati</span>
+</div></section>
+
+<style>
+.contact{background:var(--green2);color:#e9e2d2;padding:clamp(80px,10vw,120px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,100px);align-items:start}
+.contact h2{color:#f3e6c9}
+.contact .kicker{color:var(--gold-l)}
+.contact .big{font:500 clamp(34px,4.2vw,48px) "Cormorant Garamond",serif;color:#f1dfb5;text-decoration:none;display:inline-block;margin-top:26px}
+.contact .lead{color:#c3c8bb;margin:10px 0 30px;max-width:42ch}
+.contact .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.contact dl{margin:6px 0 0;display:grid;gap:26px}
+.contact dt{font-size:14px;color:var(--gold-l)}
+.contact dd{margin:4px 0 0;font:400 23px/1.35 "Cormorant Garamond",serif;color:#f3ecdd}
+.contact dd a{text-decoration:none;border-bottom:1px solid rgba(217,191,140,.5)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="kapcsolat"><div class="wrap">
+  <div>
+    <div class="kicker">Időpontfoglalás</div>
+    <h2>Várom szeretettel</h2>
+    <a class="big" href="tel:+36304083074">+36 30 408 3074</a>
+    <p class="lead">Kezelés csak előre egyeztetett időpontban. Hívjon, vagy írjon SMS-t, és megbeszéljük, mikor jönne.</p>
+    <div class="ctas"><a class="btn solid" href="tel:+36304083074">Hívás</a><a class="btn" href="sms:+36304083074">SMS küldése</a></div>
+  </div>
+  <dl>
+    <div><dt>Cím</dt><dd>6900 Makó, Kálvária utca 1/A<br><a href="https://www.google.com/maps/search/?api=1&query=6900+Mak%C3%B3+K%C3%A1lv%C3%A1ria+utca+1%2FA">Útvonaltervezés</a></dd></div>
+    <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/search/top?q=Katalin%20Sz%C3%A9ll%20Mak%C3%B3">Katalin Széll</a></dd></div>
+    <div><dt>Nyitvatartás</dt><dd>Előzetes bejelentkezés alapján</dd></div>
+  </dl>
+</div></section>
+
+<style>
+footer{background:#10281f;color:#9fa89c;padding:44px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between}
+footer .logo{font:400 34px "Pinyon Script",cursive;color:#e5d2a5}
+</style>
+<footer><div class="wrap">
+  <span class="logo">Kati Szalon</span>
+  <span>Egészség és szépség szalon · 6900 Makó, Kálvária utca 1/A · +36 30 408 3074</span>
+  <span>© 2026</span>
+</div></footer>
+
+<script>
+{
+const bar=document.getElementById('topbar');
+const onS=()=>bar.classList.toggle('solid',window.scrollY>60);
+window.addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
