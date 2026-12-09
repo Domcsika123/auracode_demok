@@ -35,14 +35,15 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,box-shadow .4s}
+.top{position:fixed;inset:0 0 auto;z-index:20;--o:0}
+.top::before{content:"";position:absolute;inset:0;background:rgba(22,52,42,.97);box-shadow:0 1px 0 rgba(217,191,140,.25);opacity:var(--o);pointer-events:none}
+.top .wrap{position:relative}
 .top .wrap{display:flex;align-items:center;gap:28px;height:74px;max-width:none}
 .top .logo{font:400 34px "Pinyon Script",cursive;color:#f3e6c9;text-decoration:none;line-height:1;margin-right:auto}
 .top nav{display:flex;gap:30px}
 .top nav a{color:#efe6d4;text-decoration:none;font-size:15px;opacity:.9}
 .top nav a:hover{color:var(--gold-l)}
 .top .tel{color:#f3e6c9;text-decoration:none;font-size:15px;border:1px solid rgba(217,191,140,.6);padding:9px 18px}
-.top.solid{background:rgba(22,52,42,.97);box-shadow:0 1px 0 rgba(217,191,140,.25)}
 @media(max-width:860px){.top nav{display:none}}
 </style>
 <header class="top" id="topbar"><div class="wrap">
@@ -53,7 +54,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
 <style>
 .hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;color:#f7efe0;overflow:hidden}
-.hero>img{position:absolute;inset:0;animation:zoom 18s ease-out both}
+.hero>img{position:absolute;inset:0;animation:zoom 18s ease-out both;will-change:transform;translate:0 var(--py,0px)}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,36,28,.86) 0%,rgba(14,36,28,.55) 45%,rgba(14,36,28,.1) 80%),linear-gradient(0deg,rgba(14,36,28,.55),transparent 40%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-top:140px;padding-bottom:clamp(56px,9vh,110px)}
@@ -257,9 +258,14 @@ footer .logo{font:400 34px "Pinyon Script",cursive;color:#e5d2a5}
 
 <script>
 {
-const bar=document.getElementById('topbar');
-const onS=()=>bar.classList.toggle('solid',window.scrollY>60);
-window.addEventListener('scroll',onS,{passive:true});onS();
+const bar=document.getElementById('topbar'),hero=document.querySelector('.hero'),himg=document.querySelector('.hero>img');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tick=false;
+const upd=()=>{tick=false;const y=window.scrollY,h=hero?hero.offsetHeight:600;
+  bar.style.setProperty('--o',Math.min(1,Math.max(0,y/(h*.55))).toFixed(3));
+  if(himg&&!still&&y<h)himg.style.setProperty('--py',(y*.25).toFixed(1)+'px');};
+const onS=()=>{if(!tick){tick=true;requestAnimationFrame(upd)}};
+window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);upd();
 }
 </script>
 </body>
