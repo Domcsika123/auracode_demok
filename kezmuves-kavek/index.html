@@ -107,8 +107,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .card .n{font-size:14px;color:var(--mute);margin-top:4px}
 .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .card .pr{font-weight:600;white-space:nowrap}
-.card .go{font-size:14px;font-weight:500;white-space:nowrap}
-.card:hover .go{color:var(--wine)}
+.card .go{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px 0 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.card .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .go,.card:focus-visible .go{background:var(--wine);color:#fff}
 .arw{display:flex;gap:8px;align-items:center}
 .arw button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .arw button:hover{border-color:var(--ink)}.arw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -230,7 +231,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}footer a:hove
 {
 const S='https://kezmuveskavek.hu/';
 const ft=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' Ft';
-const card=(n,no,img,u,price,badge)=>`<a class="card" href="${S+u}"><div class="t">${badge?`<span class="badge">${badge}</span>`:''}<img src="img/${img}.webp" alt="${n} – Baristar kávé" loading="lazy"></div><h3>${n}</h3><div class="n">${no}</div><div class="row"><span class="pr">${price}</span><span class="go">Vásárlás →</span></div></a>`;
+const card=(n,no,img,u,price,badge)=>`<a class="card" href="${S+u}"><div class="t">${badge?`<span class="badge">${badge}</span>`:''}<img src="img/${img}.webp" alt="${n} – Baristar kávé" loading="lazy"></div><h3>${n}</h3><div class="n">${no}</div><div class="row"><span class="pr">${price}</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Vásárlás</span></div></a>`;
 const F=[
  ['Mézeskalács','Méz · gyömbér · ünnepi fűszerek','mezeskalacs','mezeskalacs-izu-kave-586-88-arabica-175-g','Szezonális'],
  ['Csokis narancs','Étcsokoládé · narancs','narancs','csokis-narancs-575-88-arabica-175-g',''],
