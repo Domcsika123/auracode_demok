@@ -3,340 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baristar Kézműves Kávék</title>
-<meta name="claude:search" content="Letisztult, fotóközpontú webshop-kezdőlap egy hazai kávépörkölő számára: ízesített és natúr szemes kávék, díszdobozok, Dynasty szirupok, akciós csomagok, blog és vélemények. Meleg törtfehér alap, elegáns serif címek, termékfotók egységes csempéken, mint a skandináv specialty pörkölők oldalain. Kávé webáruház, landing page.">
+<title>Baristar – Kézműves kávék</title>
+<meta name="claude:search" content="Prémium webshop-kezdőlap egy hazai kávépörkölő számára: kivágott termékfotók egységes csempéken, ízesített és natúr szemes kávék, díszdobozok, Dynasty szirupok és vásárlói vélemények. Mély bordó hero, meleg törtfehér alap, elegáns serif címek. Kávé webáruház, e-commerce landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: csendes prémium, mint egy jó specialty pörkölő – a fotók beszélnek, a szöveg kevés
-   IDEA: kávébolt-polc és kiállítótér: egységes csempék, nagy hangulatképek, sok levegő
-   PICTURE: a saját termék- és hangulatfotók, teljes szélességben és csempéken
-   COLOUR and TYPE: meleg törtfehér + espresso tinta, bordó csak gombnak; Instrument Serif + Inter
-   LAYOUT: osztott hero, termékrács, kép–szöveg váltakozó sávok, tipográfiai lista, sötét lábléc */
-:root{color-scheme:light dark;--bg:light-dark(#f6f1ec,#15100e);--tile:light-dark(#ece4dc,#221a17);--ink:light-dark(#221a17,#efe6de);--mute:light-dark(#76675f,#a8978d);--line:light-dark(#e0d6cc,#33282400);--wine:#6e1527;--line2:light-dark(#ded3c8,#3a2f2a)}
+/* VOICE: nyugodt, prémium webshop – kevés szöveg, egyértelmű utak
+   IDEA: a pörkölő polca: minden zacskó ugyanazon a csempén, mint egy jó specialty boltban
+   PICTURE: kivágott Baristar-zacskók a bordó heróban és a termékcsempéken
+   COLOUR and TYPE: bordó #4a0e1b + törtfehér + bézs csempe, arany csak apró kiemelés; Instrument Serif + Inter
+   LAYOUT: hero, ízek sávja, kategóriák, natúr kávék, ajándék, előnyök, vélemények, lábléc */
+:root{color-scheme:light dark;--bg:light-dark(#f8f5f1,#141010);--tile:light-dark(#eee7df,#211b19);--ink:light-dark(#1e1916,#f1e9e1);--mute:light-dark(#7a6d65,#a5968c);--line:light-dark(#e3dad1,#342b28);--wine:#4a0e1b;--gold:#c9a45c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(34px,4.4vw,52px)}a{color:inherit;text-decoration:none}html{scroll-padding-top:76px;scroll-behavior:smooth}
-img{display:block;max-width:100%}
-.wrap{max-width:1320px;margin:0 auto}.band{padding:clamp(56px,8vw,120px) max(4vw,16px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:2px;font:500 15px Inter,sans-serif;border:1px solid currentColor;cursor:pointer;background:transparent;color:inherit;transition:background .2s,color .2s}
-.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn:hover{background:var(--ink);color:var(--bg)}.btn.fill:hover{background:var(--wine);border-color:var(--wine);color:#fff}
-a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
-.pr{white-space:nowrap}.old{white-space:nowrap;color:var(--mute);text-decoration:line-through;margin-left:8px}
-.lede{color:var(--mute);max-width:36em;margin:14px 0 0}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4vw,48px)}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}.sec{padding:clamp(64px,8vw,112px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;border-radius:999px;font:500 15px Inter,sans-serif;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.b-dark{background:var(--ink);color:var(--bg)}.b-dark:hover{background:var(--wine);color:#fff}
+.b-line{border-color:var(--ink)}.b-line:hover{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:36px}
+.hd p{margin:10px 0 0;color:var(--mute);max-width:34em}
+.link{font-weight:500;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.ann{background:#1d1513;color:#e9ddd2;font-size:13px;text-align:center;padding:9px 16px}
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
-.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px max(4vw,16px)}
-.nav{display:flex;gap:4px 26px;flex-wrap:wrap;font-size:15px}.nav a{padding:8px 0;border-bottom:1px solid transparent}.nav a:hover{border-color:currentColor}
-.brand{font-family:"Instrument Serif",serif;font-size:30px;line-height:1;text-align:center}
-.brand small{display:block;font:500 11px Inter,sans-serif;color:var(--mute);margin-top:4px}
-.icons{display:flex;justify-content:flex-end;gap:6px}
-.icons a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.icons a:hover{background:var(--tile)}
-.icons svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
-@media(max-width:900px){.top .wrap{grid-template-columns:auto 1fr}.brand{text-align:left;grid-row:1}.icons{grid-row:1;grid-column:2}.nav{grid-column:1/-1;overflow-x:auto;flex-wrap:nowrap;font-size:14px}.nav a{flex:none}}
+.ann{background:#2a070f;color:#e8d7c9;font-size:13px;text-align:center;padding:9px 16px}
+.ann b{color:var(--gold);font-weight:500}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font-family:"Instrument Serif",serif;font-size:30px;line-height:1;white-space:nowrap}
+.logo span{color:var(--gold)}
+.nav{display:flex;gap:28px;font-size:15px;margin-right:auto}.nav a{color:var(--mute);transition:color .2s}.nav a:hover{color:var(--ink)}
+.ic{display:flex;gap:4px;align-items:center}
+.ic a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.ic a:hover{background:var(--tile)}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:940px){.top .wrap{flex-wrap:wrap;height:auto;padding-block:10px 0;gap:0 16px}.ic{margin-left:auto}.nav{order:3;width:100%;overflow-x:auto;gap:22px;padding:6px 0 12px;scrollbar-width:none;margin:0}.nav a{flex:none;color:var(--ink)}}
 </style>
-<div class="ann">Saját pörkölés 2014 óta · 100% visszavásárlási garancia · Biztonságos fizetés Barionnal</div>
+<div class="ann">Saját pörkölésű kávék 2014 óta · <b>100% visszavásárlási garancia</b></div>
 <header class="top"><div class="wrap">
- <nav class="nav" aria-label="Fő menü"><a href="#izesitett">Ízesített</a><a href="#natur">Natúr kávék</a><a href="#diszdobozok">Díszdobozok</a><a href="#szirupok">Szirupok</a><a href="#csomagok">Akciók</a></nav>
- <a class="brand" href="https://kezmuveskavek.hu/">Baristar<small>Kézműves kávék · Dynasty szirupok</small></a>
- <div class="icons">
-  <a href="https://kezmuveskavek.hu/index.php?route=wishlist/wishlist" aria-label="Kívánságlista"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
-  <a href="https://kezmuveskavek.hu/customer/login" aria-label="Belépés"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg></a>
-  <a href="https://kezmuveskavek.hu/index.php?route=checkout/cart" aria-label="Kosár"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+ <a class="logo" href="https://kezmuveskavek.hu/">Baristar<span>.</span></a>
+ <nav class="nav" aria-label="Fő menü">
+  <a href="#izek">Ízesített kávék</a><a href="#natur">Natúr kávék</a><a href="#ajandek">Díszdobozok</a><a href="https://kezmuveskavek.hu/dynasty-szirupok-157">Szirupok</a><a href="https://kezmuveskavek.hu/csomag-ajanlatok-166">Akciók</a>
+ </nav>
+ <div class="ic">
+  <a href="https://kezmuveskavek.hu/" aria-label="Keresés"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <a href="https://kezmuveskavek.hu/customer/login" aria-label="Fiók"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg></a>
+  <a href="https://kezmuveskavek.hu/index.php?route=checkout/cart" aria-label="Kosár"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a>
  </div>
 </div></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(82vh,720px);background:#1d1513;color:#f3e9df}
-.hero .tx{padding:clamp(40px,6vw,96px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
-.hero h1{font-size:clamp(48px,6.4vw,96px)}.hero h1 i{color:#d9b46a}
-.hero p{margin:0;color:#cbbbb0;font-size:18px;max-width:28em}
-.hero .btn{border-color:#f3e9df}.hero .btn.fill{background:#f3e9df;color:#1d1513}.hero .btn.fill:hover{background:#d9b46a;border-color:#d9b46a;color:#1d1513}.hero .btn:not(.fill):hover{background:#f3e9df;color:#1d1513}
+.hero{background:radial-gradient(90% 120% at 75% 40%,#6d1a2c 0,#4a0e1b 45%,#2a070f 100%);color:#f6ece3;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(78vh,660px);padding-block:56px}
+.eb{font-size:14px;color:var(--gold);margin:0 0 18px}
+.hero h1{font-size:clamp(46px,6vw,84px);letter-spacing:-.015em}
+.hero h1 i{color:#e8c98a}
+.hero p.l{font-size:18px;color:#dccabd;max-width:27em;margin:22px 0 34px}
+.hero .b-dark{background:#f6ece3;color:#2a070f}.hero .b-dark:hover{background:var(--gold);color:#2a070f}
+.hero .b-line{border-color:#f6ece380;color:#f6ece3}.hero .b-line:hover{background:#f6ece3;color:#2a070f}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero figure{margin:0;position:relative;overflow:hidden}
-.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;animation:ken 18s ease-out both}
-@keyframes ken{from{transform:scale(1.08)}to{transform:scale(1)}}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.hero figure{aspect-ratio:4/3;order:-1}}
+.trust{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:#cdb8aa}
+.trust span::before{content:"✓";color:var(--gold);margin-right:8px}
+.stage{position:relative;height:clamp(360px,44vw,560px)}
+.stage img{position:absolute;bottom:6%;filter:drop-shadow(0 30px 30px #0008);animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.stage .a{height:70%;left:0;transform:rotate(-9deg);animation-delay:.15s}
+.stage .c{height:70%;right:0;transform:rotate(9deg);animation-delay:.25s}
+.stage .b{height:86%;left:50%;translate:-50% 0;z-index:2}
+.stage::after{content:"";position:absolute;left:10%;right:10%;bottom:3%;height:8%;background:radial-gradient(closest-side,#0009,#0000);z-index:0}
+@keyframes up{from{opacity:0;margin-bottom:-30px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:40px 0}.stage{height:380px}}
 </style>
-<section class="hero">
- <div class="tx">
-  <h1>Hazai kisüzemi kávé, <i>neked pörkölve</i></h1>
-  <p>Baristar kézműves kávék saját receptúra szerint, kis tételekben pörkölve. Mellé Dynasty kávé- és desszertszirupok.</p>
-  <div class="ctas"><a class="btn fill" href="#izesitett">Kávék böngészése</a><a class="btn" href="#diszdobozok">Ajándékötletek</a></div>
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="eb">Baristar · saját pörkölés 2014 óta</p>
+  <h1>Kézműves kávé, <i>kisüzemben pörkölve</i></h1>
+  <p class="l">Saját receptúra szerint készülő szemes kávék, 13 ízesített különlegesség és Dynasty szirupok – egyenesen a pörkölőből.</p>
+  <div class="ctas"><a class="btn b-dark" href="#izek">Kávék vásárlása</a><a class="btn b-line" href="#ajandek">Ajándékdobozok</a></div>
+  <div class="trust"><span>Saját receptúra</span><span>Visszavásárlási garancia</span><span>Barion fizetés</span></div>
  </div>
- <figure><img src="img/hero_bags.jpg" alt="Baristar kávészacskók ünnepi díszletben"></figure>
-</section>
+ <div class="stage" aria-hidden="true">
+  <img class="a" src="img/f_mezeskalacs.webp" alt="">
+  <img class="c" src="img/f_karamell.webp" alt="">
+  <img class="b" src="img/f_narancs.webp" alt="">
+ </div>
+</div></section>
 
 <style>
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:40px}
-.cat{display:flex;flex-direction:column;gap:14px}
-.cat .ph{aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
-.cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.cat:hover img{transform:scale(1.04)}
-.cat b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;line-height:1.1}
-.cat span{color:var(--mute);font-size:14px}
-.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.more{font-size:15px;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
-@media(max-width:860px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*20px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start}
+.card{display:flex;flex-direction:column}
+.card .t{background:var(--tile);aspect-ratio:4/5;display:grid;place-items:center;border-radius:6px;position:relative;overflow:hidden}
+.card .t img{position:absolute;left:50%;top:50%;height:74%;width:auto;max-width:none;translate:-50% -50%;filter:drop-shadow(0 16px 18px #0003);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover .t img{transform:translateY(-6px) scale(1.03)}
+.card .badge{position:absolute;top:14px;left:14px;background:var(--bg);font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px}
+.card h3{font-size:25px;margin-top:18px}
+.card .n{font-size:14px;color:var(--mute);margin-top:4px}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.card .pr{font-weight:600;white-space:nowrap}
+.card .go{font-size:14px;font-weight:500;white-space:nowrap}
+.card:hover .go{color:var(--wine)}
+.arw{display:flex;gap:8px;align-items:center}
+.arw button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arw button:hover{border-color:var(--ink)}.arw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.arw .link{margin-left:14px}
+@media(max-width:1000px){.rail{grid-auto-columns:calc((100% - 2*20px)/3)}}
+@media(max-width:640px){.rail{grid-auto-columns:72%;gap:14px}.card h3{font-size:22px}}
 </style>
-<section class="band"><div class="wrap">
- <div class="hd"><div><h2>Válassz kedvedre</h2><p class="lede">Négy irány, egy pörkölő: ízesített különlegességek, natúr kávék, ajándékdobozok és szirupok.</p></div></div>
+<section class="sec" id="izek"><div class="wrap">
+ <div class="hd">
+  <div><h2>Ízesített kávék</h2><p>88% Arabica – 12% Robusta szemes kávé, 13 saját receptúrájú ízben. Minden íz 175 g, 3.390 Ft.</p></div>
+  <div class="arw"><button id="pv" aria-label="Előző ízek"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx" aria-label="Következő ízek"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a class="link" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek/izesitett-162">Mind a 13 íz</a></div>
+ </div>
+ <div class="rail" id="rail" tabindex="0" aria-label="Ízesített kávék"></div>
+</div></section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cat{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:26px}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.cat:hover img{transform:scale(1.05)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000b)}
+.cat div{position:relative;z-index:1}
+.cat h3{font-size:32px}.cat span{font-size:14px;opacity:.85;display:inline-block;margin-top:6px;border-bottom:1px solid #fff8}
+@media(max-width:820px){.cats{grid-template-columns:1fr}.cat{aspect-ratio:16/11}}
+</style>
+<section class="sec" style="padding-top:0"><div class="wrap">
  <div class="cats">
-  <a class="cat" href="#izesitett"><div class="ph"><img src="img/f_narancs.jpg" alt="Ízesített kávé" loading="lazy"></div><b>Ízesített kávék</b><span>13 íz · 88% Arabica · 175 g</span></a>
-  <a class="cat" href="#natur"><div class="ph"><img src="img/n88.jpg" alt="Natúr kávé" loading="lazy"></div><b>Natúr kávék</b><span>175 g, 200 g és 1000 g</span></a>
-  <a class="cat" href="#diszdobozok"><div class="ph"><img src="img/box_black_1kg.jpg" alt="Díszdoboz" loading="lazy"></div><b>Díszdobozok</b><span>Ajándék kávéval, sziruppal</span></a>
-  <a class="cat" href="#szirupok"><div class="ph"><img src="img/sugarfree.jpg" alt="Dynasty szirup" loading="lazy"></div><b>Dynasty szirupok</b><span>Kávé, desszert, koktél</span></a>
+  <a class="cat" href="#natur"><img src="img/xmas.webp" alt="Baristar kávék és Dynasty szirupok téli tájban" loading="lazy"><div><h3>Natúr szemes kávék</h3><span>175 g-tól 1 kg-ig</span></div></a>
+  <a class="cat" href="#ajandek"><img src="img/box_black_cafe.webp" alt="Díszdobozok egy kávézó asztalán" loading="lazy"><div><h3>Díszdobozok</h3><span>Ajándék minden alkalomra</span></div></a>
+  <a class="cat" href="https://kezmuveskavek.hu/dynasty-szirupok-157"><img src="img/sugarfree.webp" alt="Dynasty cukormentes szirupok" loading="lazy" style="object-position:50% 55%"><div><h3>Dynasty szirupok</h3><span>Kávéba, desszertbe, koktélba</span></div></a>
  </div>
 </div></section>
 
 <style>
-.flav{padding-top:0}
-.tabs{display:flex;gap:6px 22px;flex-wrap:wrap;margin:28px 0 36px;border-bottom:1px solid var(--line2)}
-.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;min-height:44px;font:500 15px Inter,sans-serif;color:var(--mute);cursor:pointer}
-.tab[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(12px,1.6vw,24px)}
-.p{display:flex;flex-direction:column;gap:6px}
-.p .ph{position:relative;aspect-ratio:1;background:#f4d9dc;overflow:hidden;margin-bottom:10px}
-.p img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.p:hover img{transform:scale(1.05)}
-.p.big{grid-column:span 2;grid-row:span 2}.p.big .ph{flex:1;aspect-ratio:auto}.p.big h3{font-size:34px}
-@media(max-width:680px){.p.big{grid-row:auto}.p.big .ph{aspect-ratio:1;flex:none}}
-.p .tag{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:500;padding:4px 10px}
-.p h3{font-size:24px}
-.p .notes{font-size:13px;color:var(--mute)}
-.p .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px;font-weight:500}
-.p .row span:last-child{font-size:14px;color:var(--mute);font-weight:400}
-.p:hover .row span:last-child{color:var(--ink)}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.p h3{font-size:20px}}
+.natur{background:var(--tile)}
+.natur .card .t{background:var(--bg)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 </style>
-<section class="band flav" id="izesitett"><div class="wrap">
- <div class="hd"><div><h2>Ízesített kávék</h2><p class="lede">88% Arabica – 12% Robusta szemes kávé, saját receptúra szerint ízesítve. Minden íz 175 g, 3.390 Ft.</p></div><a class="more" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek/izesitett-162">Összes ízesített</a></div>
- <div class="tabs" id="tabs" role="group" aria-label="Íz szerinti szűrés"></div>
- <div class="grid" id="grid"></div>
+<section class="sec natur" id="natur"><div class="wrap">
+ <div class="hd"><div><h2>Natúr kávék</h2><p>Ízesítés nélkül, tisztán. Válassz Arabica-arány szerint a lágy, gyümölcsös 100%-tól a testesebb keverékekig – 175 g-os és 1 kg-os kiszerelésben.</p></div><a class="link" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek">Összes natúr kávé</a></div>
+ <div class="g4" id="natlist"></div>
 </div></section>
 
 <style>
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
-.split figure{margin:0;aspect-ratio:1;overflow:hidden}.split figure img{width:100%;height:100%;object-fit:cover}
-.split .tx{display:flex;flex-direction:column;gap:20px;align-items:flex-start;max-width:30em}
-.split .tx p{margin:0;color:var(--mute)}
-.gifts{background:var(--tile)}
-.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(12px,1.6vw,24px);margin-top:clamp(48px,6vw,88px)}
-.g .ph{aspect-ratio:1;overflow:hidden;margin-bottom:14px}.g img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.g:hover img{transform:scale(1.04)}
-.g h3{font:500 16px/1.45 Inter,sans-serif;margin-bottom:6px}.g .pr{font-weight:500}
-@media(max-width:820px){.split{grid-template-columns:1fr}.gg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.gg{grid-template-columns:1fr}}
+.gift{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.gift figure{margin:0;border-radius:6px;overflow:hidden;aspect-ratio:1}.gift figure img{width:100%;height:100%;object-fit:cover}
+.gift h2{margin-bottom:16px}.gift>div>p{color:var(--mute);margin:0 0 28px;max-width:30em}
+.gl{list-style:none;padding:0;margin:0 0 32px;border-top:1px solid var(--line)}
+.gl a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.gl img{width:64px;height:64px;object-fit:cover;border-radius:4px}
+.gl b{font-weight:500;font-size:15px;line-height:1.4}.gl .pr{font-weight:600;white-space:nowrap}
+.gl a:hover b{color:var(--wine)}
+@media(max-width:860px){.gift{grid-template-columns:1fr}}
 </style>
-<section class="band gifts" id="diszdobozok"><div class="wrap">
- <div class="split">
-  <figure><img src="img/box_black_cafe.jpg" alt="Fekete és arany díszdobozok egy kávézó asztalán" loading="lazy"></figure>
-  <div class="tx">
-   <h2>Díszdobozok, amiket öröm átadni</h2>
-   <p>Fekete, mágneszáras exkluzív dobozok és arany díszdobozok – szemes kávéval, Dynasty sziruppal vagy matcha teával. Karácsonyra, születésnapra, köszönetképp.</p>
-   <a class="btn fill" href="https://kezmuveskavek.hu/diszdobozok-166">Összes díszdoboz</a>
-  </div>
- </div>
- <div class="gg" id="gifts"></div>
-</div></section>
-
-<style>
-.natur .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:40px}
-.n .ph{aspect-ratio:1;overflow:hidden;margin-bottom:14px}.n img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.n:hover img{transform:scale(1.04)}
-.n h3{font-size:26px}.n p{margin:4px 0 0;color:var(--mute);font-size:14px}
-@media(max-width:860px){.natur .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="band natur" id="natur"><div class="wrap">
- <div class="hd"><div><h2>Natúr kávék</h2><p class="lede">Tiszta pörkölés, ízesítés nélkül. Válassz Arabica-arány szerint – a lágy 100%-tól a testes, robusztusabb keverékekig.</p></div><a class="more" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek">Összes natúr kávé</a></div>
- <div class="grid4">
-  <a class="n" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek/kave-175g-161"><div class="ph"><img src="img/n100.jpg" alt="100% Arabica" loading="lazy"></div><h3>100% Arabica</h3><p>175 g · 1000 g</p></a>
-  <a class="n" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek/kave-175g-161"><div class="ph"><img src="img/n88.jpg" alt="88% Arabica" loading="lazy"></div><h3>88% Arabica</h3><p>12% Robusta · 175 g · 1000 g</p></a>
-  <a class="n" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek/kave-175g-161"><div class="ph"><img src="img/n66.jpg" alt="66% Arabica" loading="lazy"></div><h3>66% Arabica</h3><p>34% Robusta · 175 g · 1000 g</p></a>
-  <a class="n" href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek/kave-175g-161"><div class="ph"><img src="img/ndecaf.jpg" alt="100% Arabica koffeinmentes" loading="lazy"></div><h3>Koffeinmentes</h3><p>100% Arabica · 175 g · 1000 g</p></a>
+<section class="sec" id="ajandek"><div class="wrap gift">
+ <figure><img src="img/box_black_1kg.webp" alt="Fekete díszdoboz és Baristar kávé karácsonyfa előtt" loading="lazy"></figure>
+ <div>
+  <h2>Ajándék, ami biztosan eltalál</h2>
+  <p>Fekete, mágneszáras exkluzív dobozok és arany díszdobozok szemes kávéval, Dynasty sziruppal vagy matcha teával – ünnepekre, születésnapra, köszönetképp.</p>
+  <ul class="gl" id="gifts"></ul>
+  <a class="btn b-dark" href="https://kezmuveskavek.hu/diszdobozok-166">Összes díszdoboz</a>
  </div>
 </div></section>
 
 <style>
-.syr{position:relative;color:#f6ece2;background:#120c0a;overflow:hidden}
-.syr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:.9}
-.syr::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120c0a 0,#120c0aee 30%,#120c0a55 60%,#0000 100%);z-index:1}
-.syr .wrap{position:relative;z-index:2;min-height:min(70vh,620px);display:flex;flex-direction:column;justify-content:center;gap:20px;align-items:flex-start}
-.syr p{margin:0;max-width:30em;color:#d6c6ba}
-.syr .btn{border-color:#f6ece2}.syr .btn:hover{background:#f6ece2;color:#120c0a}
-.syr ul{list-style:none;padding:0;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
-.syr li a{border-bottom:1px solid #f6ece266;padding-bottom:2px}
-.syr2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px)}
-.tall{position:relative;aspect-ratio:2/3;overflow:hidden;display:block}.tall img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.tall:hover img{transform:scale(1.04)}
-.tall span{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(#0000,#000c);color:#fff;font-family:"Instrument Serif",serif;font-size:26px;line-height:1.1}
-@media(max-width:700px){.syr::before{background:linear-gradient(0deg,#120c0a 0,#120c0aee 55%,#120c0a44 100%)}.syr .wrap{justify-content:flex-end;min-height:600px}}
+.usp{border-block:1px solid var(--line)}
+.usp .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:44px}
+.usp svg{width:30px;height:30px;fill:none;stroke:var(--wine);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+:root[data-theme=dark] .usp svg{stroke:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .usp svg{stroke:var(--gold)}}
+.usp b{display:block;font-weight:600;font-size:15px}.usp p{margin:4px 0 0;color:var(--mute);font-size:14px}
+@media(max-width:820px){.usp .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band syr" id="szirupok">
- <img src="img/sirup_bottles.jpg" alt="Dynasty szirupos üvegek kávé, csokoládé és gyümölcsök között" loading="lazy">
- <div class="wrap">
-  <h2>Dynasty kávé- és desszertszirupok</h2>
-  <p>Karamell, rumos gesztenye, pirított mandula, kókusz, narancsos keksz és még sok más – kávéba, desszertbe, koktélba. Cukormentes változatban is.</p>
-  <ul>
-   <li><a href="https://kezmuveskavek.hu/dynasty-szirupok-157/desszert-es-kave-szirupok-160">250 ml szirupok</a></li>
-   <li><a href="https://kezmuveskavek.hu/dynasty-szirupok-157/kave-es-desszert-szirupok-511-ml-165">1000 ml szirupok</a></li>
-   <li><a href="https://kezmuveskavek.hu/dynasty-szirupok-157/cukormentes-szirupok-159">Cukormentes</a></li>
-   <li><a href="https://kezmuveskavek.hu/dynasty-szirupok-157/gyumolcs-es-koktel-szirupok-158">Limonádé és koktél</a></li>
-   <li><a href="https://kezmuveskavek.hu/dynasty-szirupok-157/gyumolcspurek-1000-ml-169">Gyümölcspürék</a></li>
-  </ul>
-  <a class="btn" href="https://kezmuveskavek.hu/dynasty-szirupok-157">Szirupok megtekintése</a>
- </div>
-</section>
-
-<section class="band" style="padding-bottom:0"><div class="wrap syr2">
- <a class="tall" href="https://kezmuveskavek.hu/dynasty-szirupok-157/cukormentes-szirupok-159"><img src="img/sugarfree.jpg" alt="Cukormentes Dynasty szirupok" loading="lazy"><span>Cukormentes szirupok</span></a>
- <a class="tall" href="https://kezmuveskavek.hu/dynasty-szirupok-157/gyumolcspurek-1000-ml-169"><img src="img/puree.jpg" alt="Dynasty gyümölcspüré" loading="lazy"><span>Gyümölcspürék · 1000 ml</span></a>
+<section class="usp"><div class="wrap">
+ <div><svg viewBox="0 0 32 32"><path d="M16 4c-6 5-6 19 0 24M16 4c6 5 6 19 0 24"/><ellipse cx="16" cy="16" rx="9" ry="12"/></svg><b>Saját pörkölés</b><p>Kis tételekben, 2014 óta.</p></div>
+ <div><svg viewBox="0 0 32 32"><path d="M8 4h12l4 4v20H8z"/><path d="M12 13h8M12 18h8M12 23h5"/></svg><b>Saját receptúra</b><p>Ízek, amiket máshol nem találsz.</p></div>
+ <div><svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 7-4.5 11-10 13C10.5 26 6 22 6 15V8z"/><path d="m11.5 16 3 3 6-6"/></svg><b>100% garancia</b><p>Ha nem ízlik, visszavásároljuk.</p></div>
+ <div><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="2"/><path d="M4 13h24M9 20h5"/></svg><b>Biztonságos fizetés</b><p>Bankkártyával, Barionon keresztül.</p></div>
 </div></section>
 
 <style>
-.deals{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid var(--line2)}
-.deals a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line2);transition:padding .25s}
-.deals a:hover{padding-left:10px}
-.deals b{font-weight:500}.deals .d{font-size:13px;color:var(--wine);font-weight:600;white-space:nowrap}
-:root[data-theme=dark] .deals .d{color:#e6a3ae}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .deals .d{color:#e6a3ae}}
-.deals .pr{font-weight:500;text-align:right;min-width:9.5em}
-@media(max-width:620px){.deals a{grid-template-columns:minmax(0,1fr) auto}.deals .pr{grid-column:1/-1;text-align:left;min-width:0}}
+.rev h2{text-align:center;margin-bottom:48px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.q{margin:0;background:var(--tile);border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.q blockquote{margin:0;font-family:"Instrument Serif",serif;font-size:25px;line-height:1.25}
+.q figcaption{margin-top:auto;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.qs{grid-template-columns:1fr}}
 </style>
-<section class="band" id="csomagok"><div class="wrap">
- <div class="hd"><div><h2>Akciós csomagok</h2><p class="lede">Kóstolócsomagok és nagyobb kiszerelések kedvezményes áron.</p></div><a class="more" href="https://kezmuveskavek.hu/csomag-ajanlatok-166">Összes akció</a></div>
- <ul class="deals" id="deals"></ul>
-</div></section>
-
-<style>
-.story{background:var(--tile)}
-.vals{display:grid;gap:18px;margin-top:8px}.vals>div{padding-top:16px;border-top:1px solid var(--line2)}
-.vals b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;display:block;margin-bottom:6px}
-.vals p{margin:0;color:var(--mute);font-size:15px}
-
-</style>
-<section class="band story" id="tortenet"><div class="wrap split">
- <div class="tx" style="max-width:34em">
-  <h2>Kisüzem, saját recept, 2014 óta</h2>
-  <p>A Baristar kávékat kis tételekben pörköljük, saját receptúra szerint. Ha valami mégsem ízlik, visszavásároljuk – erre 100% garanciát vállalunk.</p>
-  <div class="vals">
-   <div><b>Saját pörkölés</b><p>Kis tételek, hogy mindig friss kávé kerüljön a csomagba.</p></div>
-   <div><b>Saját receptúra</b><p>Ízesített kávék a mézeskalácstól a csilis csokoládéig.</p></div>
-   <div><b>Garancia</b><p>100% visszavásárlási garancia minden termékre.</p></div>
-  </div>
- </div>
- <figure><img src="img/xmas.jpg" alt="Baristar kávék és Dynasty szirupok téli tájban" loading="lazy"></figure>
-</div></section>
-
-<style>
-.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:40px}
-.quotes blockquote{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(24px,2.3vw,30px);line-height:1.2}
-.quotes figcaption{margin-top:16px;color:var(--mute);font-size:14px}
-.quotes figure{margin:0;padding-top:20px;border-top:1px solid var(--line2)}
-@media(max-width:820px){.quotes{grid-template-columns:1fr}}
-</style>
-<section class="band"><div class="wrap">
- <h2>Rólunk írtátok</h2>
- <div class="quotes">
-  <figure><blockquote>„Évek óta hűségesen isszuk és kóstoljuk minden újdonságukat! Csak ajánlani tudom!”</blockquote><figcaption>Potyondi Sipos Erika</figcaption></figure>
-  <figure><blockquote>„A legfinomabb kávé, nekem a kedvencem a mézeskalácsos és a kókuszos csoki.”</blockquote><figcaption>Nikolett Mikáczó</figcaption></figure>
-  <figure><blockquote>„Fehércsokis málna, csokis mogyoró és a gesztenyés a kedvencem. Mindenkinek jó szívvel ajánlom!”</blockquote><figcaption>Katalin Borostyánné Rácz</figcaption></figure>
+<section class="sec rev"><div class="wrap">
+ <h2>Akik már a mi kávénkat isszák</h2>
+ <div class="qs">
+  <figure class="q"><blockquote>„Évek óta hűségesen isszuk és kóstoljuk minden újdonságukat! Csak ajánlani tudom!”</blockquote><figcaption>Potyondi Sipos Erika</figcaption></figure>
+  <figure class="q"><blockquote>„A legfinomabb kávé, nekem a kedvencem a mézeskalácsos és a kókuszos csoki.”</blockquote><figcaption>Nikolett Mikáczó</figcaption></figure>
+  <figure class="q"><blockquote>„Fehércsokis málna, csokis mogyoró és a gesztenyés a kedvencem. Mindenkinek jó szívvel ajánlom!”</blockquote><figcaption>Katalin Borostyánné Rácz</figcaption></figure>
  </div>
 </div></section>
 
 <style>
-.posts{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.posts a{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--ink)}
-.posts small{color:var(--mute);font-size:13px}.posts h3{font-size:26px}
-.posts p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.posts{grid-template-columns:1fr}}
-</style>
-<section class="band" style="padding-top:0"><div class="wrap">
- <div class="hd"><h2>Olvasnivaló</h2><a class="more" href="https://kezmuveskavek.hu/kezmuveskavek-c-5">Összes cikk</a></div>
- <ul class="posts">
-  <li><a href="https://kezmuveskavek.hu/kezmuveskavek-c-5"><small>Kávék</small><h3>Különleges kávéválogatás a kalandvágyóknak</h3><p>Két válogatás azoknak, akik nem érik be a megszokott ízekkel.</p></a></li>
-  <li><a href="https://kezmuveskavek.hu/szirupok-c-6"><small>Szirupok</small><h3>Cukormentes karamellszirup</h3><p>A karamell gazdag íze cukor nélkül – ízben sem marad el.</p></a></li>
-  <li><a href="https://kezmuveskavek.hu/kezmuveskavek-c-5"><small>Pörkölés</small><h3>Hogyan hat a pörkölés a kávé ízére?</h3><p>Aroma, savasság, karakter: mi történik a babbal a pörkölőben.</p></a></li>
-  <li><a href="https://kezmuveskavek.hu/kezmuveskavek-c-5"><small>Kultúra</small><h3>Kávézás a világ körül</h3><p>Így isszák a kávét más kultúrákban.</p></a></li>
- </ul>
-</div></section>
-
-<style>
-footer{background:#1d1513;color:#cdbdb2;font-size:15px}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
-footer .brand{text-align:left;color:#f3e9df}footer .brand small{color:#9e8c82}
-footer h3{font:500 14px Inter,sans-serif;color:#f3e9df;margin-bottom:14px}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}footer a:hover{color:#fff}
-.legal{border-top:1px solid #ffffff1a;padding:20px max(4vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#9e8c82;max-width:1320px;margin:0 auto}
+footer{background:#1b0a0e;color:#c9b6aa;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:40px;padding-block:72px 48px}
+footer .logo{color:#f6ece3}footer p{margin:16px 0 0;max-width:22em}
+footer h4{margin:0 0 16px;font:600 13px Inter,sans-serif;color:#f6ece3}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}footer a:hover{color:#fff}
+.legal{border-top:1px solid #ffffff14}.legal .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:22px;font-size:13px;color:#8f7b70}
 @media(max-width:860px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
 </style>
-<footer id="kapcsolat">
- <div class="band"><div class="wrap">
-  <div><a class="brand" href="https://kezmuveskavek.hu/">Baristar<small>Kézműves kávék · Dynasty szirupok</small></a><p style="margin:18px 0 0;max-width:24em">Kézműves kávék saját pörköléssel 2014 óta, valamint Dynasty kávé- és desszertszirupok.</p></div>
-  <div><h3>Kapcsolat</h3><ul><li><a href="tel:+36702222600">+36 70 222 2600</a></li><li><a href="mailto:hello@kezmuveskavek.hu">hello@kezmuveskavek.hu</a></li><li>2458 Kulcs, Rácalmási út 18.</li></ul></div>
-  <div><h3>Vásárlás</h3><ul><li><a href="https://kezmuveskavek.hu/segitseg-35">Segítség</a></li><li><a href="https://kezmuveskavek.hu/gyakran-ismetelt-kerdesek-36">Gyakori kérdések</a></li><li><a href="https://kezmuveskavek.hu/garancia-37">Garancia</a></li><li><a href="https://kezmuveskavek.hu/kepes-fogyasztoi-tajekoztato-54">Fogyasztói tájékoztató</a></li></ul></div>
-  <div><h3>Információk</h3><ul><li><a href="https://kezmuveskavek.hu/igy-is-talalkozhattal-termekeinkkel-53">Így is találkozhattál velünk</a></li><li><a href="https://kezmuveskavek.hu/index.php?route=information/contact">Kapcsolat</a></li><li><a href="https://kezmuveskavek.hu/customer/login">Belépés / Regisztráció</a></li></ul></div>
- </div></div>
- <div class="legal"><span>© KézművesKávé</span><span>ÁSZF · Adatvédelem · Barion kártyás fizetés</span></div>
+<footer>
+ <div class="wrap">
+  <div><a class="logo" href="https://kezmuveskavek.hu/">Baristar<span>.</span></a><p>Kézműves kávék saját pörköléssel 2014 óta, valamint Dynasty kávé- és desszertszirupok.</p></div>
+  <div><h4>Vásárlás</h4><ul><li><a href="https://kezmuveskavek.hu/izesitett-kavekulonlegessegek">Kávék</a></li><li><a href="https://kezmuveskavek.hu/dynasty-szirupok-157">Szirupok</a></li><li><a href="https://kezmuveskavek.hu/diszdobozok-166">Díszdobozok</a></li><li><a href="https://kezmuveskavek.hu/csomag-ajanlatok-166">Akciós csomagok</a></li></ul></div>
+  <div><h4>Segítség</h4><ul><li><a href="https://kezmuveskavek.hu/gyakran-ismetelt-kerdesek-36">Gyakori kérdések</a></li><li><a href="https://kezmuveskavek.hu/garancia-37">Garancia</a></li><li><a href="https://kezmuveskavek.hu/segitseg-35">Szállítás és fizetés</a></li><li><a href="https://kezmuveskavek.hu/kezmuveskavek-c-5">Blog</a></li></ul></div>
+  <div><h4>Kapcsolat</h4><ul><li><a href="tel:+36702222600">+36 70 222 2600</a></li><li><a href="mailto:hello@kezmuveskavek.hu">hello@kezmuveskavek.hu</a></li><li>2458 Kulcs, Rácalmási út 18.</li></ul></div>
+ </div>
+ <div class="legal"><div class="wrap"><span>© KézművesKávé</span><span>ÁSZF · Adatvédelem · Képes fogyasztói tájékoztató</span></div></div>
 </footer>
 
 <script>
 {
 const S='https://kezmuveskavek.hu/';
 const ft=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' Ft';
+const card=(n,no,img,u,price,badge)=>`<a class="card" href="${S+u}"><div class="t">${badge?`<span class="badge">${badge}</span>`:''}<img src="img/${img}.webp" alt="${n} – Baristar kávé" loading="lazy"></div><h3>${n}</h3><div class="n">${no}</div><div class="row"><span class="pr">${price}</span><span class="go">Vásárlás →</span></div></a>`;
 const F=[
- ['Mézeskalács','Méz · gyömbér · mézeskalács','mezeskalacs','mezeskalacs-izu-kave-586-88-arabica-175-g','fuszeres','Szezonális'],
- ['Rumos gesztenye','Sült gesztenye · rum','rumos','rumos-gesztenye-578-88-arabica-175-g','fuszeres',''],
- ['Csokis narancs','Étcsokoládé · narancs','narancs','csokis-narancs-575-88-arabica-175-g','csoki gyumolcs',''],
- ['Csokis mogyoró','Tejcsokoládé · mogyoró','mogyoro','csokis-mogyoro-577-88-arabica-175-g','csoki',''],
- ['Csokis málna','Étcsokoládé · málna','malna','csokis-mogyoro-576-88-arabica-175-g','csoki gyumolcs',''],
- ['Tiramisu','Mascarpone · kakaó','tiramisu','tiramisu-kave-579-88-arabica-175-g','krem',''],
- ['Mentás csokoládé','Csokoládé · menta','menta','csokis-menta-izu-kave-580-88-arabica-175-g','csoki',''],
- ['Kókuszos csokoládé','Kókusz · tejcsokoládé','kokusz','kokuszos-csokolade-izu-kave-581-88-arabica-175-g','csoki krem',''],
- ['Karamell','Vajas karamell','karamell','karamell-izu-kave-582-88-arabica-175-g','krem',''],
- ['Mandulás-málnás fehércsoki','Fehércsokoládé · málna · mandula','mandula','mandulas-malnas-fehercsokolade-izu-kave-88-arabica-175-g','gyumolcs krem',''],
- ['Csilis csokoládé','Étcsokoládé · chili','csili','baristar-coffee-568csilis-csokolade-izu-kave-88-arabica','csoki fuszeres',''],
- ['Pisztácia','Pörkölt pisztácia','pisztacia','pisztacia-kave-585','krem',''],
- ['Vanília','Bourbon vanília','vanilia','vanilia-kave-587-88-arabica-175-g','krem','']];
-const G=[['all','Összes'],['csoki','Csokis'],['gyumolcs','Gyümölcsös'],['fuszeres','Fűszeres'],['krem','Krémes, desszertes']];
-const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
-let cur='all';try{cur=localStorage.getItem('bk-iz')||'all'}catch(_){}
-if(!G.some(g=>g[0]===cur))cur='all';
-const draw=()=>{
- tabs.innerHTML=G.map(([k,l])=>`<button class="tab" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
- grid.innerHTML=F.filter(f=>cur==='all'||f[4].includes(cur)).map(([n,no,img,u,,t],i)=>`<a class="p${cur==='all'&&!i?' big':''}" href="${S+u}"><div class="ph">${t?`<span class="tag">${t}</span>`:''}<img src="img/f_${img}.jpg" alt="${n} ízű Baristar kávé" loading="lazy"></div><h3>${n}</h3><span class="notes">${no}</span><div class="row"><span class="pr">${ft(3390)}</span><span>Megnézem →</span></div></a>`).join('')};
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('bk-iz',cur)}catch(_){}draw()});
-draw();
+ ['Mézeskalács','Méz · gyömbér · ünnepi fűszerek','mezeskalacs','mezeskalacs-izu-kave-586-88-arabica-175-g','Szezonális'],
+ ['Csokis narancs','Étcsokoládé · narancs','narancs','csokis-narancs-575-88-arabica-175-g',''],
+ ['Rumos gesztenye','Sült gesztenye · rum','rumos','rumos-gesztenye-578-88-arabica-175-g',''],
+ ['Karamell','Vajas karamell','karamell','karamell-izu-kave-582-88-arabica-175-g',''],
+ ['Csokis mogyoró','Tejcsokoládé · mogyoró','mogyoro','csokis-mogyoro-577-88-arabica-175-g',''],
+ ['Csokis málna','Étcsokoládé · málna','malna','csokis-mogyoro-576-88-arabica-175-g',''],
+ ['Tiramisu','Mascarpone · kakaó','tiramisu','tiramisu-kave-579-88-arabica-175-g',''],
+ ['Pisztácia','Pörkölt pisztácia','pisztacia','pisztacia-kave-585',''],
+ ['Kókuszos csokoládé','Kókusz · tejcsokoládé','kokusz','kokuszos-csokolade-izu-kave-581-88-arabica-175-g',''],
+ ['Mentás csokoládé','Csokoládé · menta','menta','csokis-menta-izu-kave-580-88-arabica-175-g',''],
+ ['Málnás fehércsoki','Fehércsokoládé · málna · mandula','mandula','mandulas-malnas-fehercsokolade-izu-kave-88-arabica-175-g',''],
+ ['Csilis csokoládé','Étcsokoládé · chili','csili','baristar-coffee-568csilis-csokolade-izu-kave-88-arabica',''],
+ ['Vanília','Bourbon vanília','vanilia','vanilia-kave-587-88-arabica-175-g','']];
+const rail=document.getElementById('rail');
+rail.innerHTML=F.map(([n,no,i,u,b])=>card(n,no,'f_'+i,u,ft(3390),b)).join('');
+const step=d=>rail.scrollBy({left:d*rail.clientWidth*.75,behavior:'smooth'});
+document.getElementById('pv').addEventListener('click',()=>step(-1));
+document.getElementById('nx').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
-const B=[
+const N=[['100% Arabica','A legselymesebb, lágy karakter','n100'],['88% Arabica','12% Robusta · kerek, kiegyensúlyozott','n88'],['66% Arabica','34% Robusta · testes, krémes','n66'],['Koffeinmentes','100% Arabica, koffein nélkül','ndecaf']];
+document.getElementById('natlist').innerHTML=N.map(([n,no,i])=>card(n,no,i,'izesitett-kavekulonlegessegek/kave-175g-161','175 g · 1 kg','')).join('');
+
+const G=[
  ['1 kg 100% Arabica fekete, mágneszáras díszdobozban','box_black_1kg','1kg-100-arabica-szemes-kave-fekete-exkluziv-diszdobozban-magneszarral-723',16490],
- ['175 g 88% Arabica + karamell desszertszirup arany díszdobozban','box_gold_sirup','175g-88-arabica-12-robusta-szemes-kave-sos-karamell-desszertszirup-arany-diszdobozban-718',8990],
- ['1 kg 88% Arabica – 12% Robusta arany díszdobozban','box_gold_1kg','1kg-88-arabica-12-robusta-szemes-kave-arany-diszdobozban-719',13490],
- ['Fekete díszdoboz: 2×50 g ízesített kávé + 40 g matcha','matcha_box','fekete-exkluziv-diszdoboz-magneszarral-250-izesitett-szemes-kave-rumos-gesztenye-csokolades-malna-40g-matcha-tea-728',13990],
- ['2×250 ml desszertszirup arany díszdobozban (karamell, rumos gesztenye)','box_sirup2','2250ml-desszertszirup-arany-diszdobozban-karamell-es-rumos-gesztenye-717',9990],
- ['Szemes kávé és desszertszirup csomag','xmas','szemes-kave-es-desszertszirup-csomag-705',47990,56320]];
-document.getElementById('gifts').innerHTML=B.map(([t,i,u,n,o])=>`<a class="g" href="${S+u}"><div class="ph"><img src="img/${i}.jpg" alt="${t}" loading="lazy"></div><h3>${t}</h3><span class="pr">${ft(n)}</span>${o?`<span class="old">${ft(o)}</span>`:''}</a>`).join('');
-
-const D=[
- ['3 natúr kávé (66%, 88%, 100% Arabica) + 2 szirup','3-db-natur-kave-2-db-szirup',11790,13250],
- ['5 ízesített kávé: csokis mogyoró, kókuszos csoki, csokis narancs, csokis málna, mézeskalács','5-db-175g-os-izesitett-kave-mezeskalacs-csokis-mogyoro-kokuszos-csokolade-csokis-narancs-csokis-malna-701',14990,16950],
- ['Ízesített és natúr szemes kávécsomag (4×175 g)','izesitett-es-natur-szemes-kavecsomag-4175g-715',10690,11660],
- ['4 natúr kávé: 66%, 88%, 100% Arabica és koffeinmentes (4×175 g)','4db-natur-kave-csomag-ajanlat',9990,10860],
- ['Koffeinmentes trió: 100% Arabica, karamell, csokis mogyoró (3×175 g)','3db-koffeinmentes-kave-2db-izesitett',9450,10270],
- ['5 szirup: pirított mandula, karamell, rumos gesztenye, kókusz, narancsos keksz','5_szirup_csomag_ajanlat',12350,13850],
- ['Ízesített és natúr szemes kávék + desszertszirup','izesitett-es-natur-szemes-kavek-desszertszirup-csomag-711',29990,32740],
- ['Szemes kávé és gyümölcspüré csomag','szemes-kave-es-gyumolcspure-csomag-712',31990,38450],
- ['BARISTAR 66% Arabica kávécsomag (4 kg)','baristar-66-arabica-kavecsomag-4-kg-796',33990,38360],
- ['BARISTAR Robusta kávécsomag (3 kg)','baristar-robusta-kavecsomag-3-kg-795',19990,24570],
- ['88% Arabica – 12% Robusta szemes kávécsomag (5×1 kg)','88-arabica-12-robusta-szemes-kavecsomag-51-kg-758',43490,49950]];
-document.getElementById('deals').innerHTML=D.map(([t,u,n,o])=>`<li><a href="${S+u}"><b>${t}</b><span class="d">−${Math.round((1-n/o)*100)}%</span><span class="pr">${ft(n)}<span class="old">${ft(o)}</span></span></a></li>`).join('');
+ ['175 g kávé + karamell desszertszirup arany díszdobozban','box_gold_sirup','175g-88-arabica-12-robusta-szemes-kave-sos-karamell-desszertszirup-arany-diszdobozban-718',8990],
+ ['2×50 g ízesített kávé + 40 g matcha, fekete díszdobozban','matcha_box','fekete-exkluziv-diszdoboz-magneszarral-250-izesitett-szemes-kave-rumos-gesztenye-csokolades-malna-40g-matcha-tea-728',13990],
+ ['2×250 ml desszertszirup arany díszdobozban','box_sirup2','2250ml-desszertszirup-arany-diszdobozban-karamell-es-rumos-gesztenye-717',9990]];
+document.getElementById('gifts').innerHTML=G.map(([t,i,u,p])=>`<li><a href="${S+u}"><img src="img/${i}.webp" alt="" loading="lazy"><b>${t}</b><span class="pr">${ft(p)}</span></a></li>`).join('');
 }
 </script>
 </body>
