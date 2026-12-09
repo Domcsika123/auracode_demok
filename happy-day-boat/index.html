@@ -15,6 +15,8 @@ a{color:#C9A96A;text-decoration:none}a:hover{color:#E6CF9E}
 .hd-faq summary::-webkit-details-marker{display:none}
 .hd-faq[open] .hd-plus{transform:rotate(45deg)}
 .hd-faq summary:hover{color:#8A6A33 !important}
+@keyframes hd-slide{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@media (prefers-reduced-motion: reduce){.hd-track{animation:none !important}}
 @media (max-width:820px){.hd-nav .hd-link{display:none}}
 @media (max-width:640px){
 .hd-tag{display:none}
@@ -22,9 +24,10 @@ a{color:#C9A96A;text-decoration:none}a:hover{color:#E6CF9E}
 .hd-nav .hd-ghost{min-height:40px !important;padding:0 14px !important;font-size:11px !important}
 .hd-eyebrow{letter-spacing:.2em !important;font-size:11px !important}
 .hd-ctas{width:100%}.hd-ctas a{flex:1 1 100%;justify-content:center}
-.hd-strip{display:flex !important;flex-direction:column;align-items:center;gap:12px !important;padding:40px 20px 42px !important;text-align:center;text-transform:none !important;letter-spacing:.01em !important;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:22px !important;line-height:1.15 !important;color:#EDE6D8 !important}
-.hd-strip::before{content:"Amit vállalunk";font-family:'Jost',sans-serif;font-style:normal;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#C9A96A;margin-bottom:10px}
-.hd-strip .hd-star{display:block;font-style:normal;font-size:8px;line-height:1;color:#C9A96A;opacity:.8}
+.hd-strip{display:block !important;padding:0 !important}
+.hd-strip > .hd-item,.hd-strip > .hd-star{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hd-marquee{display:block !important;font-size:11px;letter-spacing:.24em}
+.hd-track{animation:hd-slide 38s linear infinite;will-change:transform}
 .hd-offer{padding:28px 0 !important;gap:8px 16px !important}
 .hd-offer .hd-num{font-size:22px !important}
 .hd-price{flex:1 1 100% !important;flex-direction:row !important;flex-wrap:wrap;align-items:center !important;gap:8px 14px !important;margin:8px 0 0 !important}
@@ -85,11 +88,12 @@ set();window.addEventListener('resize',function(){if(desk||window.innerWidth!==w
 
 <!-- PROMISES strip -->
 <div style="border-bottom: 1px solid rgba(201,169,106,.25)">
-<div class="hd-strip" style="max-width: 1200px; margin: 0 auto; padding: 30px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: #A9B2BC">
+<div class="hd-strip" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 30px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: #A9B2BC">
 <span class="hd-item">A legegyszerűbb foglalás</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
 <span class="hd-item">Biztonság az első</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
 <span class="hd-item">Időjárás-garancia</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
 <span class="hd-item">Jó árak</span>
+<div class="hd-marquee" aria-hidden="true" style="display: none; overflow: hidden; white-space: nowrap; padding: 18px 0"><div class="hd-track" style="display: flex; width: max-content"><span class="hd-grp" style="display: flex; align-items: center; gap: 28px; padding-right: 28px; flex: 0 0 auto"><span>A legegyszerűbb foglalás</span><span style="color: #C9A96A">✦</span><span>Biztonság az első</span><span style="color: #C9A96A">✦</span><span>Időjárás-garancia</span><span style="color: #C9A96A">✦</span><span>Jó árak</span><span style="color: #C9A96A">✦</span></span><span class="hd-grp" style="display: flex; align-items: center; gap: 28px; padding-right: 28px; flex: 0 0 auto"><span>A legegyszerűbb foglalás</span><span style="color: #C9A96A">✦</span><span>Biztonság az első</span><span style="color: #C9A96A">✦</span><span>Időjárás-garancia</span><span style="color: #C9A96A">✦</span><span>Jó árak</span><span style="color: #C9A96A">✦</span></span></div></div>
 </div>
 </div>
 
