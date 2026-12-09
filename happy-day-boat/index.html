@@ -12,6 +12,9 @@ body{margin:0;background:#0D1620}
 a{color:#C9A96A;text-decoration:none}a:hover{color:#E6CF9E}
 .hd-btn:hover{background:#E6CF9E !important;color:#0D1620 !important}
 .hd-ghost:hover{background:rgba(201,169,106,.12) !important}
+.hd-faq summary::-webkit-details-marker{display:none}
+.hd-faq[open] .hd-plus{transform:rotate(45deg)}
+.hd-faq summary:hover{color:#8A6A33 !important}
 @media (max-width:820px){.hd-nav .hd-link{display:none}}
 @media (max-width:640px){
 .hd-tag{display:none}
@@ -19,7 +22,12 @@ a{color:#C9A96A;text-decoration:none}a:hover{color:#E6CF9E}
 .hd-nav .hd-ghost{min-height:40px !important;padding:0 14px !important;font-size:11px !important}
 .hd-eyebrow{letter-spacing:.2em !important;font-size:11px !important}
 .hd-ctas{width:100%}.hd-ctas a{flex:1 1 100%;justify-content:center}
-.hd-strip{display:grid !important;grid-template-columns:1fr 1fr;gap:14px 16px !important;letter-spacing:.16em !important;font-size:11px !important}.hd-strip .hd-star{display:none}
+.hd-strip{display:grid !important;grid-template-columns:1fr 1fr;gap:0 !important;padding:0 !important;letter-spacing:.14em !important;font-size:10.5px !important;line-height:1.5 !important;text-align:center}
+.hd-strip .hd-star{display:none}
+.hd-item{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 12px}
+.hd-item::before{content:"\2726";color:#C9A96A;font-size:10px;margin-bottom:6px;letter-spacing:0}
+.hd-item:nth-of-type(2n){border-left:1px solid rgba(201,169,106,.25)}
+.hd-item:nth-of-type(n+3){border-top:1px solid rgba(201,169,106,.25)}
 .hd-offer{padding:28px 0 !important;gap:8px 16px !important}
 .hd-offer .hd-num{font-size:22px !important}
 .hd-price{flex:1 1 100% !important;flex-direction:row !important;flex-wrap:wrap;align-items:center !important;gap:8px 14px !important;margin:8px 0 0 !important}
@@ -81,10 +89,10 @@ set();window.addEventListener('resize',function(){if(desk||window.innerWidth!==w
 <!-- PROMISES strip -->
 <div style="border-bottom: 1px solid rgba(201,169,106,.25)">
 <div class="hd-strip" style="max-width: 1200px; margin: 0 auto; padding: 30px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: #A9B2BC">
-<span>A legegyszerűbb foglalás</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
-<span>Biztonság az első</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
-<span>Időjárás-garancia</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
-<span>Jó árak</span>
+<span class="hd-item">A legegyszerűbb foglalás</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
+<span class="hd-item">Biztonság az első</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
+<span class="hd-item">Időjárás-garancia</span><span class="hd-star" style="color: #C9A96A" aria-hidden="true">✦</span>
+<span class="hd-item">Jó árak</span>
 </div>
 </div>
 
@@ -226,19 +234,43 @@ set();window.addEventListener('resize',function(){if(desk||window.innerWidth!==w
 
 <!-- FAQ (ivory) -->
 <section id="tudnivalok" style="background: #F3EDE2; color: #1B242D">
-<div style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 7vw, 100px) clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 56px 96px">
-<div style="flex: 1 1 300px">
+<div style="max-width: 820px; margin: 0 auto; padding: clamp(64px, 7vw, 100px) clamp(20px, 4vw, 56px)">
+<div style="text-align: center; margin-bottom: 44px">
 <p style="margin: 0 0 18px; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: #8A6A33">Gyakori kérdések</p>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(30px, 3.1vw, 44px); line-height: 1.05; color: #121A22">Minden, amit a hajóútról <em>tudni érdemes</em></h2>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(30px, 3.1vw, 44px); line-height: 1.1; color: #121A22">Minden, amit a hajóútról <em>tudni érdemes</em></h2>
 </div>
-<dl style="flex: 2 1 560px; margin: 0">
-<div style="padding: 20px 0; border-top: 1px solid #C8B48C"><dt style="font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.25; color: #121A22">Hányan férünk el a hajón?</dt><dd style="margin: 10px 0 0; color: #4F565D">Az élményutalványos privát út jellemzően két főre szól. A Cocktail Cruise 16 méteres hajóján legfeljebb 12 vendég utazik.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #C8B48C"><dt style="font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.25; color: #121A22">Mennyi ideig tart?</dt><dd style="margin: 10px 0 0; color: #4F565D">Az élményutalványos hajózás 60 perc: az Újpesti-öbölből a Duna főágára, a Római-partig. A Cocktail Cruise 75 perc.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #C8B48C"><dt style="font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.25; color: #121A22">Mi történik rossz idő esetén?</dt><dd style="margin: 10px 0 0; color: #4F565D">Időjárás-garanciát vállalunk: ha a hajózás nem biztonságos, új időpontot egyeztetünk.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #C8B48C"><dt style="font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.25; color: #121A22">Hogyan működik az ajándékkártya?</dt><dd style="margin: 10px 0 0; color: #4F565D">Kiválasztja, kifizeti, letölti – majd a menüben időpontot foglal. A nevet beírhatja az utalványba, kérésre névre szóló változatot is küldünk.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #C8B48C"><dt style="font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.25; color: #121A22">Kell hajós tapasztalat?</dt><dd style="margin: 10px 0 0; color: #4F565D">Nem. Tapasztalt kapitány vezeti a hajót – ha szeretné, felügyelete mellett Ön is kormányozhat.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #C8B48C; border-bottom: 1px solid #C8B48C"><dt style="font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.25; color: #121A22">Hogyan fizethetek?</dt><dd style="margin: 10px 0 0; color: #4F565D">Bankkártyával, Apple Pay-jel, Google Pay-jel, SZÉP-kártyával vagy banki átutalással.</dd></div>
-</dl>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Hányan férünk el a hajón?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">Az élményutalványos privát út jellemzően két főre szól. A Cocktail Cruise 16 méteres hajóján legfeljebb 12 vendég utazik.</p>
+</details>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Mennyi ideig tart?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">Az élményutalványos hajózás 60 perc: az Újpesti-öbölből a Duna főágára, a Római-partig. A Cocktail Cruise 75 perc.</p>
+</details>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Honnan indul a hajó?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">A Prestige Yacht Clubtól: 1138 Budapest, Meder utca 9. A navigációba írja be: HAPPYDAYBOAT.HU BUDAPEST.</p>
+</details>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Mi van az árban?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">Pezsgő jéggel, üdítők, minibár, welcome drink, zene és fürdőeszközök. A Cocktail Cruise-on a hajózás alatt korlátlan koktél jár.</p>
+</details>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Mi történik rossz idő esetén?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">Időjárás-garanciát vállalunk: ha a hajózás nem biztonságos, új időpontot egyeztetünk.</p>
+</details>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Hogyan működik az ajándékkártya?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">Kiválasztja, kifizeti, letölti – majd a menüben időpontot foglal. A nevet beírhatja az utalványba, kérésre névre szóló változatot is küldünk.</p>
+</details>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Kell hajós tapasztalat?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">Nem. Tapasztalt kapitány vezeti a hajót – ha szeretné, felügyelete mellett Ön is kormányozhat.</p>
+</details>
+<details class="hd-faq" style="border-top: 1px solid #C8B48C; border-bottom: 1px solid #C8B48C;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.25; color: #121A22">Hogyan fizethetek?<span class="hd-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 300; line-height: 1; color: #8A6A33">+</span></summary>
+<p style="margin: 0 0 22px; max-width: 620px; color: #4F565D">Bankkártyával, Apple Pay-jel, Google Pay-jel, SZÉP-kártyával vagy banki átutalással.</p>
+</details>
 </div>
 </section>
 
