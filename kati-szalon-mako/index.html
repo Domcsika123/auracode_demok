@@ -54,7 +54,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 </div></header>
 
 <style>
-.hero{position:relative;min-height:clamp(620px,52vw,820px);display:flex;align-items:flex-end;color:#f7efe0;overflow:hidden}
+.hero{position:relative;min-height:var(--hh,clamp(620px,52vw,820px));display:flex;align-items:flex-end;color:#f7efe0;overflow:hidden}
 .hero>img{position:absolute;inset:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,36,28,.86) 0%,rgba(14,36,28,.55) 45%,rgba(14,36,28,.1) 80%),linear-gradient(0deg,rgba(14,36,28,.55),transparent 40%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-top:140px;padding-bottom:clamp(56px,6vw,100px)}
@@ -257,6 +257,9 @@ footer .logo{font:400 34px "Pinyon Script",cursive;color:#e5d2a5}
 
 <script>
 {
+const root=document.documentElement;let lastW=0;
+const setH=()=>{const w=window.innerWidth;if(w===lastW)return;lastW=w;root.style.setProperty('--hh',Math.max(560,window.innerHeight)+'px')};
+setH();window.addEventListener('resize',setH);
 const bar=document.getElementById('topbar');
 let on=null;
 const io=new IntersectionObserver(([e])=>{const v=!e.isIntersecting;if(v!==on){on=v;bar.classList.toggle('solid',v)}},{rootMargin:'-80px 0px 0px 0px',threshold:0});
