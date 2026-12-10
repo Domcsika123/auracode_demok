@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-GY Kert weboldal</title>
+<meta name="claude:search" content="Kertépítő, térkövező és kertgondozó vállalkozás fotóközpontú weboldala időpontfoglalóval. Teljes képernyős kertfotó a nagy nyitócím mögött, kertfotók, inspirációs képsáv, homokszínű szolgáltatáslista, munkafolyamat, naptáras foglalás a díjmentes felméréshez, kapcsolat és óriási cégnév a láblécben.">
+<link rel="preload" as="image" href="img/hero.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, premium landscape studio: photo-led like bartoszkolenda.com and tier-ii.com
+   IDEA the company's own work photographed full-bleed, text set large and calm between them
+   PICTURE curated Pexels garden photography: hero, inspiration strip, one image per service
+   COLOUR deep green #05201f, pale lime #e2ffc2, sand #e4ddd0, sage #7f8770, white
+   TYPE Figtree regular, large; Playfair Display italic for the emphasised words
+   LAYOUT centred dark intro, full-bleed photo with caption bar, giant wordmark, white statement, sand services, floating pill nav */
+:root{color-scheme:light dark;--g:#05201f;--lime:#e2ffc2;--sand:light-dark(#e4ddd0,#14201d);--sand2:light-dark(#ece6db,#101a18);--sage:light-dark(#7f8770,#a3ab92);--bg:light-dark(#ffffff,#0a1413);--ink:light-dark(#05201f,#e8efe6);--mute:light-dark(#4f5d58,#a6b4ad);--line:light-dark(#d6cfc2,#26332f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit}
+.pad{padding-inline:max(4vw,16px)}
+.label{font-size:14px;font-weight:600;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--lime);color:#05201f;font:600 14px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pill::after{content:"↗"}
+:focus-visible{outline:3px solid #9bd36b;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,#0b2422 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:calc(100vw - 24px);overflow-x:auto}
+.dock a{flex:none;padding:10px 16px;border-radius:999px;color:#e8efe6;text-decoration:none;font:600 13px Figtree,sans-serif}
+.dock a:hover{background:#ffffff1a}
+.dock a.on{background:var(--lime);color:#05201f}
+.intro{position:relative;isolation:isolate;background:var(--g) url(img/hero.jpg) center/cover no-repeat;color:var(--lime);min-height:min(100svh,920px);display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding-block:24px 36px}
+.intro .top{display:flex;justify-content:space-between;align-items:center;color:#e8efe6;font-size:14px}
+.intro .top a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.brand svg{width:28px;height:28px}
+.intro h1{align-self:center;font-size:clamp(36px,5.6vw,72px);max-width:16ch;margin:0 auto}
+.intro p{margin:18px auto 0;color:#b9cbbf;max-width:46ch;font-size:18px}
+.intro .bot{display:flex;flex-direction:column;align-items:center;gap:22px}
+.intro .bot small{color:#e8efe6;font-size:14px}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,32,31,.72) 0%,rgba(5,32,31,.45) 45%,rgba(5,32,31,.85) 100%)}
+.intro p{color:#dbe6dd!important}
+.cap{display:flex;justify-content:space-between;gap:12px;background:var(--g);color:#fff;font:600 13px Figtree,sans-serif;padding-block:16px;text-transform:uppercase;letter-spacing:.02em}
+.word{background:var(--g);color:var(--lime);overflow:hidden;padding-top:40px}
+.word div{font-size:clamp(70px,19vw,300px);line-height:.82;letter-spacing:-.05em;white-space:nowrap;text-align:center;transform:translateY(8%)}
+</style>
+<nav class="dock" aria-label="Fő navigáció"><a href="#top" class="on">Főoldal</a><a href="#szolgaltatasok">Szolgáltatások</a><a href="#munkak">Inspiráció</a><a href="#foglalas">Foglalás</a><a href="#kapcsolat">Kapcsolat</a></nav>
+
+<header class="intro pad" id="top">
+  <div class="top"><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#e2ffc2" stroke-width="1.5"/><path d="M16 25V12M16 17c-5 0-8-3-8-8 5 0 8 3 8 8zm0-3c4 0 7-2.5 7-7-4 0-7 2.5-7 7z" fill="#e2ffc2"/></svg>E-GY Kert</a><a href="tel:+36202280104">+36 20 228 0104</a></div>
+  <div style="align-self:center">
+    <h1>Kertjét <em>zöld oázissá</em> alakítjuk.</h1>
+    <p>Kertépítés, térkövezés és kertgondozás Pomázon és környékén, precíz és megbízható csapattal.</p>
+  </div>
+  <div class="bot"><a class="pill" href="#foglalas">Díjmentes felmérés</a><small>(Görgessen tovább)</small></div>
+</header>
+
+<div class="cap pad"><span>Kertépítés · Térkövezés · Kertgondozás</span><span>(Pomáz és környéke)</span></div>
+<div class="word" aria-hidden="true"><div>E-GY Kert</div></div>
+
+<style>
+.about{background:var(--bg);padding-block:clamp(48px,7vw,110px)}
+.about .rule{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:40px}
+.about h2{font-size:clamp(28px,3.6vw,48px);max-width:24ch}
+.aboutGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;margin-top:56px;align-items:center}
+.aboutGrid img{width:100%;height:auto;aspect-ratio:4/5;max-height:640px;object-fit:cover;border-radius:6px;background:var(--sand)}
+.aboutGrid p{margin:0 0 18px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 32px;border-top:1px solid var(--line)}
+.stats div{padding-top:14px}
+.stats b{display:block;font-size:clamp(26px,3vw,40px);font-weight:400;letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.aboutGrid{grid-template-columns:1fr}}
+</style>
+<section class="about pad" id="rolunk">
+  <div class="rule label">Több, mint bemutatkozás</div>
+  <h2>Egy kert nem csak növényekből áll, hanem <em>szilárd alapokból, pontos szintekből</em> és gondos munkából, ami évek múlva is látszik.</h2>
+  <div class="aboutGrid">
+    <img src="img/about.jpg" alt="Kertész locsolja a veteményes ágyásokat" loading="lazy" width="1100" height="1467">
+    <div>
+      <p>Az E-GY Kert pomázi csapata szenvedéllyel alakítja a kerteket. Legyen szó kertépítésről, térkövezésről vagy rendszeres gondozásról, minden munkát a felméréstől az átadásig mi viszünk végig.</p>
+      <p>Az első lépés mindig egy díjmentes helyszíni felmérés, amely után személyre szabott ajánlatot adunk.</p>
+      <div class="stats"><div><b>0 Ft</b><span>helyszíni felmérés</span></div><div><b>Pomáz</b><span>és környéke</span></div><div><b>1 csapat</b><span>a tervtől a gondozásig</span></div></div>
+      <a class="pill" href="#foglalas">Időpontot foglalok</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--sand);padding-block:clamp(48px,7vw,110px)}
+.svc h2{font-size:clamp(34px,4.4vw,56px);color:var(--sage);margin-bottom:44px}
+.svcGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
+.acc{border-top:1px solid var(--sage)}
+.acc details{border-bottom:1px solid var(--sage)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:clamp(20px,2vw,24px);cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:22px;color:var(--sage)}
+.acc details[open] summary::after{content:"−"}
+.acc p{margin:0 0 22px;color:var(--mute);max-width:46ch;font-size:16px}
+.acc ul{margin:0 0 22px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.acc li{border:1px solid var(--sage);border-radius:999px;padding:4px 14px;font-size:14px}
+.svcImg{position:sticky;top:24px}
+.svcImg img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#c9c1b2}
+.svcImg p{margin:14px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.svcGrid{grid-template-columns:1fr}.svcImg{position:static}}
+</style>
+<section class="svc pad" id="szolgaltatasok">
+  <h2>a felméréstől a <em>virágzásig</em></h2>
+  <div class="svcGrid">
+    <div class="acc">
+      <details data-img="img/s1.jpg" data-alt="Gondozott kert téglaúttal és fehér paddal" open><summary>Kertépítés, tervezés és fenntartás</summary><p>Új kertet tervezünk és építünk, vagy a meglévőt alakítjuk át, majd igény szerint fenntartjuk.</p><ul><li>kerttervezés</li><li>kertépítés</li><li>fenntartás</li></ul></details>
+      <details data-img="img/s2.jpg" data-alt="Térkő út kőgabion támfal mellett, virágzó évelőkkel"><summary>Térkövezés</summary><p>Utak, udvarok, teraszok és beállók térkövezése megfelelő alapréteggel, pontos szintezéssel és egységes, igényes megjelenéssel.</p><ul><li>alapozás</li><li>szintezés</li><li>burkolás</li></ul></details>
+      <details data-img="img/s3.jpg" data-alt="Fűnyíró frissen nyírt pázsiton"><summary>Füvesítés és gyepgondozás</summary><p>Új gyep kialakítása és a meglévő rendben tartása egész szezonban.</p><ul><li>füvesítés</li><li>fűkaszálás</li><li>gyepgondozás</li></ul></details>
+      <details data-img="img/s4.jpg" data-alt="Formára nyírt sövény és tuják"><summary>Fakivágás, sövénynyírás, telektisztítás</summary><p>Elhanyagolt telkek rendbetétele, fák kivágása és sövények formára nyírása.</p><ul><li>fakivágás</li><li>sövénynyírás</li><li>telektisztítás</li></ul></details>
+      <details data-img="img/s5.jpg" data-alt="Növények öntözése a kertben"><summary>Kertgondozás és növényvédelem</summary><p>Rendszeres vagy alkalmi kertgondozás és a növények védelme, hogy a kert egész évben egészséges maradjon.</p><ul><li>kertgondozás</li><li>növényvédelem</li></ul></details>
+    </div>
+    <div class="svcImg"><img id="svcPic" src="img/s1.jpg" alt="Gondozott kert téglaúttal és fehér paddal" loading="lazy" width="1400" height="933"><p id="svcCap">Kertépítés, tervezés és fenntartás</p></div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--g);color:#e8efe6;padding-block:clamp(48px,7vw,110px)}
+.workHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.work h2{font-size:clamp(34px,4.4vw,56px);color:var(--lime)}
+.work .workHead p{margin:0;color:#b9cbbf;max-width:44ch}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(240px,28vw,380px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:#173430}
+.strip figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:10px;font-size:14px;color:#b9cbbf}
+.strip figcaption b{color:#fff;font-weight:600}
+.ctrl{display:flex;gap:8px}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:none;color:#fff;font-size:18px;cursor:pointer}
+.ctrl button:hover{background:#ffffff14}
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;margin-top:64px;padding-top:32px;border-top:1px solid #ffffff26}
+.post h3{font-size:clamp(24px,2.6vw,34px)}
+.post p{margin:0 0 14px;color:#b9cbbf}
+.post ul{margin:0;padding:0;list-style:none}
+.post li{padding:12px 0;border-bottom:1px solid #ffffff1f}
+@media(max-width:760px){.post{grid-template-columns:1fr}}
+</style>
+<section class="work pad" id="munkak">
+  <div class="workHead">
+    <div><div class="label" style="color:#b9cbbf;margin-bottom:10px">(Inspiráció)</div><h2>ötletek a <em>következő</em> kertjéhez</h2></div>
+    <div class="ctrl"><button type="button" id="sl" aria-label="Előző fotó">←</button><button type="button" id="sr" aria-label="Következő fotó">→</button></div>
+  </div>
+  <div class="strip" id="strip">
+    <figure><img src="img/g1.jpg" alt="Modern előkert díszfűvel"><figcaption><b>Modern előkert</b><span>(01)</span></figcaption></figure>
+    <figure><img src="img/g2.jpg" alt="Kanyargó kőút buja növényzet között"><figcaption><b>Kanyargó kőút</b><span>(02)</span></figcaption></figure>
+    <figure><img src="img/g3.jpg" alt="Ívelt kőburkolatú pihenőtér lépcsővel"><figcaption><b>Burkolt pihenőtér</b><span>(03)</span></figcaption></figure>
+    <figure><img src="img/g4.jpg" alt="Teraszos kert lépcsővel és sövénnyel"><figcaption><b>Teraszos kert</b><span>(04)</span></figcaption></figure>
+    <figure><img src="img/g5.jpg" alt="Lépőkövek a gyepben, nagy kövekkel"><figcaption><b>Lépőkövek</b><span>(05)</span></figcaption></figure>
+    <figure><img src="img/g6.jpg" alt="Formára nyírt gömbfák és cserjék"><figcaption><b>Formára nyírt növények</b><span>(06)</span></figcaption></figure>
+    <figure><img src="img/g7.jpg" alt="Ívelt sétaút gyepfelülettel"><figcaption><b>Ívelt gyepszegély</b><span>(07)</span></figcaption></figure>
+  </div>
+  <div class="post">
+    <div><h3>Precizitás <em>minden részletben</em></h3></div>
+    <div>
+      <p>Teljes felületű térkövezést készítettünk, ahol a tartósság és a szép megjelenés egyformán fontos volt. A cél, hogy hosszú távon is megbízható felületet adjunk át, ami értéket ad az ingatlannak.</p>
+      <ul><li>Megfelelően kialakított, tömörített alapréteg</li><li>Pontos szintezés és vízelvezetés</li><li>Egységes, igényes fugakép</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.proc{background:var(--bg);padding-block:clamp(48px,7vw,110px)}
+.proc .rule{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:40px}
+.proc h2{font-size:clamp(30px,3.8vw,50px);max-width:20ch;margin-bottom:48px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps div{border-top:1px solid var(--ink);padding-top:16px}
+.steps span{font-size:14px;color:var(--sage);font-weight:600}
+.steps b{display:block;font-weight:400;font-size:22px;margin:8px 0}
+.steps p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="proc pad" id="folyamat">
+  <div class="rule label">Így dolgozunk</div>
+  <h2>Négy lépés a <em>felméréstől</em> a kész kertig.</h2>
+  <div class="steps">
+    <div><span>(01)</span><b>Időpontfoglalás</b><p>Válasszon időpontot lent, vagy hívjon minket.</p></div>
+    <div><span>(02)</span><b>Díjmentes felmérés</b><p>Kimegyünk, megnézzük a helyszínt, meghallgatjuk az elképzeléseit.</p></div>
+    <div><span>(03)</span><b>Személyre szabott ajánlat</b><p>Tételes ajánlatot adunk anyagokkal és határidővel.</p></div>
+    <div><span>(04)</span><b>Kivitelezés és gondozás</b><p>Elvégezzük a munkát, és kérésre utána is gondozzuk a kertet.</p></div>
+  </div>
+</section>
+
+<style>
+.book{background:var(--sand2);padding-block:clamp(48px,7vw,110px)}
+.bookHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:36px}
+.book h2{font-size:clamp(34px,4.4vw,56px)}
+.bookHead p{margin:0;color:var(--mute);max-width:44ch}
+.bk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--bg);border-radius:10px;padding:clamp(18px,2.4vw,32px)}
+.panel h3{font-size:22px;margin-bottom:16px}
+.calTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calTop strong{font-weight:400;font-size:24px}
+.calTop button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:18px;cursor:pointer}
+.calTop button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal .dh{font-size:13px;color:var(--mute);padding:4px 0}
+.cal button{aspect-ratio:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;font:500 16px Figtree,sans-serif;cursor:pointer;position:relative}
+.cal button:hover:not(:disabled){border-color:var(--ink)}
+.cal button:disabled{border-color:transparent;color:var(--mute);opacity:.4;cursor:default}
+.cal button.full::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#c0392b}
+.cal button[aria-pressed=true]{background:var(--g);color:var(--lime);border-color:var(--g)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.slots button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:500 16px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.slots button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#05201f}
+.slots button:disabled{text-decoration:line-through;opacity:.4;cursor:default}
+.legend{font-size:13px;color:var(--mute);margin:14px 0 0}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Figtree,sans-serif;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sum{background:var(--sand2);border-radius:8px;padding:12px 14px;font-size:15px}
+.sum b{white-space:nowrap;font-weight:600}
+form .pill{justify-content:center;min-height:52px;font-size:15px}
+.msg{border-radius:8px;padding:14px;font-size:15px;display:none}
+.msg.ok{display:block;background:color-mix(in srgb,#9bd36b 22%,transparent)}
+.msg.err{display:block;background:color-mix(in srgb,#c0392b 16%,transparent)}
+.msg pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;margin:8px 0}
+.mine,.admin{margin-top:20px;display:none}
+.admin table{width:100%;border-collapse:collapse;font-size:15px}
+.admin th,.admin td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.admin td.t{white-space:nowrap}
+@media(max-width:860px){.bk{grid-template-columns:1fr}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;font-size:14px}.stack td::before{content:attr(data-l);font-weight:600}}
+</style>
+<section class="book pad" id="foglalas">
+  <div class="bookHead"><h2>Foglaljon <em>időpontot</em></h2><p>Díjmentes helyszíni felmérés hétfőtől szombatig. A foglalást telefonon visszaigazoljuk.</p></div>
+  <div class="bk">
+    <div class="panel">
+      <div class="calTop"><button type="button" id="prev" aria-label="Előző hónap">←</button><strong id="mon"></strong><button type="button" id="next" aria-label="Következő hónap">→</button></div>
+      <div class="cal" id="cal"></div>
+      <h3 style="margin-top:24px;font-size:18px" id="slotTitle">Szabad időpontok</h3>
+      <div class="slots" id="slots"></div>
+      <p class="legend">Vasárnap és az aznapi napok nem foglalhatók. Piros pötty: az adott nap betelt.</p>
+    </div>
+    <div class="panel">
+      <h3>Az Ön adatai</h3>
+      <form id="f" novalidate>
+        <label for="svc">Milyen munkáról van szó?<select id="svc"><option>Kertépítés, tervezés</option><option>Térkövezés</option><option>Füvesítés, gyepgondozás</option><option>Fakivágás, sövénynyírás, telektisztítás</option><option>Kertgondozás, növényvédelem</option><option>Egyéb / még nem tudom</option></select></label>
+        <div class="two"><label for="nm">Név<input id="nm" autocomplete="name" required></label><label for="ph">Telefonszám<input id="ph" type="tel" autocomplete="tel" placeholder="+36 20 …" required></label></div>
+        <div class="two"><label for="em">E-mail<input id="em" type="email" autocomplete="email"></label><label for="pl">Település, cím<input id="pl" autocomplete="street-address" required></label></div>
+        <label for="nt">Megjegyzés<textarea id="nt" placeholder="Pl. kb. 40 m² udvar térkövezése, régi beton bontással"></textarea></label>
+        <div class="sum" id="sum"></div>
+        <button class="pill" type="submit">Időpont lefoglalása</button>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+  <div class="panel mine" id="mine"></div>
+  <div class="panel admin" id="admin"><h3>Beérkezett foglalások</h3><div style="overflow-x:auto"><table class="stack"><thead><tr><th>Időpont</th><th>Munka</th><th>Név</th><th>Telefon</th><th>Cím</th><th>Megjegyzés</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
+</section>
+
+<style>
+.cta{background:var(--bg);padding-block:clamp(56px,8vw,120px);text-align:center}
+.cta h2{font-size:clamp(34px,5vw,64px);max-width:16ch;margin:0 auto 28px}
+.cta blockquote{margin:40px auto 0;max-width:40ch;color:var(--mute)}
+.cta q{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:22px;color:var(--ink)}
+.foot{background:var(--sand);padding-block:clamp(40px,6vw,80px) 0}
+.foot .lead{font-size:clamp(24px,3vw,38px);color:var(--sage);max-width:30ch;margin:0 0 48px;line-height:1.2}
+.foot .lead span{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;font-size:15px}
+.cols h3{font-size:20px;margin-bottom:12px}
+.cols p{margin:0 0 4px}
+.cols a{text-decoration:none}.cols a:hover{text-decoration:underline}
+.base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:var(--mute);padding-block:36px 90px}
+@media(max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="cta pad" id="kapcsolat">
+  <div class="label" style="margin-bottom:18px">(Kapcsolat)</div>
+  <h2>Tervezzük meg <em>együtt</em> a kertjét.</h2>
+  <a class="pill" href="#foglalas">Ajánlatot kérek</a>
+  <blockquote><q>Szívből ajánlom a srácokat!</q><p style="margin:8px 0 0;font-size:14px">Mária B., Facebook-vélemény</p></blockquote>
+</section>
+<footer class="foot pad">
+  <p class="lead">Az E-GY Kert pomázi kertépítő csapat, aki a kertjét <span>zöld oázissá</span> alakítja.</p>
+  <div class="cols">
+    <div><h3>Kapcsolat</h3><p><a href="tel:+36202280104">+36 20 228 0104</a></p><p><a href="mailto:egykert@gmail.com">egykert@gmail.com</a></p></div>
+    <div><h3>Helyszín</h3><p>2013 Pomáz</p><p>Pest megye és környéke</p></div>
+    <div><h3>Közösség</h3><p><a href="https://www.facebook.com/EGykertkft">Facebook</a></p></div>
+    <div><h3>Navigáció</h3><p><a href="#szolgaltatasok">szolgáltatások</a></p><p><a href="#munkak">inspiráció</a></p><p><a href="#foglalas">foglalás</a></p></div>
+  </div>
+  <div class="base"><span>© 2026 E-GY Kert Kft.</span><span>Minőség. Megbízhatóság. Precizitás.</span><span>Fotók: Pexels</span></div>
+</footer>
+<div class="word" aria-hidden="true" style="padding-top:20px"><div>E-GY Kert</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// strip controls
+const strip=$('strip');const step=()=>strip.querySelector('figure').getBoundingClientRect().width+14;
+$('sl').onclick=()=>strip.scrollBy({left:-step(),behavior:'smooth'});$('sr').onclick=()=>strip.scrollBy({left:step(),behavior:'smooth'});
+strip.tabIndex=0;strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('sr').click();if(e.key==='ArrowLeft')$('sl').click()});
+// service image follows the open item
+const pic=$('svcPic'),cap=$('svcCap');
+document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;document.querySelectorAll('.acc details').forEach(o=>{if(o!==d)o.open=false});pic.src=d.dataset.img;pic.alt=d.dataset.alt;cap.textContent=d.querySelector('summary').textContent}));
+// dock active state
+const secs=['top','szolgaltatasok','munkak','foglalas','kapcsolat'].map(id=>$(id));const links=[...document.querySelectorAll('.dock a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,k)=>l.classList.toggle('on',k===i))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&io.observe(s));
+
+// ---------- booking ----------
+const SLOTS=["08:00","10:00","13:00","15:30"];
+const HU_M=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
+const HU_D=["H","K","Sze","Cs","P","Szo","V"];
+const HU_DL=["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const first=new Date(today);first.setDate(first.getDate()+1);
+const last=new Date(today);last.setDate(last.getDate()+60);
+const bookable=d=>d>=first&&d<=last&&d.getDay()!==0;
+let taken=new Set();let sel={date:null,time:null};let view=new Date(first.getFullYear(),first.getMonth(),1);
+let db=null,uid=null,mineDoc=null;
+const sid=(d,t)=>d+'_'+t.replace(':','');
+const freeOn=k=>SLOTS.filter(t=>!taken.has(sid(k,t)));
+function pickFirst(){for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){if(bookable(d)&&freeOn(key(d)).length){sel.date=key(d);sel.time=freeOn(sel.date)[0];view=new Date(d.getFullYear(),d.getMonth(),1);return}}}
+function renderCal(){
+  $('mon').textContent=`${view.getFullYear()}. ${HU_M[view.getMonth()]}`;
+  $('prev').disabled=view<=new Date(first.getFullYear(),first.getMonth(),1);
+  $('next').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
+  let h=HU_D.map(d=>`<div class="dh">${d}</div>`).join('');
+  const lead=(view.getDay()+6)%7;for(let i=0;i<lead;i++)h+='<div></div>';
+  const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let n=1;n<=days;n++){const d=new Date(view.getFullYear(),view.getMonth(),n),k=key(d),ok=bookable(d),full=ok&&!freeOn(k).length;
+    h+=`<button type="button" data-d="${k}" ${ok&&!full?'':'disabled'} class="${full?'full':''}" aria-pressed="${sel.date===k}" aria-label="${view.getMonth()+1}. ${n}.${full?' betelt':''}">${n}</button>`}
+  $('cal').innerHTML=h;renderSlots();renderSum();
+}
+function renderSlots(){
+  if(!sel.date){$('slotTitle').textContent='Válasszon napot';$('slots').innerHTML='';return}
+  const d=parse(sel.date);$('slotTitle').textContent=`Szabad időpontok · ${d.getMonth()+1}. ${d.getDate()}. ${HU_DL[d.getDay()]}`;
+  $('slots').innerHTML=SLOTS.map(t=>{const tk=taken.has(sid(sel.date,t));return `<button type="button" data-t="${t}" ${tk?'disabled':''} aria-pressed="${sel.time===t}">${t}</button>`}).join('');
+}
+function renderSum(){
+  if(!sel.date||!sel.time){$('sum').textContent='Még nincs kiválasztott időpont.';return}
+  const d=parse(sel.date);$('sum').innerHTML=`Kiválasztott időpont: <b>${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}.</b> (${HU_DL[d.getDay()]}), <b>${sel.time}</b> · ${esc($('svc').value)}`;
+}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;sel.date=b.dataset.d;const f=freeOn(sel.date);if(!f.includes(sel.time))sel.time=f[0]||null;renderCal()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;sel.time=b.dataset.t;renderSlots();renderSum()});
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()};
+$('svc').onchange=renderSum;
+function show(kind,html){const m=$('msg');m.className='msg '+kind;m.innerHTML=html}
+function textOf(b){const d=parse(b.date);return `Időpontfoglalás – E-GY Kert\nIdőpont: ${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}. ${b.time}\nMunka: ${b.service}\nNév: ${b.name}\nTelefon: ${b.phone}\nE-mail: ${b.email||'-'}\nCím: ${b.place}\nMegjegyzés: ${b.note||'-'}`}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const b={service:$('svc').value,name:$('nm').value.trim(),phone:$('ph').value.trim(),email:$('em').value.trim(),place:$('pl').value.trim(),note:$('nt').value.trim(),date:sel.date,time:sel.time};
+  if(!b.date||!b.time)return show('err','Kérjük, válasszon napot és időpontot.');
+  if(!b.name||!b.phone||!b.place)return show('err','A név, a telefonszám és a település kitöltése kötelező.');
+  if(!/^[+0-9 ()\/-]{7,}$/.test(b.phone))return show('err','Kérjük, érvényes telefonszámot adjon meg.');
+  const id=sid(b.date,b.time);
+  if(!db){const mt='mailto:egykert@gmail.com?subject='+encodeURIComponent('Időpontfoglalás – '+b.date+' '+b.time)+'&body='+encodeURIComponent(textOf(b));show('ok',`<b>A foglalási kérés elkészült.</b> Küldje el e-mailben egy kattintással, vagy hívjon: +36 20 228 0104.<pre>${esc(textOf(b))}</pre><a class="pill" href="${esc(mt)}">Küldés e-mailben</a> <button type="button" class="pill" id="copy" style="margin-top:8px">Szöveg másolása</button>`);
+    $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(textOf(b));$('copy').textContent='Kimásolva'}catch(_){$('copy').textContent='Jelölje ki és másolja'}};return}
+  try{
+    const s=await db.doc('slots/'+id).get();if(s.exists){taken.add(id);renderCal();return show('err','Ezt az időpontot közben lefoglalták. Kérjük, válasszon másikat.')}
+    if(mineDoc&&mineDoc.date){try{await db.doc('slots/'+sid(mineDoc.date,mineDoc.time)).delete()}catch(_){}}
+    await db.doc('slots/'+id).set({date:b.date,time:b.time});
+    await db.doc('bookings/'+uid).set({...b,created:new Date().toISOString()});
+    show('ok',`<b>Köszönjük, a foglalás rögzítve.</b> ${esc(b.date.replace(/-/g,'. '))}. ${esc(b.time)}. Hamarosan telefonon visszaigazoljuk.`);
+  }catch(err){show('err','A foglalás mentése nem sikerült. Kérjük, próbálja újra, vagy hívjon: +36 20 228 0104.')}
+});
+function renderMine(){
+  const m=$('mine');if(!mineDoc||!mineDoc.date){m.style.display='none';return}
+  const d=parse(mineDoc.date);m.style.display='block';
+  m.innerHTML=`<h3>Az Ön foglalása</h3><p style="margin:0 0 14px">${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}. (${HU_DL[d.getDay()]}) <b>${esc(mineDoc.time)}</b> · ${esc(mineDoc.service)} · ${esc(mineDoc.place)}</p><button type="button" class="pill" id="cancel">Foglalás lemondása</button> <span style="font-size:14px;color:var(--mute)">Új időpont foglalása lecseréli ezt.</span>`;
+  $('cancel').onclick=async()=>{try{await db.doc('slots/'+sid(mineDoc.date,mineDoc.time)).delete();await db.doc('bookings/'+uid).delete();show('ok','A foglalást lemondtuk.')}catch(_){show('err','A lemondás nem sikerült, kérjük hívjon minket.')}};
+}
+function renderAdmin(docs){
+  const others=docs.filter(x=>x.id!==uid);if(!others.length){$('admin').style.display='none';return}
+  $('admin').style.display='block';
+  const rows=docs.map(x=>x.data()).filter(b=>b&&b.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  $('adminRows').innerHTML=rows.map(b=>`<tr><td class="t" data-l="Időpont">${esc(b.date)} ${esc(b.time)}</td><td data-l="Munka">${esc(b.service)}</td><td data-l="Név">${esc(b.name)}</td><td class="t" data-l="Telefon">${esc(b.phone)}</td><td data-l="Cím">${esc(b.place)}</td><td data-l="Megjegyzés">${esc(b.note)}</td></tr>`).join('');
+}
+pickFirst();renderCal();
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;db=d;uid=await u.id();
+    db.collection('slots').onSnapshot(s=>{taken=new Set(s.docs.map(x=>x.id));if(sel.date&&!freeOn(sel.date).includes(sel.time))sel.time=freeOn(sel.date)[0]||null;renderCal()},()=>{});
+    db.doc('bookings/'+uid).onSnapshot(s=>{mineDoc=s.exists?s.data():null;renderMine()},()=>{});
+    db.collection('bookings').onSnapshot(s=>renderAdmin(s.docs),()=>{});
+  }catch(_){db=null}
+})();
+}
+</script>
+</body>
+</html>
