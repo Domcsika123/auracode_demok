@@ -35,13 +35,13 @@ a{color:inherit}
 <body>
 
 <style>
-.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,#0b2422 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:calc(100vw - 24px);overflow-x:auto}
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:5px;border-radius:999px;background:#0b2422;max-width:calc(100vw - 24px);overflow-x:auto}
 .dock a{flex:none;padding:10px 16px;border-radius:999px;color:#e8efe6;text-decoration:none;font:600 13px Figtree,sans-serif}
 .dock a:hover{background:#ffffff1a}
 .dock a.on{background:var(--lime);color:#05201f}
 @media(max-width:600px){.dock{left:12px;right:12px;transform:none;bottom:12px;justify-content:space-between;max-width:none;overflow:visible}.dock a{padding:10px 8px;font-size:12px;flex:1 1 auto;text-align:center}.dock a:first-child{display:none}}
 @media(max-width:350px){.dock a{padding:10px 4px;font-size:11.5px}}
-.intro{position:relative;isolation:isolate;background:var(--g) url(img/hero.jpg) center/cover no-repeat;color:var(--lime);min-height:min(100svh,920px);display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding-block:24px 36px}
+.intro{position:relative;isolation:isolate;background:var(--g) url(img/hero.jpg) center/cover no-repeat;color:var(--lime);min-height:var(--hero-h,640px);display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding-block:24px 36px}
 .intro .top{display:flex;justify-content:space-between;align-items:center;color:#e8efe6;font-size:14px}
 .intro .top a{text-decoration:none}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
@@ -59,6 +59,10 @@ a{color:inherit}
 </style>
 <nav class="dock" aria-label="Fő navigáció"><a href="#top" class="on">Főoldal</a><a href="#szolgaltatasok">Szolgáltatások</a><a href="#munkak">Inspiráció</a><a href="#foglalas">Foglalás</a><a href="#kapcsolat">Kapcsolat</a></nav>
 
+<script>
+/* Hero height: measured once in px, updated only when the width changes (rotation), never while scrolling */
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
 <header class="intro pad" id="top">
   <div class="top"><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#e2ffc2" stroke-width="1.5"/><path d="M16 25V12M16 17c-5 0-8-3-8-8 5 0 8 3 8 8zm0-3c4 0 7-2.5 7-7-4 0-7 2.5-7 7z" fill="#e2ffc2"/></svg>E-GY Kert</a><a href="tel:+36202280104">+36 20 228 0104</a></div>
   <div style="align-self:center">
