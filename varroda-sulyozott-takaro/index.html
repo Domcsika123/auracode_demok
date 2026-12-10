@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Csendes Öltés – egyedi súlyozott takarók, kézzel varrva</title>
+<meta name="description" content="Egyedi súlyozott takarók magyar varrodából. Állítsd össze a saját takaródat: méret, súly, anyag és szín – azonnali előnézettel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3EE; --bg2:#EFE8DF; --card:#FFFDFA; --ink:#1F2A44; --ink2:#55607A; --line:#E2D9CD;
+  --accent:#B9694A; --accent2:#8E9C83; --radius:22px;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px;display:block}
+.lead{color:var(--ink2);font-size:18px;max-width:560px}
+.ic{width:16px;height:16px;flex:0 0 16px;display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:15px 26px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#2d3b5e}
+.btn-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:#a65a3d}
+section{padding:110px 0}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;font-weight:600}
+.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:30px;font-size:15px;font-weight:500}
+.nav a{position:relative;padding:4px 0;color:var(--ink2)}
+.nav a.active,.nav a:hover{color:var(--ink)}
+.nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);border-radius:2px}
+.top .btn{padding:11px 20px;font-size:14px}
+
+/* hero */
+.hero{min-height:var(--hero-h,640px);display:flex;align-items:stretch;padding:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:40px 24px 64px}
+.hero h1{font-size:clamp(40px,5.6vw,72px);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lead{margin-bottom:34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;color:var(--ink2)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust .ic{color:var(--accent2)}
+.hero-img{position:relative;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;left:18px;bottom:18px;background:var(--card);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(31,42,68,.12);font-size:14px;max-width:calc(100% - 36px)}
+.swatch-row{display:flex}
+.swatch-row i{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px}
+.swatch-row i:first-child{margin-left:0}
+
+/* usp */
+.usp{padding:0 0 30px}
+.usp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.usp-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.usp-item .ic{width:22px;height:22px;color:var(--accent);margin-bottom:12px}
+.usp-item b{display:block;font-size:15px;margin-bottom:4px}
+.usp-item p{font-size:14px;color:var(--ink2);line-height:1.5}
+
+/* configurator */
+#konfigurator{background:var(--bg2)}
+.cfg-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.cfg{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.stage-wrap{position:sticky;top:96px}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 40%,#FBF8F4 0%,#EDE4D8 100%);border-radius:var(--radius);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line)}
+.blanket{position:relative;width:var(--bw,62%);aspect-ratio:var(--ar,.75);border-radius:14px;
+  background-color:var(--front,#9BAA8F);background-image:url(img/textura.webp);background-size:cover;background-position:center;background-blend-mode:multiply;
+  box-shadow:inset 0 0 0 var(--pipe-w,0px) var(--pipe,#1F2A44),0 30px 50px -18px rgba(31,42,68,.45),0 8px 16px -8px rgba(31,42,68,.25);
+  transition:width .45s cubic-bezier(.2,.8,.2,1),aspect-ratio .45s,background-color .35s,box-shadow .35s;transform:rotate(-4deg)}
+.blanket::after{content:"";position:absolute;right:0;bottom:0;width:34%;aspect-ratio:1;border-radius:0 0 14px 0;
+  background-color:var(--back,#EFE6D6);background-image:url(img/textura.webp);background-size:cover;background-position:right bottom;background-blend-mode:multiply;
+  clip-path:polygon(100% 0,0 100%,100% 100%);transition:background-color .35s;filter:brightness(.97)}
+.blanket::before{content:"";position:absolute;right:0;bottom:0;width:34%;aspect-ratio:1;clip-path:polygon(100% 0,0 100%,100% 100%);
+  transform:translate(-6px,-6px);background:rgba(31,42,68,.18);filter:blur(6px);z-index:0}
+.tag{position:absolute;left:12%;bottom:12%;background:#FFFDFA;color:var(--ink);font-family:var(--serif);font-style:italic;font-size:14px;padding:5px 12px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.15);opacity:0;transition:opacity .3s;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag.on{opacity:1}
+.stage-meta{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}
+.pill{background:rgba(255,253,250,.92);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.stage-note{font-size:13px;color:var(--ink2);margin-top:12px;text-align:center}
+.panel{background:var(--card);border-radius:var(--radius);padding:30px;border:1px solid var(--line)}
+.opt{padding:20px 0;border-bottom:1px solid var(--line)}
+.opt:first-child{padding-top:0}
+.opt-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.opt-title b{font-size:15px}
+.opt-title small{color:var(--ink2);font-size:13px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-size:14px;line-height:1.3;text-align:left;transition:border-color .2s,background .2s}
+.chip small{display:block;color:var(--ink2);font-size:12px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:#F3EEE7}
+.colors{display:flex;flex-wrap:wrap;gap:10px}
+.col{width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);transition:box-shadow .2s,transform .2s}
+.col[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.06)}
+.weight{display:flex;align-items:center;gap:14px}
+.weight input[type=range]{flex:1;accent-color:var(--ink);height:28px}
+.weight output{font-family:var(--serif);font-size:24px;min-width:66px;text-align:right}
+.calc{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.calc input{width:76px;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+.calc button{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0}
+.txt{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff}
+.txt:focus{outline:2px solid var(--ink);outline-offset:1px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.switch input{width:44px;height:26px;appearance:none;background:var(--line);border-radius:99px;position:relative;cursor:pointer;transition:background .2s;flex:0 0 44px}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked{background:var(--ink)}
+.switch input:checked::after{transform:translateX(18px)}
+.total{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;flex-wrap:wrap}
+.total .price{font-family:var(--serif);font-size:34px;line-height:1}
+.total small{display:block;color:var(--ink2);font-size:12px;margin-top:6px}
+
+/* process */
+.proc{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.proc-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proc-imgs img{border-radius:var(--radius);width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.proc-imgs img:last-child{margin-top:60px}
+.steps{margin-top:34px;display:grid;gap:4px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.step span{font-family:var(--serif);font-size:28px;color:var(--accent);line-height:1}
+.step b{display:block;margin-bottom:4px}
+.step p{color:var(--ink2);font-size:15px}
+
+/* fabrics */
+.fab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.fab{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.fab img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+.fab div{padding:22px}
+.fab h3{font-size:24px;margin-bottom:6px}
+.fab p{color:var(--ink2);font-size:15px}
+.fab .meta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fab .meta i{font-style:normal;font-size:12px;font-weight:600;background:var(--bg2);padding:5px 10px;border-radius:99px}
+
+/* AI */
+#ai{background:var(--ink);color:#F3EEE7}
+#ai .eyebrow{color:#E7A98D}
+#ai .lead{color:#B9C0D3}
+.ai-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:46px}
+.chat{background:#FFFDFA;color:var(--ink);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;height:540px}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--accent2);display:grid;place-items:center;color:#fff;flex:0 0 38px}
+.avatar .ic{width:18px;height:18px}
+.chat-head b{display:block;font-size:15px}
+.chat-head small{color:#3F8F5A;font-size:12px;display:flex;align-items:center;gap:6px}
+.chat-head small::before{content:"";width:7px;height:7px;border-radius:50%;background:#3F8F5A}
+.msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:85%;padding:11px 15px;border-radius:18px;font-size:14.5px;line-height:1.5}
+.msg.bot{background:var(--bg2);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink2);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.quick{display:flex;gap:8px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+.quick button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chat form{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.chat form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:99px;padding:11px 16px;background:#fff}
+.chat form button{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+.phone{background:#28365A;border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:18px}
+.phone h3{font-size:26px;color:#fff}
+.phone p{color:#B9C0D3;font-size:15px}
+.call{background:#1B2540;border-radius:18px;padding:18px}
+.call-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:13px;color:#B9C0D3}
+.call-top b{color:#fff;font-size:15px;display:block}
+.live{display:flex;align-items:center;gap:6px;color:#7FD3A0;font-weight:600}
+.wave{display:flex;gap:3px;align-items:center;height:20px}
+.wave i{width:3px;background:#7FD3A0;border-radius:2px;animation:w 1.1s ease-in-out infinite}
+.wave i:nth-child(1){height:8px}.wave i:nth-child(2){height:16px;animation-delay:.1s}.wave i:nth-child(3){height:11px;animation-delay:.2s}.wave i:nth-child(4){height:18px;animation-delay:.3s}.wave i:nth-child(5){height:9px;animation-delay:.4s}
+@keyframes w{50%{transform:scaleY(.4)}}
+.tr{display:grid;gap:10px;font-size:14px}
+.tr p{color:#DDE2EE}
+.tr p b{color:#E7A98D;font-weight:600;margin-right:6px}
+.feat{display:grid;gap:10px;font-size:14px;color:#DDE2EE}
+.feat span{display:flex;gap:10px;align-items:flex-start}
+.feat .ic{color:#7FD3A0;margin-top:3px}
+
+/* inspiration */
+.insp{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:46px}
+.insp figure{border-radius:var(--radius);overflow:hidden;position:relative;background:var(--bg2)}
+.insp img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.insp figure:first-child img{aspect-ratio:auto}
+.insp figcaption{position:absolute;left:14px;bottom:14px;background:var(--card);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .ic{transition:transform .25s;color:var(--accent)}
+details[open] summary .ic{transform:rotate(45deg)}
+details p{color:var(--ink2);margin-top:10px;font-size:15px;max-width:620px}
+
+/* contact */
+#ajanlat{background:var(--bg2)}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.contact-info{display:grid;gap:14px;margin-top:30px}
+.contact-info a,.contact-info div{display:flex;gap:12px;align-items:center;font-weight:500}
+.contact-info .ic{color:var(--accent)}
+.form{display:grid;gap:14px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{font-size:13px;font-weight:600;display:grid;gap:6px}
+.summary-box{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--ink2)}
+.summary-box b{color:var(--ink)}
+.form small{color:var(--ink2);font-size:12px}
+footer{padding:40px 0 50px;font-size:14px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* floating chat button */
+.fab-chat{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(185,105,74,.4)}
+.fab-chat .ic{width:24px;height:24px}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media (max-width:980px){
+  .hero-grid,.cfg,.proc,.ai-grid,.faq,.contact{grid-template-columns:1fr}
+  .hero-grid{gap:34px;padding-top:24px}
+  .hero-img{aspect-ratio:4/3;border-radius:160px 160px var(--radius) var(--radius)}
+  .stage-wrap{position:relative;top:0}
+  .usp-grid{grid-template-columns:1fr 1fr}
+  .fab-grid{grid-template-columns:1fr 1fr}
+  .insp{grid-template-columns:1fr 1fr}
+  .insp figure:first-child{grid-column:1/-1}
+  .insp figure:first-child img{aspect-ratio:16/10}
+  .proc-imgs{order:2}
+  section{padding:80px 0}
+}
+@media (max-width:760px){
+  .nav,.top .btn{display:none}
+  .top .wrap{height:62px}
+  .wrap{padding:0 18px}
+  .hero-grid{padding:16px 18px 40px}
+  .hero-img{aspect-ratio:5/4}
+  .lead{font-size:16.5px}
+  .usp-grid{gap:10px}
+  .usp-item{padding:16px}
+  .fab-grid{grid-template-columns:1fr}
+  .panel{padding:22px 18px}
+  .stage{aspect-ratio:5/4}
+  .form .row{grid-template-columns:1fr}
+  .chat{height:500px}
+  .fab-chat{display:none}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--ink);border-radius:20px;padding:6px;gap:4px;box-shadow:0 12px 30px rgba(31,42,68,.35)}
+  .mbar a{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:14px;color:#C9CFDE;font-size:11px;font-weight:600;white-space:nowrap}
+  .mbar a .ic{width:18px;height:18px}
+  .mbar a.active{background:#33436B;color:#fff}
+  .mbar a.cta{background:var(--accent);color:#fff}
+  footer{padding-bottom:110px}
+  section{padding:70px 0}
+}
+@media (max-width:360px){
+  .usp-grid{grid-template-columns:1fr}
+  .mbar a{font-size:10px;padding:8px 2px}
+  .total .price{font-size:30px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4 20L18 6m0 0l1.5-1.5a1.4 1.4 0 012 2L20 8m-2-2l2 2M7 13c-3 1-4 4-2 6s5 1 6-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M6 8h12l2 12H4L6 8zm3 0a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wash" viewBox="0 0 24 24"><path d="M3 6h18l-2 13H5L3 6zm2 5c2 1.5 4 1.5 7 0s5-1.5 7 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 100-4 2 2 0 000 4zm11 0a2 2 0 100-4 2 2 0 000 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zm0-9a3 3 0 100-6 3 3 0 000 6z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 3 0 4-1 3-2 3-4c0-4.5-4-8-9-8zM7.5 12a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zm3-4a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zm5 0a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zm6 12l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Csendes Öltés – főoldal">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="6" fill="#8E9C83"/><path d="M3 16h26M16 6v20" stroke="#F7F3EE" stroke-width="1.6" stroke-dasharray="2.4 2.4"/></svg>
+      Csendes Öltés
+    </a>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#konfigurator">Konfigurátor</a>
+      <a href="#muhely">Hogyan készül</a>
+      <a href="#anyagok">Anyagok</a>
+      <a href="#ai">AI segítő</a>
+      <a href="#gyik">GYIK</a>
+    </nav>
+    <a href="#ajanlat" class="btn btn-dark">Ajánlatkérés <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',(innerHeight-(innerWidth<=760?62:72))+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="fooldal">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Magyar varroda · egyedi súlyozott takarók</span>
+      <h1>Egy ölelés, ami <em>pont rád</em> van szabva.</h1>
+      <p class="lead">Kézzel varrt súlyozott takarók a te méretedben, a te súlyodhoz igazítva – és a te színeidben. Állítsd össze, és rögtön látod, milyen lesz.</p>
+      <div class="hero-cta">
+        <a href="#konfigurator" class="btn btn-dark">Összeállítom a takaróm <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#muhely" class="btn btn-ghost">Hogyan készül?</a>
+      </div>
+      <div class="trust">
+        <span><svg class="ic"><use href="#i-check"/></svg>Kézzel varrva, itthon</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>3–12 kg, kilóra pontosan</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>Levehető, mosható huzat</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/hero.webp" width="1400" height="1867" alt="Világos hálószoba bézs takaróval az ágyon" fetchpriority="high">
+      <div class="hero-badge">
+        <div class="swatch-row"><i style="background:#9BAA8F"></i><i style="background:#D8C7AE"></i><i style="background:#B9694A"></i><i style="background:#2E3D5C"></i></div>
+        <span><b>10 szín × 3 anyag</b><br>a konfigurátorban</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="usp">
+  <div class="wrap usp-grid">
+    <div class="usp-item"><svg class="ic"><use href="#i-needle"/></svg><b>Saját varrodában</b><p>Minden takaró rendelésre készül, egyesével.</p></div>
+    <div class="usp-item"><svg class="ic"><use href="#i-scale"/></svg><b>Testsúlyhoz igazítva</b><p>Ajánlott súly: a testsúly kb. 10%-a.</p></div>
+    <div class="usp-item"><svg class="ic"><use href="#i-wash"/></svg><b>Könnyen tisztítható</b><p>A huzat 40 fokon mosható.</p></div>
+    <div class="usp-item"><svg class="ic"><use href="#i-truck"/></svg><b>7–10 munkanap</b><p>Elkészítés és házhozszállítás.</p></div>
+  </div>
+</div>
+
+<section id="konfigurator">
+  <div class="wrap">
+    <div class="cfg-head">
+      <div>
+        <span class="eyebrow">Termékkonfigurátor</span>
+        <h2>Állítsd össze a saját takaródat</h2>
+      </div>
+      <p class="lead">Válassz méretet, súlyt, anyagot és színeket – az előnézet és az ár azonnal frissül.</p>
+    </div>
+    <div class="cfg">
+      <div class="stage-wrap">
+        <div class="stage" aria-live="polite">
+          <div class="stage-meta"><span class="pill" id="m-size">150 × 200 cm</span><span class="pill" id="m-weight">7 kg</span></div>
+          <div class="blanket" id="blanket"><span class="tag" id="tag"></span></div>
+        </div>
+        <p class="stage-note">Az előnézet tájékoztató jellegű – kérésre anyagmintát is küldünk.</p>
+      </div>
+
+      <div class="panel">
+        <div class="opt">
+          <div class="opt-title"><b>1. Méret</b><small id="s-size">Egyszemélyes</small></div>
+          <div class="chips" data-group="size">
+            <button class="chip" data-v="kid" aria-pressed="false">Gyerek<small>100 × 150 cm</small></button>
+            <button class="chip" data-v="single" aria-pressed="true">Egyszemélyes<small>150 × 200 cm</small></button>
+            <button class="chip" data-v="wide" aria-pressed="false">Széles<small>175 × 220 cm</small></button>
+            <button class="chip" data-v="double" aria-pressed="false">Franciaágy<small>200 × 220 cm</small></button>
+          </div>
+        </div>
+        <div class="opt">
+          <div class="opt-title"><b>2. Súly</b><small>3–12 kg</small></div>
+          <div class="weight">
+            <input type="range" id="weight" min="3" max="12" step="1" value="7" aria-label="Takaró súlya kilogrammban">
+            <output id="w-out">7 kg</output>
+          </div>
+          <div class="calc">
+            <span>Testsúlyod:</span>
+            <input type="number" id="body" inputmode="numeric" min="20" max="200" placeholder="70" aria-label="Testsúly kilogrammban"> kg
+            <button type="button" id="rec">Ajánlott súly beállítása</button>
+          </div>
+        </div>
+        <div class="opt">
+          <div class="opt-title"><b>3. Anyag</b><small id="s-fabric">Pamut</small></div>
+          <div class="chips" data-group="fabric">
+            <button class="chip" data-v="pamut" aria-pressed="true">Pamut<small>egész évre</small></button>
+            <button class="chip" data-v="minky" aria-pressed="false">Minky plüss<small>+6 000 Ft</small></button>
+            <button class="chip" data-v="tencel" aria-pressed="false">Hűsítő Tencel<small>+9 000 Ft</small></button>
+          </div>
+        </div>
+        <div class="opt">
+          <div class="opt-title"><b>4. Előlap színe</b><small id="s-front">Zsályazöld</small></div>
+          <div class="colors" data-group="front"></div>
+        </div>
+        <div class="opt">
+          <div class="opt-title"><b>5. Hátlap színe</b><small id="s-back">Krém</small></div>
+          <div class="colors" data-group="back"></div>
+        </div>
+        <div class="opt">
+          <label class="switch"><span><b style="font-size:15px">Kontrasztos szegély</b><br><small style="color:var(--ink2);font-size:13px">+3 500 Ft · a hátlap színével</small></span><input type="checkbox" id="pipe"></label>
+        </div>
+        <div class="opt">
+          <div class="opt-title"><b>6. Hímzett név</b><small>+4 900 Ft</small></div>
+          <input class="txt" id="name" maxlength="18" placeholder="pl. Lili takarója (nem kötelező)">
+        </div>
+        <div class="total">
+          <div><span class="price" id="price">59 900 Ft</span><small>Tájékoztató ár, szállítással együtt</small></div>
+          <a href="#ajanlat" class="btn btn-accent" id="toQuote">Ajánlatot kérek <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="muhely">
+  <div class="wrap proc">
+    <div class="proc-imgs">
+      <img src="img/muhely.webp" width="1200" height="1800" alt="Varrónő varrógépnél dolgozik a műhelyben" loading="lazy">
+      <img src="img/varras.webp" width="1200" height="799" alt="Kéz vezeti az anyagot a varrógép alatt" loading="lazy">
+    </div>
+    <div>
+      <span class="eyebrow">A műhelyből</span>
+      <h2>Rendelésre, egyesével varrjuk</h2>
+      <p class="lead" style="margin-top:16px">Nincs raktárkészlet és nincs tömeggyártás. Minden takarót a te beállításaid alapján szabunk ki és varrunk meg.</p>
+      <div class="steps">
+        <div class="step"><span>01</span><div><b>Összeállítod</b><p>A konfigurátorban kiválasztod a méretet, a súlyt és a színeket, majd elküldöd az ajánlatkérést.</p></div></div>
+        <div class="step"><span>02</span><div><b>Visszahívunk</b><p>Átbeszéljük a részleteket, és ha szeretnéd, anyagmintát küldünk a választott színekből.</p></div></div>
+        <div class="step"><span>03</span><div><b>Megvarrjuk</b><p>Kis, steppelt kockákba töltjük az üveggyöngyöt, így a súly egyenletesen oszlik el.</p></div></div>
+        <div class="step"><span>04</span><div><b>Hazaszállítjuk</b><p>7–10 munkanapon belül, ajándékcsomagolással is kérheted.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="anyagok" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Anyagok</span>
+    <h2>Három anyag, minden évszakra</h2>
+    <div class="fab-grid">
+      <article class="fab"><img src="img/anyagok.webp" width="1200" height="1800" alt="Pasztell színű anyagminták egymás mellett" loading="lazy"><div><h3>Pamut</h3><p>Puha, légáteresztő, egész évben kellemes. A legnépszerűbb választás.</p><div class="meta"><i>100% pamut</i><i>40 °C</i></div></div></article>
+      <article class="fab"><img src="img/oleles.webp" width="1000" height="1500" alt="Nő puha takaróba burkolózva mosolyog" loading="lazy"><div><h3>Minky plüss</h3><p>Bársonyosan puha, melegebb – hideg estékre és gyerekeknek.</p><div class="meta"><i>pihe-puha</i><i>téli kedvenc</i></div></div></article>
+      <article class="fab"><img src="img/ablak.webp" width="1200" height="799" alt="Szürke takaró az ágyon, háttérben ablak" loading="lazy"><div><h3>Hűsítő Tencel</h3><p>Eukaliptuszból készült szál, amely elvezeti a hőt – annak, aki melegen alszik.</p><div class="meta"><i>hűsítő</i><i>fenntartható</i></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <span class="eyebrow">Ügyfélszolgálat 0–24-ben</span>
+    <h2 style="color:#fff">Kérdésed van? Az AI asszisztensünk azonnal válaszol.</h2>
+    <p class="lead" style="margin-top:16px">Chatben és telefonon is: méretet ajánl, súlyt számol, elmondja az elkészítési időt, és felveszi az ajánlatkérést – akkor is, ha épp varrunk.</p>
+    <div class="ai-grid">
+      <div class="chat" id="chat">
+        <div class="chat-head">
+          <div class="avatar"><svg class="ic"><use href="#i-sparkle"/></svg></div>
+          <div><b>Öltike – AI asszisztens</b><small>Online · általában pár másodperc alatt válaszol</small></div>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="quick" id="quick"></div>
+        <form id="chatForm" autocomplete="off">
+          <input id="chatIn" placeholder="Írd be a kérdésed…" aria-label="Üzenet">
+          <button aria-label="Küldés"><svg class="ic" style="width:18px;height:18px"><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+      <div class="phone">
+        <div>
+          <h3>Telefonos AI ügyfélszolgálat</h3>
+          <p style="margin-top:8px">Nincs több elszalasztott hívás: az asszisztens természetes hangon beszél, válaszol a gyakori kérdésekre, és a hívás végén e-mailben elküldi az összefoglalót.</p>
+        </div>
+        <div class="call">
+          <div class="call-top"><div><b>Bejövő hívás</b>+36 30 ··· ·· 12</div><span class="live"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>01:24</span></div>
+          <div class="tr">
+            <p><b>Hívó:</b>Szeretnék egy takarót a 8 éves lányomnak, kb. 28 kiló.</p>
+            <p><b>AI:</b>Neki a gyerek méretet és 3 kilós súlyt javaslom. Milyen színt szeretne?</p>
+            <p><b>Hívó:</b>Valami levendulásat.</p>
+            <p><b>AI:</b>Rendben, felírtam. Küldök e-mailt az ajánlattal – a tárgyban az lesz: „Telefonban beszéltünk”.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <span><svg class="ic"><use href="#i-check"/></svg>Felveszi a rendelési adatokat, és továbbítja a varrodának</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>Hívás után automatikus e-mail „Telefonban beszéltünk” tárggyal</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>Bonyolult esetben átkapcsol egy kollégához</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inspiracio">
+  <div class="wrap">
+    <span class="eyebrow">Inspiráció</span>
+    <h2>Nyugodt esték, mély alvás</h2>
+    <div class="insp">
+      <figure><img src="img/agy.webp" width="1200" height="1600" alt="Bevetetlen ágy fehér ágyneművel és párnákkal" loading="lazy"><figcaption>Hálószoba-hangulat</figcaption></figure>
+      <figure><img src="img/gyerek.webp" width="1200" height="1800" alt="Gyerek keze steppelt takarón" loading="lazy"><figcaption>Gyerekeknek</figcaption></figure>
+      <figure><img src="img/oleles.webp" width="1000" height="1500" alt="Nő takaróba burkolózva" loading="lazy"><figcaption>Esti kikapcsolódás</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="gyik" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <span class="eyebrow">GYIK</span>
+      <h2>Gyakori kérdések</h2>
+      <p class="lead" style="margin-top:16px">Nem találod a választ? Kérdezd az AI asszisztenst, vagy hívj minket.</p>
+    </div>
+    <div>
+      <details open><summary>Mekkora súlyú takarót válasszak?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Általános ökölszabály a testsúly kb. 10%-a. Egy 70 kilós felnőttnek 7 kg, egy 30 kilós gyereknek 3 kg ajánlott. A konfigurátorban ezt ki is számoljuk neked.</p></details>
+      <details><summary>Mivel van töltve a takaró?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Apró, csendes üveggyöngyökkel, kis steppelt kockákba zárva – így nem csúszik el, és egyenletesen nehezedik rád.</p></details>
+      <details><summary>Hogyan kell mosni?<svg class="ic"><use href="#i-plus"/></svg></summary><p>A külső huzat levehető és 40 fokon mosható. A belső takarót elég ritkán, kíméletes programon tisztítani.</p></details>
+      <details><summary>Kérhetek egyedi méretet vagy saját anyagot?<svg class="ic"><use href="#i-plus"/></svg></summary><p>Igen. Írd meg az ajánlatkérésben, és egyedi árajánlatot készítünk.</p></details>
+      <details><summary>Adható gyereknek?<svg class="ic"><use href="#i-plus"/></svg></summary><p>3 éves kor felett, megfelelő súllyal igen – a gyerek legyen képes egyedül lerúgni magáról a takarót. Csecsemőknek nem ajánljuk.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="ajanlat">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Ajánlatkérés</span>
+      <h2>Kérj ajánlatot a takaródra</h2>
+      <p class="lead" style="margin-top:16px">Az összeállított takaró adatait automatikusan csatoljuk. Egy munkanapon belül jelentkezünk.</p>
+      <div class="contact-info">
+        <a href="tel:+3612345678"><svg class="ic"><use href="#i-phone"/></svg>+36 1 234 5678</a>
+        <a href="mailto:info@csendesoltes.hu"><svg class="ic"><use href="#i-mail"/></svg>info@csendesoltes.hu</a>
+        <div><svg class="ic"><use href="#i-pin"/></svg>Műhely: Budapest (bemutatóterem előzetes egyeztetéssel)</div>
+      </div>
+    </div>
+    <form class="panel form" id="quoteForm">
+      <div class="summary-box" id="summary"></div>
+      <div class="row">
+        <label>Név<input class="txt" name="nev" required autocomplete="name"></label>
+        <label>Telefonszám<input class="txt" name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>E-mail<input class="txt" name="email" type="email" required autocomplete="email"></label>
+      <label>Megjegyzés<textarea class="txt" name="msg" rows="4" placeholder="Pl. ajándékba lesz, kérek anyagmintát…"></textarea></label>
+      <button class="btn btn-dark" style="justify-content:center">Ajánlatkérés küldése <svg class="ic"><use href="#i-arrow"/></svg></button>
+      <small>A gomb megnyitja a levelezőprogramodat a kitöltött üzenettel.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Csendes Öltés Varroda · Egyedi súlyozott takarók</span>
+    <span>Demó oldal – képek: Pexels</span>
+  </div>
+</footer>
+
+<a href="#ai" class="fab-chat" aria-label="AI asszisztens megnyitása"><svg class="ic"><use href="#i-chat"/></svg></a>
+
+<nav class="mbar" aria-label="Mobil menü">
+  <a href="#konfigurator"><svg class="ic"><use href="#i-palette"/></svg>Konfigurátor</a>
+  <a href="#muhely"><svg class="ic"><use href="#i-needle"/></svg>Műhely</a>
+  <a href="#ai"><svg class="ic"><use href="#i-chat"/></svg>AI segítő</a>
+  <a href="#ajanlat" class="cta"><svg class="ic"><use href="#i-file"/></svg>Ajánlat</a>
+</nav>
+
+<script>
+const EMAIL='info@csendesoltes.hu';
+const COLORS=[['Zsályazöld','#9BAA8F'],['Homok','#D8C7AE'],['Krém','#EFE6D6'],['Púder','#E3B9B0'],['Terrakotta','#C47A5A'],['Mustár','#D1A54A'],['Levendula','#A99BC4'],['Tengerkék','#4F8A8B'],['Éjkék','#2E3D5C'],['Grafit','#5A5C60']];
+const SIZES={kid:{n:'Gyerek',w:100,h:150,p:39900},single:{n:'Egyszemélyes',w:150,h:200,p:54900},wide:{n:'Széles',w:175,h:220,p:64900},double:{n:'Franciaágy',w:200,h:220,p:74900}};
+const FABRICS={pamut:{n:'Pamut',p:0},minky:{n:'Minky plüss',p:6000},tencel:{n:'Hűsítő Tencel',p:9000}};
+const S={size:'single',fabric:'pamut',front:0,back:2,weight:7,pipe:false,name:''};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('hu-HU').replace(/\u00a0/g,' ')+' Ft';
+const bl=$('blanket');
+
+document.querySelectorAll('.colors').forEach(box=>{
+  const g=box.dataset.group;
+  COLORS.forEach(([n,c],i)=>{const b=document.createElement('button');b.className='col';b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',S[g]===i);b.onclick=()=>{S[g]=i;box.querySelectorAll('.col').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));render()};box.appendChild(b)});
+});
+document.querySelectorAll('.chips').forEach(box=>{
+  const g=box.dataset.group;
+  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{S[g]=ch.dataset.v;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));render()});
+});
+$('weight').oninput=e=>{S.weight=+e.target.value;render()};
+$('pipe').onchange=e=>{S.pipe=e.target.checked;render()};
+$('name').oninput=e=>{S.name=e.target.value.trim();render()};
+$('rec').onclick=()=>{const b=+$('body').value;if(!b){$('body').focus();return}const w=Math.min(12,Math.max(3,Math.round(b/10)));S.weight=w;$('weight').value=w;render()};
+
+function price(){
+  const s=SIZES[S.size];let p=s.p+FABRICS[S.fabric].p+Math.max(0,S.weight-5)*2000;
+  if(S.pipe)p+=3500;if(S.name)p+=4900;return p;
+}
+function render(){
+  const s=SIZES[S.size];
+  bl.style.setProperty('--ar',(s.w/s.h).toFixed(3));
+  bl.style.setProperty('--bw',(36+(s.w-100)/100*30)+'%');
+  bl.style.setProperty('--front',COLORS[S.front][1]);
+  bl.style.setProperty('--back',COLORS[S.back][1]);
+  bl.style.setProperty('--pipe',COLORS[S.back][1]);
+  bl.style.setProperty('--pipe-w',S.pipe?'9px':'0px');
+  const t=$('tag');t.textContent=S.name;t.classList.toggle('on',!!S.name);
+  $('m-size').textContent=s.w+' × '+s.h+' cm';
+  $('m-weight').textContent=S.weight+' kg';$('w-out').textContent=S.weight+' kg';
+  $('s-size').textContent=s.n;$('s-fabric').textContent=FABRICS[S.fabric].n;
+  $('s-front').textContent=COLORS[S.front][0];$('s-back').textContent=COLORS[S.back][0];
+  $('price').textContent=fmt(price());
+  $('summary').innerHTML='<b>A te takaród:</b> '+summaryText();
+}
+function summaryText(){
+  const s=SIZES[S.size];
+  return `${s.n} (${s.w}×${s.h} cm), ${S.weight} kg, ${FABRICS[S.fabric].n}, előlap: ${COLORS[S.front][0]}, hátlap: ${COLORS[S.back][0]}${S.pipe?', kontrasztos szegély':''}${S.name?', hímzés: „'+S.name+'”':''} – kb. ${fmt(price())}`;
+}
+render();
+
+$('quoteForm').onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const body=`Kedves Csendes Öltés!\n\nSzeretnék ajánlatot kérni az alábbi súlyozott takaróra:\n${summaryText()}\n\nNév: ${f.get('nev')}\nTelefon: ${f.get('tel')||'-'}\nE-mail: ${f.get('email')}\n\nMegjegyzés:\n${f.get('msg')||'-'}\n`;
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Ajánlatkérés – egyedi súlyozott takaró')}&body=${encodeURIComponent(body)}`;
+};
+
+/* AI chat demo */
+const QA=[
+  {q:'Mekkora súlyt válasszak?',k:['súly','kilo','kiló','nehéz','kg'],a:'Ökölszabály: a testsúlyod kb. 10%-a. Írd meg, hány kiló vagy, és megmondom pontosan! (Pl. 70 kg → 7 kg-os takaró.)'},
+  {q:'Mennyi az elkészítési idő?',k:['idő','mikor','meddig','szállít','nap'],a:'Rendelésre varrjuk, így az elkészítés és a kiszállítás együtt 7–10 munkanap. Sürgős ajándékhoz írd meg a határidőt, és megnézzük, belefér-e.'},
+  {q:'Mosható a takaró?',k:['mos','tisztít','huzat'],a:'Igen, a külső huzat levehető és 40 fokon mosható. A belső takarót csak ritkán kell, kíméletes programon.'},
+  {q:'Kérhetek egyedi méretet?',k:['méret','egyedi','cm','nagy'],a:'Persze! A konfigurátorban 4 alapméret van, de bármilyen egyedi méretet megvarrunk. Írd meg az ajánlatkérésben, mekkorát szeretnél.'},
+  {q:'Gyereknek is jó?',k:['gyerek','kicsi','baba','lány','fiú'],a:'3 éves kor felett igen, a testsúly kb. 10%-ával. Csecsemőknek nem ajánljuk. Gyerekeknek a 100×150 cm-es méret és a minky plüss a kedvenc.'},
+];
+const msgs=$('msgs'),quick=$('quick');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+let queue=Promise.resolve();
+function reply(q){queue=queue.then(()=>new Promise(done=>reply1(q,done)))}
+function reply1(q,done){
+  add(q,'me');
+  const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+  const low=q.toLowerCase();const num=low.match(/(\d{2,3})\s*(kg|kil)/);
+  let a;
+  if(num){const w=Math.min(12,Math.max(3,Math.round(+num[1]/10)));a=`${num[1]} kg-os testsúlyhoz ${w} kg-os takarót javaslok. Beállítottam a konfigurátorban is – nézd meg feljebb!`;S.weight=w;$('weight').value=w;render()}
+  else{const hit=QA.find(x=>x.q===q)||QA.find(x=>x.k.some(k=>low.includes(k)));a=hit?hit.a:'Jó kérdés! Ezt egy kollégám pontosan meg tudja válaszolni – hagyd meg az elérhetőségedet az ajánlatkérésnél, vagy hívj minket: +36 1 234 5678.'}
+  setTimeout(()=>{t.remove();add(a,'bot');done()},900+Math.random()*500);
+}
+QA.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.q;b.onclick=()=>reply(x.q);quick.appendChild(b)});
+add('Szia! Öltike vagyok, a Csendes Öltés AI asszisztense. Segítek kiválasztani a méretet, a súlyt és a színeket. Miben segíthetek?','bot');
+$('chatForm').onsubmit=e=>{e.preventDefault();const v=$('chatIn').value.trim();if(!v)return;$('chatIn').value='';reply(v)};
+
+/* header + active nav */
+const hdr=$('top');
+new IntersectionObserver(([e])=>hdr.classList.toggle('scrolled',!e.isIntersecting)).observe(document.querySelector('.hero h1'));
+const links=[...document.querySelectorAll('.nav a,.mbar a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['konfigurator','muhely','anyagok','ai','gyik','ajanlat'].forEach(id=>io.observe($(id)));
+</script>
+</body>
+</html>
