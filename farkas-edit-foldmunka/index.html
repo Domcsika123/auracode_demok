@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farkas Edit – Gépi és kézi földmunka, kertépítés, térkövezés</title>
+<meta name="claude:search" content="Egyoldalas bemutatkozó weboldal egy földmunkával, árokásással, térkövezéssel és kertépítéssel foglalkozó vállalkozásnak. Fekete-sárga munkagépes színvilág, nagy kotrós nyitókép, mobilon lapozható szolgáltatáskártyák és galéria, munkafolyamat-idővonal és ajánlatkérő űrlap. Kivitelezői landing page, építőipari céges honlap.">
+<meta name="description" content="Gépi és kézi földmunka, árokásás, tereprendezés, térkövezés és kertépítés egy kézből. Kérjen ingyenes helyszíni felmérést!">
+<meta name="theme-color" content="#151515">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  DEMO – HELYKITÖLTŐ ADATOK (cserélendő a valódiakra):
+  telefon: +36 30 123 4567  |  e-mail: info@farkasedit.hu  |  szolgáltatási terület: "székhelytől kb. 40 km"
+  Fotók: Pexels (illusztráció), cserélendők a cég saját munkáira.
+-->
+<style>
+:root{
+  --ink:#151515;--ink-2:#1e1e1e;--ink-3:#2a2a2a;
+  --yellow:#F6C64C;--yellow-d:#E3AE2A;
+  --paper:#F5F2EA;--paper-2:#ECE7DB;
+  --green:#3F5A2E;
+  --text:#2b2b2b;--muted:#5f5f5f;
+  --radius:14px;
+  --wrap:1180px;--pad:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#fff;line-height:1.6;font-size:16px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.ico{width:16px;height:16px;flex:0 0 16px;display:inline-block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-sm{width:14px;height:14px;flex-basis:14px}
+.only-m{display:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ---------- topbar ---------- */
+.topbar{background:#0d0d0d;color:#cfcfcf;font-size:13px}
+.topbar .wrap{display:flex;gap:28px;align-items:center;min-height:40px}
+.topbar a,.topbar span{display:inline-flex;align-items:center;gap:8px}
+.topbar a:hover{color:var(--yellow)}
+.topbar .ico{color:var(--yellow)}
+.topbar .push{margin-left:auto}
+
+/* ---------- header ---------- */
+.header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;border-bottom:3px solid var(--yellow)}
+.header .wrap{display:flex;align-items:center;gap:24px;min-height:76px;position:relative}
+.logo{display:flex;flex-direction:column;line-height:1.15;flex-shrink:0}
+.logo b{font-size:19px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.logo b span{color:var(--yellow)}
+.logo small{font-size:11.5px;color:#bdbdbd;font-weight:500;letter-spacing:.3px;margin-top:2px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;padding:10px 12px;border-radius:8px;color:#e8e8e8}
+.nav a:hover,.nav a.active{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.6px;padding:14px 24px;border-radius:999px;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:background-color .15s,color .15s,border-color .15s;white-space:nowrap;min-height:48px}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-yellow:hover{background:var(--yellow-d)}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+.header .btn{padding:12px 20px;font-size:13px}
+.menu-btn{display:none;margin-left:auto;align-items:center;gap:8px;background:var(--ink-3);color:#fff;border:0;border-radius:10px;padding:0 14px;height:44px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;cursor:pointer}
+.menu-btn .ico{width:18px;height:18px;flex-basis:18px}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"]{background:var(--yellow);color:var(--ink)}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:inline-block}
+.mnav{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:var(--hero-h,640px);color:#fff;display:flex;flex-direction:column;background:#222}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.66) 45%,rgba(10,10,10,.25) 100%),linear-gradient(0deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,0) 40%)}
+.hero-inner{position:relative;flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:56px;padding-bottom:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--yellow);border-radius:2px;flex:0 0 28px}
+.hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.06;font-weight:800;letter-spacing:-1px;margin:18px 0 20px;max-width:760px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#e6e6e6;max-width:600px;margin-bottom:32px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-facts{position:relative;background:rgba(14,14,14,.92);border-top:1px solid rgba(255,255,255,.08)}
+.hero-facts ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.hero-facts li{display:flex;align-items:center;gap:14px;padding:22px 24px;font-size:14.5px;font-weight:600;color:#f0f0f0}
+.hero-facts li+li{border-left:1px solid rgba(255,255,255,.1)}
+.hero-facts .dot{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:var(--yellow);color:var(--ink);display:grid;place-items:center}
+.hero-facts .dot .ico{width:18px;height:18px;flex-basis:18px}
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:90px}
+.sec{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.6px;color:var(--ink);margin-top:12px;text-wrap:balance}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:17px}
+.eyebrow.dark{color:#8a6a10}
+
+/* carousel controls (mobile only) */
+.car-ctrl{display:none;align-items:center;gap:8px}
+.car-ctrl .count{font-size:13px;font-weight:700;color:var(--muted);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.car-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.car-btn:disabled{opacity:.3;cursor:default}
+.car-btn.prev .ico{transform:scaleX(-1)}
+.chips{display:none}
+
+/* services */
+.services{background:var(--paper)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.svc{background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -18px rgba(0,0,0,.25);min-width:0}
+.svc-img{position:relative;aspect-ratio:3/2;overflow:hidden;background:#ddd}
+.svc-img img{width:100%;height:100%;object-fit:cover}
+.svc-tag{position:absolute;left:14px;top:14px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+.svc-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.svc h3{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.svc p{color:var(--muted);font-size:15px;margin:8px 0 14px}
+.svc ul{list-style:none;display:grid;gap:7px;margin-bottom:20px}
+.svc li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.svc li .ico{color:var(--green);margin-top:4px;flex:0 0 14px;width:14px;height:14px;stroke-width:3}
+.svc-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink);border-bottom:2px solid var(--yellow);align-self:flex-start;padding:6px 0 3px}
+.svc-link:hover{color:#8a6a10}
+
+/* why band */
+.why{background:var(--ink);color:#fff}
+.why .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.why h2{color:#fff}
+.why .sec-head p{color:#bdbdbd}
+.why-photo{border-radius:var(--radius);overflow:hidden}
+.why-photo img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.why-item h3{font-size:17px;font-weight:700;margin:14px 0 6px;line-height:1.3}
+.why-item p{color:#b9b9b9;font-size:14.5px}
+.why-ico{width:46px;height:46px;border-radius:12px;border:2px solid var(--yellow);color:var(--yellow);display:grid;place-items:center}
+.why-ico .ico{width:20px;height:20px;flex-basis:20px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;list-style:none}
+.step{border:2px solid var(--paper-2);border-radius:var(--radius);padding:28px 24px;position:relative;background:#fff}
+.step::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--yellow);color:var(--ink);font-size:20px;font-weight:800;display:grid;place-items:center;margin-bottom:16px}
+.step h3{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--muted)}
+
+/* gallery */
+.gallery{background:var(--paper)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal-grid figure{border-radius:12px;overflow:hidden;position:relative;background:#ddd;min-width:0}
+.gal-grid img{width:100%;aspect-ratio:3/2;height:auto;object-fit:cover}
+.gal-grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(15,15,15,.85);color:#fff;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:6px}
+.gal-note{margin-top:18px;font-size:13px;color:var(--muted)}
+
+/* cta strip */
+.strip{background:var(--yellow);color:var(--ink)}
+.strip .wrap{display:flex;align-items:center;gap:24px;padding-top:36px;padding-bottom:36px;flex-wrap:wrap}
+.strip .txt{flex:1 1 380px}
+.strip h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.strip p{font-weight:500;margin-top:6px;font-size:15.5px}
+.strip .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* contact */
+.contact .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.c-card{background:var(--ink);color:#fff;border-radius:var(--radius);padding:34px 30px}
+.c-card h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.c-card > p{color:#bdbdbd;font-size:15px;margin-bottom:22px}
+.c-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.c-row .why-ico{width:42px;height:42px;flex:0 0 42px}
+.c-row small{display:block;color:#9e9e9e;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.c-row b{font-size:17px;font-weight:700;word-break:break-word}
+.c-row a:hover b,.c-row:hover b{color:var(--yellow)}
+.area{margin-top:22px;background:var(--ink-3);border-radius:12px;padding:18px}
+.area b{display:block;font-size:15px;margin-bottom:4px}
+.area p{color:#c4c4c4;font-size:14px}
+.c-call{display:none}
+
+.form{background:#fff;border:2px solid var(--paper-2);border-radius:var(--radius);padding:34px 30px}
+.form h3{font-size:22px;font-weight:800;color:var(--ink)}
+.form > p{color:var(--muted);font-size:15px;margin:6px 0 22px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-grid .full{grid-column:1/-1}
+label,.lbl{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d6d1c4;border-radius:10px;background:#fcfbf8;color:var(--text);min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+textarea{min-height:120px;resize:vertical}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;pointer-events:none}
+.pick label{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid #d6d1c4;background:#fcfbf8;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+.pick input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+.pick input:focus-visible+label{outline:3px solid var(--yellow);outline-offset:2px}
+.form .btn{width:100%;margin-top:20px}
+.f-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.f-err{display:none;color:#b0291c;font-size:13.5px;font-weight:600;margin-top:12px}
+
+/* footer */
+.footer{background:#0d0d0d;color:#a9a9a9;font-size:14px;padding:46px 0 34px}
+.footer .wrap{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.footer .logo b{color:#fff}
+.footer .logo small{color:#8d8d8d}
+.footer ul{list-style:none;display:grid;gap:8px}
+.footer a:hover{color:var(--yellow)}
+.footer .copy{width:100%;border-top:1px solid #222;padding-top:20px;margin-top:10px;font-size:12.5px;color:#7a7a7a}
+
+/* mobile bottom bar */
+.mbar{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav{display:none}
+  .header .btn{margin-left:auto}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .why .grid{grid-template-columns:1fr;gap:44px}
+}
+@media (max-width:760px){
+  :root{--pad:18px}
+  .only-m{display:block}
+  .topbar{display:none}
+
+  /* header + lenyíló menü */
+  .header .wrap{min-height:64px}
+  .header .btn{display:none}
+  .logo b{font-size:17px}
+  .logo small{font-size:11px}
+  .menu-btn{display:inline-flex}
+  .mnav{position:absolute;left:0;right:0;top:100%;background:var(--ink);border-bottom:3px solid var(--yellow);padding:8px 18px 18px;box-shadow:0 20px 30px -12px rgba(0,0,0,.6)}
+  .mnav.open{display:block}
+  .mnav a{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;font-size:16px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mnav a .ico{color:var(--yellow)}
+  .mnav .btn{display:flex;margin-top:16px;border-bottom:0;justify-content:center;color:var(--ink)}
+  .mnav .btn .ico{color:var(--ink)}
+
+  /* hero */
+  .btn{white-space:normal;text-align:center;padding:12px 18px}
+  .hero-inner{padding-top:36px;padding-bottom:24px}
+  .hero h1{margin:14px 0 14px}
+  .hero p.lead{margin-bottom:24px;font-size:15.5px}
+  .hero-ctas{display:grid;grid-template-columns:1fr auto;gap:10px}
+  .hero-ctas .btn-ghost{padding:12px 16px}
+  .hero-facts ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:12px var(--pad);scrollbar-width:none}
+  .hero-facts ul::-webkit-scrollbar{display:none}
+  .hero-facts li{flex:0 0 auto;scroll-snap-align:start;padding:8px 14px 8px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:13px;gap:10px;white-space:nowrap}
+  .hero-facts li+li{border-left:1px solid rgba(255,255,255,.14)}
+  .hero-facts .dot{width:30px;height:30px;flex-basis:30px;border-radius:50%}
+  .hero-facts .dot .ico{width:15px;height:15px;flex-basis:15px}
+
+  .sec{padding:60px 0}
+  .sec-head{margin-bottom:22px}
+  .sec-head p{font-size:15.5px}
+
+  /* lapozható sorok */
+  .car-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .car-ctrl{display:flex}
+  .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 18px;scroll-padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+  .car::-webkit-scrollbar{display:none}
+  .car > *{flex:0 0 84%;scroll-snap-align:start;scroll-snap-stop:always}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--pad) * -1) 16px;padding:0 var(--pad);scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid #d6d1c4;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer}
+  .chips button[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+
+  .svc-body{padding:20px 20px 22px}
+  .svc h3{font-size:19px}
+  .svc p{font-size:14.5px}
+  .svc li{font-size:14px}
+
+  /* miért mi: kompakt 2 oszlop */
+  .why .grid{gap:30px}
+  .why-list{grid-template-columns:1fr 1fr;gap:20px 14px}
+  .why-ico{width:40px;height:40px;border-radius:10px}
+  .why-ico .ico{width:18px;height:18px;flex-basis:18px}
+  .why-item h3{font-size:14.5px;margin:10px 0 4px}
+  .why-item p{font-size:13px;line-height:1.5}
+  .why-photo img{aspect-ratio:16/10}
+
+  /* munkafolyamat: idővonal */
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{border:0;border-radius:0;padding:0 0 26px 64px;background:transparent}
+  .step::before{position:absolute;left:0;top:-4px;width:44px;height:44px;font-size:18px;margin:0}
+  .step:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:4px;width:2px;background:var(--paper-2)}
+  .step h3{font-size:17px;margin-bottom:4px}
+  .step p{font-size:14.5px}
+
+  .gal-grid figure{border-radius:12px}
+  .gal-grid img{aspect-ratio:4/3}
+
+  .strip .wrap{padding-top:28px;padding-bottom:28px;gap:16px}
+  .strip .acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .strip .acts .btn{padding:12px 10px;font-size:13px}
+
+  .contact .grid{grid-template-columns:1fr;gap:20px}
+  .c-call{display:flex;width:100%;margin-bottom:8px}
+  .f-grid{grid-template-columns:1fr}
+  .form,.c-card{padding:24px 18px}
+  .c-card > p{margin-bottom:16px}
+  .footer{padding-bottom:110px}
+
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--ink);border-radius:16px;padding:6px;gap:6px;box-shadow:0 10px 30px -8px rgba(0,0,0,.55)}
+  .mbar a{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border-radius:11px;font-size:11.5px;font-weight:700;color:#eee;min-width:0;text-align:center;white-space:nowrap;min-height:50px}
+  .mbar a .ico{width:18px;height:18px;flex-basis:18px}
+  .mbar a.call{background:var(--yellow);color:var(--ink)}
+}
+@media (max-width:360px){
+  .hero h1{font-size:30px}
+  .hero-ctas{grid-template-columns:1fr}
+  .logo small{display:none}
+  .car > *{flex-basis:88%}
+  .why-list{gap:18px 10px}
+  .mbar a{font-size:11px;padding:8px 2px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-shovel" viewBox="0 0 24 24"><path d="M2 22l7-7"/><path d="M9.5 14.5 16 8"/><path d="m17 2 5 5-3.5 3.5a3.5 3.5 0 0 1-5-5z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 4h13v12H1zM14 9h4l4 4v3h-8"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4L15.3 2.7a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2M4.5 13.5l2 2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <a href="tel:+36301234567"><svg class="ico ico-sm"><use href="#i-phone"/></svg>+36 30 123 4567</a>
+    <a href="mailto:info@farkasedit.hu"><svg class="ico ico-sm"><use href="#i-mail"/></svg>info@farkasedit.hu</a>
+    <span class="push"><svg class="ico ico-sm"><use href="#i-pin"/></svg>Kiszállás a székhelytől kb. 40 km-es körzetben</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Farkas Edit – vissza az oldal tetejére">
+      <b>Farkas <span>Edit</span></b>
+      <small>Földmunka · Kertépítés · Térkő</small>
+    </a>
+    <nav class="nav" aria-label="Fő navigáció">
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#miert-mi">Miért mi</a>
+      <a href="#folyamat">Munkafolyamat</a>
+      <a href="#inspiracio">Inspiráció</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <a class="btn btn-yellow" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg>+36 30 123 4567</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">
+      <svg class="ico i-open"><use href="#i-menu"/></svg><svg class="ico i-close"><use href="#i-x"/></svg>Menü
+    </button>
+    <nav class="mnav" id="mnav" aria-label="Mobil navigáció">
+      <a href="#szolgaltatasok">Szolgáltatások<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#miert-mi">Miért mi<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#folyamat">Munkafolyamat<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#inspiracio">Inspiráció<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#kapcsolat">Kapcsolat<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-yellow" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg>+36 30 123 4567</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',Math.max(innerHeight-(innerWidth>760?119:67),500)+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" aria-label="Bemutatkozás">
+  <div class="hero-bg"><img src="img/hero.jpg" alt="Sárga lánctalpas kotró földmunka közben" width="1800" height="1200" fetchpriority="high"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Gépi és kézi földmunka · Kertépítés</span>
+    <h1>Az első kapavágástól a <em>kész kertig.</em></h1>
+    <p class="lead">Árokásás, tereprendezés, térkövezés és kertépítés egy vállalkozótól. Ahova a gép befér, géppel dolgozunk, ahova nem, ott kézzel – így nem kell három céget összehangolnia.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-yellow" href="#kapcsolat">Ingyenes felmérést kérek<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+    </div>
+  </div>
+  <div class="hero-facts">
+    <ul class="wrap">
+      <li><span class="dot"><svg class="ico"><use href="#i-truck"/></svg></span>Gépi és kézi földmunka egy kézből</li>
+      <li><span class="dot"><svg class="ico"><use href="#i-shovel"/></svg></span>Szűk udvarba is: minikotró és kézi erő</li>
+      <li><span class="dot"><svg class="ico"><use href="#i-layers"/></svg></span>Az alaptól a térkőig, a fűig</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec services" id="szolgaltatasok">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow dark">Szolgáltatások</span>
+      <h2>Minden, ami a földdel és a kerttel kezdődik</h2>
+      <p>Válassza ki, mire van szüksége – a kártyán lévő gombbal az ajánlatkérőben már be is jelöljük Önnek.</p>
+    </div>
+    <div class="chips" role="tablist" aria-label="Ugrás szolgáltatásra" data-chips-for="svc-car">
+      <button type="button" data-i="0" aria-current="true">Gépi</button>
+      <button type="button" data-i="1">Kézi</button>
+      <button type="button" data-i="2">Árokásás</button>
+      <button type="button" data-i="3">Terep</button>
+      <button type="button" data-i="4">Térkő</button>
+      <button type="button" data-i="5">Kert</button>
+    </div>
+    <div class="svc-grid car" id="svc-car">
+      <article class="svc">
+        <div class="svc-img"><img src="img/gepi.jpg" alt="Sárga minikotró munkaterületen" width="1000" height="659" loading="lazy"><span class="svc-tag">Gépi</span></div>
+        <div class="svc-body">
+          <h3>Gépi földmunka</h3>
+          <p>Minikotróval gyorsan és pontosan – családi házas telken, szűk bejáratnál is.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Alapásás, sávalap, pince</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Földkiemelés medencéhez, tóhoz</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Föld elszállítása, feltöltés</li>
+          </ul>
+          <a class="svc-link" href="#kapcsolat" data-svc="Gépi földmunka">Ajánlatot kérek<svg class="ico ico-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img src="img/kezi.jpg" alt="Ásó a földben kézi földmunka közben" width="1000" height="667" loading="lazy"><span class="svc-tag">Kézi</span></div>
+        <div class="svc-body">
+          <h3>Kézi földmunka</h3>
+          <p>Ahova gép nem fér be, vagy ahol minden centi számít: kézzel, gondosan.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Kerten belüli, nehezen megközelíthető helyek</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Meglévő közművek, gyökerek mellett</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Ültetőgödrök, ágyások előkészítése</li>
+          </ul>
+          <a class="svc-link" href="#kapcsolat" data-svc="Kézi földmunka">Ajánlatot kérek<svg class="ico ico-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img src="img/arok.jpg" alt="Kiásott árok lefektetett csővel és kavicságyazattal" width="1000" height="561" loading="lazy"><span class="svc-tag">Árok</span></div>
+        <div class="svc-body">
+          <h3>Árokásás</h3>
+          <p>Közművekhez, vízelvezetéshez, öntözéshez – a nyomvonal mentén, rendben visszatemetve.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Víz-, csatorna-, villany- és gázbekötés</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Csapadékvíz-elvezetés, szikkasztó</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Öntözőrendszer, kerti világítás</li>
+          </ul>
+          <a class="svc-link" href="#kapcsolat" data-svc="Árokásás">Ajánlatot kérek<svg class="ico ico-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img src="img/tereprendezes.jpg" alt="Földgép tereprendezés közben" width="1000" height="750" loading="lazy"><span class="svc-tag">Terep</span></div>
+        <div class="svc-body">
+          <h3>Tereprendezés</h3>
+          <p>Egyenetlen, lejtős telekből sík, használható terület – a következő lépés alá.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Szintezés, lejtésképzés</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Telektisztítás, sitt elszállítása</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Humuszterítés füvesítés előtt</li>
+          </ul>
+          <a class="svc-link" href="#kapcsolat" data-svc="Tereprendezés">Ajánlatot kérek<svg class="ico ico-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img src="img/terko.jpg" alt="Szakember térkövet rak le" width="1000" height="667" loading="lazy"><span class="svc-tag">Térkő</span></div>
+        <div class="svc-body">
+          <h3>Térkövezés</h3>
+          <p>Kocsibeálló, járda, terasz – tömörített, rétegrendben épített alappal, hogy ne süllyedjen meg.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Kocsibeálló, udvar, kapubejáró</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Járda, kerti út, terasz</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Szegélyezés, vízelvezetés</li>
+          </ul>
+          <a class="svc-link" href="#kapcsolat" data-svc="Térkövezés">Ajánlatot kérek<svg class="ico ico-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="svc">
+        <div class="svc-img"><img src="img/kert.jpg" alt="Kerti út lépőkövekkel virágos kertben" width="1000" height="667" loading="lazy"><span class="svc-tag">Kert</span></div>
+        <div class="svc-body">
+          <h3>Kertépítés</h3>
+          <p>A rendezett tereptől a kész kertig: utak, ágyások, gyep – egy csapat végzi végig.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Füvesítés, gyepszőnyeg</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Kerti utak, lépőkövek, szegélyek</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Ágyások, növénytelepítés</li>
+          </ul>
+          <a class="svc-link" href="#kapcsolat" data-svc="Kertépítés">Ajánlatot kérek<svg class="ico ico-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="car-ctrl" data-ctrl-for="svc-car" style="justify-content:center">
+      <button class="car-btn prev" type="button" aria-label="Előző szolgáltatás"><svg class="ico"><use href="#i-arrow"/></svg></button>
+      <span class="count" aria-live="polite">1 / 6</span>
+      <button class="car-btn next" type="button" aria-label="Következő szolgáltatás"><svg class="ico"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec why" id="miert-mi">
+  <div class="wrap grid">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow">Miért mi</span>
+        <h2>Egy vállalkozó, egy felelős – az alapoktól a kész felületig</h2>
+        <p>A földmunka, a térkő és a kert nálunk egymásra épül. Nem kell egyeztetnie, hogy ki mikor jön, és nem tolják egymásra a felelősséget.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item">
+          <span class="why-ico"><svg class="ico"><use href="#i-ruler"/></svg></span>
+          <h3>Ingyenes helyszíni felmérés</h3>
+          <p>Megnézzük a terepet, a megközelítést és a közműveket, mielőtt árat mondunk.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-ico"><svg class="ico"><use href="#i-grid"/></svg></span>
+          <h3>Tételes, érthető ajánlat</h3>
+          <p>Látja, mi mennyibe kerül: munka, anyag, szállítás külön soron.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-ico"><svg class="ico"><use href="#i-shovel"/></svg></span>
+          <h3>Gép és kéz együtt</h3>
+          <p>Ahol a kotró nem fér be, kézzel folytatjuk – nem áll meg a munka.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-ico"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <h3>Rendet hagyunk magunk után</h3>
+          <p>A felesleges földet és a sittet elvisszük, a munkaterületet tisztán adjuk át.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-photo">
+      <img src="img/rolunk.jpg" alt="Kotró munkaterületen fák között" width="1200" height="800" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="folyamat">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow dark">Munkafolyamat</span>
+      <h2>Így lesz a gödörből kész udvar</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Felmérés</h3><p>Kimegyünk, megnézzük a telket, a talajt és a megközelítést, és meghallgatjuk, mit szeretne.</p></li>
+      <li class="step"><h3>Ajánlat</h3><p>Tételes árajánlatot küldünk, kezdési időponttal. Nincs rejtett költség.</p></li>
+      <li class="step"><h3>Kivitelezés</h3><p>Gépi és kézi földmunka, majd az alapra épülő térkő vagy kert – a megbeszélt sorrendben.</p></li>
+      <li class="step"><h3>Átadás</h3><p>Közösen végignézzük az elkészült munkát, és tiszta munkaterületet hagyunk hátra.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec gallery" id="inspiracio">
+  <div class="wrap">
+    <div class="car-head">
+      <div class="sec-head">
+        <span class="eyebrow dark">Inspiráció</span>
+        <h2>Így nézhet ki az Ön udvara is</h2>
+        <p>Ötletek kocsibeállóhoz, kerthez és földmunkához – a felméréskor közösen kitaláljuk, mi illik az Ön telkéhez.</p>
+      </div>
+    </div>
+    <div class="gal-grid car" id="gal-car">
+      <figure><img src="img/insp-1.jpg" alt="Térkövezett kocsibeálló családi ház előtt" width="1000" height="667" loading="lazy"><figcaption>Térkövezett kocsibeálló</figcaption></figure>
+      <figure><img src="img/insp-3.jpg" alt="Rendezett gyepes kert" width="1000" height="667" loading="lazy"><figcaption>Füvesített kert</figcaption></figure>
+      <figure><img src="img/insp-5.jpg" alt="Minikotró füves telken, domboldalban ás" width="1000" height="666" loading="lazy"><figcaption>Minikotró füves telken</figcaption></figure>
+      <figure><img src="img/insp-2.jpg" alt="Íves térköves udvar családi háznál" width="1000" height="667" loading="lazy"><figcaption>Íves térköves udvar</figcaption></figure>
+      <figure><img src="img/insp-4.jpg" alt="Terméskő támfal sövénnyel" width="1000" height="667" loading="lazy"><figcaption>Terméskő támfal</figcaption></figure>
+      <figure><img src="img/insp-6.jpg" alt="Kotró tereprendezés közben egy családi ház kertjében" width="1000" height="667" loading="lazy"><figcaption>Tereprendezés családi háznál</figcaption></figure>
+    </div>
+    <div class="car-ctrl" data-ctrl-for="gal-car" style="justify-content:center">
+      <button class="car-btn prev" type="button" aria-label="Előző kép"><svg class="ico"><use href="#i-arrow"/></svg></button>
+      <span class="count" aria-live="polite">1 / 6</span>
+      <button class="car-btn next" type="button" aria-label="Következő kép"><svg class="ico"><use href="#i-arrow"/></svg></button>
+    </div>
+    <p class="gal-note">Illusztrációs fotók. Saját munkáink képei hamarosan.</p>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="txt">
+      <h2>Tavaszra szeretné kész udvarral?</h2>
+      <p>Most érdemes felmérést kérni – így a szezon elején már kezdhetünk.</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-dark" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg><span>Hívás</span></a>
+      <a class="btn btn-dark" href="#kapcsolat">Ajánlatkérés<svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<section class="sec contact" id="kapcsolat">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow dark">Kapcsolat</span>
+      <h2>Kérjen ingyenes felmérést</h2>
+      <p>Írja meg röviden, mit szeretne – visszahívjuk és egyeztetünk egy időpontot.</p>
+    </div>
+    <div class="grid">
+      <div class="c-card">
+        <h3>Farkas Edit</h3>
+        <p>Gépi és kézi földmunka, kertépítés, térkövezés</p>
+        <a class="btn btn-yellow c-call" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg>Hívás: +36 30 123 4567</a>
+        <a class="c-row" href="tel:+36301234567">
+          <span class="why-ico"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span><small>Telefon</small><b>+36 30 123 4567</b></span>
+        </a>
+        <a class="c-row" href="mailto:info@farkasedit.hu">
+          <span class="why-ico"><svg class="ico"><use href="#i-mail"/></svg></span>
+          <span><small>E-mail</small><b>info@farkasedit.hu</b></span>
+        </a>
+        <div class="c-row">
+          <span class="why-ico"><svg class="ico"><use href="#i-clock"/></svg></span>
+          <span><small>Elérhetőség</small><b>H–P 7:00–18:00, Szo 8:00–12:00</b></span>
+        </div>
+        <div class="area">
+          <b>Hol vállalunk munkát?</b>
+          <p>A székhelytől kb. 40 km-es körzetben. Nagyobb munkánál távolabb is – kérdezzen bátran.</p>
+        </div>
+      </div>
+
+      <form class="form" id="ajanlat" novalidate>
+        <h3>Ajánlatkérés</h3>
+        <p>A *-gal jelölt mezők kötelezők.</p>
+        <div class="f-grid">
+          <fieldset class="full" style="border:0">
+            <legend class="lbl">Milyen munka?</legend>
+            <div class="pick" id="svc-pick">
+              <input type="radio" name="svc" id="s1" value="Gépi földmunka" checked><label for="s1">Gépi földmunka</label>
+              <input type="radio" name="svc" id="s2" value="Kézi földmunka"><label for="s2">Kézi földmunka</label>
+              <input type="radio" name="svc" id="s3" value="Árokásás"><label for="s3">Árokásás</label>
+              <input type="radio" name="svc" id="s4" value="Tereprendezés"><label for="s4">Tereprendezés</label>
+              <input type="radio" name="svc" id="s5" value="Térkövezés"><label for="s5">Térkövezés</label>
+              <input type="radio" name="svc" id="s6" value="Kertépítés"><label for="s6">Kertépítés</label>
+              <input type="radio" name="svc" id="s7" value="Több munka / még nem tudom"><label for="s7">Több munka / nem tudom</label>
+            </div>
+          </fieldset>
+          <div><label for="f-nev">Név *</label><input id="f-nev" name="nev" autocomplete="name" required></div>
+          <div><label for="f-tel">Telefonszám *</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          <div><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          <div><label for="f-hely">Település *</label><input id="f-hely" name="hely" autocomplete="address-level2" required></div>
+          <div class="full">
+            <label for="f-keret">Becsült keret</label>
+            <select id="f-keret" name="keret">
+              <option>Még nem tudom</option>
+              <option>500 ezer Ft alatt</option>
+              <option>500 ezer – 1,5 millió Ft</option>
+              <option>1,5 – 3 millió Ft</option>
+              <option>3 millió Ft felett</option>
+            </select>
+          </div>
+          <div class="full"><label for="f-leiras">Mit szeretne? *</label><textarea id="f-leiras" name="leiras" placeholder="Pl. kb. 60 m² kocsibeálló térkövezése, előtte a föld kiemelése és elszállítása." required></textarea></div>
+        </div>
+        <p class="f-err" id="f-err">Kérjük, töltse ki a pirossal jelölt mezőket.</p>
+        <button class="btn btn-yellow" type="submit"><svg class="ico"><use href="#i-send"/></svg>Ajánlatkérés küldése</button>
+        <p class="f-note">A gomb megnyitja a levelezőprogramját a kitöltött üzenettel – csak el kell küldenie. Ha nem nyílik meg, hívjon: +36 30 123 4567.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <b>Farkas <span>Edit</span></b>
+      <small>Földmunka · Kertépítés · Térkő</small>
+    </a>
+    <ul>
+      <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+      <li><a href="#folyamat">Munkafolyamat</a></li>
+      <li><a href="#kapcsolat">Ajánlatkérés</a></li>
+    </ul>
+    <ul>
+      <li><a href="tel:+36301234567">+36 30 123 4567</a></li>
+      <li><a href="mailto:info@farkasedit.hu">info@farkasedit.hu</a></li>
+    </ul>
+    <p class="copy">© 2026 Farkas Edit – Gépi és kézi földmunka, kertépítés. Fotók: Pexels (illusztráció).</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Gyors elérés">
+  <a href="#szolgaltatasok"><svg class="ico"><use href="#i-grid"/></svg>Szolgáltatások</a>
+  <a href="#kapcsolat"><svg class="ico"><use href="#i-send"/></svg>Ajánlat</a>
+  <a class="call" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+</nav>
+
+<script>
+{
+/* Mobil menü */
+const mb=document.querySelector('.menu-btn'),mn=document.getElementById('mnav');
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);mn.classList.toggle('open',o)};
+mb.addEventListener('click',()=>setMenu(mb.getAttribute('aria-expanded')!=='true'));
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.header'))setMenu(false)});
+
+/* Lapozható sorok (csak mobilon látszanak a vezérlők) */
+const cars=new Map();
+document.querySelectorAll('.car').forEach(car=>{
+  const items=[...car.children];
+  const ctrl=document.querySelector('[data-ctrl-for="'+car.id+'"]');
+  const chips=document.querySelector('[data-chips-for="'+car.id+'"]');
+  let cur=0;
+  const go=i=>{i=Math.max(0,Math.min(items.length-1,i));const pad=parseFloat(getComputedStyle(car).scrollPaddingLeft)||0;car.scrollTo({left:items[i].offsetLeft-car.offsetLeft-pad,behavior:'smooth'})};
+  const update=i=>{
+    cur=i;
+    if(ctrl){ctrl.querySelector('.count').textContent=(i+1)+' / '+items.length;ctrl.querySelector('.prev').disabled=i===0;ctrl.querySelector('.next').disabled=i===items.length-1}
+    if(chips){chips.querySelectorAll('button').forEach((b,j)=>{const on=j===i;b.setAttribute('aria-current',on);if(on&&getComputedStyle(chips).display!=='none'){chips.scrollTo({left:b.offsetLeft-chips.offsetLeft-18,behavior:'smooth'})}})}
+  };
+  if(ctrl){ctrl.querySelector('.prev').addEventListener('click',()=>go(cur-1));ctrl.querySelector('.next').addEventListener('click',()=>go(cur+1))}
+  if(chips){chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)))}
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  car.tabIndex=0;
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>=.6)update(items.indexOf(en.target))})},{root:car,threshold:[.6]});
+  items.forEach(it=>io.observe(it));
+  update(0);
+  cars.set(car.id,{go});
+});
+
+/* Szolgáltatás előválasztása a kártyákról */
+document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{
+  const r=document.querySelector('#svc-pick input[value="'+a.dataset.svc+'"]');if(r)r.checked=true;
+}));
+
+/* Ajánlatkérés: mailto visszaesés (statikus tárhely, nincs szerver) */
+const form=document.getElementById('ajanlat'),err=document.getElementById('f-err');
+form.querySelectorAll('[required]').forEach(el=>el.addEventListener('input',()=>{if(el.value.trim())el.style.borderColor=''}));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let first=null;
+  form.querySelectorAll('[required]').forEach(el=>{const bad=!el.value.trim();el.style.borderColor=bad?'#c0392b':'';if(bad&&!first)first=el});
+  err.style.display=first?'block':'none';
+  if(first){first.focus();return}
+  const v=n=>(form.elements[n].value||'').trim();
+  const subj='Ajánlatkérés – '+v('svc')+' – '+v('hely');
+  const body=['Név: '+v('nev'),'Telefon: '+v('tel'),'E-mail: '+(v('email')||'-'),'Település: '+v('hely'),'Munka: '+v('svc'),'Becsült keret: '+v('keret'),'','Leírás:',v('leiras')].join('\n');
+  location.href='mailto:info@farkasedit.hu?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+});
+
+/* Aktív menüpont IntersectionObserverrel */
+const links=[...document.querySelectorAll('.nav a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const navIo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.remove('active'));const a=map.get(en.target.id);if(a)a.classList.add('active')}}),{rootMargin:'-45% 0px -50% 0px'});
+map.forEach((a,id)=>{const s=document.getElementById(id);if(s)navIo.observe(s)});
+}
+</script>
+</body>
+</html>
