@@ -33,8 +33,8 @@ h2{font-size:clamp(30px,4vw,46px)}
 section{padding:110px 0}
 
 /* header */
-.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
-.top.scrolled{border-color:var(--line)}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background-color .25s,border-color .25s}
+.top.scrolled{background:var(--bg);border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;font-weight:600}
 .logo svg{width:30px;height:30px}
@@ -45,19 +45,14 @@ section{padding:110px 0}
 .top .btn{padding:11px 20px;font-size:14px}
 
 /* hero */
-.hero{position:relative;min-height:var(--hero-h,640px);display:flex;align-items:stretch;padding:0;background:#1c1a17;color:#fff;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,20,28,.86) 0%,rgba(18,20,28,.62) 42%,rgba(18,20,28,.12) 75%,rgba(18,20,28,0) 100%)}
+.hero{position:relative;min-height:var(--hero-h,700px);display:flex;align-items:stretch;padding:0;background:#EDE6DC;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(247,243,238,.97) 0%,rgba(247,243,238,.92) 36%,rgba(247,243,238,.5) 54%,rgba(247,243,238,0) 70%)}
 .hero-grid>div{position:relative;z-index:2}
-.hero .eyebrow{color:#F0B79C}
-.hero .lead{color:rgba(255,255,255,.84)}
-.hero h1 em{color:#F0B79C}
-.hero .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
-.hero .btn-ghost:hover{background:#fff;color:var(--ink)}
-.hero .trust{color:rgba(255,255,255,.85)}
-.hero .trust .ic{color:#B9D3A8}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 40px}
-.hero h1{font-size:clamp(36px,min(5.4vw,calc(var(--hero-h,700px)*.074)),74px);margin-bottom:20px}
+.hero .lead{color:#3F4A63}
+.hero .trust{color:#3F4A63}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:100px 24px 48px}
+.hero h1{font-size:clamp(36px,min(5.4vw,calc(var(--hero-h,700px)*.08)),76px);margin-bottom:20px}
 .hero h1 em{font-style:italic;color:var(--accent)}
 .hero .lead{margin-bottom:30px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
@@ -189,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .chat-fab:hover{transform:scale(1.06)}
 .chat-tip{position:fixed;right:92px;bottom:34px;z-index:70;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 13px;font-size:13.5px;font-weight:500;box-shadow:0 8px 20px rgba(31,42,68,.12);transition:opacity .3s,transform .3s;max-width:220px}
 .chat-tip.hide{opacity:0;transform:translateY(6px);pointer-events:none}
-.chat-pop{position:fixed;right:22px;bottom:96px;z-index:71;width:370px;height:min(540px,calc(var(--hero-h,700px) - 60px));background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(31,42,68,.3);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .25s,transform .25s}
+.chat-pop{position:fixed;right:22px;bottom:96px;z-index:71;width:370px;height:min(540px,calc(var(--hero-h,700px) - 130px));background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(31,42,68,.3);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .25s,transform .25s}
 .chat-pop.open{opacity:1;transform:none;pointer-events:auto}
 .cp-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:var(--ink);color:#fff}
 .cp-head .av{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--accent2);display:grid;place-items:center}
@@ -231,7 +226,7 @@ button,a,.col,.chip{touch-action:manipulation}
 
 @media (max-width:980px){
   .hero-grid,.cfg,.proc,.faq,.contact{grid-template-columns:1fr}
-  .hero-grid{gap:34px;padding-top:24px}
+  .hero-grid{gap:34px;padding-top:96px}
   .stage-wrap{position:relative;top:0}
   .usp-grid{grid-template-columns:1fr 1fr}
   .fab-grid{grid-template-columns:1fr 1fr}
@@ -246,10 +241,9 @@ button,a,.col,.chip{touch-action:manipulation}
   .nav,.top .btn{display:none}
   .top .wrap{height:62px}
   .wrap{padding:0 18px}
-  .hero-grid{padding:16px 18px 40px}
-  .hero::before{background:linear-gradient(180deg,rgba(18,20,28,.55) 0%,rgba(18,20,28,.72) 45%,rgba(18,20,28,.88) 100%)}
-  .hero-bg{object-position:72% center}
-  .hero-grid{align-content:center;padding:24px 18px 104px}
+  .hero::before{background:linear-gradient(180deg,rgba(247,243,238,.97) 0%,rgba(247,243,238,.94) 36%,rgba(247,243,238,.6) 46%,rgba(247,243,238,0) 58%)}
+  .hero-bg{object-position:57% center}
+  .hero-grid{align-content:start;padding:88px 18px 104px}
   .hero-badge{display:none}
   .hero .trust{display:none}
   .hero h1{font-size:clamp(34px,10vw,44px)}
@@ -267,6 +261,7 @@ button,a,.col,.chip{touch-action:manipulation}
   /* hero */
   .hero-cta{flex-direction:column;gap:10px;margin-bottom:26px}
   .hero-cta .btn{justify-content:center;width:100%}
+  .hero-cta .btn-ghost{display:none}
   .trust{gap:8px}
   .trust span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
   /* inputs: 16px, hogy iOS ne nagyítson */
@@ -322,16 +317,15 @@ button,a,.col,.chip{touch-action:manipulation}
   .chat-fab{right:16px;bottom:88px;width:54px;height:54px}
   .chat-fab .ic{width:23px;height:23px}
   .chat-tip{right:80px;bottom:98px}
-  .chat-pop{left:10px;right:10px;bottom:10px;width:auto;height:min(560px,calc(var(--hero-h,700px) - 4px));z-index:80}
+  .chat-pop{left:10px;right:10px;bottom:10px;width:auto;height:min(560px,calc(var(--hero-h,700px) - 24px));z-index:80}
   body.chat-open .mbar,body.chat-open .cfg-bar,body.chat-open .chat-fab,body.chat-open .chat-tip{opacity:0;pointer-events:none}
   section{padding:70px 0}
 }
 @media (max-width:360px){
   .hero h1{font-size:32px;margin-bottom:14px}
   .hero .lead{font-size:15px;margin-bottom:22px}
-  .hero .eyebrow{font-size:11.5px;margin-bottom:10px}
   .hero-cta .btn{padding:13px 20px}
-  .hero-grid{padding-bottom:92px}
+  .hero-grid{padding-top:80px}
   .usp-grid{grid-template-columns:1fr}
   .mbar a{font-size:10px;padding:8px 2px}
   .total .price{font-size:30px}
@@ -378,16 +372,16 @@ button,a,.col,.chip{touch-action:manipulation}
 </header>
 
 <script>
-{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',(innerHeight-(innerWidth<=760?62:72))+'px')};set();addEventListener('resize',set)}
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
 </script>
+<div id="topSentinel" style="position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none"></div>
 <section class="hero" id="fooldal">
   <picture>
     <source media="(max-width:760px)" srcset="img/hero-hatter-m.webp">
-    <img class="hero-bg" src="img/hero-hatter.webp" width="1920" height="1440" alt="Napfényes hálószoba gyűrött takaróval" fetchpriority="high">
+    <img class="hero-bg" src="img/hero-hatter.webp" width="1920" height="1280" alt="Nő alszik egy szürke súlyozott takaró alatt" fetchpriority="high">
   </picture>
   <div class="hero-grid">
     <div>
-      <span class="eyebrow">Magyar varroda · egyedi súlyozott takarók</span>
       <h1>Egy ölelés, ami <em>pont rád</em> van szabva.</h1>
       <p class="lead">Kézzel varrt súlyozott takarók a te méretedben, a te súlyodhoz igazítva – és a te színeidben. Állítsd össze, és rögtön látod, milyen lesz.</p>
       <div class="hero-cta">
@@ -713,7 +707,7 @@ setTimeout(()=>tip.classList.add('hide'),9000);
 
 /* header + active nav */
 const hdr=$('top');
-new IntersectionObserver(([e])=>hdr.classList.toggle('scrolled',!e.isIntersecting)).observe(document.querySelector('.hero h1'));
+new IntersectionObserver(([e])=>hdr.classList.toggle('scrolled',!e.isIntersecting)).observe(document.getElementById('topSentinel'));
 new IntersectionObserver(([e])=>document.body.classList.toggle('in-cfg',e.isIntersecting),{rootMargin:'-30% 0px -30% 0px'}).observe($('konfigurator'));
 const links=[...document.querySelectorAll('.nav a,.mbar a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
