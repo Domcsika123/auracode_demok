@@ -45,8 +45,18 @@ section{padding:110px 0}
 .top .btn{padding:11px 20px;font-size:14px}
 
 /* hero */
-.hero{min-height:var(--hero-h,640px);display:flex;align-items:stretch;padding:0}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 40px}
+.hero{position:relative;min-height:var(--hero-h,640px);display:flex;align-items:stretch;padding:0;background:#1c1a17;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,20,28,.86) 0%,rgba(18,20,28,.62) 42%,rgba(18,20,28,.12) 75%,rgba(18,20,28,0) 100%)}
+.hero-grid>div{position:relative;z-index:2}
+.hero .eyebrow{color:#F0B79C}
+.hero .lead{color:rgba(255,255,255,.84)}
+.hero h1 em{color:#F0B79C}
+.hero .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.hero .btn-ghost:hover{background:#fff;color:var(--ink)}
+.hero .trust{color:rgba(255,255,255,.85)}
+.hero .trust .ic{color:#B9D3A8}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 40px}
 .hero h1{font-size:clamp(36px,min(5.4vw,calc(var(--hero-h,700px)*.074)),74px);margin-bottom:20px}
 .hero h1 em{font-style:italic;color:var(--accent)}
 .hero .lead{margin-bottom:30px}
@@ -54,9 +64,7 @@ section{padding:110px 0}
 .trust{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;color:var(--ink2)}
 .trust span{display:flex;align-items:center;gap:8px}
 .trust .ic{color:var(--accent2)}
-.hero-img{position:relative;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;height:min(calc(var(--hero-h,700px) - 68px),760px);min-height:420px;background:var(--bg2)}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-.hero-badge{position:absolute;left:18px;bottom:18px;background:var(--card);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(31,42,68,.12);font-size:14px;max-width:calc(100% - 36px)}
+.hero-badge{position:absolute;right:max(24px,calc((100% - 1200px)/2 + 24px));bottom:36px;z-index:2;color:var(--ink);background:var(--card);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(31,42,68,.12);font-size:14px;max-width:calc(100% - 36px)}
 .swatch-row{display:flex}
 .swatch-row i{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px}
 .swatch-row i:first-child{margin-left:0}
@@ -208,6 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .cp-form button .ic{width:18px;height:18px}
 .cp-note{font-size:11px;color:var(--ink2);text-align:center;padding:0 12px 10px}
 
+@media (max-width:1320px){.hero-badge{display:none}}
 /* mobile bar */
 .mbar,.cfg-bar{display:none}
 section[id]{scroll-margin-top:-14px}
@@ -223,7 +232,6 @@ button,a,.col,.chip{touch-action:manipulation}
 @media (max-width:980px){
   .hero-grid,.cfg,.proc,.faq,.contact{grid-template-columns:1fr}
   .hero-grid{gap:34px;padding-top:24px}
-  .hero-img{height:auto;min-height:0;aspect-ratio:4/3;border-radius:160px 160px var(--radius) var(--radius)}
   .stage-wrap{position:relative;top:0}
   .usp-grid{grid-template-columns:1fr 1fr}
   .fab-grid{grid-template-columns:1fr 1fr}
@@ -239,7 +247,12 @@ button,a,.col,.chip{touch-action:manipulation}
   .top .wrap{height:62px}
   .wrap{padding:0 18px}
   .hero-grid{padding:16px 18px 40px}
-  .hero-img{aspect-ratio:5/4}
+  .hero::before{background:linear-gradient(180deg,rgba(18,20,28,.55) 0%,rgba(18,20,28,.72) 45%,rgba(18,20,28,.88) 100%)}
+  .hero-bg{object-position:72% center}
+  .hero-grid{align-content:center;padding:24px 18px 104px}
+  .hero-badge{display:none}
+  .hero .trust{display:none}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
   .lead{font-size:16.5px}
   .usp-grid{gap:10px}
   .usp-item{padding:16px}
@@ -314,6 +327,11 @@ button,a,.col,.chip{touch-action:manipulation}
   section{padding:70px 0}
 }
 @media (max-width:360px){
+  .hero h1{font-size:32px;margin-bottom:14px}
+  .hero .lead{font-size:15px;margin-bottom:22px}
+  .hero .eyebrow{font-size:11.5px;margin-bottom:10px}
+  .hero-cta .btn{padding:13px 20px}
+  .hero-grid{padding-bottom:92px}
   .usp-grid{grid-template-columns:1fr}
   .mbar a{font-size:10px;padding:8px 2px}
   .total .price{font-size:30px}
@@ -363,13 +381,17 @@ button,a,.col,.chip{touch-action:manipulation}
 {const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',(innerHeight-(innerWidth<=760?62:72))+'px')};set();addEventListener('resize',set)}
 </script>
 <section class="hero" id="fooldal">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/hero-hatter-m.webp">
+    <img class="hero-bg" src="img/hero-hatter.webp" width="1920" height="1440" alt="Napfényes hálószoba gyűrött takaróval" fetchpriority="high">
+  </picture>
   <div class="hero-grid">
     <div>
       <span class="eyebrow">Magyar varroda · egyedi súlyozott takarók</span>
       <h1>Egy ölelés, ami <em>pont rád</em> van szabva.</h1>
       <p class="lead">Kézzel varrt súlyozott takarók a te méretedben, a te súlyodhoz igazítva – és a te színeidben. Állítsd össze, és rögtön látod, milyen lesz.</p>
       <div class="hero-cta">
-        <a href="#konfigurator" class="btn btn-dark">Összeállítom a takaróm <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#konfigurator" class="btn btn-accent">Összeállítom a takaróm <svg class="ic"><use href="#i-arrow"/></svg></a>
         <a href="#muhely" class="btn btn-ghost">Hogyan készül?</a>
       </div>
       <div class="trust">
@@ -378,13 +400,10 @@ button,a,.col,.chip{touch-action:manipulation}
         <span><svg class="ic"><use href="#i-check"/></svg>Levehető, mosható huzat</span>
       </div>
     </div>
-    <div class="hero-img">
-      <img src="img/hero.webp" width="1400" height="1867" alt="Világos hálószoba bézs takaróval az ágyon" fetchpriority="high">
-      <div class="hero-badge">
+  </div>
+  <div class="hero-badge">
         <div class="swatch-row"><i style="background:#9BAA8F"></i><i style="background:#D8C7AE"></i><i style="background:#B9694A"></i><i style="background:#2E3D5C"></i></div>
         <span><b>10 szín × 3 anyag</b><br>a konfigurátorban</span>
-      </div>
-    </div>
   </div>
 </section>
 
