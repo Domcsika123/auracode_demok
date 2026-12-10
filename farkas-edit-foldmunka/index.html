@@ -90,6 +90,8 @@ button{font-family:inherit}
 .hero-facts li+li{border-left:1px solid rgba(255,255,255,.1)}
 .hero-facts .dot{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:var(--yellow);color:var(--ink);display:grid;place-items:center}
 .hero-facts .dot .ico{width:18px;height:18px;flex-basis:18px}
+.hero-facts li.dup{display:none}
+@keyframes hf-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
 section{scroll-margin-top:90px}
@@ -237,9 +239,10 @@ textarea{min-height:120px;resize:vertical}
   .hero p.lead{margin-bottom:24px;font-size:15.5px}
   .hero-ctas{display:grid;grid-template-columns:1fr auto;gap:10px}
   .hero-ctas .btn-ghost{padding:12px 16px}
-  .hero-facts ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:12px var(--pad);scrollbar-width:none}
-  .hero-facts ul::-webkit-scrollbar{display:none}
-  .hero-facts li{flex:0 0 auto;scroll-snap-align:start;padding:8px 14px 8px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:13px;gap:10px;white-space:nowrap}
+  .hero-facts{overflow:hidden;touch-action:pan-y}
+  .hero-facts ul{display:flex;width:max-content;max-width:none;margin:0;padding:12px 0;animation:hf-marquee 26s linear infinite;will-change:transform;pointer-events:none}
+  .hero-facts li.dup{display:flex}
+  .hero-facts li{flex:0 0 auto;margin-right:8px;padding:8px 14px 8px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:13px;gap:10px;white-space:nowrap}
   .hero-facts li+li{border-left:1px solid rgba(255,255,255,.14)}
   .hero-facts .dot{width:30px;height:30px;flex-basis:30px;border-radius:50%}
   .hero-facts .dot .ico{width:15px;height:15px;flex-basis:15px}
@@ -308,6 +311,11 @@ textarea{min-height:120px;resize:vertical}
   .why-list{gap:18px 10px}
   .mbar a{font-size:11px;padding:8px 2px}
 }
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .hero-facts ul{animation:none;width:auto;flex-wrap:wrap;gap:8px;padding:12px var(--pad)}
+  .hero-facts li{margin-right:0;white-space:normal}
+  .hero-facts li.dup{display:none}
+}
 </style>
 </head>
 <body>
@@ -370,7 +378,7 @@ textarea{min-height:120px;resize:vertical}
 
 <main id="top">
 <script>
-{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',Math.max(innerHeight-(innerWidth>760?119:67),500)+'px')};set();addEventListener('resize',set)}
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',Math.max(innerHeight-(innerWidth>760?119:67+80),500)+'px')};set();addEventListener('resize',set)}
 </script>
 <section class="hero" aria-label="Bemutatkozás">
   <div class="hero-bg"><img src="img/hero.jpg" alt="Sárga lánctalpas kotró földmunka közben" width="1800" height="1200" fetchpriority="high"></div>
@@ -388,6 +396,9 @@ textarea{min-height:120px;resize:vertical}
       <li><span class="dot"><svg class="ico"><use href="#i-truck"/></svg></span>Gépi és kézi földmunka egy kézből</li>
       <li><span class="dot"><svg class="ico"><use href="#i-shovel"/></svg></span>Szűk udvarba is: minikotró és kézi erő</li>
       <li><span class="dot"><svg class="ico"><use href="#i-layers"/></svg></span>Az alaptól a térkőig, a fűig</li>
+      <li class="dup" aria-hidden="true"><span class="dot"><svg class="ico"><use href="#i-truck"/></svg></span>Gépi és kézi földmunka egy kézből</li>
+      <li class="dup" aria-hidden="true"><span class="dot"><svg class="ico"><use href="#i-shovel"/></svg></span>Szűk udvarba is: minikotró és kézi erő</li>
+      <li class="dup" aria-hidden="true"><span class="dot"><svg class="ico"><use href="#i-layers"/></svg></span>Az alaptól a térkőig, a fűig</li>
     </ul>
   </div>
 </section>
