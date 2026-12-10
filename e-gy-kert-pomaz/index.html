@@ -120,7 +120,7 @@ a{color:inherit}
   <div class="rule label">(Csapatunk)</div>
   <h2>Akik a <em>kertjén</em> dolgoznak.</h2>
   <div class="people">
-    <article class="person"><div class="ph" aria-hidden="true">CsE</div><div><h3>Csubán Erik</h3><p class="role">E-GY Kert</p><p>Bemutatkozás</p></div></article>
+    <article class="person"><div class="ph" aria-hidden="true">CsE</div><div><h3>Csubák Erik</h3><p class="role">E-GY Kert</p><p>Bemutatkozás</p></div></article>
     <article class="person"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><h3>Név</h3><p class="role">E-GY Kert</p><p>Bemutatkozás</p></div></article>
   </div>
 </section>
@@ -280,7 +280,7 @@ form .pill{justify-content:center;min-height:52px;font-size:15px}
     <div class="panel">
       <h3>Az Ön adatai</h3>
       <form id="f" novalidate>
-        <label for="who">Kihez szeretne foglalni?<select id="who"><option value="any">Mindegy</option><option value="erik">Csubán Erik</option><option value="p2">Név</option></select></label>
+        <label for="who">Kihez szeretne foglalni?<select id="who"><option value="any">Mindegy</option><option value="erik">Csubák Erik</option><option value="p2">Név</option></select></label>
         <label for="svc">Milyen munkáról van szó?<select id="svc"><option>Kertépítés, tervezés</option><option>Térkövezés</option><option>Füvesítés, gyepgondozás</option><option>Fakivágás, sövénynyírás, telektisztítás</option><option>Kertgondozás, növényvédelem</option><option>Egyéb / még nem tudom</option></select></label>
         <div class="two"><label for="nm">Név<input id="nm" autocomplete="name" required></label><label for="ph">Telefonszám<input id="ph" type="tel" autocomplete="tel" placeholder="+36 20 …" required></label></div>
         <div class="two"><label for="em">E-mail<input id="em" type="email" autocomplete="email"></label><label for="pl">Település, cím<input id="pl" autocomplete="street-address" required></label></div>
@@ -357,7 +357,7 @@ const last=new Date(today);last.setDate(last.getDate()+60);
 const bookable=d=>d>=first&&d<=last&&d.getDay()!==0;
 let taken=new Set();let sel={date:null,time:null};let view=new Date(first.getFullYear(),first.getMonth(),1);
 let db=null,uid=null,mineDoc=null;
-const STAFF=[{id:'erik',name:'Csubán Erik'},{id:'p2',name:'Név'}];
+const STAFF=[{id:'erik',name:'Csubák Erik'},{id:'p2',name:'Név'}];
 const staffName=id=>(STAFF.find(x=>x.id===id)||{name:'Mindegy'}).name;
 const sid=(d,t)=>d+'_'+t.replace(':','');
 const isTaken=(d,t,st)=>taken.has(sid(d,t)+'_'+st)||taken.has(sid(d,t));
