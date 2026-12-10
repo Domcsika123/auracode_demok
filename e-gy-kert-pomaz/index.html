@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E-GY Kert weboldal</title>
-<meta name="claude:search" content="Kertépítő, térkövező és kertgondozó vállalkozás fotóközpontú weboldala időpontfoglalóval. Teljes képernyős kertfotó a nagy nyitócím mögött, kertfotók, inspirációs képsáv, homokszínű szolgáltatáslista, munkafolyamat, naptáras foglalás a díjmentes felméréshez, kapcsolat és óriási cégnév a láblécben.">
+<meta name="claude:search" content="Kertépítő, térkövező és kertgondozó vállalkozás fotóközpontú weboldala időpontfoglalóval. Teljes képernyős kertfotó a nagy nyitócím mögött, kertfotók, csapatbemutató két kártyával, inspirációs képsáv, homokszínű szolgáltatáslista, munkafolyamat, naptáras foglalás a díjmentes felméréshez, választható munkatárssal, kapcsolat és óriási cégnév a láblécben.">
 <link rel="preload" as="image" href="img/hero.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,30 @@ a{color:inherit}
 </section>
 
 <style>
+.team{background:var(--bg);padding-block:0 clamp(48px,7vw,110px)}
+.team .rule{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:40px}
+.team h2{font-size:clamp(30px,3.8vw,50px);max-width:20ch;margin-bottom:44px}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,4vw,56px)}
+.person{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px;align-items:end}
+.ph{aspect-ratio:4/5;border-radius:6px;background:var(--g);color:var(--lime);display:grid;place-items:center;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em}
+.ph svg{width:42%;height:auto;color:var(--lime);opacity:.85}
+.person h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:6px}
+.person .role{font-size:14px;font-weight:600;color:var(--sage);margin:0 0 14px}
+.person p{margin:0;color:var(--mute)}
+@media(max-width:900px){.people{grid-template-columns:1fr}.person{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}}
+@media(max-width:480px){.person{grid-template-columns:112px minmax(0,1fr);align-items:center;gap:18px}.ph{aspect-ratio:1;font-size:34px}}
+</style>
+<section class="team pad" id="csapat">
+  <div class="rule label">(Csapatunk)</div>
+  <h2>Akik a <em>kertjén</em> dolgoznak.</h2>
+  <div class="people">
+    <article class="person"><div class="ph" aria-hidden="true">CsE</div><div><h3>Csubán Erik</h3><p class="role">E-GY Kert</p><p>Bemutatkozás</p></div></article>
+    <article class="person"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><h3>Név</h3><p class="role">E-GY Kert</p><p>Bemutatkozás</p></div></article>
+  </div>
+</section>
+
+
+<style>
 .svc{background:var(--sand);padding-block:clamp(48px,7vw,110px)}
 .svc h2{font-size:clamp(34px,4.4vw,56px);color:var(--sage);margin-bottom:44px}
 .svcGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
@@ -145,7 +169,7 @@ a{color:inherit}
 .strip figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:10px;font-size:14px;color:#b9cbbf}
 .strip figcaption b{color:#fff;font-weight:600}
 .ctrl{display:flex;gap:8px}
-.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:none;color:#fff;font-size:18px;cursor:pointer}
+.ctrl button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:none;color:#fff;font-size:18px;cursor:pointer}
 .ctrl button:hover{background:#ffffff14}
 .post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;margin-top:64px;padding-top:32px;border-top:1px solid #ffffff26}
 .post h3{font-size:clamp(24px,2.6vw,34px)}
@@ -157,7 +181,7 @@ a{color:inherit}
 <section class="work pad" id="munkak">
   <div class="workHead">
     <div><div class="label" style="color:#b9cbbf;margin-bottom:10px">(Inspiráció)</div><h2>ötletek a <em>következő</em> kertjéhez</h2></div>
-    <div class="ctrl"><button type="button" id="sl" aria-label="Előző fotó">←</button><button type="button" id="sr" aria-label="Következő fotó">→</button></div>
+    <div class="ctrl"><button type="button" id="sl" aria-label="Előző fotó"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="sr" aria-label="Következő fotó"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div class="strip" id="strip">
     <figure><img src="img/g1.jpg" alt="Modern előkert díszfűvel"><figcaption><b>Modern előkert</b><span>(01)</span></figcaption></figure>
@@ -210,7 +234,7 @@ a{color:inherit}
 .panel h3{font-size:22px;margin-bottom:16px}
 .calTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .calTop strong{font-weight:400;font-size:24px}
-.calTop button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:18px;cursor:pointer}
+.calTop button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:18px;cursor:pointer}
 .calTop button:disabled{opacity:.3;cursor:default}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
 .cal .dh{font-size:13px;color:var(--mute);padding:4px 0}
@@ -247,7 +271,7 @@ form .pill{justify-content:center;min-height:52px;font-size:15px}
   <div class="bookHead"><h2>Foglaljon <em>időpontot</em></h2><p>Díjmentes helyszíni felmérés hétfőtől szombatig. A foglalást telefonon visszaigazoljuk.</p></div>
   <div class="bk">
     <div class="panel">
-      <div class="calTop"><button type="button" id="prev" aria-label="Előző hónap">←</button><strong id="mon"></strong><button type="button" id="next" aria-label="Következő hónap">→</button></div>
+      <div class="calTop"><button type="button" id="prev" aria-label="Előző hónap"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><strong id="mon"></strong><button type="button" id="next" aria-label="Következő hónap"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="cal" id="cal"></div>
       <h3 style="margin-top:24px;font-size:18px" id="slotTitle">Szabad időpontok</h3>
       <div class="slots" id="slots"></div>
@@ -256,6 +280,7 @@ form .pill{justify-content:center;min-height:52px;font-size:15px}
     <div class="panel">
       <h3>Az Ön adatai</h3>
       <form id="f" novalidate>
+        <label for="who">Kihez szeretne foglalni?<select id="who"><option value="any">Mindegy</option><option value="erik">Csubán Erik</option><option value="p2">Név</option></select></label>
         <label for="svc">Milyen munkáról van szó?<select id="svc"><option>Kertépítés, tervezés</option><option>Térkövezés</option><option>Füvesítés, gyepgondozás</option><option>Fakivágás, sövénynyírás, telektisztítás</option><option>Kertgondozás, növényvédelem</option><option>Egyéb / még nem tudom</option></select></label>
         <div class="two"><label for="nm">Név<input id="nm" autocomplete="name" required></label><label for="ph">Telefonszám<input id="ph" type="tel" autocomplete="tel" placeholder="+36 20 …" required></label></div>
         <div class="two"><label for="em">E-mail<input id="em" type="email" autocomplete="email"></label><label for="pl">Település, cím<input id="pl" autocomplete="street-address" required></label></div>
@@ -267,7 +292,7 @@ form .pill{justify-content:center;min-height:52px;font-size:15px}
     </div>
   </div>
   <div class="panel mine" id="mine"></div>
-  <div class="panel admin" id="admin"><h3>Beérkezett foglalások</h3><div style="overflow-x:auto"><table class="stack"><thead><tr><th>Időpont</th><th>Munka</th><th>Név</th><th>Telefon</th><th>Cím</th><th>Megjegyzés</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
+  <div class="panel admin" id="admin"><h3>Beérkezett foglalások</h3><div style="overflow-x:auto"><table class="stack"><thead><tr><th>Időpont</th><th>Kihez</th><th>Munka</th><th>Név</th><th>Telefon</th><th>Cím</th><th>Megjegyzés</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
 </section>
 
 <style>
@@ -297,7 +322,7 @@ form .pill{justify-content:center;min-height:52px;font-size:15px}
     <div><h3>Kapcsolat</h3><p><a href="tel:+36202280104">+36 20 228 0104</a></p><p><a href="mailto:egykert@gmail.com">egykert@gmail.com</a></p></div>
     <div><h3>Helyszín</h3><p>2013 Pomáz</p><p>Pest megye és környéke</p></div>
     <div><h3>Közösség</h3><p><a href="https://www.facebook.com/EGykertkft">Facebook</a></p></div>
-    <div><h3>Navigáció</h3><p><a href="#szolgaltatasok">szolgáltatások</a></p><p><a href="#munkak">inspiráció</a></p><p><a href="#foglalas">foglalás</a></p></div>
+    <div><h3>Navigáció</h3><p><a href="#csapat">csapatunk</a></p><p><a href="#szolgaltatasok">szolgáltatások</a></p><p><a href="#munkak">inspiráció</a></p><p><a href="#foglalas">foglalás</a></p></div>
   </div>
   <div class="base"><span>© 2026 E-GY Kert Kft.</span><span>Minőség. Megbízhatóság. Precizitás.</span><span>Fotók: Pexels</span></div>
 </footer>
@@ -332,8 +357,12 @@ const last=new Date(today);last.setDate(last.getDate()+60);
 const bookable=d=>d>=first&&d<=last&&d.getDay()!==0;
 let taken=new Set();let sel={date:null,time:null};let view=new Date(first.getFullYear(),first.getMonth(),1);
 let db=null,uid=null,mineDoc=null;
+const STAFF=[{id:'erik',name:'Csubán Erik'},{id:'p2',name:'Név'}];
+const staffName=id=>(STAFF.find(x=>x.id===id)||{name:'Mindegy'}).name;
 const sid=(d,t)=>d+'_'+t.replace(':','');
-const freeOn=k=>SLOTS.filter(t=>!taken.has(sid(k,t)));
+const isTaken=(d,t,st)=>taken.has(sid(d,t)+'_'+st)||taken.has(sid(d,t));
+const freeStaff=(d,t)=>{const w=$('who').value;return STAFF.filter(x=>(w==='any'||w===x.id)&&!isTaken(d,t,x.id)).map(x=>x.id)};
+const freeOn=k=>SLOTS.filter(t=>freeStaff(k,t).length);
 function pickFirst(){for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){if(bookable(d)&&freeOn(key(d)).length){sel.date=key(d);sel.time=freeOn(sel.date)[0];view=new Date(d.getFullYear(),d.getMonth(),1);return}}}
 function renderCal(){
   $('mon').textContent=`${view.getFullYear()}. ${HU_M[view.getMonth()]}`;
@@ -349,47 +378,50 @@ function renderCal(){
 function renderSlots(){
   if(!sel.date){$('slotTitle').textContent='Válasszon napot';$('slots').innerHTML='';return}
   const d=parse(sel.date);$('slotTitle').textContent=`Szabad időpontok · ${d.getMonth()+1}. ${d.getDate()}. ${HU_DL[d.getDay()]}`;
-  $('slots').innerHTML=SLOTS.map(t=>{const tk=taken.has(sid(sel.date,t));return `<button type="button" data-t="${t}" ${tk?'disabled':''} aria-pressed="${sel.time===t}">${t}</button>`}).join('');
+  $('slots').innerHTML=SLOTS.map(t=>{const tk=!freeStaff(sel.date,t).length;return `<button type="button" data-t="${t}" ${tk?'disabled':''} aria-pressed="${sel.time===t}">${t}</button>`}).join('');
 }
 function renderSum(){
   if(!sel.date||!sel.time){$('sum').textContent='Még nincs kiválasztott időpont.';return}
-  const d=parse(sel.date);$('sum').innerHTML=`Kiválasztott időpont: <b>${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}.</b> (${HU_DL[d.getDay()]}), <b>${sel.time}</b> · ${esc($('svc').value)}`;
+  const d=parse(sel.date);$('sum').innerHTML=`Kiválasztott időpont: <b>${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}.</b> (${HU_DL[d.getDay()]}), <b>${sel.time}</b> · ${esc($('svc').value)} · ${esc($('who').selectedOptions[0].textContent)}`;
 }
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;sel.date=b.dataset.d;const f=freeOn(sel.date);if(!f.includes(sel.time))sel.time=f[0]||null;renderCal()});
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;sel.time=b.dataset.t;renderSlots();renderSum()});
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()};
 $('svc').onchange=renderSum;
+$('who').onchange=()=>{if(sel.date&&!freeOn(sel.date).includes(sel.time))sel.time=freeOn(sel.date)[0]||null;if(!sel.date||!sel.time)pickFirst();renderCal()};
 function show(kind,html){const m=$('msg');m.className='msg '+kind;m.innerHTML=html}
-function textOf(b){const d=parse(b.date);return `Időpontfoglalás – E-GY Kert\nIdőpont: ${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}. ${b.time}\nMunka: ${b.service}\nNév: ${b.name}\nTelefon: ${b.phone}\nE-mail: ${b.email||'-'}\nCím: ${b.place}\nMegjegyzés: ${b.note||'-'}`}
+function textOf(b){const d=parse(b.date);return `Időpontfoglalás – E-GY Kert\nIdőpont: ${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}. ${b.time}\nKihez: ${b.staffName}\nMunka: ${b.service}\nNév: ${b.name}\nTelefon: ${b.phone}\nE-mail: ${b.email||'-'}\nCím: ${b.place}\nMegjegyzés: ${b.note||'-'}`}
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const b={service:$('svc').value,name:$('nm').value.trim(),phone:$('ph').value.trim(),email:$('em').value.trim(),place:$('pl').value.trim(),note:$('nt').value.trim(),date:sel.date,time:sel.time};
+  const fs=b.date&&b.time?freeStaff(b.date,b.time):[];b.staff=fs[0]||($('who').value==='any'?'':$('who').value);b.staffName=$('who').value==='any'?(b.staff?staffName(b.staff)+' (mindegy)':'Mindegy'):staffName(b.staff);
   if(!b.date||!b.time)return show('err','Kérjük, válasszon napot és időpontot.');
   if(!b.name||!b.phone||!b.place)return show('err','A név, a telefonszám és a település kitöltése kötelező.');
   if(!/^[+0-9 ()\/-]{7,}$/.test(b.phone))return show('err','Kérjük, érvényes telefonszámot adjon meg.');
-  const id=sid(b.date,b.time);
-  if(!db){const mt='mailto:egykert@gmail.com?subject='+encodeURIComponent('Időpontfoglalás – '+b.date+' '+b.time)+'&body='+encodeURIComponent(textOf(b));show('ok',`<b>A foglalási kérés elkészült.</b> Küldje el e-mailben egy kattintással, vagy hívjon: +36 20 228 0104.<pre>${esc(textOf(b))}</pre><a class="pill" href="${esc(mt)}">Küldés e-mailben</a> <button type="button" class="pill" id="copy" style="margin-top:8px">Szöveg másolása</button>`);
+  const id=sid(b.date,b.time)+'_'+b.staff;
+  if(!db){const mt='mailto:egykert@gmail.com?subject='+encodeURIComponent('Időpontfoglalás – '+b.date+' '+b.time+' – '+b.staffName)+'&body='+encodeURIComponent(textOf(b));show('ok',`<b>A foglalási kérés elkészült.</b> Küldje el e-mailben egy kattintással, vagy hívjon: +36 20 228 0104.<pre>${esc(textOf(b))}</pre><a class="pill" href="${esc(mt)}">Küldés e-mailben</a> <button type="button" class="pill" id="copy" style="margin-top:8px">Szöveg másolása</button>`);
     $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(textOf(b));$('copy').textContent='Kimásolva'}catch(_){$('copy').textContent='Jelölje ki és másolja'}};return}
   try{
+    if(!b.staff){renderCal();return show('err','Ez az időpont már betelt. Kérjük, válasszon másikat.')}
     const s=await db.doc('slots/'+id).get();if(s.exists){taken.add(id);renderCal();return show('err','Ezt az időpontot közben lefoglalták. Kérjük, válasszon másikat.')}
-    if(mineDoc&&mineDoc.date){try{await db.doc('slots/'+sid(mineDoc.date,mineDoc.time)).delete()}catch(_){}}
-    await db.doc('slots/'+id).set({date:b.date,time:b.time});
+    if(mineDoc&&mineDoc.date){try{await db.doc('slots/'+sid(mineDoc.date,mineDoc.time)+(mineDoc.staff?'_'+mineDoc.staff:'')).delete()}catch(_){}}
+    await db.doc('slots/'+id).set({date:b.date,time:b.time,staff:b.staff});
     await db.doc('bookings/'+uid).set({...b,created:new Date().toISOString()});
-    show('ok',`<b>Köszönjük, a foglalás rögzítve.</b> ${esc(b.date.replace(/-/g,'. '))}. ${esc(b.time)}. Hamarosan telefonon visszaigazoljuk.`);
+    show('ok',`<b>Köszönjük, a foglalás rögzítve.</b> ${esc(b.date.replace(/-/g,'. '))}. ${esc(b.time)}, ${esc(staffName(b.staff))}. Hamarosan telefonon visszaigazoljuk.`);
   }catch(err){show('err','A foglalás mentése nem sikerült. Kérjük, próbálja újra, vagy hívjon: +36 20 228 0104.')}
 });
 function renderMine(){
   const m=$('mine');if(!mineDoc||!mineDoc.date){m.style.display='none';return}
   const d=parse(mineDoc.date);m.style.display='block';
-  m.innerHTML=`<h3>Az Ön foglalása</h3><p style="margin:0 0 14px">${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}. (${HU_DL[d.getDay()]}) <b>${esc(mineDoc.time)}</b> · ${esc(mineDoc.service)} · ${esc(mineDoc.place)}</p><button type="button" class="pill" id="cancel">Foglalás lemondása</button> <span style="font-size:14px;color:var(--mute)">Új időpont foglalása lecseréli ezt.</span>`;
-  $('cancel').onclick=async()=>{try{await db.doc('slots/'+sid(mineDoc.date,mineDoc.time)).delete();await db.doc('bookings/'+uid).delete();show('ok','A foglalást lemondtuk.')}catch(_){show('err','A lemondás nem sikerült, kérjük hívjon minket.')}};
+  m.innerHTML=`<h3>Az Ön foglalása</h3><p style="margin:0 0 14px">${d.getFullYear()}. ${HU_M[d.getMonth()]} ${d.getDate()}. (${HU_DL[d.getDay()]}) <b>${esc(mineDoc.time)}</b> · ${esc(mineDoc.staffName||'')} · ${esc(mineDoc.service)} · ${esc(mineDoc.place)}</p><button type="button" class="pill" id="cancel">Foglalás lemondása</button> <span style="font-size:14px;color:var(--mute)">Új időpont foglalása lecseréli ezt.</span>`;
+  $('cancel').onclick=async()=>{try{await db.doc('slots/'+sid(mineDoc.date,mineDoc.time)+(mineDoc.staff?'_'+mineDoc.staff:'')).delete();await db.doc('bookings/'+uid).delete();show('ok','A foglalást lemondtuk.')}catch(_){show('err','A lemondás nem sikerült, kérjük hívjon minket.')}};
 }
 function renderAdmin(docs){
   const others=docs.filter(x=>x.id!==uid);if(!others.length){$('admin').style.display='none';return}
   $('admin').style.display='block';
   const rows=docs.map(x=>x.data()).filter(b=>b&&b.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  $('adminRows').innerHTML=rows.map(b=>`<tr><td class="t" data-l="Időpont">${esc(b.date)} ${esc(b.time)}</td><td data-l="Munka">${esc(b.service)}</td><td data-l="Név">${esc(b.name)}</td><td class="t" data-l="Telefon">${esc(b.phone)}</td><td data-l="Cím">${esc(b.place)}</td><td data-l="Megjegyzés">${esc(b.note)}</td></tr>`).join('');
+  $('adminRows').innerHTML=rows.map(b=>`<tr><td class="t" data-l="Időpont">${esc(b.date)} ${esc(b.time)}</td><td data-l="Kihez">${esc(b.staffName||'')}</td><td data-l="Munka">${esc(b.service)}</td><td data-l="Név">${esc(b.name)}</td><td class="t" data-l="Telefon">${esc(b.phone)}</td><td data-l="Cím">${esc(b.place)}</td><td data-l="Megjegyzés">${esc(b.note)}</td></tr>`).join('');
 }
 pickFirst();renderCal();
 (async()=>{
