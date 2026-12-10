@@ -26,7 +26,8 @@ a{color:inherit}
 .pad{padding-inline:max(4vw,16px)}
 .label{font-size:14px;font-weight:600;color:var(--mute)}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--lime);color:#05201f;font:600 14px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.pill::after{content:"↗"}
+.pill::after{content:"";flex:none;width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4 3h5v5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4 3h5v5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.pill{line-height:1;white-space:nowrap}
 :focus-visible{outline:3px solid #9bd36b;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -38,6 +39,8 @@ a{color:inherit}
 .dock a{flex:none;padding:10px 16px;border-radius:999px;color:#e8efe6;text-decoration:none;font:600 13px Figtree,sans-serif}
 .dock a:hover{background:#ffffff1a}
 .dock a.on{background:var(--lime);color:#05201f}
+@media(max-width:600px){.dock{left:12px;right:12px;transform:none;bottom:12px;justify-content:space-between;max-width:none;overflow:visible}.dock a{padding:10px 8px;font-size:12px;flex:1 1 auto;text-align:center}.dock a:first-child{display:none}}
+@media(max-width:350px){.dock a{padding:10px 4px;font-size:11.5px}}
 .intro{position:relative;isolation:isolate;background:var(--g) url(img/hero.jpg) center/cover no-repeat;color:var(--lime);min-height:min(100svh,920px);display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding-block:24px 36px}
 .intro .top{display:flex;justify-content:space-between;align-items:center;color:#e8efe6;font-size:14px}
 .intro .top a{text-decoration:none}
@@ -50,6 +53,7 @@ a{color:inherit}
 .intro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,32,31,.72) 0%,rgba(5,32,31,.45) 45%,rgba(5,32,31,.85) 100%)}
 .intro p{color:#dbe6dd!important}
 .cap{display:flex;justify-content:space-between;gap:12px;background:var(--g);color:#fff;font:600 13px Figtree,sans-serif;padding-block:16px;text-transform:uppercase;letter-spacing:.02em}
+@media(max-width:600px){.cap{flex-direction:column;gap:4px}.intro h1{font-size:clamp(34px,10vw,44px)}}
 .word{background:var(--g);color:var(--lime);overflow:hidden;padding-top:40px}
 .word div{font-size:clamp(70px,19vw,300px);line-height:.82;letter-spacing:-.05em;white-space:nowrap;text-align:center;transform:translateY(8%)}
 </style>
@@ -110,7 +114,7 @@ a{color:inherit}
 .svcImg{position:sticky;top:24px}
 .svcImg img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#c9c1b2}
 .svcImg p{margin:14px 0 0;font-size:14px;color:var(--mute)}
-@media(max-width:820px){.svcGrid{grid-template-columns:1fr}.svcImg{position:static}}
+@media(max-width:820px){.svcGrid{grid-template-columns:1fr}.svcImg{position:static;order:-1}.svcImg img{aspect-ratio:16/10}}
 </style>
 <section class="svc pad" id="szolgaltatasok">
   <h2>a felméréstől a <em>virágzásig</em></h2>
