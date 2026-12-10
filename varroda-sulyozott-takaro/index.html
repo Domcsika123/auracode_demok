@@ -46,15 +46,15 @@ section{padding:110px 0}
 
 /* hero */
 .hero{min-height:var(--hero-h,640px);display:flex;align-items:stretch;padding:0}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:40px 24px 64px}
-.hero h1{font-size:clamp(40px,5.6vw,72px);margin-bottom:22px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 40px}
+.hero h1{font-size:clamp(36px,min(5.4vw,calc(var(--hero-h,700px)*.074)),74px);margin-bottom:20px}
 .hero h1 em{font-style:italic;color:var(--accent)}
-.hero .lead{margin-bottom:34px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.hero .lead{margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
 .trust{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;color:var(--ink2)}
 .trust span{display:flex;align-items:center;gap:8px}
 .trust .ic{color:var(--accent2)}
-.hero-img{position:relative;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.hero-img{position:relative;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;height:min(calc(var(--hero-h,700px) - 68px),760px);min-height:420px;background:var(--bg2)}
 .hero-img img{width:100%;height:100%;object-fit:cover}
 .hero-badge{position:absolute;left:18px;bottom:18px;background:var(--card);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(31,42,68,.12);font-size:14px;max-width:calc(100% - 36px)}
 .swatch-row{display:flex}
@@ -72,6 +72,7 @@ section{padding:110px 0}
 /* configurator */
 #konfigurator{background:var(--bg2)}
 .cfg-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.cfg>*,.hero-grid>*,.proc>*,.contact>*,.faq>*{min-width:0}
 .cfg{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
 .stage-wrap{position:sticky;top:96px}
 .stage{position:relative;background:radial-gradient(ellipse at 50% 40%,#FBF8F4 0%,#EDE4D8 100%);border-radius:var(--radius);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line)}
@@ -102,8 +103,8 @@ section{padding:110px 0}
 .colors{display:flex;flex-wrap:wrap;gap:10px}
 .col{width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);transition:box-shadow .2s,transform .2s}
 .col[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.06)}
-.weight{display:flex;align-items:center;gap:14px}
-.weight input[type=range]{flex:1;accent-color:var(--ink);height:28px}
+.weight{display:flex;align-items:center;gap:10px}
+.weight input[type=range]{flex:1 1 auto;min-width:0;width:100%;accent-color:var(--ink);height:28px}
 .weight output{font-family:var(--serif);font-size:24px;min-width:66px;text-align:right}
 .calc{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
 .calc input{width:76px;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
@@ -173,13 +174,56 @@ footer{padding:40px 0 50px;font-size:14px;color:var(--ink2)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 
+/* AI chat widget (demó) */
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(185,105,74,.45);transition:transform .25s,bottom .3s}
+.chat-fab .ic{width:26px;height:26px}
+.chat-fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#3F8F5A;border:2.5px solid var(--bg)}
+.chat-fab:hover{transform:scale(1.06)}
+.chat-tip{position:fixed;right:92px;bottom:34px;z-index:70;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 13px;font-size:13.5px;font-weight:500;box-shadow:0 8px 20px rgba(31,42,68,.12);transition:opacity .3s,transform .3s;max-width:220px}
+.chat-tip.hide{opacity:0;transform:translateY(6px);pointer-events:none}
+.chat-pop{position:fixed;right:22px;bottom:96px;z-index:71;width:370px;height:min(540px,calc(var(--hero-h,700px) - 60px));background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(31,42,68,.3);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .25s,transform .25s}
+.chat-pop.open{opacity:1;transform:none;pointer-events:auto}
+.cp-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:var(--ink);color:#fff}
+.cp-head .av{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--accent2);display:grid;place-items:center}
+.cp-head .av .ic{width:18px;height:18px}
+.cp-head div{flex:1;min-width:0;line-height:1.3}
+.cp-head b{display:block;font-size:15px}
+.cp-head small{font-size:12px;color:#9FE0B6}
+.cp-close{width:36px;height:36px;border-radius:50%;border:0;background:#33436B;color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 36px}
+.cp-close .ic{width:14px;height:14px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.45}
+.msg.bot{background:var(--bg2);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.typing{display:flex;gap:4px;padding:13px 15px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink2);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.quick{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.cp-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.cp-form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:99px;padding:10px 15px;background:#fff;font-size:16px}
+.cp-form button{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cp-form button .ic{width:18px;height:18px}
+.cp-note{font-size:11px;color:var(--ink2);text-align:center;padding:0 12px 10px}
+
 /* mobile bar */
-.mbar{display:none}
+.mbar,.cfg-bar{display:none}
+section[id]{scroll-margin-top:-14px}
+#anyagok,#gyik{scroll-margin-top:96px}
+html{-webkit-tap-highlight-color:transparent}
+button,a,.col,.chip{touch-action:manipulation}
+.btn:active,.chip:active,.step-btn:active{transform:scale(.97)}
+.weight .step-btn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.weight .step-btn .ic{width:16px;height:16px}
+.swipe-hint{display:none}
+.contact-btns{display:none}
 
 @media (max-width:980px){
   .hero-grid,.cfg,.proc,.faq,.contact{grid-template-columns:1fr}
   .hero-grid{gap:34px;padding-top:24px}
-  .hero-img{aspect-ratio:4/3;border-radius:160px 160px var(--radius) var(--radius)}
+  .hero-img{height:auto;min-height:0;aspect-ratio:4/3;border-radius:160px 160px var(--radius) var(--radius)}
   .stage-wrap{position:relative;top:0}
   .usp-grid{grid-template-columns:1fr 1fr}
   .fab-grid{grid-template-columns:1fr 1fr}
@@ -188,6 +232,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .insp figure:first-child img{aspect-ratio:16/10}
   .proc-imgs{order:2}
   section{padding:80px 0}
+  section[id]{scroll-margin-top:-4px}
 }
 @media (max-width:760px){
   .nav,.top .btn{display:none}
@@ -200,14 +245,72 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .usp-item{padding:16px}
   .fab-grid{grid-template-columns:1fr}
   .panel{padding:22px 18px}
-  .stage{aspect-ratio:5/4}
+  .stage{aspect-ratio:1/1}
+  .blanket{width:calc(var(--bw,62%)*.86);margin-top:28px}
+  .stage-note{font-size:12px}
   .form .row{grid-template-columns:1fr}
-  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--ink);border-radius:20px;padding:6px;gap:4px;box-shadow:0 12px 30px rgba(31,42,68,.35)}
+  section[id]{scroll-margin-top:12px}
+  #anyagok,#gyik{scroll-margin-top:82px}
+  /* hero */
+  .hero-cta{flex-direction:column;gap:10px;margin-bottom:26px}
+  .hero-cta .btn{justify-content:center;width:100%}
+  .trust{gap:8px}
+  .trust span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+  /* inputs: 16px, hogy iOS ne nagyítson */
+  .txt,.calc input,select,textarea{font-size:16px}
+  /* konfigurátor */
+  .cfg-head{margin-bottom:28px}
+  .chips[data-group=size]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chips .chip{padding:12px 14px}
+  .chips[data-group=fabric]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chips[data-group=fabric] .chip{padding:11px 10px}
+  .colors{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .colors::-webkit-scrollbar{display:none}
+  .col{width:46px;height:46px;flex:0 0 46px;scroll-snap-align:start}
+  .weight output{font-size:22px;min-width:58px}
+  .calc{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px}
+  .calc input{width:100%}
+  .calc button{grid-column:1/-1;border:1.5px solid var(--accent);border-radius:12px;padding:11px;text-align:center}
+  .total{display:none}
+  .cfg-bar{display:flex;align-items:center;gap:12px;position:fixed;left:12px;right:12px;bottom:12px;z-index:61;background:var(--ink);color:#fff;border-radius:20px;padding:10px 10px 10px 12px;box-shadow:0 12px 30px rgba(31,42,68,.35);transform:translateY(140%);transition:transform .3s}
+  body.in-cfg .cfg-bar{transform:none}
+  body.in-cfg .mbar{transform:translateY(140%)}
+  .mini{width:44px;height:44px;flex:0 0 44px;border-radius:10px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--front) 0 62%,var(--back) 62% 100%);box-shadow:inset 0 0 0 var(--pipe-w2,0px) var(--back),0 0 0 2px rgba(255,255,255,.25);transition:background .3s}
+  .mini.pulse{animation:pl .4s}
+  @keyframes pl{50%{transform:scale(1.12)}}
+  .cfg-bar .info{flex:1 1 auto;min-width:0;line-height:1.25}
+  .cfg-bar .info small{display:block;color:#B9C0D3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cfg-bar .info b{font-family:var(--serif);font-size:20px;font-weight:500}
+  .cfg-bar .btn{padding:12px 16px;font-size:14px;flex:0 0 auto}
+  /* lapozható kártyák */
+  .fab-grid,.insp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-18px;margin-right:-18px;padding:0 18px 6px;scroll-padding:0 18px;scrollbar-width:none}
+  .fab-grid::-webkit-scrollbar,.insp::-webkit-scrollbar{display:none}
+  .fab{flex:0 0 82%;scroll-snap-align:start}
+  .insp figure,.insp figure:first-child{flex:0 0 72%;scroll-snap-align:start;grid-column:auto}
+  .insp figure img,.insp figure:first-child img{aspect-ratio:3/4}
+  .fab-grid{margin-top:28px}.insp{margin-top:28px}
+  .swipe-hint{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-top:12px}
+  .swipe-hint .ic{width:14px;height:14px}
+  .proc-imgs img:last-child{margin-top:0}
+  .proc-imgs img{aspect-ratio:4/5}
+  /* kapcsolat */
+  .contact-info{display:none}
+  .contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .contact-btns a{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;font-weight:600;font-size:14px}
+  .contact-btns a .ic{width:22px;height:22px;color:var(--accent)}
+  details{padding:16px 0}
+  summary{font-size:16px;min-height:28px}
+  .mbar{transition:transform .3s;display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--ink);border-radius:20px;padding:6px;gap:4px;box-shadow:0 12px 30px rgba(31,42,68,.35)}
   .mbar a{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:14px;color:#C9CFDE;font-size:11px;font-weight:600;white-space:nowrap}
   .mbar a .ic{width:18px;height:18px}
   .mbar a.active{background:#33436B;color:#fff}
   .mbar a.cta{background:var(--accent);color:#fff}
   footer{padding-bottom:110px}
+  .chat-fab{right:16px;bottom:88px;width:54px;height:54px}
+  .chat-fab .ic{width:23px;height:23px}
+  .chat-tip{right:80px;bottom:98px}
+  .chat-pop{left:10px;right:10px;bottom:10px;width:auto;height:min(560px,calc(var(--hero-h,700px) - 4px));z-index:80}
+  body.chat-open .mbar,body.chat-open .cfg-bar,body.chat-open .chat-fab,body.chat-open .chat-tip{opacity:0;pointer-events:none}
   section{padding:70px 0}
 }
 @media (max-width:360px){
@@ -221,6 +324,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M2 8h12M10 4l4 4-4 4M6 4L2 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4 20L18 6m0 0l1.5-1.5a1.4 1.4 0 012 2L20 8m-2-2l2 2M7 13c-3 1-4 4-2 6s5 1 6-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="M6 8h12l2 12H4L6 8zm3 0a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
@@ -321,8 +428,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="opt">
           <div class="opt-title"><b>2. Súly</b><small>3–12 kg</small></div>
           <div class="weight">
+            <button type="button" class="step-btn" id="wMinus" aria-label="Könnyebb"><svg class="ic"><use href="#i-minus"/></svg></button>
             <input type="range" id="weight" min="3" max="12" step="1" value="7" aria-label="Takaró súlya kilogrammban">
             <output id="w-out">7 kg</output>
+            <button type="button" class="step-btn" id="wPlus" aria-label="Nehezebb"><svg class="ic"><use href="#i-plus"/></svg></button>
           </div>
           <div class="calc">
             <span>Testsúlyod:</span>
@@ -365,8 +474,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="muhely">
   <div class="wrap proc">
     <div class="proc-imgs">
-      <img src="img/muhely.webp" width="1200" height="1800" alt="Varrónő varrógépnél dolgozik a műhelyben" loading="lazy">
-      <img src="img/varras.webp" width="1200" height="799" alt="Kéz vezeti az anyagot a varrógép alatt" loading="lazy">
+      <img src="img/muhely.webp" width="1200" height="1800" alt="Varrónő varrógépnél dolgozik a műhelyben">
+      <img src="img/varras.webp" width="1200" height="799" alt="Kéz vezeti az anyagot a varrógép alatt">
     </div>
     <div>
       <span class="eyebrow">A műhelyből</span>
@@ -387,10 +496,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <span class="eyebrow">Anyagok</span>
     <h2>Három anyag, minden évszakra</h2>
     <div class="fab-grid">
-      <article class="fab"><img src="img/anyagok.webp" width="1200" height="1800" alt="Pasztell színű anyagminták egymás mellett" loading="lazy"><div><h3>Pamut</h3><p>Puha, légáteresztő, egész évben kellemes. A legnépszerűbb választás.</p><div class="meta"><i>100% pamut</i><i>40 °C</i></div></div></article>
-      <article class="fab"><img src="img/oleles.webp" width="1000" height="1500" alt="Nő puha takaróba burkolózva mosolyog" loading="lazy"><div><h3>Minky plüss</h3><p>Bársonyosan puha, melegebb – hideg estékre és gyerekeknek.</p><div class="meta"><i>pihe-puha</i><i>téli kedvenc</i></div></div></article>
-      <article class="fab"><img src="img/ablak.webp" width="1200" height="799" alt="Szürke takaró az ágyon, háttérben ablak" loading="lazy"><div><h3>Hűsítő Tencel</h3><p>Eukaliptuszból készült szál, amely elvezeti a hőt – annak, aki melegen alszik.</p><div class="meta"><i>hűsítő</i><i>fenntartható</i></div></div></article>
+      <article class="fab"><img src="img/anyagok.webp" width="1200" height="1800" alt="Pasztell színű anyagminták egymás mellett"><div><h3>Pamut</h3><p>Puha, légáteresztő, egész évben kellemes. A legnépszerűbb választás.</p><div class="meta"><i>100% pamut</i><i>40 °C</i></div></div></article>
+      <article class="fab"><img src="img/oleles.webp" width="1000" height="1500" alt="Nő puha takaróba burkolózva mosolyog"><div><h3>Minky plüss</h3><p>Bársonyosan puha, melegebb – hideg estékre és gyerekeknek.</p><div class="meta"><i>pihe-puha</i><i>téli kedvenc</i></div></div></article>
+      <article class="fab"><img src="img/ablak.webp" width="1200" height="799" alt="Szürke takaró az ágyon, háttérben ablak"><div><h3>Hűsítő Tencel</h3><p>Eukaliptuszból készült szál, amely elvezeti a hőt – annak, aki melegen alszik.</p><div class="meta"><i>hűsítő</i><i>fenntartható</i></div></div></article>
     </div>
+    <p class="swipe-hint"><svg class="ic"><use href="#i-swipe"/></svg>Húzd oldalra a többi anyagért</p>
   </div>
 </section>
 
@@ -399,10 +509,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <span class="eyebrow">Inspiráció</span>
     <h2>Nyugodt esték, mély alvás</h2>
     <div class="insp">
-      <figure><img src="img/agy.webp" width="1200" height="1600" alt="Bevetetlen ágy fehér ágyneművel és párnákkal" loading="lazy"><figcaption>Hálószoba-hangulat</figcaption></figure>
-      <figure><img src="img/gyerek.webp" width="1200" height="1800" alt="Gyerek keze steppelt takarón" loading="lazy"><figcaption>Gyerekeknek</figcaption></figure>
-      <figure><img src="img/oleles.webp" width="1000" height="1500" alt="Nő takaróba burkolózva" loading="lazy"><figcaption>Esti kikapcsolódás</figcaption></figure>
+      <figure><img src="img/agy.webp" width="1200" height="1600" alt="Bevetetlen ágy fehér ágyneművel és párnákkal"><figcaption>Hálószoba-hangulat</figcaption></figure>
+      <figure><img src="img/gyerek.webp" width="1200" height="1800" alt="Gyerek keze steppelt takarón"><figcaption>Gyerekeknek</figcaption></figure>
+      <figure><img src="img/oleles.webp" width="1000" height="1500" alt="Nő takaróba burkolózva"><figcaption>Esti kikapcsolódás</figcaption></figure>
     </div>
+    <p class="swipe-hint"><svg class="ic"><use href="#i-swipe"/></svg>Húzd oldalra</p>
   </div>
 </section>
 
@@ -429,6 +540,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <span class="eyebrow">Ajánlatkérés</span>
       <h2>Kérj ajánlatot a takaródra</h2>
       <p class="lead" style="margin-top:16px">Az összeállított takaró adatait automatikusan csatoljuk. Egy munkanapon belül jelentkezünk.</p>
+      <div class="contact-btns">
+        <a href="tel:+3612345678"><svg class="ic"><use href="#i-phone"/></svg>Hívás most</a>
+        <a href="mailto:info@csendesoltes.hu"><svg class="ic"><use href="#i-mail"/></svg>E-mail írása</a>
+      </div>
       <div class="contact-info">
         <a href="tel:+3612345678"><svg class="ic"><use href="#i-phone"/></svg>+36 1 234 5678</a>
         <a href="mailto:info@csendesoltes.hu"><svg class="ic"><use href="#i-mail"/></svg>info@csendesoltes.hu</a>
@@ -457,10 +572,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </footer>
 
 
+<button class="chat-fab" id="chatFab" aria-label="AI asszisztens megnyitása" aria-expanded="false"><svg class="ic"><use href="#i-chat"/></svg><span class="dot"></span></button>
+<div class="chat-tip hide" id="chatTip">Segítsek választani? 👋</div>
+<div class="chat-pop" id="chatPop" role="dialog" aria-label="AI asszisztens">
+  <div class="cp-head">
+    <span class="av"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+    <div><b>Öltike · AI asszisztens</b><small>Online – azonnal válaszol</small></div>
+    <button class="cp-close" id="chatClose" aria-label="Bezárás"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form class="cp-form" id="chatForm" autocomplete="off">
+    <input id="chatIn" placeholder="Írd be a kérdésed…" aria-label="Üzenet">
+    <button aria-label="Küldés"><svg class="ic"><use href="#i-send"/></svg></button>
+  </form>
+  <p class="cp-note">Demó asszisztens – előre megírt válaszokkal</p>
+</div>
+
+<div class="cfg-bar" aria-label="Összeállított takaró">
+  <button class="mini" id="mini" aria-label="Ugrás az előnézetre"></button>
+  <div class="info"><small id="bar-info">150 × 200 cm · 7 kg · Pamut</small><b id="bar-price">58 900 Ft</b></div>
+  <a href="#ajanlat" class="btn btn-accent">Ajánlatot kérek</a>
+</div>
+
 <nav class="mbar" aria-label="Mobil menü">
-  <a href="#konfigurator"><svg class="ic"><use href="#i-palette"/></svg>Konfigurátor</a>
-  <a href="#muhely"><svg class="ic"><use href="#i-needle"/></svg>Műhely</a>
-  <a href="#gyik"><svg class="ic"><use href="#i-chat"/></svg>GYIK</a>
+  <a href="#konfigurator"><svg class="ic"><use href="#i-palette"/></svg>Tervező</a>
+  <a href="#anyagok"><svg class="ic"><use href="#i-needle"/></svg>Anyagok</a>
+  <a href="#gyik"><svg class="ic"><use href="#i-help"/></svg>GYIK</a>
+  <a href="tel:+3612345678"><svg class="ic"><use href="#i-phone"/></svg>Hívás</a>
   <a href="#ajanlat" class="cta"><svg class="ic"><use href="#i-file"/></svg>Ajánlat</a>
 </nav>
 
@@ -482,6 +621,9 @@ document.querySelectorAll('.chips').forEach(box=>{
   const g=box.dataset.group;
   box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{S[g]=ch.dataset.v;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));render()});
 });
+const setW=w=>{S.weight=Math.min(12,Math.max(3,w));$('weight').value=S.weight;render()};
+$('wMinus').onclick=()=>setW(S.weight-1);$('wPlus').onclick=()=>setW(S.weight+1);
+$('mini').onclick=()=>document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'});
 $('weight').oninput=e=>{S.weight=+e.target.value;render()};
 $('pipe').onchange=e=>{S.pipe=e.target.checked;render()};
 $('name').oninput=e=>{S.name=e.target.value.trim();render()};
@@ -505,6 +647,9 @@ function render(){
   $('s-size').textContent=s.n;$('s-fabric').textContent=FABRICS[S.fabric].n;
   $('s-front').textContent=COLORS[S.front][0];$('s-back').textContent=COLORS[S.back][0];
   $('price').textContent=fmt(price());
+  const mini=$('mini');mini.style.setProperty('--front',COLORS[S.front][1]);mini.style.setProperty('--back',COLORS[S.back][1]);mini.style.setProperty('--pipe-w2',S.pipe?'4px':'0px');
+  mini.classList.remove('pulse');void mini.offsetWidth;mini.classList.add('pulse');
+  $('bar-info').textContent=s.w+' × '+s.h+' cm · '+S.weight+' kg · '+FABRICS[S.fabric].n;$('bar-price').textContent=fmt(price());
   $('summary').innerHTML='<b>A te takaród:</b> '+summaryText();
 }
 function summaryText(){
@@ -519,9 +664,38 @@ $('quoteForm').onsubmit=e=>{
   location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Ajánlatkérés – egyedi súlyozott takaró')}&body=${encodeURIComponent(body)}`;
 };
 
+/* AI chat (demó) */
+const QA=[
+  {q:'Mekkora súlyt válasszak?',k:['súly','kilo','kiló','nehéz'],a:'Ökölszabály: a testsúlyod kb. 10%-a. Írd meg, hány kiló vagy (pl. „70 kg”), és beállítom a konfigurátorban!'},
+  {q:'Mennyi az elkészítési idő?',k:['idő','mikor','meddig','szállít','nap'],a:'Rendelésre varrjuk: az elkészítés és a kiszállítás együtt 7–10 munkanap. Sürgős ajándékhoz írd meg a határidőt!'},
+  {q:'Mosható?',k:['mos','tisztít','huzat'],a:'Igen, a külső huzat levehető és 40 fokon mosható. A belső takarót csak ritkán, kíméletes programon kell.'},
+  {q:'Egyedi méret?',k:['méret','egyedi','cm','nagy'],a:'Persze! A 4 alapméret mellett bármilyen méretet megvarrunk – írd meg az ajánlatkérésben.'},
+  {q:'Gyereknek is jó?',k:['gyerek','kicsi','baba','lány','fiú'],a:'3 éves kor felett igen, a testsúly kb. 10%-ával. Gyerekeknek a 100×150 cm-es méret és a minky plüss a kedvenc.'},
+  {q:'Ajánlatot kérek',k:['ajánlat','rendel','ár','mennyi'],a:'Szuper! A konfigurátorban összeállított takaród adatait automatikusan csatoljuk. Viszlek az ajánlatkéréshez…',go:'#ajanlat'},
+];
+const msgs=$('msgs'),pop=$('chatPop'),fab=$('chatFab'),tip=$('chatTip');
+function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+let queue=Promise.resolve();
+function reply(q){queue=queue.then(()=>new Promise(done=>{
+  add(q,'me');const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+  const low=q.toLowerCase(),num=low.match(/(\d{2,3})\s*(kg|kil)/);let a,go;
+  if(num){const w=Math.min(12,Math.max(3,Math.round(+num[1]/10)));a=`${num[1]} kg-os testsúlyhoz ${w} kg-os takarót javaslok – beállítottam a konfigurátorban.`;setW(w)}
+  else{const h=QA.find(x=>x.q===q)||QA.find(x=>x.k.some(k=>low.includes(k)));a=h?h.a:'Jó kérdés! Ezt egy kollégám pontosan megválaszolja – hívj minket (+36 1 234 5678), vagy kérj ajánlatot.';go=h&&h.go}
+  setTimeout(()=>{t.remove();add(a,'bot');done();if(go)setTimeout(()=>{openChat(false);location.hash=go},1100)},800+Math.random()*500);
+}))}
+QA.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.q;b.onclick=()=>reply(x.q);$('quick').appendChild(b)});
+add('Szia! Öltike vagyok, a Csendes Öltés AI asszisztense. Segítek méretet, súlyt és színt választani. Miben segíthetek?','bot');
+function openChat(o){pop.classList.toggle('open',o);fab.setAttribute('aria-expanded',o);document.body.classList.toggle('chat-open',o);tip.classList.add('hide');if(o&&innerWidth>760)setTimeout(()=>$('chatIn').focus(),250)}
+fab.onclick=()=>openChat(!pop.classList.contains('open'));$('chatClose').onclick=()=>openChat(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openChat(false)});
+$('chatForm').onsubmit=e=>{e.preventDefault();const v=$('chatIn').value.trim();if(!v)return;$('chatIn').value='';reply(v)};
+setTimeout(()=>{if(!pop.classList.contains('open'))tip.classList.remove('hide')},2500);
+setTimeout(()=>tip.classList.add('hide'),9000);
+
 /* header + active nav */
 const hdr=$('top');
 new IntersectionObserver(([e])=>hdr.classList.toggle('scrolled',!e.isIntersecting)).observe(document.querySelector('.hero h1'));
+new IntersectionObserver(([e])=>document.body.classList.toggle('in-cfg',e.isIntersecting),{rootMargin:'-30% 0px -30% 0px'}).observe($('konfigurator'));
 const links=[...document.querySelectorAll('.nav a,.mbar a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 ['konfigurator','muhely','anyagok','gyik','ajanlat'].forEach(id=>io.observe($(id)));
