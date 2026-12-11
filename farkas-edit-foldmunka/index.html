@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kertalap – Gépi és kézi földmunka, kertépítés, térkövezés</title>
+<title>Varga Földmunka – Gépi és kézi földmunka, kertépítés, térkövezés</title>
 <meta name="claude:search" content="Egyoldalas bemutatkozó weboldal egy földmunkával, árokásással, térkövezéssel és kertépítéssel foglalkozó vállalkozásnak. Fekete-sárga munkagépes színvilág, nagy kotrós nyitókép, mobilon lapozható szolgáltatáskártyák és galéria, munkafolyamat-idővonal és ajánlatkérő űrlap. Kivitelezői landing page, építőipari céges honlap.">
 <meta name="description" content="Gépi és kézi földmunka, árokásás, tereprendezés, térkövezés és kertépítés egy kézből. Kérjen ingyenes helyszíni felmérést!">
 <meta name="theme-color" content="#151515">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
   DEMO – HELYKITÖLTŐ ADATOK (cserélendő a valódiakra):
-  telefon: +36 30 123 4567  |  e-mail: info@kertalap.hu  |  szolgáltatási terület: "székhelytől kb. 40 km"
+  telefon: +36 30 123 4567  |  e-mail: info@vargafoldmunka.hu  |  szolgáltatási terület: "székhelytől kb. 40 km"
   Fotók: Pexels (illusztráció), cserélendők a cég saját munkáira.
 -->
 <style>
@@ -220,7 +220,7 @@ textarea{min-height:120px;resize:vertical}
   .topbar{display:none}
 
   /* header + lenyíló menü */
-  .header .wrap{min-height:64px}
+  .header .wrap{min-height:64px;gap:12px}
   .header .btn{display:none}
   .logo b{font-size:17px}
   .logo small{font-size:11px}
@@ -307,6 +307,9 @@ textarea{min-height:120px;resize:vertical}
   .hero h1{font-size:30px}
   .hero-ctas{grid-template-columns:1fr}
   .logo small{display:none}
+  .logo b{font-size:16px;letter-spacing:.3px}
+  .menu-btn{width:44px;padding:0;justify-content:center}
+  .menu-btn .mtxt{display:none}
   .car > *{flex-basis:88%}
   .why-list{gap:18px 10px}
   .mbar a{font-size:11px;padding:8px 2px}
@@ -343,16 +346,16 @@ textarea{min-height:120px;resize:vertical}
 <div class="topbar">
   <div class="wrap">
     <a href="tel:+36301234567"><svg class="ico ico-sm"><use href="#i-phone"/></svg>+36 30 123 4567</a>
-    <a href="mailto:info@kertalap.hu"><svg class="ico ico-sm"><use href="#i-mail"/></svg>info@kertalap.hu</a>
+    <a href="mailto:info@vargafoldmunka.hu"><svg class="ico ico-sm"><use href="#i-mail"/></svg>info@vargafoldmunka.hu</a>
     <span class="push"><svg class="ico ico-sm"><use href="#i-pin"/></svg>Kiszállás a székhelytől kb. 40 km-es körzetben</span>
   </div>
 </div>
 
 <header class="header">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Kertalap – vissza az oldal tetejére">
-      <b>Kert<span>alap</span></b>
-      <small>Földmunka · Kertépítés · Térkő</small>
+    <a href="#top" class="logo" aria-label="Varga Földmunka – vissza az oldal tetejére">
+      <b>Varga <span>Földmunka</span></b>
+      <small>Árokásás · Térkő · Kertépítés</small>
     </a>
     <nav class="nav" aria-label="Fő navigáció">
       <a href="#szolgaltatasok">Szolgáltatások</a>
@@ -362,8 +365,8 @@ textarea{min-height:120px;resize:vertical}
       <a href="#kapcsolat">Kapcsolat</a>
     </nav>
     <a class="btn btn-yellow" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg>+36 30 123 4567</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">
-      <svg class="ico i-open"><use href="#i-menu"/></svg><svg class="ico i-close"><use href="#i-x"/></svg>Menü
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü">
+      <svg class="ico i-open"><use href="#i-menu"/></svg><svg class="ico i-close"><use href="#i-x"/></svg><span class="mtxt">Menü</span>
     </button>
     <nav class="mnav" id="mnav" aria-label="Mobil navigáció">
       <a href="#szolgaltatasok">Szolgáltatások<svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -606,16 +609,16 @@ textarea{min-height:120px;resize:vertical}
     </div>
     <div class="grid">
       <div class="c-card">
-        <h3>Kertalap</h3>
+        <h3>Varga Földmunka</h3>
         <p>Gépi és kézi földmunka, kertépítés, térkövezés</p>
         <a class="btn btn-yellow c-call" href="tel:+36301234567"><svg class="ico"><use href="#i-phone"/></svg>Hívás: +36 30 123 4567</a>
         <a class="c-row" href="tel:+36301234567">
           <span class="why-ico"><svg class="ico"><use href="#i-phone"/></svg></span>
           <span><small>Telefon</small><b>+36 30 123 4567</b></span>
         </a>
-        <a class="c-row" href="mailto:info@kertalap.hu">
+        <a class="c-row" href="mailto:info@vargafoldmunka.hu">
           <span class="why-ico"><svg class="ico"><use href="#i-mail"/></svg></span>
-          <span><small>E-mail</small><b>info@kertalap.hu</b></span>
+          <span><small>E-mail</small><b>info@vargafoldmunka.hu</b></span>
         </a>
         <div class="c-row">
           <span class="why-ico"><svg class="ico"><use href="#i-clock"/></svg></span>
@@ -671,8 +674,8 @@ textarea{min-height:120px;resize:vertical}
 <footer class="footer">
   <div class="wrap">
     <a href="#top" class="logo">
-      <b>Kert<span>alap</span></b>
-      <small>Földmunka · Kertépítés · Térkő</small>
+      <b>Varga <span>Földmunka</span></b>
+      <small>Árokásás · Térkő · Kertépítés</small>
     </a>
     <ul>
       <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
@@ -681,9 +684,9 @@ textarea{min-height:120px;resize:vertical}
     </ul>
     <ul>
       <li><a href="tel:+36301234567">+36 30 123 4567</a></li>
-      <li><a href="mailto:info@kertalap.hu">info@kertalap.hu</a></li>
+      <li><a href="mailto:info@vargafoldmunka.hu">info@vargafoldmunka.hu</a></li>
     </ul>
-    <p class="copy">© 2026 Kertalap – Gépi és kézi földmunka, kertépítés. Fotók: Pexels (illusztráció).</p>
+    <p class="copy">© 2026 Varga Földmunka – Gépi és kézi földmunka, kertépítés. Fotók: Pexels (illusztráció).</p>
   </div>
 </footer>
 
@@ -743,7 +746,7 @@ form.addEventListener('submit',e=>{
   const v=n=>(form.elements[n].value||'').trim();
   const subj='Ajánlatkérés – '+v('svc')+' – '+v('hely');
   const body=['Név: '+v('nev'),'Telefon: '+v('tel'),'E-mail: '+(v('email')||'-'),'Település: '+v('hely'),'Munka: '+v('svc'),'Becsült keret: '+v('keret'),'','Leírás:',v('leiras')].join('\n');
-  location.href='mailto:info@kertalap.hu?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  location.href='mailto:info@vargafoldmunka.hu?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
 });
 
 /* Aktív menüpont IntersectionObserverrel */
