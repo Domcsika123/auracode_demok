@@ -114,6 +114,14 @@ section{padding:110px 0}
 .c5{grid-column:span 2;background:var(--pink);color:#fff}
 .c6{grid-column:span 3;background:var(--fg)}
 .c7{grid-column:span 3;background:var(--orange)}
+
+/* fotós kártyák */
+.card.has-img{padding:0;justify-content:flex-start}
+.card .cimg{display:block;width:100%;height:190px;object-fit:cover;border-bottom:3px solid var(--ink);flex:none}
+.card .ct{padding:22px 26px 26px;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.card.has-img .big{width:52px;height:52px;border-radius:15px;top:16px;right:16px}
+.card.has-img .big svg{width:26px;height:26px}
+.c6 .cimg,.c7 .cimg{height:220px}
 .tag{position:absolute;top:24px;left:24px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:#fff;color:var(--ink);border:2px solid var(--ink)}
 
 /* specs strip */
@@ -267,7 +275,11 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   .chips-photo span:nth-child(3){background:var(--yellow);transform:rotate(-2deg)}
 
   /* bento: kártyapakli */
-  .bento.deck{display:block;position:relative;height:360px;touch-action:pan-y}
+  .bento.deck{display:block;position:relative;height:440px;touch-action:pan-y}
+  .bento.deck .card .cimg{height:auto;flex:1 1 0;min-height:0}
+  .bento.deck .card .ct{flex:none;padding:18px 22px 22px}
+  .bento.deck .card h3{font-size:26px;margin-bottom:6px}
+  .bento.deck .card p{font-size:15px}
   .bento.deck .card{position:absolute;inset:0;min-height:0;margin:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.15),opacity .3s;will-change:transform;user-select:none;-webkit-user-select:none}
   .bento.deck .card:hover{transform:none}
   .bento.deck .card.dragging{transition:none}
@@ -416,12 +428,12 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
         <span class="tag">Csak a tiétek</span>
         <div class="ov"><h3>Egy egész ház, idegenek nélkül</h3><p>Nappali tánctérnek, konyha, kert, chill-szoba. Az egész helyszín a ti csapatotoké az egész estére.</p></div>
       </article>
-      <article class="card c2"><span class="big"><svg><use href="#i-speaker"/></svg></span><h3>Rendes hangrendszer</h3><p>Erős hangfalak, DJ-kontroller csatlakozás, vagy csak a telefonod a lejátszóra.</p></article>
-      <article class="card c3"><span class="big"><svg><use href="#i-disco"/></svg></span><h3>Fények & füstgép</h3><p>LED-fények, lézer, discogömb. A sztorik maguktól jönnek.</p></article>
-      <article class="card c4"><span class="big"><svg><use href="#i-tree"/></svg></span><h3>Kert & terasz</h3><p>Kint lehet levegőzni, beszélgetni, grillezni.</p></article>
-      <article class="card c5"><span class="big"><svg><use href="#i-bar"/></svg></span><h3>Bárpult</h3><p>Pult, hűtő, poharak. Kaját és üdítőt hozhattok, vagy rendelünk nektek.</p></article>
-      <article class="card c6"><span class="big"><svg><use href="#i-moon"/></svg></span><h3>Ott is maradhattok</h3><p>Sleepover opcióval nem kell éjfélkor hazaindulni. Reggel még egy közös reggeli is belefér.</p></article>
-      <article class="card c7"><span class="big"><svg><use href="#i-broom"/></svg></span><h3>Takarítás a miénk</h3><p>Másnap nem kell hajnali hatkor felmosni. Ti hazamentek, a rendrakást mi intézzük.</p></article>
+      <article class="card c2 has-img"><img class="cimg" src="img/kartya-hang.jpg" width="900" height="600" alt="DJ-kontroller egy buliban"><span class="big"><svg><use href="#i-speaker"/></svg></span><div class="ct"><h3>Rendes hangrendszer</h3><p>Erős hangfalak, DJ-kontroller csatlakozás, vagy csak a telefonod a lejátszóra.</p></div></article>
+      <article class="card c3 has-img"><img class="cimg" src="img/kartya-feny.jpg" width="900" height="601" alt="Táncolók lézerfényben"><span class="big"><svg><use href="#i-disco"/></svg></span><div class="ct"><h3>Fények & füstgép</h3><p>LED-fények, lézer, discogömb. A sztorik maguktól jönnek.</p></div></article>
+      <article class="card c4 has-img"><img class="cimg" src="img/kartya-kert.jpg" width="900" height="600" alt="Esti terasz fényfüzérekkel és párnákkal"><span class="big"><svg><use href="#i-tree"/></svg></span><div class="ct"><h3>Kert & terasz</h3><p>Kint lehet levegőzni, beszélgetni, grillezni.</p></div></article>
+      <article class="card c5 has-img"><img class="cimg" src="img/kartya-pult.jpg" width="900" height="600" alt="Barátok pizzát esznek"><span class="big"><svg><use href="#i-bar"/></svg></span><div class="ct"><h3>Bárpult</h3><p>Pult, hűtő, poharak. Kaját és üdítőt hozhattok, vagy rendelünk nektek.</p></div></article>
+      <article class="card c6 has-img"><img class="cimg" src="img/kartya-alvas.jpg" width="600" height="900" alt="Barátok heverésznek az ágyon"><span class="big"><svg><use href="#i-moon"/></svg></span><div class="ct"><h3>Ott is maradhattok</h3><p>Sleepover opcióval nem kell éjfélkor hazaindulni. Reggel még egy közös reggeli is belefér.</p></div></article>
+      <article class="card c7 has-img"><img class="cimg" src="img/kartya-takaritas.jpg" width="900" height="600" alt="Konfetti felsöprése buli után"><span class="big"><svg><use href="#i-broom"/></svg></span><div class="ct"><h3>Takarítás a miénk</h3><p>Másnap nem kell hajnali hatkor felmosni. Ti hazamentek, a rendrakást mi intézzük.</p></div></article>
     </div>
     <div class="deck-ui" aria-label="Kártyák lapozása">
       <button type="button" class="deck-btn" data-dir="-1" aria-label="Előző kártya"><svg class="ico" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
