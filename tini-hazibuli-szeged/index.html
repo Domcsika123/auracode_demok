@@ -3,68 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tini Házibuli Szeged – a ti bulitok, egy egész ház csak nektek</title>
-<meta name="description" content="Házibuli tiniknek Szegeden: szülinap, osztálybuli, pizsamaparti egy egész vendégházban. Zene, fények, kaja – a szülők pedig nyugodtak.">
+<title>Házibuli helyszín Szeged – egy egész ház a bulitokra, 16 éves kortól</title>
+<meta name="description" content="Bérelhető házibuli helyszín Szegeden 16 éves kortól: szülinap, 18-as, ballagás, szalagavató after. Hangrendszer, fények, kert, takarítás – egy egész ház csak nektek.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#FFF5E9; --ink:#1B1035; --pink:#FF4FA3; --violet:#6B3BFF; --lime:#C8F23A;
-  --orange:#FF8A1F; --sky:#3EC5FF; --soft:#FFE7F2; --line:rgba(27,16,53,.12);
+  --bg:#0F0A1E; --bg2:#1A1233; --bg3:#241A45; --fg:#F6F1FF; --mute:#B9AEDB;
+  --ink:#0F0A1E; --pink:#FF3D9A; --violet:#7B4DFF; --lime:#C8F23A;
+  --orange:#FF8A1F; --sky:#3EC5FF; --yellow:#FFD43B;
   --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
   --r:28px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 .ico{width:16px;height:16px;flex:none;display:inline-block}
 h1,h2,h3{font-family:var(--display);line-height:.98;letter-spacing:-.02em}
 h2{font-size:clamp(40px,6.4vw,84px);font-weight:800}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:99px;background:#fff;border:2px solid var(--ink)}
-.eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--pink);display:block}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:99px;background:var(--bg2);border:2px solid #3a2d66;color:var(--fg)}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--pink);display:block;box-shadow:0 0 10px var(--pink)}
+.grad{background:linear-gradient(90deg,var(--pink),var(--orange) 50%,var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- NAV ---------- */
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
-.nav .bar{pointer-events:auto;width:min(1120px,100% - 24px);margin-inline:auto;background:#fff;border:2px solid var(--ink);border-radius:99px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;box-shadow:0 6px 0 var(--ink)}
+.nav .bar{pointer-events:auto;width:min(1120px,100% - 24px);margin-inline:auto;background:var(--fg);color:var(--ink);border:2px solid var(--ink);border-radius:99px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;box-shadow:0 6px 0 var(--pink)}
 .logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pink);color:#fff}
 .logo b svg{width:18px;height:18px}
+.logo small{font-family:var(--body);font-size:12px;font-weight:700;background:var(--ink);color:var(--lime);padding:3px 8px;border-radius:99px;letter-spacing:.02em}
 .nav ul{list-style:none;display:flex;gap:4px;margin-left:auto}
 .nav ul a{display:block;padding:10px 16px;border-radius:99px;font-weight:500;font-size:15px}
-.nav ul a:hover,.nav ul a.on{background:var(--soft)}
+.nav ul a:hover,.nav ul a.on{background:#E8DEFF}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;border-radius:99px;padding:15px 24px;border:2px solid var(--ink);cursor:pointer;font-family:var(--body);transition:transform .15s,box-shadow .15s;white-space:nowrap}
 .btn-dark{background:var(--ink);color:#fff}
-.btn-pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--ink)}
-.btn-white{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink)}
-.btn-pink:hover,.btn-white:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
-.btn-pink:active,.btn-white:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--fg)}
+.btn-white{background:var(--fg);color:var(--ink);box-shadow:0 5px 0 var(--violet)}
+.btn-pink:hover,.btn-white:hover{transform:translateY(-2px)}
+.btn-pink:hover{box-shadow:0 7px 0 var(--fg)}.btn-white:hover{box-shadow:0 7px 0 var(--violet)}
+.btn-pink:active,.btn-white:active{transform:translateY(4px);box-shadow:0 1px 0 var(--fg)}
 .nav .btn{padding:11px 18px;font-size:15px}
 
 /* ---------- HERO ---------- */
 .hero{min-height:var(--hero-h,640px);display:flex;align-items:center;padding:120px 0 60px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
 .hero h1{font-size:clamp(54px,8.6vw,124px);font-weight:800;margin:22px 0 22px}
-.hero h1 .hl{display:inline-block;background:var(--lime);padding:0 .14em;border-radius:.18em;transform:rotate(-2deg);border:3px solid var(--ink)}
-.hero h1 .pk{color:var(--pink)}
-.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:520px;color:#3d2f5e}
+.hero h1 .hl{display:inline-block;background:var(--lime);color:var(--ink);padding:0 .14em;border-radius:.18em;transform:rotate(-2deg);border:3px solid var(--ink)}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:540px;color:var(--mute)}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;border:2px solid var(--ink);background:#fff}
-.chip:nth-child(1){background:var(--sky)}
-.chip:nth-child(2){background:#FFD43B;transform:rotate(2deg)}
-.chip:nth-child(3){background:var(--soft);transform:rotate(-1.5deg)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;border:2px solid var(--ink);color:var(--ink)}
+.chip:nth-child(1){background:var(--lime)}
+.chip:nth-child(2){background:var(--sky);transform:rotate(2deg)}
+.chip:nth-child(3){background:var(--yellow);transform:rotate(-1.5deg)}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none}
+.glow.a{width:460px;height:460px;background:var(--violet);right:-120px;top:40px}
+.glow.b{width:320px;height:320px;background:var(--pink);left:-140px;bottom:-40px;opacity:.35}
 
 .phone{position:relative;justify-self:center;width:min(420px,100%)}
-.phone .photo{border-radius:34px;overflow:hidden;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--violet);transform:rotate(2deg);background:var(--soft)}
-.phone .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;height:auto}
+.phone .photo{border-radius:34px;overflow:hidden;border:3px solid var(--fg);box-shadow:12px 12px 0 var(--pink);transform:rotate(2deg);background:var(--bg2)}
+.phone .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%;height:auto}
 .bubbles{position:absolute;left:-34px;right:20px;bottom:28px;display:flex;flex-direction:column;gap:10px}
 .msg{display:flex;align-items:flex-end;gap:8px;opacity:0;transform:translateY(10px) scale(.96);animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards}
-.msg .av{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-family:var(--display);font-size:15px;flex:none}
-.msg .tx{background:#fff;border:2px solid var(--ink);border-radius:20px 20px 20px 6px;padding:10px 14px;font-weight:500;font-size:15px;line-height:1.3;max-width:260px}
+.msg .av{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-family:var(--display);font-size:15px;flex:none;color:var(--ink)}
+.msg .tx{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:20px 20px 20px 6px;padding:10px 14px;font-weight:500;font-size:15px;line-height:1.3;max-width:260px}
 .msg.me{flex-direction:row-reverse;align-self:flex-end}
 .msg.me .tx{background:var(--pink);color:#fff;border-radius:20px 20px 6px 20px}
 .msg:nth-child(1){animation-delay:.5s}.msg:nth-child(2){animation-delay:1.6s}.msg:nth-child(3){animation-delay:2.7s}
@@ -76,53 +82,58 @@ h2{font-size:clamp(40px,6.4vw,84px);font-weight:800}
 .sticker{z-index:3;position:absolute;top:-30px;right:-24px;width:118px;height:118px;animation:spin 14s linear infinite}
 .sticker svg{width:100%;height:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
-.blob{position:absolute;border-radius:50%;filter:blur(0);z-index:-1}
-.blob.a{width:420px;height:420px;background:var(--soft);right:-120px;top:60px}
-.blob.b{width:200px;height:200px;background:#E9FBB8;left:-60px;bottom:40px}
 
 /* ---------- MARQUEE ---------- */
 .mq-clip{overflow:hidden;padding:24px 0}
-.marquee{background:var(--ink);color:#fff;border-block:3px solid var(--ink);overflow:hidden;transform:rotate(-1.2deg);margin:10px -20px 0}
+.marquee{background:var(--lime);color:var(--ink);border-block:3px solid var(--ink);overflow:hidden;transform:rotate(-1.2deg);margin:10px -20px 0}
 .marquee .track{display:flex;width:max-content;animation:slide 28s linear infinite}
 .marquee span{display:inline-flex;align-items:center;gap:26px;padding:18px 13px;font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,38px);letter-spacing:-.01em;white-space:nowrap}
-.marquee span svg{width:26px;height:26px;color:var(--lime)}
+.marquee span svg{width:26px;height:26px;color:var(--ink)}
 .marquee span:nth-child(even) svg{color:var(--pink)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ---------- SECTIONS ---------- */
 section{padding:110px 0}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
-.head p{max-width:420px;color:#4a3c6b;font-size:18px}
+.head p{max-width:420px;color:var(--mute);font-size:18px}
 .head h2{margin-top:18px}
 
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.card{border:3px solid var(--ink);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s}
+.card{border:3px solid var(--ink);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s;color:var(--ink)}
 .card:hover{transform:translateY(-4px) rotate(-.4deg)}
 .card h3{font-size:clamp(26px,2.4vw,34px);font-weight:800;margin-bottom:10px}
 .card p{font-size:16px;max-width:360px}
 .card .big{color:var(--ink);position:absolute;top:22px;right:22px;width:62px;height:62px;border-radius:18px;border:2px solid var(--ink);background:#fff;display:grid;place-items:center}
 .card .big svg{width:30px;height:30px}
-.c1{grid-column:span 4;background:var(--violet);color:#fff;min-height:360px;padding:0}
+.c1{grid-column:span 4;background:var(--violet);color:#fff;min-height:380px;padding:0;border-color:#3a2d66}
 .c1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c1 .ov{position:relative;padding:30px;background:linear-gradient(transparent,rgba(27,16,53,.88));margin-top:auto}
+.c1 .ov{position:relative;padding:30px;background:linear-gradient(transparent,rgba(15,10,30,.92));margin-top:auto}
 .c2{grid-column:span 2;background:var(--lime)}
 .c3{grid-column:span 2;background:var(--sky)}
-.c4{grid-column:span 2;background:#FFD43B}
+.c4{grid-column:span 2;background:var(--yellow)}
 .c5{grid-column:span 2;background:var(--pink);color:#fff}
-.c6{grid-column:span 3;background:#fff}
+.c6{grid-column:span 3;background:var(--fg)}
 .c7{grid-column:span 3;background:var(--orange)}
 .tag{position:absolute;top:24px;left:24px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:#fff;color:var(--ink);border:2px solid var(--ink)}
 
+/* specs strip */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.spec{background:var(--bg2);border:2px solid #3a2d66;border-radius:24px;padding:22px 24px}
+.spec b{display:block;font-family:var(--display);font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:800}
+.spec:nth-child(1) b{color:var(--lime)}.spec:nth-child(2) b{color:var(--pink)}.spec:nth-child(3) b{color:var(--sky)}.spec:nth-child(4) b{color:var(--yellow)}
+.spec span{color:var(--mute);font-size:15px}
+
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:30px;box-shadow:8px 8px 0 var(--ink)}
-.step .n{font-family:var(--display);font-weight:800;font-size:76px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.step{background:var(--fg);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);padding:30px}
+.step:nth-child(1){box-shadow:8px 8px 0 var(--pink)}.step:nth-child(2){box-shadow:8px 8px 0 var(--sky)}.step:nth-child(3){box-shadow:8px 8px 0 var(--lime)}
+.step .n{font-family:var(--display);font-weight:800;font-size:76px;line-height:1;-webkit-text-stroke:2px var(--ink)}
 .step:nth-child(1) .n{color:var(--pink)} .step:nth-child(2) .n{color:var(--sky)} .step:nth-child(3) .n{color:var(--lime)}
 .step h3{font-size:28px;margin:14px 0 8px}
 
 /* gallery */
 .gal{display:flex;gap:18px;justify-content:center;align-items:center;padding:20px 0 10px}
-.pol{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px 10px 16px;flex:0 0 auto;width:min(260px,30%);transition:transform .25s}
+.pol{background:var(--fg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:10px 10px 16px;flex:0 0 auto;width:min(260px,30%);transition:transform .25s}
 .pol img{border-radius:14px;width:100%;aspect-ratio:3/4;object-fit:cover;height:auto}
 .pol figcaption{font-family:var(--display);font-weight:700;text-align:center;margin-top:10px;font-size:18px}
 .pol:nth-child(1){transform:rotate(-6deg) translateY(16px)}
@@ -130,56 +141,60 @@ section{padding:110px 0}
 .pol:nth-child(3){transform:rotate(-2deg) translateY(-10px)}
 .pol:nth-child(4){transform:rotate(5deg) translateY(12px)}
 .pol:hover{transform:rotate(0) scale(1.05);z-index:2}
-.note{text-align:center;font-size:13px;color:#7a6d96;margin-top:22px}
+.note{text-align:center;font-size:13px;color:var(--mute);margin-top:22px}
 
-/* parents */
-.parents{background:var(--ink);color:#fff;border-radius:44px;margin-inline:12px;padding:100px 0}
-.parents .eyebrow{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.parents .head p{color:#c9bfe6}
-.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.pitem{display:flex;gap:18px;padding:26px;border-radius:24px;background:#2a1d4d;border:2px solid #3c2d68}
-.pitem .ck{width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--ink);display:grid;place-items:center;flex:none}
+/* rules */
+.rules{background:var(--fg);color:var(--ink);border-radius:44px;margin-inline:12px;padding:100px 0}
+.rules .eyebrow{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.rules .head p{color:#4a3c6b}
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pitem{padding:26px;border-radius:24px;background:#fff;border:3px solid var(--ink)}
+.pitem .ck{width:48px;height:48px;border-radius:14px;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;margin-bottom:18px;font-family:var(--display);font-weight:800;font-size:18px}
+.pitem:nth-child(2) .ck{background:var(--pink);color:#fff}.pitem:nth-child(3) .ck{background:var(--sky)}
+.pitem:nth-child(4) .ck{background:var(--yellow)}.pitem:nth-child(5) .ck{background:var(--violet);color:#fff}.pitem:nth-child(6) .ck{background:var(--orange)}
 .pitem .ck svg{width:22px;height:22px}
-.pitem h3{font-size:22px;margin-bottom:6px;line-height:1.1}
-.pitem p{color:#c9bfe6;font-size:16px}
-.quote{margin-top:24px;padding:32px;border-radius:24px;background:var(--pink);color:#fff;display:flex;gap:22px;align-items:center}
+.pitem h3{font-size:23px;margin-bottom:8px;line-height:1.1}
+.pitem p{color:#4a3c6b;font-size:16px}
+.quote{margin-top:24px;padding:32px;border-radius:24px;background:var(--ink);color:#fff;border:3px solid var(--ink)}
 .quote p{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
-.quote small{display:block;font-family:var(--body);font-weight:500;font-size:15px;margin-top:10px;opacity:.9}
+.quote small{display:block;font-family:var(--body);font-weight:500;font-size:15px;margin-top:10px;color:var(--mute)}
 
 /* booking madlib */
 .book{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
 .vibes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.vibe{font:700 15px var(--body);padding:10px 16px;border-radius:99px;border:2px solid var(--ink);background:#fff;cursor:pointer;transition:transform .15s}
-.vibe[aria-pressed="true"]{background:var(--ink);color:#fff;transform:rotate(-2deg)}
-.letter{--acc:var(--pink);background:#fff;border:3px solid var(--ink);border-radius:34px;padding:38px;box-shadow:12px 12px 0 var(--acc);transition:box-shadow .3s;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.3vw,30px);line-height:1.7}
+.vibe{font:700 15px var(--body);padding:10px 16px;border-radius:99px;border:2px solid #3a2d66;background:var(--bg2);color:var(--fg);cursor:pointer;transition:transform .15s}
+.vibe[aria-pressed="true"]{background:var(--fg);color:var(--ink);border-color:var(--fg);transform:rotate(-2deg)}
+.letter{--acc:var(--pink);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:34px;padding:38px;box-shadow:12px 12px 0 var(--acc);transition:box-shadow .3s;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.3vw,30px);line-height:1.7}
 .letter label{display:inline}
 .letter input,.letter select{font:inherit;font-weight:700;color:var(--acc);background:transparent;border:0;border-bottom:3px dashed var(--ink);padding:0 4px;width:auto;min-width:3ch;max-width:100%;outline:none;transition:color .3s;border-radius:0}
 .letter select{cursor:pointer;-webkit-appearance:none;appearance:none}
 .letter input::placeholder{color:#b7aacf;font-weight:500}
 .letter input:focus,.letter select:focus{border-bottom-style:solid;border-color:var(--acc)}
 .letter .w-name{width:9ch}.letter .w-date{width:8ch}.letter .w-num{width:3.2ch}.letter .w-tel{width:11ch}
-.letter .send{margin-top:24px;font-size:17px}
+.letter .send{margin-top:24px;font-size:17px;box-shadow:0 5px 0 var(--ink)}
+.letter .send:hover{box-shadow:0 7px 0 var(--ink)}
 .sent{margin-top:16px;font-family:var(--body);font-size:15px;color:#5a4d7a;line-height:1.5}
 
 /* faq */
 .faq{max-width:860px;margin-inline:auto}
-details{border:3px solid var(--ink);border-radius:24px;background:#fff;margin-bottom:14px;overflow:hidden}
+details{border:2px solid #3a2d66;border-radius:24px;background:var(--bg2);margin-bottom:14px;overflow:hidden}
+details[open]{border-color:var(--violet)}
 summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:var(--display);font-weight:700;font-size:21px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary .pl{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;transition:transform .25s,background .25s}
+summary .pl{width:36px;height:36px;border-radius:50%;background:var(--bg3);display:grid;place-items:center;flex:none;transition:transform .25s,background .25s,color .25s}
 summary .pl svg{width:16px;height:16px}
-details[open] summary .pl{transform:rotate(45deg);background:var(--lime)}
-details p{padding:0 26px 24px;color:#4a3c6b}
+details[open] summary .pl{transform:rotate(45deg);background:var(--lime);color:var(--ink)}
+details p{padding:0 26px 24px;color:var(--mute)}
 
 /* footer */
 footer{padding:40px 0 30px}
-.fbox{background:var(--violet);color:#fff;border:3px solid var(--ink);border-radius:44px;padding:56px 44px 30px;overflow:hidden}
+.fbox{background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:44px;padding:56px 44px 30px;overflow:hidden}
 .fgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end}
 .fbox h2{font-size:clamp(40px,6vw,76px)}
 .contact a{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:14px 20px;font-weight:700;margin-bottom:12px;overflow-wrap:anywhere}
 .contact a .ico{color:var(--pink)}
-.word{font-family:var(--display);font-weight:800;font-size:clamp(64px,15.5vw,230px);line-height:.8;letter-spacing:-.05em;margin-top:44px;color:var(--lime);white-space:nowrap}
-.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;opacity:.8;margin-top:24px}
+.word{font-family:var(--display);font-weight:800;font-size:clamp(64px,15.5vw,230px);line-height:.8;letter-spacing:-.05em;margin-top:44px;color:var(--ink);white-space:nowrap}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;opacity:.9;margin-top:24px}
 
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 
@@ -189,8 +204,9 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   .phone{width:min(380px,86%)}
   .bento{grid-template-columns:repeat(2,1fr)}
   .c1,.c6,.c7{grid-column:span 2}.c2,.c3,.c4,.c5{grid-column:span 1}
+  .specs{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr}
-  .plist{grid-template-columns:1fr}
+  .plist{grid-template-columns:1fr 1fr}
   .book{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr}
   .nav ul{display:none}
@@ -207,6 +223,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   .bento{grid-template-columns:1fr}
   .bento .card{grid-column:span 1}
   .c1{min-height:320px}
+  .plist{grid-template-columns:1fr}
   .bubbles{left:-14px;right:10px}
   .msg .tx{font-size:14px;max-width:210px}
   .sticker{width:88px;height:88px;right:-10px;top:-24px}
@@ -215,11 +232,16 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   .pol:nth-child(n){transform:rotate(-3deg)}
   .pol:nth-child(even){transform:rotate(3deg)}
   .letter{padding:24px;font-size:21px;box-shadow:8px 8px 0 var(--acc)}
-  .parents{margin-inline:8px;border-radius:32px;padding:76px 0}
-  .quote{flex-direction:column;align-items:flex-start;padding:26px}
+  .rules{margin-inline:8px;border-radius:32px;padding:76px 0}
+  .quote{padding:26px}
   .fbox{padding:40px 22px 24px;border-radius:32px}
-  .step{box-shadow:6px 6px 0 var(--ink)}
+  .step:nth-child(1){box-shadow:6px 6px 0 var(--pink)}
+  .step:nth-child(2){box-shadow:6px 6px 0 var(--sky)}.step:nth-child(3){box-shadow:6px 6px 0 var(--lime)}
   .contact a{font-size:15px;padding:13px 16px;gap:10px}
+  .spec{padding:18px}
+}
+@media (max-width:380px){
+  .logo small{display:none}
 }
 @media (max-width:360px){
   .nav .btn .lbl-long{display:none}
@@ -239,21 +261,21 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h2.6l1.5 4.2-2 1.3a12 12 0 0 0 6.8 6.8l1.3-2 4.2 1.5v2.6A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></symbol>
-  <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 21 3 6.5C8.5 3 15.5 3 21 6.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="10" cy="9.5" r="1.4" fill="currentColor"/><circle cx="14" cy="13" r="1.4" fill="currentColor"/><circle cx="13.5" cy="8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="14.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="7" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6M12 3 5.5 13h13Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
   <symbol id="i-broom" viewBox="0 0 24 24"><path d="M14 3 11 11M7 11h8l2 10H5Z M9 21l1-5M13 21l-.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 7 10 4h4l1.5 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 4h14l-7 8Z M12 12v8M8 20h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-disco" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 13h16M12 5v16M6.3 7.5c3.6 2 7.8 2 11.4 0M6.3 18.5c3.6-2 7.8-2 11.4 0M12 1v4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="bar">
-    <a href="#top" class="logo" aria-label="Tini Házibuli Szeged – vissza a tetejére"><b><svg><use href="#i-star"/></svg></b>házibuli.</a>
+    <a href="#top" class="logo" aria-label="Házibuli Szeged – vissza a tetejére"><b><svg><use href="#i-star"/></svg></b>házibuli. <small>16+</small></a>
     <ul>
-      <li><a href="#mit">Mit kaptok</a></li>
-      <li><a href="#hogyan">Hogy megy</a></li>
-      <li><a href="#szuloknek">Szülőknek</a></li>
+      <li><a href="#hely">A hely</a></li>
+      <li><a href="#hogyan">Foglalás menete</a></li>
+      <li><a href="#hazirend">Házirend</a></li>
       <li><a href="#gyik">GYIK</a></li>
     </ul>
     <a href="#foglalas" class="btn btn-dark"><span>Dátumot <span class="lbl-long">kérek</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -264,34 +286,34 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 {const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
 </script>
 <section class="hero" id="top">
-  <div class="blob a"></div><div class="blob b"></div>
+  <div class="glow a"></div><div class="glow b"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow"><i></i>Tini házibuli · Szeged</span>
-      <h1>Egy egész ház. <span class="hl">Csak</span> <span class="pk">nektek.</span></h1>
-      <p class="lead">Szülinap, osztálybuli vagy pizsamaparti – mi adjuk a házat, a fényeket és a kaját, ti hozzátok a hangulatot. A szülők pedig nyugodtan alszanak.</p>
+      <span class="eyebrow"><i></i>Házibuli helyszín · Szeged · 16+</span>
+      <h1>A buli <span class="hl">nálatok</span> <span class="grad">van.</span></h1>
+      <p class="lead">Bérelj ki egy egész házat a csapatodnak. Hangrendszer, fények, kert és chill-sarok – szülinapra, 18-asra, ballagásra vagy csak mert péntek van. Buli után mi takarítunk.</p>
       <div class="ctas">
-        <a href="#foglalas" class="btn btn-pink js-confetti">Bulit szervezek<svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="#szuloknek" class="btn btn-white">Szülő vagyok</a>
+        <a href="#foglalas" class="btn btn-pink js-confetti">Lefoglalom<svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#hely" class="btn btn-white">Megnézem a helyet</a>
       </div>
       <div class="chips">
-        <span class="chip">13–18 éveseknek</span>
-        <span class="chip">Max. 25 fő</span>
-        <span class="chip">Felnőtt a közelben, de nem a buliban</span>
+        <span class="chip">16 éves kortól</span>
+        <span class="chip">Egész ház csak nektek</span>
+        <span class="chip">Zene, fény, kert</span>
       </div>
     </div>
 
     <div class="phone">
       <div class="sticker" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
-          <circle cx="60" cy="60" r="58" fill="#C8F23A" stroke="#1B1035" stroke-width="3"/>
-          <text font-family="Bricolage Grotesque" font-weight="800" font-size="14" fill="#1B1035"><textPath href="#circ" textLength="272" lengthAdjust="spacing">BULI LESZ • BULI LESZ • BULI LESZ •</textPath></text>
-          <path transform="translate(44 44) scale(1.33)" d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5Z" fill="#FF4FA3"/></svg>
+          <circle cx="60" cy="60" r="58" fill="#C8F23A" stroke="#0F0A1E" stroke-width="3"/>
+          <text font-family="Bricolage Grotesque" font-weight="800" font-size="14" fill="#0F0A1E"><textPath href="#circ" textLength="272" lengthAdjust="spacing">BULI LESZ • BULI LESZ • BULI LESZ •</textPath></text>
+          <path transform="translate(44 44) scale(1.33)" d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5Z" fill="#FF3D9A"/></svg>
       </div>
-      <div class="photo"><img src="img/torta.jpg" width="800" height="1200" alt="Tinédzserek szülinapi tortát fújnak el"></div>
+      <div class="photo"><img src="img/neon-nappali.jpg" width="1200" height="800" alt="Fiatalok táncolnak lila-kék fényekben egy nappaliban"></div>
       <div class="bubbles" aria-hidden="true">
-        <div class="msg"><span class="av" style="background:#3EC5FF">L</span><span class="tx">mi lesz a szülinapodon??</span></div>
-        <div class="msg me"><span class="av" style="background:#C8F23A">B</span><span class="tx">házibuli! egy egész ház csak nekünk 🪩</span></div>
+        <div class="msg"><span class="av" style="background:#3EC5FF">L</span><span class="tx">szombaton mi a terv??</span></div>
+        <div class="msg me"><span class="av" style="background:#C8F23A">B</span><span class="tx">kibéreltünk egy egész házat. buli van 🔊</span></div>
         <div class="msg"><span class="av" style="background:#FFD43B">D</span><span class="tx"><span class="typing"><span></span><span></span><span></span></span></span></div>
       </div>
     </div>
@@ -300,24 +322,30 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 
 <div class="mq-clip"><div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div></div>
 
-<section id="mit">
+<section id="hely">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow"><i></i>Mit kaptok</span><h2>Minden, ami<br>egy jó bulihoz kell.</h2></div>
-      <p>Nem kell a nappalit átrendezni és utána három napig takarítani. Megérkeztek, és már megy is a buli.</p>
+      <div><span class="eyebrow"><i></i>A hely</span><h2>Egy ház, ami<br>bulira készült.</h2></div>
+      <p>Nem kell senkinek a nappaliját feláldozni. Itt van hely táncolni, kint beszélgetni és hajnalban leülni – és senki nem szól rátok, hogy halkabban.</p>
     </div>
     <div class="bento">
       <article class="card c1">
-        <img src="img/baratok.jpg" width="1200" height="798" alt="">
-        <span class="tag">Saját tér</span>
-        <div class="ov"><h3>Egy egész ház, csak a ti csapatotoknak</h3><p>Nincs idegen vendég, nincs „halkabban, a szomszéd!”. Nappali, kert, chill-sarok – mind a tiétek.</p></div>
+        <img src="img/neon-tanc.jpg" width="1200" height="800" alt="">
+        <span class="tag">Csak a tiétek</span>
+        <div class="ov"><h3>Egy egész ház, idegenek nélkül</h3><p>Nappali tánctérnek, konyha, kert, chill-szoba. Az egész helyszín a ti csapatotoké az egész estére.</p></div>
       </article>
-      <article class="card c2"><span class="big"><svg><use href="#i-music"/></svg></span><h3>Hangfal & fények</h3><p>Bluetooth-hangfal, LED-fények, discogömb. Ti vagytok a DJ.</p></article>
-      <article class="card c3"><span class="big"><svg><use href="#i-pizza"/></svg></span><h3>Kaja & mocktailek</h3><p>Pizza, nasi, üdítő, mocktail-bár – kérésre mi intézzük.</p></article>
-      <article class="card c4"><span class="big"><svg><use href="#i-moon"/></svg></span><h3>Pizsamaparti</h3><p>Ott is alhattok – matracok, filmezés, reggeli palacsinta.</p></article>
-      <article class="card c5"><span class="big"><svg><use href="#i-cam"/></svg></span><h3>Fotófal</h3><p>Lufis háttér és kellékek a sztorikhoz. A feed hálás lesz.</p></article>
-      <article class="card c6"><span class="big"><svg><use href="#i-disco"/></svg></span><h3>Témabulik</h3><p>Disco, Y2K, filmes este, karaoke vagy gamer est – szólj, mire vágytok, és feldíszítjük.</p></article>
-      <article class="card c7"><span class="big"><svg><use href="#i-broom"/></svg></span><h3>A takarítás a miénk</h3><p>Buli után csak hazamentek. A rendrakás nem a ti dolgotok, és nem is a szüleiteké.</p></article>
+      <article class="card c2"><span class="big"><svg><use href="#i-speaker"/></svg></span><h3>Rendes hangrendszer</h3><p>Erős hangfalak, DJ-kontroller csatlakozás, vagy csak a telefonod a lejátszóra.</p></article>
+      <article class="card c3"><span class="big"><svg><use href="#i-disco"/></svg></span><h3>Fények & füstgép</h3><p>LED-fények, lézer, discogömb. A sztorik maguktól jönnek.</p></article>
+      <article class="card c4"><span class="big"><svg><use href="#i-tree"/></svg></span><h3>Kert & terasz</h3><p>Kint lehet levegőzni, beszélgetni, grillezni.</p></article>
+      <article class="card c5"><span class="big"><svg><use href="#i-bar"/></svg></span><h3>Bárpult</h3><p>Pult, hűtő, poharak. Kaját és üdítőt hozhattok, vagy rendelünk nektek.</p></article>
+      <article class="card c6"><span class="big"><svg><use href="#i-moon"/></svg></span><h3>Ott is maradhattok</h3><p>Sleepover opcióval nem kell éjfélkor hazaindulni. Reggel még egy közös reggeli is belefér.</p></article>
+      <article class="card c7"><span class="big"><svg><use href="#i-broom"/></svg></span><h3>Takarítás a miénk</h3><p>Másnap nem kell hajnali hatkor felmosni. Ti hazamentek, a rendrakást mi intézzük.</p></article>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>16+</b><span>éves kortól foglalható</span></div>
+      <div class="spec"><b>1 ház</b><span>csak a ti csapatotok</span></div>
+      <div class="spec"><b>24 óra</b><span>alatt válaszolunk</span></div>
+      <div class="spec"><b>0 perc</b><span>takarítás nektek</span></div>
     </div>
   </div>
 </section>
@@ -325,12 +353,12 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 <section id="hogyan" style="padding-top:20px">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow"><i></i>Hogy megy</span><h2>Három lépés,<br>és buli van.</h2></div>
+      <div><span class="eyebrow"><i></i>Foglalás menete</span><h2>Három lépés,<br>és buli van.</h2></div>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Írsz nekünk</h3><p>Pár kérdés a lap alján: mikor, hányan, milyen alkalom. 2 perc.</p></div>
-      <div class="step"><div class="n">02</div><h3>Egyeztetünk</h3><p>Tímea felhív téged vagy a szüleidet, és együtt összerakjátok a bulit.</p></div>
-      <div class="step"><div class="n">03</div><h3>Bulizol</h3><p>Megérkeztek, minden kész. Ti csak érezzétek jól magatokat.</p></div>
+      <div class="step"><div class="n">01</div><h3>Írsz nekünk</h3><p>Lent kitöltöd a pár kérdést: mikor, hányan, milyen buli. Két perc az egész.</p></div>
+      <div class="step"><div class="n">02</div><h3>Egyeztetünk</h3><p>Tímea visszahív, megbeszélitek a részleteket, és megkapod a pontos árat.</p></div>
+      <div class="step"><div class="n">03</div><h3>Bulizol</h3><p>Megkapjátok a kulcsot, kész a hely. Ti csak hozzátok az embereket.</p></div>
     </div>
   </div>
 </section>
@@ -338,32 +366,35 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="head" style="justify-content:center;text-align:center">
-      <div><span class="eyebrow"><i></i>Hangulat</span><h2>Erre készülj.</h2></div>
+      <div><span class="eyebrow"><i></i>Hangulat</span><h2>Ilyen estére készülj.</h2></div>
     </div>
     <div class="gal">
-      <figure class="pol"><img src="img/tanc.jpg" width="1200" height="800" alt="Táncoló tinédzserek egy házibuliban"><figcaption>tánc reggelig*</figcaption></figure>
-      <figure class="pol"><img src="img/kalapok.jpg" width="1200" height="800" alt="Barátnők partisapkában"><figcaption>a csapat</figcaption></figure>
-      <figure class="pol"><img src="img/kert.jpg" width="800" height="1200" alt="Szülinapi torta a kertben"><figcaption>torta a kertben</figcaption></figure>
-      <figure class="pol"><img src="img/kanape.jpg" width="1200" height="800" alt="Barátnők a kanapén tortát esznek"><figcaption>chill-sarok</figcaption></figure>
+      <figure class="pol"><img src="img/tanc-kozel.jpg" width="801" height="1200" alt="Fiatalok táncolnak egy házibuliban"><figcaption>tánctér</figcaption></figure>
+      <figure class="pol"><img src="img/vilagos-szoba.jpg" width="800" height="1200" alt="Baráti társaság táncol egy világos szobában"><figcaption>a csapat</figcaption></figure>
+      <figure class="pol"><img src="img/kek-fenyek.jpg" width="1200" height="800" alt="Táncolók kék fényekben"><figcaption>fények le</figcaption></figure>
+      <figure class="pol"><img src="img/nappali-buli.jpg" width="801" height="1200" alt="Fiatalok táncolnak egy nappaliban"><figcaption>nappali, de bulira</figcaption></figure>
     </div>
-    <p class="note">*na jó, 22 óráig 😉 · Illusztrációs fotók</p>
+    <p class="note">Illusztrációs fotók</p>
   </div>
 </section>
 
-<section class="parents" id="szuloknek">
+<section class="rules" id="hazirend">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow"><i></i>Szülőknek</span><h2>Ők bulizhatnak.<br>Ön nyugodt lehet.</h2></div>
-      <p>Tudjuk, hogy a legnagyobb kérdés nem a zene, hanem a biztonság. Ezért ezt vettük a legkomolyabban.</p>
+      <div><span class="eyebrow"><i></i>Házirend</span><h2>Szabad a buli.<br>Pár szabállyal.</h2></div>
+      <p>Kevés szabály van, de azokat komolyan vesszük. Így maradhat a hely ugyanolyan jó a következő bulira is.</p>
     </div>
     <div class="plist">
-      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h3>Felnőtt mindig elérhető</h3><p>A házban végig van felelős felnőtt – diszkréten, a háttérben, de egy kopogásnyira.</p></div></div>
-      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h3>Alkoholmentes buli</h3><p>Szigorúan semmi alkohol és cigaretta. A mocktail-bár úgyis menőbb.</p></div></div>
-      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h3>Előre egyeztetett vendéglista</h3><p>Csak a meghívottak jöhetnek be. Érkezés és távozás időpontja előre rögzítve.</p></div></div>
-      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h3>Közvetlen kapcsolat</h3><p>A foglalást mindig egy szülővel véglegesítjük, és a buli alatt is hívható vagyunk.</p></div></div>
+      <div class="pitem"><span class="ck">16+</span><h3>16 éves kortól</h3><p>A vendégek minimum 16 évesek. 18 év alatti foglalónál szülői hozzájárulást kérünk.</p></div>
+      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><h3>18 alatt nincs alkohol</h3><p>A törvény itt is érvényes: kiskorúaknak nem szolgálunk fel alkoholt, és nem is hozhatnak be.</p></div>
+      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><h3>Vendéglista</h3><p>Csak a listán szereplők jöhetnek be. Így nem lesz ott senki, akit nem hívtatok meg.</p></div>
+      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><h3>Mindig elérhetőek vagyunk</h3><p>Van kapcsolattartó, akit a buli alatt bármikor hívhattok, ha bármi kell.</p></div>
+      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><h3>Szomszédbarát hangerő</h3><p>22 óra után a zene bent marad. A kert éjjel a beszélgetésé.</p></div>
+      <div class="pitem"><span class="ck"><svg><use href="#i-check"/></svg></span><h3>Kaució</h3><p>A foglaláskor kauciót kérünk, amit a buli után maradéktalanul visszaadunk, ha minden rendben.</p></div>
     </div>
     <div class="quote">
-      <div><p>„A lányom azóta is ezt a szülinapot emlegeti – én pedig életemben először nyugodtan ültem otthon egy buli alatt.”</p><small>– Egy szegedi anyuka (példa vélemény a demóhoz)</small></div>
+      <p>„Ez volt az első 18-as, ahol nem kellett aggódni, hogy kinek a lakása megy tönkre. Mindenki ott maradt reggelig.”</p>
+      <small>– Példa vélemény a demóhoz</small>
     </div>
   </div>
 </section>
@@ -373,24 +404,24 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
     <div>
       <span class="eyebrow"><i></i>Foglalás</span>
       <h2 style="margin-top:18px">Írd meg,<br>milyen bulit akarsz.</h2>
-      <p style="margin-top:20px;color:#4a3c6b;font-size:18px">Töltsd ki a hiányzó részeket, válassz hangulatot, és a gombbal már küldheted is. 24 órán belül válaszolunk.</p>
+      <p style="margin-top:20px;color:var(--mute);font-size:18px">Töltsd ki a hiányzó részeket, válassz hangulatot, és a gombbal már küldheted is. 24 órán belül válaszolunk.</p>
       <div class="vibes" role="group" aria-label="Buli hangulata">
-        <button type="button" class="vibe" data-c="#FF4FA3" aria-pressed="true">Disco</button>
-        <button type="button" class="vibe" data-c="#6B3BFF" aria-pressed="false">Pizsamaparti</button>
-        <button type="button" class="vibe" data-c="#FF8A1F" aria-pressed="false">Karaoke</button>
-        <button type="button" class="vibe" data-c="#3EC5FF" aria-pressed="false">Gamer est</button>
-        <button type="button" class="vibe" data-c="#7FB800" aria-pressed="false">Kerti buli</button>
+        <button type="button" class="vibe" data-c="#FF3D9A" aria-pressed="true">House</button>
+        <button type="button" class="vibe" data-c="#7B4DFF" aria-pressed="false">Techno</button>
+        <button type="button" class="vibe" data-c="#FF8A1F" aria-pressed="false">Retro disco</button>
+        <button type="button" class="vibe" data-c="#3EC5FF" aria-pressed="false">Y2K</button>
+        <button type="button" class="vibe" data-c="#7FB800" aria-pressed="false">Kerti chill</button>
       </div>
     </div>
 
     <form class="letter" id="letter">
       Szia Tímea! <label>A nevem <input class="w-name" name="nev" placeholder="Neved" required autocomplete="name"></label>,
       és <label><input class="w-date" name="datum" placeholder="dátum" required></label>-án/én
-      szeretnék egy <label><select name="alkalom" aria-label="Alkalom">
-        <option>szülinapi</option><option>osztály-</option><option>pizsama-</option><option>ballagási</option><option>év végi</option>
-      </select></label> bulit kb. <label><input class="w-num" name="letszam" inputmode="numeric" placeholder="15" required></label> fővel,
-      <strong id="vibeTxt" style="color:var(--acc)">disco</strong> hangulatban.
-      Egy szülőm számát is megadom: <label><input class="w-tel" name="tel" type="tel" inputmode="tel" placeholder="+36…" autocomplete="tel"></label>.
+      szeretném kibérelni a házat egy <label><select name="alkalom" aria-label="Alkalom">
+        <option>szülinapi</option><option>18-as</option><option>ballagási</option><option>szalagavató utáni</option><option>év végi</option><option>csak úgy</option>
+      </select></label> bulira kb. <label><input class="w-num" name="letszam" inputmode="numeric" placeholder="30" required></label> fővel,
+      <strong id="vibeTxt" style="color:var(--acc)">house</strong> hangulatban.
+      Itt érsz el: <label><input class="w-tel" name="tel" type="tel" inputmode="tel" placeholder="+36…" autocomplete="tel"></label>.
       <br><button class="btn btn-pink send js-confetti" type="submit">Elküldöm Tímeának<svg class="ico"><use href="#i-arrow"/></svg></button>
       <p class="sent" id="sent">A gomb megnyitja a levelezőprogramodat egy kész üzenettel, csak el kell küldened.</p>
     </form>
@@ -401,11 +432,11 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   <div class="wrap">
     <div class="head" style="justify-content:center;text-align:center"><div><span class="eyebrow"><i></i>GYIK</span><h2>Kérdésed van?</h2></div></div>
     <div class="faq">
-      <details open><summary>Hány éveseknek szól?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>Elsősorban 13–18 éveseknek, de kisebbeknek is szívesen szervezünk – akkor több játékkal és kevesebb discóval.</p></details>
-      <details><summary>Hányan lehetünk?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>Kényelmesen kb. 25 főig. Ha többen vagytok, írd meg, és megnézzük, mit lehet tenni.</p></details>
-      <details><summary>Hozhatunk saját zenét és kaját?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>Persze! A hangfalra bármelyik telefon rácsatlakozik, saját tortát és nasit is hozhattok. Ha kéritek, a pizzát és az üdítőt mi intézzük.</p></details>
-      <details><summary>Mennyibe kerül?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>A létszámtól, az időtartamtól és az extráktól függ. Írj nekünk, és 24 órán belül küldünk egy pontos árajánlatot.</p></details>
-      <details><summary>Ott is alhatunk?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>Igen, pizsamaparti-csomagban matracokkal, filmezéssel és reggelivel – szülői hozzájárulással.</p></details>
+      <details open><summary>Hány évesen lehet foglalni?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>A vendégek 16 éves kortól jöhetnek. Ha a foglaló még nem 18, egy szülő hozzájárulását is kérjük – ez egy rövid telefon vagy e-mail.</p></details>
+      <details><summary>Hányan lehetünk?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>Írd meg, hányan lennétek, és megmondjuk, kényelmesen elfértek-e. Kisebb szülinaptól a nagyobb osztálybuliig mindenre van megoldás.</p></details>
+      <details><summary>Meddig tarthat a buli?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>Este kezdhettek, és sleepover opcióval reggelig maradhattok. 22 óra után a zene bent szól, a szomszédok miatt.</p></details>
+      <details><summary>Hozhatunk saját zenét és kaját?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>Persze. A hangrendszerre bármelyik telefon vagy DJ-kontroller rácsatlakozik, kaját és üdítőt is hozhattok. Ha kéritek, pizzát és nasit mi rendelünk.</p></details>
+      <details><summary>Mennyibe kerül?<span class="pl"><svg><use href="#i-plus"/></svg></span></summary><p>A naptól, a létszámtól és az extráktól függ. Írj nekünk, és 24 órán belül küldünk egy pontos árajánlatot.</p></details>
     </div>
   </div>
 </section>
@@ -414,14 +445,14 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   <div class="wrap">
     <div class="fbox">
       <div class="fgrid">
-        <div><h2>Kezdődhet<br>a szervezés?</h2><p style="margin-top:16px;max-width:420px;opacity:.9">Hívj vagy írj Tímeának – szívesen segít összerakni a tökéletes bulit.</p></div>
+        <div><h2>Szóval,<br>mikor bulizunk?</h2><p style="margin-top:16px;max-width:420px">Hívd vagy írj Tímeának, és megnézi, szabad-e a ház a ti dátumotokon.</p></div>
         <div class="contact">
           <a href="tel:+36303114770"><svg class="ico"><use href="#i-phone"/></svg>+36 30 311 4770</a>
           <a href="mailto:vendeghazszeged@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>vendeghazszeged@gmail.com</a>
         </div>
       </div>
       <div class="word" aria-hidden="true">házibuli.</div>
-      <div class="legal"><span>© 2026 Tini Házibuli · Szeged · Batancs Tímea</span><span>Demó oldal – AuraCode</span></div>
+      <div class="legal"><span>© 2026 Házibuli Szeged · Batancs Tímea</span><span>Demó oldal – AuraCode</span></div>
     </div>
   </div>
 </footer>
@@ -430,17 +461,17 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 
 <script>
 // marquee
-{const words=['SZÜLINAP','OSZTÁLYBULI','PIZSAMAPARTI','KARAOKE','BALLAGÁS','DISCO','GAMER EST','KERTI BULI'];
+{const words=['SZÜLINAP','18-AS','BALLAGÁS','SZALAGAVATÓ AFTER','ÉV VÉGI BULI','HALLOWEEN','SZILVESZTER','CSAK MERT PÉNTEK'];
  const one=words.map(w=>`<span>${w}<svg><use href="#i-star"/></svg></span>`).join('');
  document.getElementById('mq').innerHTML=one+one;}
 
 // active nav via IntersectionObserver
 {const links=[...document.querySelectorAll('.nav ul a')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
- ['mit','hogyan','szuloknek','gyik'].forEach(id=>io.observe(document.getElementById(id)));}
+ ['hely','hogyan','hazirend','gyik'].forEach(id=>io.observe(document.getElementById(id)));}
 
 // vibe picker
-const letter=document.getElementById('letter');let vibe='disco';
+const letter=document.getElementById('letter');let vibe='house';
 document.querySelectorAll('.vibe').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.vibe').forEach(x=>x.setAttribute('aria-pressed','false'));
   b.setAttribute('aria-pressed','true');letter.style.setProperty('--acc',b.dataset.c);
@@ -455,7 +486,7 @@ letter.querySelectorAll('input').forEach(i=>{const f=()=>{i.style.width=Math.max
 letter.addEventListener('submit',e=>{
   e.preventDefault();const d=Object.fromEntries(new FormData(letter));
   const subj=`Házibuli foglalás – ${d.datum} (${d.nev})`;
-  const body=`Szia Tímea!\n\nA nevem ${d.nev}, és ${d.datum} napra szeretnék egy ${d.alkalom} bulit kb. ${d.letszam} fővel, ${vibe} hangulatban.\n\nSzülői telefonszám: ${d.tel||'-'}\n\nKöszönöm!`;
+  const body=`Szia Tímea!\n\nA nevem ${d.nev}, és ${d.datum} napra szeretném kibérelni a házat egy ${d.alkalom} bulira kb. ${d.letszam} fővel, ${vibe} hangulatban.\n\nTelefonszámom: ${d.tel||'-'}\n\nKöszönöm!`;
   location.href=`mailto:vendeghazszeged@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   document.getElementById('sent').textContent='Szuper! Megnyílt a leveleződ a kész üzenettel – nyomj rá a küldésre.';
 });
@@ -463,7 +494,7 @@ letter.addEventListener('submit',e=>{
 // confetti
 const cv=document.getElementById('cf'),cx=cv.getContext('2d');let parts=[],raf=0;
 const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};fit();addEventListener('resize',fit);
-const cols=['#FF4FA3','#6B3BFF','#C8F23A','#FF8A1F','#3EC5FF','#FFD43B'];
+const cols=['#FF3D9A','#7B4DFF','#C8F23A','#FF8A1F','#3EC5FF','#FFD43B'];
 function burst(r,n=60){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   for(let i=0;i<n;i++)parts.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,g:.38,s:Math.random()*7+5,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[i%cols.length],l:90});
   if(!raf)tick();}
