@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sajtos Anita – Festett családi, baba- és esküvői portrék</title>
+<meta name="description" content="Kézzel festett családi, baba- és esküvői portrék fotó alapján. Időtálló ajándék, amely generációkon át mesél.">
+<meta name="theme-color" content="#1f1915">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f1915; --ink2:#2b231e; --ivory:#f5f0e8; --paper:#fbf8f3; --line:#e4dbcf;
+  --gold:#b58e68; --gold2:#d2b18e; --muted:#7b6f65; --muted-d:#b9ab9c;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --r:18px; --pad:clamp(20px,5vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(40px,6vw,80px)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.ico{width:14px;height:14px;flex:none}
+
+/* Gombok */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .35s,color .35s,border-color .35s,transform .35s}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--ink);color:var(--ivory)}
+.btn-ghost{border:1px solid rgba(245,240,232,.35);color:var(--ivory)}
+.btn-ghost:hover{background:var(--ivory);color:var(--ink)}
+.btn .ico{transition:transform .35s}
+.btn:hover .ico{transform:translateX(4px)}
+
+/* Fejléc – tömör háttér, nincs blur */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--ink);color:var(--ivory);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{font-family:var(--serif);font-size:20px;letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
+.logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:var(--muted-d);margin-top:2px}
+.nav{display:flex;gap:34px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.nav a{position:relative;opacity:.75;transition:opacity .3s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--gold);transition:right .4s}
+.nav a:hover,.nav a.on{opacity:1}
+.nav a:hover::after,.nav a.on::after{right:0}
+.top .btn{padding:12px 20px;font-size:11px}
+
+/* Hero */
+.hero{position:relative;min-height:var(--hero-h,640px);background:var(--ink);color:var(--ivory);overflow:hidden;display:flex;align-items:flex-end;padding:120px 0 56px}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:62% 35%;opacity:.78;animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) both}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,25,21,.95) 0%,rgba(31,25,21,.65) 45%,rgba(31,25,21,.15) 100%),linear-gradient(0deg,rgba(31,25,21,.9) 0%,rgba(31,25,21,0) 45%)}
+@keyframes heroIn{from{opacity:0;transform:scale(1.06)}to{opacity:.78;transform:scale(1)}}
+.marquee{position:absolute;left:0;right:0;top:110px;z-index:1;overflow:hidden;pointer-events:none;opacity:.12}
+.marquee div{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee span{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(120px,20vw,300px);line-height:1;padding-right:.4em;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(46px,7.4vw,108px);max-width:11.5em;margin:18px 0 26px}
+.hero p.lead{max-width:470px;font-size:17px;color:#d8cdc0;margin:0 0 34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:28px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d);flex-wrap:wrap}
+.hero-meta b{color:var(--gold2);font-weight:600;margin-right:8px}
+.rise{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* Bemutatkozó mondat */
+.statement{padding:110px 0 100px;text-align:center}
+.statement .rule{width:1px;height:90px;background:var(--ink);margin:0 auto 40px;opacity:.6}
+.statement p{font-family:var(--serif);font-size:clamp(26px,3.4vw,44px);line-height:1.28;font-weight:300;max-width:900px;margin:0 auto}
+.statement p em{color:var(--gold)}
+
+/* Szolgáltatások – íves keretek */
+.services{padding:0 0 120px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head p{max-width:400px;color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{position:relative;display:block}
+.card .frame{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--line);position:relative}
+.card .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .frame img{transform:scale(1.06)}
+.card .num{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:20px;color:#fff;z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.card h3{font-size:36px;margin:26px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.card h3 .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .35s,border-color .35s,color .35s}
+.card:hover h3 .arrow{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+
+/* Galéria */
+.gallery{background:var(--ink);color:var(--ivory);padding:110px 0}
+.gallery .sec-head p{color:var(--muted-d)}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 10px;scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track figure{margin:0;flex:0 0 auto;width:clamp(240px,30vw,400px);scroll-snap-align:start}
+.track figure:nth-child(even){margin-top:60px}
+.track button{display:block;width:100%;border-radius:var(--r);overflow:hidden;position:relative}
+.track img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}
+.track button:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.track button::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);border-radius:var(--r)}
+.track figcaption{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-d);margin-top:14px}
+.g-ctrl{display:flex;align-items:center;gap:22px;margin-top:40px}
+.g-count{font-family:var(--serif);font-size:24px;min-width:90px}
+.g-count span{color:var(--muted-d)}
+.g-bar{flex:1;height:1px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.g-bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--gold2);transform-origin:left;transform:scaleX(.16);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.round{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .3s,color .3s}
+.round:hover{background:var(--ivory);color:var(--ink)}
+.round.prev .ico{transform:rotate(180deg)}
+.note{font-size:12px;color:var(--muted-d);margin-top:26px;letter-spacing:.04em}
+
+/* Folyamat */
+.process{padding:120px 0}
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.steps{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{border-bottom:1px solid var(--line)}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:56px 1fr 20px;align-items:center;padding:24px 0;gap:10px}
+.steps .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold)}
+.steps .t{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.1;transition:color .3s}
+.steps .plus{width:14px;height:14px;position:relative;justify-self:end}
+.steps .plus::before,.steps .plus::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .4s}
+.steps .plus::after{transform:rotate(90deg)}
+.steps li.on .plus::after{transform:rotate(0)}
+.steps li:not(.on) .t{color:var(--muted)}
+.steps .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.steps li.on .body{grid-template-rows:1fr}
+.steps .body>div{overflow:hidden}
+.steps .body p{margin:0 0 24px 66px;color:var(--muted);max-width:440px}
+.proc-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--line)}
+.proc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.proc-img img.on{opacity:1;transform:none}
+.proc-img .tag{position:absolute;left:20px;bottom:20px;background:var(--paper);border-radius:999px;padding:10px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+
+/* Rólam */
+.about{background:var(--ivory);padding:120px 0}
+.about-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,100px);align-items:center}
+.about-img{border-radius:var(--r) var(--r) 999px 999px;overflow:hidden;aspect-ratio:3/4}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about p{color:#5a4f46;font-size:17px}
+.sig{font-family:var(--serif);font-style:italic;font-size:40px;color:var(--gold);margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.facts span{font-size:13px;color:var(--muted)}
+
+/* GYIK */
+.faq{padding:120px 0}
+.faq-grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(30px,6vw,100px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary .plus{width:14px;height:14px;position:relative;flex:none}
+summary .plus::before,summary .plus::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .4s}
+summary .plus::after{transform:rotate(90deg)}
+details[open] summary .plus::after{transform:rotate(0)}
+details p{margin:0 0 26px;color:var(--muted);max-width:620px}
+
+/* Ajánlatkérés */
+.contact{background:var(--ink);color:var(--ivory);padding:120px 0}
+.c-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px)}
+.c-info p{color:var(--muted-d)}
+.c-links{margin-top:40px;display:grid;gap:14px}
+.c-links a{display:flex;align-items:center;gap:14px;font-size:17px;padding:18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:14px;transition:border-color .3s,background .3s;word-break:break-all}
+.c-links a:hover{border-color:var(--gold2);background:rgba(255,255,255,.03)}
+.c-links svg{width:16px;height:16px;flex:none;color:var(--gold2)}
+form{background:var(--ink2);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:clamp(22px,4vw,44px)}
+.f-label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-d);margin:0 0 12px;font-weight:600}
+.f-row{margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:14px;cursor:pointer;transition:all .25s;user-select:none}
+.chips input:checked+label{background:var(--gold);border-color:var(--gold);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
+.stepper{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.stepper button{width:46px;height:46px;font-size:20px;line-height:1}
+.stepper output{min-width:44px;text-align:center;font-family:var(--serif);font-size:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{position:relative}
+.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.2);color:var(--ivory);font:inherit;font-size:16px;padding:22px 0 10px;outline:0;transition:border-color .3s;border-radius:0}
+.field textarea{resize:vertical;min-height:90px}
+.field label{position:absolute;left:0;top:20px;color:var(--muted-d);font-size:15px;transition:all .25s;pointer-events:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold2)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.f-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:10px}
+.f-foot small{color:var(--muted-d);font-size:12px;max-width:280px}
+
+footer{background:#17120f;color:var(--muted-d);padding:60px 0 40px;font-size:13px}
+.f-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.f-top .logo{color:var(--ivory);font-size:26px;white-space:normal}
+.f-top .logo small{letter-spacing:.24em;line-height:1.6;margin-top:8px}
+.f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px}
+.f-bot a{color:var(--gold2)}
+
+/* Lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(92%,900px);max-height:92%}
+dialog::backdrop{background:rgba(15,12,10,.92)}
+dialog img{max-height:calc(var(--hero-h,640px) - 130px);width:auto;margin:0 auto;border-radius:12px}
+dialog .x{position:fixed;top:18px;right:18px;width:50px;height:50px;border-radius:50%;background:var(--ivory);color:var(--ink);display:grid;place-items:center}
+dialog p{color:var(--ivory);text-align:center;font-family:var(--serif);font-size:22px;margin:14px 0 0}
+
+/* Mobil alsó menüsáv */
+.dock{display:none}
+
+@media (max-width:960px){
+  .nav,.top .btn{display:none}
+  .cards{grid-template-columns:1fr;gap:56px}
+  .proc,.about-grid,.faq-grid,.c-grid{grid-template-columns:1fr}
+  .proc-img{order:-1;aspect-ratio:4/3}
+  .about-img{max-width:440px;aspect-ratio:4/5}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--ink);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .dock a{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;color:var(--muted-d);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;transition:background .3s,color .3s}
+  .dock a svg{width:18px;height:18px}
+  .dock a.on{color:var(--ivory);background:rgba(255,255,255,.06)}
+  .dock a.cta{background:var(--gold);color:#fff}
+  footer{padding-bottom:120px}
+}
+@media (max-width:560px){
+  .top .wrap{height:64px}
+  .logo{font-size:16px;letter-spacing:.32em}
+  .hero{padding:100px 0 110px}
+  .hero-meta{display:none}
+  .hero-meta{gap:10px 20px;margin-top:40px;font-size:11px}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center}
+  .marquee{top:90px}
+  .statement{padding:80px 0 70px}
+  .statement .rule{height:60px}
+  .services,.gallery,.process,.about,.faq,.contact{padding-top:80px;padding-bottom:80px}
+  .services{padding-top:0}
+  .track figure:nth-child(even){margin-top:0}
+  .track figure{width:78%}
+  .two{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .facts b{font-size:24px}
+  .steps .body p{margin-left:0}
+  .steps button{grid-template-columns:44px 1fr 20px}
+}
+@media (max-width:360px){
+  .dock a{font-size:9px;letter-spacing:.02em}
+  .btn{padding:15px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="logo">Sajtos Anita<small>Portréfestő</small></a>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#portrek">Portrék</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#folyamat">Folyamat</a>
+      <a href="#rolam">Rólam</a>
+      <a href="#gyik">GYIK</a>
+    </nav>
+    <a href="#ajanlat" class="btn btn-gold">Portrét kérek <svg class="ico"><use href="#arr"/></svg></a>
+  </div>
+</header>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="top">
+  <div class="hero-img"><img src="img/hero.jpg" width="2000" height="1333" alt="Portré festése vásznon, közeli kép" fetchpriority="high"></div>
+  <div class="marquee" aria-hidden="true"><div><span>Portré · Emlék · Szeretet ·</span><span>Portré · Emlék · Szeretet ·</span></div></div>
+  <div class="wrap">
+    <div class="eyebrow rise">Családi · Baba · Esküvői portrék</div>
+    <h1 class="rise d1">Pillanatok, amelyek <em>vásznon</em> maradnak örökre.</h1>
+    <p class="lead rise d2">Kézzel festett portrék a fotóid alapján – időtálló ajándék, amely generációkon át mesél a családodról.</p>
+    <div class="hero-cta rise d3">
+      <a href="#ajanlat" class="btn btn-gold">Ajánlatot kérek <svg class="ico"><use href="#arr"/></svg></a>
+      <a href="#galeria" class="btn btn-ghost">Galéria megtekintése</a>
+    </div>
+    <div class="hero-meta rise d4">
+      <span><b>01</b>Egyedi kompozíció</span>
+      <span><b>02</b>Vázlat jóváhagyással</span>
+      <span><b>03</b>Ajándékba csomagolva</span>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <div class="rule"></div>
+    <p>Egy fotó megmutatja, <em>hogyan néztetek ki</em>. Egy festmény azt is, <em>amit éreztetek</em> – a fényt, a csendet, egymás közelségét.</p>
+  </div>
+</section>
+
+<section class="services" id="portrek">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Amit festek</div><h2>Három téma, <em>egy</em> szív.</h2></div>
+      <p>Minden kép a ti történetetekből indul: elküldöd a kedvenc fotóidat, én pedig megkeresem bennük azt, ami igazán ti vagytok.</p>
+    </div>
+    <div class="cards">
+      <a href="#ajanlat" class="card" data-type="Családi portré">
+        <div class="frame"><span class="num">I.</span><img src="img/csaladi.jpg" width="1200" height="1800" alt="Anya és gyermeke, bekeretezett festmény" loading="lazy"></div>
+        <h3>Családi <span class="arrow"><svg class="ico"><use href="#arr"/></svg></span></h3>
+        <p>Szülők, gyerekek, nagyszülők – akár több fotóból egy közös kompozícióba.</p>
+      </a>
+      <a href="#ajanlat" class="card" data-type="Baba portré">
+        <div class="frame"><span class="num">II.</span><img src="img/baba.jpg" width="1200" height="1800" alt="Alvó újszülött" loading="lazy"></div>
+        <h3>Baba <span class="arrow"><svg class="ico"><use href="#arr"/></svg></span></h3>
+        <p>Az első hetek apró csodái: pici kezek, álmos arcok, puha fények.</p>
+      </a>
+      <a href="#ajanlat" class="card" data-type="Esküvői portré">
+        <div class="frame"><span class="num">III.</span><img src="img/eskuvo.jpg" width="1200" height="1800" alt="Menyasszony és vőlegény" loading="lazy"></div>
+        <h3>Esküvői <span class="arrow"><svg class="ico"><use href="#arr"/></svg></span></h3>
+        <p>A nagy nap egyetlen, örökké tartó képben – évfordulóra is gyönyörű ajándék.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Galéria</div><h2>Az ecset <em>mögött</em>.</h2></div>
+      <p>Húzd oldalra, vagy kattints egy képre a nagyításhoz.</p>
+    </div>
+  </div>
+  <div class="track" id="track">
+    <figure><button data-cap="Tekintet"><img src="img/arc.jpg" width="1200" height="1800" alt="Festett női arc közelről" loading="lazy"></button><figcaption><span>Tekintet</span><span>01</span></figcaption></figure>
+    <figure><button data-cap="Vászon és festék"><img src="img/vaszon.jpg" width="1200" height="1800" alt="Portréfestmény festékekkel" loading="lazy"></button><figcaption><span>Vászon és festék</span><span>02</span></figcaption></figure>
+    <figure><button data-cap="Műterem"><img src="img/festo.jpg" width="1200" height="1500" alt="Festő a műteremben" loading="lazy"></button><figcaption><span>Műterem</span><span>03</span></figcaption></figure>
+    <figure><button data-cap="Részletek"><img src="img/reszlet.jpg" width="1200" height="800" alt="Portré részletének festése" loading="lazy"></button><figcaption><span>Részletek</span><span>04</span></figcaption></figure>
+    <figure><button data-cap="Az utolsó simítások"><img src="img/ecset.jpg" width="1400" height="927" alt="Ecset a vásznon" loading="lazy"></button><figcaption><span>Az utolsó simítások</span><span>05</span></figcaption></figure>
+    <figure><button data-cap="Kész portré"><img src="img/muterem.jpg" width="1200" height="1600" alt="Bekeretezett portré a festőállványon" loading="lazy"></button><figcaption><span>Kész portré</span><span>06</span></figcaption></figure>
+  </div>
+  <div class="wrap">
+    <div class="g-ctrl">
+      <div class="g-count" id="gcount">01 <span>/ 06</span></div>
+      <div class="g-bar"><i id="gbar"></i></div>
+      <button class="round prev" id="gprev" aria-label="Előző kép"><svg class="ico"><use href="#arr"/></svg></button>
+      <button class="round" id="gnext" aria-label="Következő kép"><svg class="ico"><use href="#arr"/></svg></button>
+    </div>
+    <p class="note">Demó: a képek illusztrációk (Pexels). Az élő oldalon itt Anita saját festményei jelennek meg.</p>
+  </div>
+</section>
+
+<section class="process" id="folyamat">
+  <div class="wrap proc">
+    <div>
+      <div class="eyebrow">Hogyan készül?</div>
+      <h2>Négy lépés a <em>fotótól</em> a falig.</h2>
+      <ol class="steps" id="steps">
+        <li class="on"><button data-i="0"><span class="n">01</span><span class="t">Elküldöd a fotóidat</span><span class="plus"></span></button><div class="body"><div><p>Írj pár sort arról, kit szeretnél a képen látni, és küldj néhány kedvenc fotót. Ha több képből kell összeállítani a kompozíciót, abban is segítek.</p></div></div></li>
+        <li><button data-i="1"><span class="n">02</span><span class="t">Kompozíció és vázlat</span><span class="plus"></span></button><div class="body"><div><p>Megbeszéljük a méretet, a hátteret és a hangulatot, majd elkészítem a vázlatot. Csak akkor kezdek festeni, amikor te is elégedett vagy vele.</p></div></div></li>
+        <li><button data-i="2"><span class="n">03</span><span class="t">Festés</span><span class="plus"></span></button><div class="body"><div><p>Rétegről rétegre születik meg a kép. Közben fotókon megmutatom, hol tart – így te is részese lehetsz az alkotásnak.</p></div></div></li>
+        <li><button data-i="3"><span class="n">04</span><span class="t">Átadás</span><span class="plus"></span></button><div class="body"><div><p>A kész festményt gondosan becsomagolva adom át vagy postázom – ajándékkísérő kártyával, ha meglepetésnek szánod.</p></div></div></li>
+      </ol>
+    </div>
+    <div class="proc-img" id="procimg">
+      <img class="on" src="img/babakez.jpg" width="1200" height="800" alt="Fotó egy baba kezéről">
+      <img src="img/reszlet.jpg" width="1200" height="800" alt="Vázlat és festés" loading="lazy">
+      <img src="img/ecset.jpg" width="1400" height="927" alt="Ecset a vásznon" loading="lazy">
+      <img src="img/csaladi.jpg" width="1200" height="1800" alt="Bekeretezett kész portré" loading="lazy">
+      <span class="tag" id="ptag">01 · Fotók</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="rolam">
+  <div class="wrap about-grid">
+    <div class="about-img"><img src="img/muterem.jpg" width="1200" height="1600" alt="Műterem festményekkel" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">Rólam</div>
+      <h2>Szia, Anita <em>vagyok</em>.</h2>
+      <p>Családi, baba- és esküvői portrékat festek. Hiszem, hogy egy festmény sokkal többet őriz meg egy pillanatból, mint amit a fényképezőgép lát: a mozdulatot, a tekintetet, a szeretetet két ember között.</p>
+      <p>Minden megrendelésre egyedi alkotásként tekintek – nincs két egyforma kép, ahogy nincs két egyforma család sem.</p>
+      <div class="sig">Sajtos Anita</div>
+      <div class="facts">
+        <div><b>100%</b><span>kézzel festve</span></div>
+        <div><b>1:1</b><span>személyes egyeztetés</span></div>
+        <div><b>∞</b><span>generációkon át</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="gyik">
+  <div class="wrap faq-grid">
+    <div><div class="eyebrow">GYIK</div><h2>Gyakori <em>kérdések</em>.</h2></div>
+    <div>
+      <details open><summary>Milyen fotók kellenek a festményhez?<span class="plus"></span></summary><p>Minél jobb minőségű, éles fotó, ahol jól látszanak az arcok és a fények. Ha nincs tökéletes kép, küldj többet – ezekből együtt kiválasztjuk a legjobbat, vagy összeállítjuk a kompozíciót.</p></details>
+      <details><summary>Mennyi idő alatt készül el egy portré?<span class="plus"></span></summary><p>A méret és a szereplők számától függ. A pontos határidőt az egyeztetéskor megbeszéljük – ünnepekre és évfordulókra érdemes időben jelentkezni.</p></details>
+      <details><summary>Össze tudsz rakni több fotóból egy képet?<span class="plus"></span></summary><p>Igen. Akkor is, ha a családtagok nem szerepelnek egy közös fotón, vagy ha valakit emlékként szeretnél a képen látni.</p></details>
+      <details><summary>Lehet ajándékba rendelni?<span class="plus"></span></summary><p>Persze! Ajándékkísérő kártyát is készítek, és figyelek arra, hogy a meglepetés titokban maradjon.</p></details>
+      <details><summary>Mennyibe kerül egy festmény?<span class="plus"></span></summary><p>Az ár a mérettől, a szereplők számától és a háttér részletességétől függ. Töltsd ki az ajánlatkérőt, és személyre szabott árajánlatot küldök.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="ajanlat">
+  <div class="wrap c-grid">
+    <div class="c-info">
+      <div class="eyebrow">Ajánlatkérés</div>
+      <h2>Meséld el a <em>történeteteket</em>.</h2>
+      <p>Pár kattintás az egész: válaszd ki a portré típusát, és írj néhány sort. Hamarosan jelentkezem személyre szabott ajánlattal.</p>
+      <div class="c-links">
+        <a href="tel:+36702877947"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 1.5h3l1.2 3.3-1.8 1.1a8.5 8.5 0 0 0 4.7 4.7l1.1-1.8 3.3 1.2v3c0 .6-.4 1-1 1A13 13 0 0 1 1.5 2.5c0-.6.4-1 1-1Z"/></svg>+36 70 287 7947</a>
+        <a href="mailto:anitasajtos@gmail.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg>anitasajtos@gmail.com</a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f-row">
+        <span class="f-label">Portré típusa</span>
+        <div class="chips" id="typeChips">
+          <input type="radio" name="tipus" id="t1" value="Családi portré" checked><label for="t1">Családi</label>
+          <input type="radio" name="tipus" id="t2" value="Baba portré"><label for="t2">Baba</label>
+          <input type="radio" name="tipus" id="t3" value="Esküvői portré"><label for="t3">Esküvői</label>
+          <input type="radio" name="tipus" id="t4" value="Egyéb"><label for="t4">Egyéb</label>
+        </div>
+      </div>
+      <div class="f-row two">
+        <div>
+          <span class="f-label">Hány személy?</span>
+          <div class="stepper"><button type="button" id="minus" aria-label="Kevesebb">−</button><output id="pcount">2</output><button type="button" id="plus" aria-label="Több">+</button></div>
+        </div>
+        <div>
+          <span class="f-label">Alkalom</span>
+          <div class="chips">
+            <input type="radio" name="alkalom" id="a1" value="Saját részre" checked><label for="a1">Magamnak</label>
+            <input type="radio" name="alkalom" id="a2" value="Ajándék"><label for="a2">Ajándék</label>
+          </div>
+        </div>
+      </div>
+      <div class="f-row two">
+        <div class="field"><input id="nev" placeholder=" " autocomplete="name" required><label for="nev">Neved</label></div>
+        <div class="field"><input id="tel" type="tel" placeholder=" " autocomplete="tel"><label for="tel">Telefonszám</label></div>
+      </div>
+      <div class="f-row field"><textarea id="uzenet" placeholder=" " rows="3"></textarea><label for="uzenet">Kit szeretnél a képen látni? Milyen méretben?</label></div>
+      <div class="f-foot">
+        <small>A gomb megnyitja a levelezőt a kitöltött üzenettel – a fotókat csatolhatod hozzá.</small>
+        <button class="btn btn-gold" type="submit">Ajánlatot kérek <svg class="ico"><use href="#arr"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="logo">Sajtos Anita<small>Festett családi, baba- és esküvői portrék</small></div>
+      <a href="#top" class="btn btn-ghost">Vissza a tetejére</a>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Sajtos Anita · Demó weboldal, a képek illusztrációk (Pexels)</span>
+      <span>Készítette: <a href="#">AuraCode</a></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Gyors menü">
+  <a href="#portrek"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="14" height="15" rx="7"/></svg>Portrék</a>
+  <a href="#galeria"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="m3 14 4.5-4.5 3.5 3.5 2-2 4 4"/></svg>Galéria</a>
+  <a href="#folyamat"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 16 15.5 4.5M13 3l4 4"/><path d="M4 16l-1 2 2-1"/></svg>Folyamat</a>
+  <a href="#ajanlat" class="cta"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>Ajánlat</a>
+</nav>
+
+<dialog id="lb"><button class="x" aria-label="Bezárás"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5"/></svg></button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
+<script>
+// Galéria: léptetés, számláló IntersectionObserverrel (nincs scroll listener)
+const track=document.getElementById('track'),figs=[...track.children],total=figs.length;
+const pad=n=>String(n).padStart(2,'0');let cur=0;
+const vis=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{const i=figs.indexOf(e.target);e.isIntersecting?vis.add(i):vis.delete(i)});if(!vis.size)return;cur=Math.min(...vis);document.getElementById('gcount').innerHTML=pad(cur+1)+' <span>/ '+pad(total)+'</span>';document.getElementById('gbar').style.transform='scaleX('+((cur+1)/total)+')'},{root:track,threshold:[.6]});
+figs.forEach(f=>io.observe(f));
+const go=d=>{const i=Math.max(0,Math.min(total-1,cur+d));track.scrollTo({left:figs[i].offsetLeft-figs[0].offsetLeft,behavior:'smooth'})};
+document.getElementById('gnext').onclick=()=>go(1);document.getElementById('gprev').onclick=()=>go(-1);
+// húzás egérrel
+let down=false,sx=0,sl=0,moved=false;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=track.scrollLeft;track.style.scrollSnapType='none'});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;track.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{if(!down)return;down=false;track.style.scrollSnapType=''});
+// Lightbox
+const lb=document.getElementById('lb');
+track.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{if(moved){e.preventDefault();return}const im=b.querySelector('img');document.getElementById('lbimg').src=im.src;document.getElementById('lbimg').alt=im.alt;document.getElementById('lbcap').textContent=b.dataset.cap;lb.showModal()}));
+lb.querySelector('.x').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+// Folyamat
+const steps=[...document.querySelectorAll('#steps li')],pimgs=[...document.querySelectorAll('#procimg img')],tags=['01 · Fotók','02 · Vázlat','03 · Festés','04 · Átadás'];
+steps.forEach((li,i)=>li.querySelector('button').addEventListener('click',()=>{steps.forEach((l,j)=>l.classList.toggle('on',i===j));pimgs.forEach((im,j)=>im.classList.toggle('on',i===j));document.getElementById('ptag').textContent=tags[i]}));
+
+// Kártya -> típus előválasztás
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{const r=[...document.querySelectorAll('input[name=tipus]')].find(x=>x.value===c.dataset.type);if(r)r.checked=true}));
+
+// Stepper
+let pc=2;const out=document.getElementById('pcount');
+document.getElementById('minus').onclick=()=>{pc=Math.max(1,pc-1);out.textContent=pc};
+document.getElementById('plus').onclick=()=>{pc=Math.min(12,pc+1);out.textContent=pc};
+
+// Űrlap -> mailto (GitHub Pagesen nincs backend)
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim(),t=document.querySelector('input[name=tipus]:checked').value,a=document.querySelector('input[name=alkalom]:checked').value;
+  if(!v('nev')){document.getElementById('nev').focus();return}
+  const body=`Kedves Anita!\n\nPortrét szeretnék rendelni.\n\nTípus: ${t}\nSzemélyek száma: ${pc}\nAlkalom: ${a}\n\n${v('uzenet')}\n\nNév: ${v('nev')}\nTelefon: ${v('tel')}\n\n(A fotókat csatolom.)`;
+  location.href='mailto:anitasajtos@gmail.com?subject='+encodeURIComponent('Portré ajánlatkérés – '+t)+'&body='+encodeURIComponent(body)});
+
+// Aktív menüpont IntersectionObserverrel
+const links=[...document.querySelectorAll('.nav a,.dock a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['portrek','galeria','folyamat','rolam','gyik','ajanlat'].forEach(id=>so.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
