@@ -237,7 +237,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 /* ---------- FOOTER ---------- */
 footer{padding:48px var(--pad) 120px;border-top:1px solid var(--line);overflow:hidden}
-.f-word{font-weight:850;font-stretch:62%;font-size:clamp(64px,19vw,300px);line-height:.8;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(241,237,230,.28);white-space:nowrap}
+.f-word{display:inline-block;font-weight:850;font-stretch:62%;font-size:clamp(40px,12vw,300px);line-height:.8;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(241,237,230,.28);white-space:nowrap}
 .f-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px;color:var(--mute);font-size:13px}
 
 /* ---------- DOCK ---------- */
@@ -545,6 +545,13 @@ next.onclick=()=>{
   const body=`Kedves Rácz Béla Tibor!\n\nAjánlatot szeretnék kérni.\n\nMunka: ${c.join(', ')||'Még nem tudom'}\nAlapterület: kb. ${m2.textContent} m²\nTelepülés: ${v('hely')||'-'}\n\nNév: ${v('nev')||'-'}\nTelefon: ${v('tel')||'-'}\n\n${v('msg')}`;
   location.href='mailto:belaracz618@gmail.com?subject='+encodeURIComponent('Ajánlatkérés – '+(c[0]||'felújítás'))+'&body='+encodeURIComponent(body);
 };
+
+/* Lábléc név: pontosan kitölti a szélességet */
+{const fw=document.querySelector('.f-word');let lw=0;
+ const fit=()=>{if(innerWidth===lw)return;lw=innerWidth;fw.style.fontSize='100px';
+   const avail=fw.parentElement.clientWidth-parseFloat(getComputedStyle(fw.parentElement).paddingLeft)-parseFloat(getComputedStyle(fw.parentElement).paddingRight);
+   fw.style.fontSize=Math.floor(100*avail/fw.scrollWidth*0.99)+'px'};
+ fit();document.fonts&&document.fonts.ready.then(()=>{lw=0;fit()});addEventListener('resize',fit)}
 
 /* Aktív menüpont */
 const links=[...document.querySelectorAll('.dock a[data-s]')];
