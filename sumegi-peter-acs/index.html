@@ -277,6 +277,72 @@ footer{background:var(--ink);color:var(--paper);margin:0 10px 10px;border-radius
 @media(max-width:360px){
   .top .pill{padding:10px 14px;font-size:13.5px}
 }
+/* ---------- MOBIL TRÜKKÖK ---------- */
+.car-ui{display:none}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.pill,.dock a,.chip span,.submit,.sheet-act,.qchip{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.qchips{display:none}
+.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(10,8,6,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper);border-radius:26px 26px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);max-width:560px;margin:0 auto;box-shadow:0 -20px 60px -20px rgba(0,0,0,.5)}
+.sheet.open{transform:none}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(20,18,16,.18);margin:4px auto 14px;touch-action:none}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 4px}
+.sheet-h strong{font-size:22px;letter-spacing:-.04em}
+.sheet-h .mono{color:var(--muted)}
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet-act{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:104px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;font-weight:600;font-size:16px;letter-spacing:-.02em}
+.sheet-act small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px;letter-spacing:0}
+.sheet-act .si{width:36px;height:36px;border-radius:11px;background:var(--paper);display:grid;place-items:center;color:var(--rust)}
+.sheet-act .si svg{width:16px;height:16px}
+.sheet-act.hot{background:var(--rust);color:#fff;border-color:var(--rust)}
+.sheet-act.hot small{color:rgba(255,255,255,.8)}
+.sheet-act.hot .si{background:rgba(255,255,255,.16);color:#fff}
+.sheet-act.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sheet-act.dark small{color:rgba(255,255,255,.6)}
+.sheet-act.dark .si{background:rgba(255,255,255,.1);color:#F0B48F}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;z-index:100;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.2,1);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .ico{color:#7fd18b}
+body.lock{overflow:hidden}
+
+@media(max-width:820px){
+  /* hero gyors-chipek vízszintes húzással */
+  .hero-side .ulink{display:none}
+  .qchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*clamp(18px,3vw,40px));padding:2px clamp(18px,3vw,40px);scroll-snap-type:x proximity;flex-basis:100%}
+  .qchips::-webkit-scrollbar{display:none}
+  .qchip{flex:0 0 auto;scroll-snap-align:start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:10px 15px;font-size:14px;font-weight:500;background-clip:padding-box}
+  .qchip:first-child{background:#fff;color:var(--ink)}
+  .hero-side .alert{margin-top:0}
+
+  /* swipe-karusszelek */
+  [data-car]{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad);scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  [data-car]::-webkit-scrollbar{display:none}
+  [data-car]>*{flex:0 0 82%;scroll-snap-align:start;scroll-snap-stop:always}
+  [data-car]::after{content:"";flex:0 0 1px}
+  .bento>.card{min-height:240px;grid-column:auto}
+  .steps>.step,.steps>.step:not(:first-child){flex-basis:78%;border:1px solid var(--line-l)!important;border-radius:18px;padding:22px!important;margin:0!important;background:rgba(255,255,255,.03)}
+  .step h3{margin-top:34px}
+  .g-grid>.g-item{aspect-ratio:4/5!important;grid-column:auto}
+  .car-ui{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+  .dots{display:flex;gap:6px;align-items:center}
+  .dots i{width:6px;height:6px;border-radius:9px;background:var(--line);transition:width .35s cubic-bezier(.2,.9,.2,1),background .35s}
+  .dots i.on{width:22px;background:var(--rust)}
+  .process .dots i{background:var(--line-l)}
+  .process .dots i.on{background:#F0B48F}
+  .car-ui .mono{color:var(--muted);display:flex;align-items:center;gap:8px}
+  .process .car-ui .mono{color:rgba(242,238,231,.55)}
+  .swipe-ico{width:26px;height:14px;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+
+  /* nagyobb érintési felületek, safe area */
+  .dock{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .dock a{min-height:46px}
+  .svc-btn{min-height:64px}
+  .chip span{padding:11px 15px}
+  .field input,.field textarea{font-size:16px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -291,6 +357,9 @@ footer{background:var(--ink);color:var(--paper);margin:0 10px 10px;border-radius
   <symbol id="i-grid" viewBox="0 0 16 16"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   <symbol id="i-steps" viewBox="0 0 16 16"><path d="M2 13h4V9h4V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mail" viewBox="0 0 16 16"><path d="M2 3.5h12v9H2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4 5.5 4.5L13.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 16 16"><path d="M2.5 3h11v7.5H7L4 13v-2.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8h-8z M10.5 5.5V2.5h-8v8h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 26 14"><path d="M24 7H3m5-5L3 7l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="hero-shell" id="top">
@@ -317,6 +386,13 @@ footer{background:var(--ink);color:var(--paper);margin:0 10px 10px;border-radius
       <a class="ulink" href="#szolgaltatasok">Tetőszerkezetek</a>
       <a class="ulink" href="#szolgaltatasok">Kiülők &amp; kocsibeállók</a>
       <a class="ulink" href="#ajanlat">Ajánlatkérés</a>
+      <div class="qchips">
+        <a class="qchip" href="#ajanlat" data-sheet>Ajánlatot kérek</a>
+        <a class="qchip" href="#szolgaltatasok">Tetők</a>
+        <a class="qchip" href="#szolgaltatasok">Kiülők</a>
+        <a class="qchip" href="#szolgaltatasok">Kocsibeállók</a>
+        <a class="qchip" href="#inspiracio">Inspiráció</a>
+      </div>
       <a class="alert" href="#viharkar"><b>VIHARKÁR</b><span class="dot"></span><span>Beázik? Kérjen gyors felmérést</span></a>
     </div>
   </div>
@@ -401,7 +477,7 @@ footer{background:var(--ink);color:var(--paper);margin:0 10px 10px;border-radius
 
 <section class="why wrap">
   <div class="shead"><h2>Miért velem?</h2><span class="mono">röviden</span></div>
-  <div class="bento">
+  <div class="bento" data-car>
     <article class="card big">
       <svg class="grain" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="50" cy="50" r="8"/><circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="25"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="44"/></g></svg>
       <span class="ci"><svg><use href="#i-check"/></svg></span>
@@ -432,7 +508,7 @@ footer{background:var(--ink);color:var(--paper);margin:0 10px 10px;border-radius
 
 <section class="process wrap" id="folyamat">
   <div class="shead"><h2>Így dolgozom</h2><span class="mono">4 lépés<br>meglepetések nélkül</span></div>
-  <div class="steps">
+  <div class="steps" data-car>
     <div class="step"><div class="n">01<i></i></div><h3>Egyeztetés</h3><p>Telefonon vagy üzenetben elmondja, mit szeretne. Fotó sokat segít.</p></div>
     <div class="step"><div class="n">02<i></i></div><h3>Helyszíni felmérés</h3><p>Megnézem a helyszínt, felmérem a méreteket és a szerkezetet.</p></div>
     <div class="step"><div class="n">03<i></i></div><h3>Árajánlat</h3><p>Tételes ajánlat anyaggal, munkadíjjal és várható határidővel.</p></div>
@@ -442,7 +518,7 @@ footer{background:var(--ink);color:var(--paper);margin:0 10px 10px;border-radius
 
 <section class="gallery wrap" id="inspiracio">
   <div class="shead"><h2>Inspiráció</h2><span class="mono">ötletek<br>a következő projekthez</span></div>
-  <div class="g-grid">
+  <div class="g-grid" data-car>
     <figure class="g-item g1"><img src="img/kiulo2.jpg" alt="Fa pergola kőburkolatos kiülővel" width="1400" height="933" loading="lazy"><figcaption class="mono"><span>Kerti kiülő</span><span>01</span></figcaption></figure>
     <figure class="g-item g2"><img src="img/haz.jpg" alt="Látszó fa rácsos tartók egy ház homlokzatán" width="1400" height="919" loading="lazy"><figcaption class="mono"><span>Látszó szerkezet</span><span>02</span></figcaption></figure>
     <figure class="g-item g3"><img src="img/teto2.jpg" alt="Szarufák közelről" width="900" height="1350" loading="lazy"><figcaption class="mono"><span>Tetőszerkezet</span><span>03</span></figcaption></figure>
@@ -517,9 +593,23 @@ footer{background:var(--ink);color:var(--paper);margin:0 10px 10px;border-radius
   <a class="home" href="#top">Főoldal</a>
   <a href="#szolgaltatasok"><span class="ico"><svg><use href="#i-grid"/></svg></span><span>Munkák</span></a>
   <a href="#folyamat"><span class="ico"><svg><use href="#i-steps"/></svg></span><span>Folyamat</span></a>
-  <a href="#ajanlat"><span class="ico"><svg><use href="#i-mail"/></svg></span><span>Ajánlat</span></a>
+  <a href="#ajanlat" data-sheet><span class="ico"><svg><use href="#i-mail"/></svg></span><span>Kapcsolat</span></a>
   <a class="call" href="tel:+36703032064"><span class="ico"><svg><use href="#i-phone"/></svg></span><span>Hívás</span></a>
 </nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Kapcsolat">
+  <div class="grab" id="grab"></div>
+  <div class="sheet-h"><strong>Hogyan keressen?</strong><span class="mono">Sümegi Péter</span></div>
+  <div class="sheet-grid">
+    <a class="sheet-act hot" href="tel:+36703032064"><span class="si"><svg><use href="#i-phone"/></svg></span><span>Hívás<small>+36 70 303 2064</small></span></a>
+    <a class="sheet-act" href="sms:+36703032064?&body=Szia%20P%C3%A9ter!%20%C3%81csmunk%C3%A1val%20kapcsolatban%20keresn%C3%A9lek%3A%20"><span class="si"><svg><use href="#i-sms"/></svg></span><span>SMS<small>előre megírt üzenettel</small></span></a>
+    <a class="sheet-act" href="mailto:p.sumegi87@gmail.com?subject=Aj%C3%A1nlatk%C3%A9r%C3%A9s"><span class="si"><svg><use href="#i-mail"/></svg></span><span>E-mail<small>fotót is csatolhat</small></span></a>
+    <button class="sheet-act" type="button" id="copyTel"><span class="si"><svg><use href="#i-copy"/></svg></span><span>Szám másolása<small>vágólapra</small></span></button>
+    <a class="sheet-act dark" href="#ajanlat" id="toForm" style="grid-column:1/-1;min-height:0;flex-direction:row;align-items:center"><span class="si"><svg><use href="#i-grid"/></svg></span><span style="flex:1">Ajánlatkérő űrlap<small>kattintásos, 1 perc</small></span><span class="ico"><svg><use href="#i-arrow"/></svg></span></a>
+  </div>
+</div>
+<div class="toast" id="toast"><span class="ico"><svg><use href="#i-check"/></svg></span><span id="toastTxt">Kész</span></div>
 
 <script>
 // Szolgáltatás-harmonika + kép váltás
@@ -544,6 +634,50 @@ document.getElementById('f').addEventListener('submit',e=>{
   const body=`Munka típusa: ${t}\nNév: ${f.nev.value}\nTelefon: ${f.tel.value}\n\n${f.msg.value}`;
   location.href='mailto:p.sumegi87@gmail.com?subject='+encodeURIComponent('Ajánlatkérés – '+t)+'&body='+encodeURIComponent(body);
 });
+
+// ---- MOBIL TRÜKKÖK ----
+const mq=matchMedia('(max-width:820px)');
+const buzz=(ms=8)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const toast=t=>{const el=document.getElementById('toast');document.getElementById('toastTxt').textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
+
+// Ripple érintésre
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.pill,.dock a,.chip span,.submit,.sheet-act,.qchip');if(!el)return;
+  const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,sp=document.createElement('span');
+  sp.className='ripple';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  el.appendChild(sp);setTimeout(()=>sp.remove(),650);
+},{passive:true});
+
+// Swipe-karusszelek pöttyökkel és számlálóval
+document.querySelectorAll('[data-car]').forEach(car=>{
+  const kids=[...car.children];const ui=document.createElement('div');ui.className='car-ui';
+  ui.innerHTML='<div class="dots">'+kids.map(()=>'<i></i>').join('')+'</div><span class="mono"><span class="cnt">1 / '+kids.length+'</span><svg class="swipe-ico"><use href="#i-swipe"/></svg></span>';
+  car.after(ui);const dots=[...ui.querySelectorAll('i')],cnt=ui.querySelector('.cnt');dots[0].classList.add('on');
+  let cur=0;
+  const ob=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const i=kids.indexOf(en.target);if(i!==cur){cur=i;buzz(5)}dots.forEach((d,k)=>d.classList.toggle('on',k===i));cnt.textContent=(i+1)+' / '+kids.length;ui.querySelector('.swipe-ico').style.display=i===kids.length-1?'none':''}}),{root:car,threshold:[.6]});
+  kids.forEach(k=>ob.observe(k));
+  dots.forEach((d,i)=>d.addEventListener('click',()=>kids[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})));
+});
+
+// Kapcsolat bottom sheet
+const sheet=document.getElementById('sheet'),bg=document.getElementById('sheetBg');
+const openS=()=>{sheet.classList.add('open');bg.classList.add('open');document.body.classList.add('lock');buzz(10)};
+const closeS=()=>{sheet.classList.remove('open');bg.classList.remove('open');document.body.classList.remove('lock');sheet.style.transform=''};
+document.querySelectorAll('[data-sheet]').forEach(a=>a.addEventListener('click',e=>{if(!mq.matches)return;e.preventDefault();openS()}));
+bg.addEventListener('click',closeS);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+document.getElementById('toForm').addEventListener('click',closeS);
+// lehúzással bezárás
+let y0=null;const grab=document.getElementById('grab');
+const tStart=e=>{y0=e.touches[0].clientY;sheet.style.transition='none'};
+const tMove=e=>{if(y0===null)return;const dy=Math.max(0,e.touches[0].clientY-y0);sheet.style.transform=`translateY(${dy}px)`};
+const tEnd=e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0;sheet.style.transition='';y0=null;if(dy>80)closeS();else sheet.style.transform=''};
+[grab,sheet.querySelector('.sheet-h')].forEach(el=>{el.addEventListener('touchstart',tStart,{passive:true});el.addEventListener('touchmove',tMove,{passive:true});el.addEventListener('touchend',tEnd)});
+// szám másolása
+document.getElementById('copyTel').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('+36 70 303 2064');toast('Telefonszám kimásolva')}catch(e){toast('+36 70 303 2064')}buzz(15)});
+
+// Haptika a chipeken
+document.querySelectorAll('.chip input').forEach(c=>c.addEventListener('change',()=>buzz(c.checked?12:6)));
 </script>
 </body>
 </html>
