@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sebestyén Autó · Válogatott prémium autók</title>
+<meta name="description" content="Sebestyén Attila autókereskedése: válogatott, ellenőrzött Mercedes-Benz, BMW, Audi és Volkswagen autók, finanszírozással és beszámítással.">
+<meta name="theme-color" content="#0f0f10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f0f10; --ink-2:#1a1a1c; --ink-3:#2a2a2d;
+  --paper:#f3efe7; --paper-2:#e9e3d7; --line:#d9d1c2;
+  --muted:#77716a; --muted-d:#a39d93;
+  --fire:#ff5b1f; --fire-d:#e44a10;
+  --ok:#3bb273;
+  --r:22px;
+  --pad:20px;
+  --wide:"Archivo",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:transparent}
+.ico{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-f{fill:currentColor;stroke:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- type ---------- */
+.wide{font-family:var(--wide);font-stretch:118%;font-weight:800;letter-spacing:-.02em;line-height:.95;text-transform:uppercase}
+.out{color:transparent;-webkit-text-stroke:1.4px var(--stroke,var(--ink))}
+.hero .out{--stroke:var(--paper)}
+.ser{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fire)}
+.h2{font-size:clamp(34px,9vw,84px)}
+.lead{font-size:17px;max-width:46ch}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s ease,background .2s ease,color .2s ease;user-select:none}
+.btn:active{transform:scale(.96)}
+.btn-fire{background:var(--fire);color:#fff}
+.btn-fire:hover{background:var(--fire-d)}
+.btn-ghost{border:1.5px solid currentColor}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-paper{background:var(--paper);color:var(--ink)}
+.btn .arr{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);margin-right:-10px}
+.btn-ink .arr,.btn-ghost .arr{background:var(--fire);color:#fff}
+
+/* ---------- header ---------- */
+.top{position:absolute;inset:0 0 auto 0;z-index:40;color:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:18px;letter-spacing:.04em}
+.logo small{font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.7;margin-top:4px}
+.nav{display:none;gap:28px;font-size:14px;font-weight:500}
+.nav a{opacity:.8;position:relative;padding:6px 0}
+.nav a:hover,.nav a.on{opacity:1}
+.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--fire)}
+.callpill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(243,239,231,.35);font-size:14px;font-weight:600}
+.callpill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(59,178,115,.2)}
+.callpill:active{transform:scale(.96)}
+.callpill span.t{display:none}
+@media(min-width:960px){
+  .top{position:fixed;background:var(--ink);border-bottom:1px solid var(--ink-3)}
+  .nav{display:flex}
+  .callpill span.t{display:inline}
+}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:var(--paper);min-height:var(--hero-h,640px);display:flex;flex-direction:column;padding:76px 0 96px;position:relative;overflow:hidden}
+.hero .wrap{flex:1;display:flex;flex-direction:column;gap:18px;width:100%}
+.hero-txt{display:flex;flex-direction:column;gap:16px}
+.hero h1{font-size:clamp(34px,10.4vw,96px);display:flex;flex-direction:column;gap:.04em}
+.hero h1 .ser{font-size:1.06em;line-height:.9;color:var(--paper);margin-top:.06em}
+.rot{position:relative;display:block;height:1.02em;overflow:hidden;font-stretch:100%}
+.rot span{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(105%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.rot span.on{transform:translateY(0)}
+.rot span.off{transform:translateY(-105%)}
+.rot span i{font-style:normal;color:var(--fire)}
+.hero .lead{color:var(--muted-d);font-size:16px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-cta .btn{flex:1 1 0;padding:0 14px}
+.hero-cta .btn-fire{flex-grow:1.6}
+.hero-cta .btn{white-space:nowrap}
+@media(max-width:400px){.tapnote{display:none}.hero-cta .btn{font-size:14px}}
+.hero-vis{position:relative;flex:1;min-height:190px;border-radius:var(--r);overflow:hidden;background:var(--ink-2)}
+.hero-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.plate{position:absolute;left:14px;bottom:14px;display:flex;align-items:stretch;height:38px;border-radius:6px;background:#fff;color:#111;border:2px solid #111;overflow:hidden;font-family:var(--wide);font-stretch:90%;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.plate .eu{width:22px;background:#1d4ed8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:3px;font-size:10px;font-weight:700}
+.plate .eu svg{width:12px;height:12px;margin-bottom:auto;margin-top:4px}
+.plate .num{padding:0 10px;display:flex;align-items:center;font-size:20px;letter-spacing:.06em}
+.hero-tag{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 6px 6px 14px;font-size:13px;font-weight:600;min-height:44px}
+.hero-tag .arr{width:32px;height:32px;border-radius:50%;background:var(--fire);color:#fff;display:grid;place-items:center}
+.hero-tag:active{transform:scale(.96)}
+.tapnote{position:absolute;right:14px;bottom:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);opacity:.75;display:flex;gap:6px;align-items:center}
+.hero-meta{display:none;gap:18px;font-size:12px;color:var(--muted-d);flex-wrap:wrap}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-meta .ico{color:var(--fire)}
+@media(min-width:960px){
+  .hero{padding:110px 0 40px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:stretch}
+  .hero-txt{justify-content:center;gap:26px}
+  .hero .lead{font-size:18px}
+  .hero-cta .btn{flex:0 0 auto;padding:0 22px}
+  .hero-meta{display:flex}
+  .hero-vis{min-height:0}
+}
+
+/* duotone (grafit -> krém), koppintásra/hoverre színes */
+.duo{position:relative;cursor:pointer}
+.duo img{filter:grayscale(1) contrast(1.08) brightness(.95);transition:filter .6s ease}
+.duo::after{content:"";position:absolute;inset:0;background:#efe6d4;mix-blend-mode:multiply;opacity:1;transition:opacity .6s ease;pointer-events:none}
+.duo.is-color img{filter:none}
+.duo.is-color::after{opacity:0}
+@media(hover:hover){.duo:hover img{filter:none}.duo:hover::after{opacity:0}}
+.hero-vis.duo::after{background:#d9cbb0}
+
+/* intro (betöltéskor, nem görgetésre) */
+@media(prefers-reduced-motion:no-preference){
+  .in{opacity:0;transform:translateY(14px);animation:in .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .in.d1{animation-delay:.08s}.in.d2{animation-delay:.16s}.in.d3{animation-delay:.24s}.in.d4{animation-delay:.32s}
+  @keyframes in{to{opacity:1;transform:none}}
+}
+
+/* ---------- marquee ---------- */
+.marq{background:var(--fire);color:var(--ink);overflow:hidden;padding:14px 0;border-block:1px solid var(--ink)}
+.marq-t{display:flex;width:max-content;animation:mq 28s linear infinite}
+.marq-t div{display:flex;align-items:center;gap:26px;padding-right:26px}
+.marq b{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:22px;text-transform:uppercase;white-space:nowrap}
+.marq b.o{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.marq svg{width:18px;height:18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq-t{animation:none}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:72px 0}
+.sec-dark{background:var(--ink);color:var(--paper)}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+.sec-head p{color:var(--muted);max-width:52ch}
+.sec-dark .sec-head p{color:var(--muted-d)}
+@media(min-width:960px){.sec{padding:120px 0}.sec-head{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:40px}}
+
+/* ---------- strips (húzható kártyasávok) ---------- */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 6px;margin:0 calc(var(--pad)*-1);scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip>*{scroll-snap-align:start;min-width:0}
+.strip-ui{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:6px;height:6px;border-radius:6px;background:currentColor;opacity:.25;transition:width .3s ease,opacity .3s ease}
+.dots i.on{width:22px;opacity:1;background:var(--fire)}
+.swipe{font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;opacity:.65}
+.swipe .ico{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+@media(min-width:960px){
+  .strip{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:20px}
+  .strip.s4,#inv{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #inv>.car:first-child{grid-column:span 2}
+  #inv>.car:first-child .car-img{aspect-ratio:auto;flex:1;min-height:260px}
+  .strip-ui{display:none}
+}
+
+/* ---------- inventory ---------- */
+.rail{position:sticky;top:0;z-index:20;background:var(--paper);margin:0 calc(var(--pad)*-1) 14px;padding:10px var(--pad);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:600;background:var(--paper);transition:background .2s,color .2s,border-color .2s}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .n{font-size:11px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--fire);color:#fff;display:grid;place-items:center}
+.chip .ico{width:14px;height:14px}
+@media(min-width:960px){.rail{top:68px;margin:0 0 24px;padding:12px 0}}
+
+.car{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);position:relative}
+.car-img{position:relative;aspect-ratio:4/3;background:var(--paper-2);overflow:hidden}
+.car-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+@media(hover:hover){.car:hover .car-img img{transform:scale(1.04)}}
+.car-badge{position:absolute;left:12px;top:12px;background:var(--paper);border-radius:999px;font-size:12px;font-weight:600;padding:6px 10px;display:flex;align-items:center;gap:6px}
+.car-badge i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.fav{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;transition:transform .15s}
+.fav:active{transform:scale(.88)}
+.fav .ico{width:18px;height:18px}
+.fav.on{background:var(--fire);color:#fff}
+.fav.on .ico{fill:currentColor}
+.car-b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.car-brand{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.car-name{font-family:var(--wide);font-stretch:105%;font-weight:800;font-size:20px;line-height:1.05;letter-spacing:-.01em}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs span{font-size:12px;font-weight:500;padding:4px 9px;border-radius:999px;background:var(--paper)}
+.car-f{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.price{font-family:var(--wide);font-stretch:110%;font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:1}
+.price small{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:6px}
+.more{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:0 0 auto;transition:transform .15s,background .2s}
+.more:active{transform:scale(.9)}
+.more:hover{background:var(--fire)}
+.inv-empty{display:none;padding:40px 0;color:var(--muted)}
+.demo-note{font-size:12px;color:var(--muted);margin-top:18px}
+
+/* ---------- why ---------- */
+.why{background:var(--ink-2);border:1px solid var(--ink-3);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;min-height:280px}
+.why .no{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:56px;line-height:.9;color:transparent;-webkit-text-stroke:1.2px var(--muted-d)}
+.why h3{font-family:var(--wide);font-stretch:108%;font-weight:800;font-size:21px;line-height:1.1;text-transform:uppercase}
+.why p{color:var(--muted-d);font-size:15px}
+.why .ok{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.why .ok i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.why-photo{margin-top:32px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9}
+.why-photo img{width:100%;height:100%;object-fit:cover}
+.why-photo.duo::after{background:#cdbfa3}
+@media(min-width:960px){.why-photo{aspect-ratio:21/8;margin-top:20px}}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.calc-in{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:22px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field>label,.field>.lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.field>label output,.field>.lbl output{color:var(--ink);letter-spacing:0;text-transform:none;font-size:14px}
+.sel,.inp{width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);padding:0 14px;font-size:16px;font-weight:500;outline:none;transition:border-color .2s}
+.sel:focus,.inp:focus,textarea.inp:focus{border-color:var(--ink)}
+.sel{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%230f0f10' stroke-width='2'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+textarea.inp{min-height:110px;padding:14px;resize:vertical}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--p,30%),var(--paper-2) var(--p,30%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:var(--paper-2)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--fire);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--fire);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.seg button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:15px;background:var(--paper)}
+.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg button:active{transform:scale(.95)}
+.calc-out{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.calc-out .big{font-family:var(--wide);font-stretch:112%;font-weight:900;font-size:clamp(42px,13vw,88px);line-height:.9;letter-spacing:-.03em}
+.calc-out .big small{font-size:.32em;font-weight:700;letter-spacing:0;margin-left:6px;color:var(--muted-d)}
+.calc-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--ink-3);padding-top:14px}
+.calc-rows div{font-size:12px;color:var(--muted-d)}
+.calc-rows b{display:block;color:var(--paper);font-size:14px;margin-top:2px}
+.calc-out .note{font-size:11px;color:var(--muted-d)}
+.calc-out .btn{margin-top:auto}
+.calc-img{position:absolute;right:-30px;top:-20px;width:200px;opacity:.14;pointer-events:none;border-radius:50%}
+@media(min-width:960px){.calc{grid-template-columns:1.1fr .9fr;gap:20px}.calc-in,.calc-out{padding:32px}}
+
+/* ---------- process ---------- */
+.step{border-radius:var(--r);padding:22px;background:var(--paper-2);display:flex;flex-direction:column;gap:12px;min-height:220px;position:relative}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--wide);font-weight:800}
+.step:nth-child(4) .n{background:var(--fire)}
+.step h3{font-family:var(--wide);font-stretch:108%;font-weight:800;font-size:20px;text-transform:uppercase;line-height:1.1}
+.step p{color:var(--muted);font-size:15px}
+.step .t{margin-top:auto;font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.ab-card{display:flex;gap:16px;align-items:center}
+.ab-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--fire)}
+.ab-card b{display:block;font-family:var(--wide);font-stretch:110%;font-weight:800;font-size:20px;text-transform:uppercase;line-height:1.1}
+.ab-card span{font-size:14px;color:var(--muted-d)}
+.about h2 .ser{display:block;color:var(--fire)}
+.ab-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--ink-3)}
+.ab-list>div{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--ink-3);align-items:flex-start}
+.ab-list .ico{color:var(--fire);margin-top:3px;width:18px;height:18px}
+.ab-list b{display:block;font-size:16px}
+.ab-list span{color:var(--muted-d);font-size:14px}
+.ab-photo{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.ab-photo img{width:100%;height:100%;object-fit:cover}
+.ab-photo.duo::after{background:#cdbfa3}
+@media(min-width:960px){.about{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* ---------- contact / form ---------- */
+.ct{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.chan{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}
+.ch{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);transition:transform .15s,border-color .2s;text-align:left;width:100%}
+.ch:active{transform:scale(.98)}
+.ch:hover{border-color:var(--ink)}
+.ch .ci{width:46px;height:46px;border-radius:14px;background:var(--paper);display:grid;place-items:center;flex:0 0 auto}
+.ch .ci .ico{width:20px;height:20px}
+.ch.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ch.main .ci{background:var(--fire);color:#fff}
+.ch b{display:block;font-size:16px}
+.ch span{font-size:13px;color:var(--muted)}
+.ch.main span{color:var(--muted-d)}
+.ch .go{margin-left:auto;opacity:.5}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:16px}
+.form .row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border-radius:14px;background:var(--paper);font-weight:600;font-size:15px}
+.sw{width:50px;height:30px;border-radius:30px;background:var(--line);position:relative;transition:background .2s;flex:0 0 auto}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.6,1)}
+.toggle[aria-pressed=true] .sw{background:var(--ok)}
+.toggle[aria-pressed=true] .sw::after{transform:translateX(20px)}
+.trade{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.trade.on{display:grid}
+.form .fine{font-size:12px;color:var(--muted)}
+@media(min-width:960px){.ct{grid-template-columns:.8fr 1.2fr;gap:24px}.form{padding:32px}.form .row{grid-template-columns:1fr 1fr}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--paper);padding:56px 0 130px}
+.ft-big{font-size:clamp(44px,15vw,190px);line-height:.85;margin-bottom:30px;color:transparent;-webkit-text-stroke:1.2px var(--ink-3)}
+.ft{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;font-size:14px;color:var(--muted-d)}
+.ft a{color:var(--paper)}
+.ft .credit{font-size:12px}
+@media(min-width:960px){footer{padding-bottom:56px}.ft{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- bottom bar (átalakuló) ---------- */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:var(--paper);border-radius:22px;border:1px solid var(--ink-3);box-shadow:0 14px 40px rgba(0,0,0,.35);padding:6px;transition:transform .35s cubic-bezier(.3,1,.4,1)}
+.bar.hide{transform:translateY(140%)}
+.bar-nav,.bar-form{display:flex;align-items:center;gap:4px}
+.bar-form{display:none;padding:0 4px 0 8px;min-height:56px}
+.bar.form-mode .bar-nav{display:none}
+.bar.form-mode .bar-form{display:flex}
+.bi{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:0 4px;border-radius:16px;font-size:11px;font-weight:600;color:var(--muted-d);transition:color .2s,background .2s}
+.bi .ico{width:20px;height:20px}
+.bi.on{color:var(--paper);background:var(--ink-3)}
+.bi:active{transform:scale(.94)}
+.bi.call{flex:0 0 auto;width:56px;background:var(--fire);color:#fff;border-radius:16px}
+.ring{width:42px;height:42px;flex:0 0 auto;position:relative}
+.ring svg{width:42px;height:42px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:var(--ink-3)}
+.ring .fg{stroke:var(--fire);stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1;transition:stroke-dashoffset .4s ease}
+.ring.full .fg{stroke:var(--ok)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px}
+.bar-form .txt{flex:1;min-width:0;padding:0 10px;font-size:13px;line-height:1.25}
+.bar-form .txt b{display:block;font-size:14px}
+.bar-form .txt span{color:var(--muted-d)}
+.bar-form .btn{min-height:48px;padding:0 18px;flex:0 0 auto}
+.bar-form .btn[disabled]{opacity:.45}
+@media(max-width:350px){.bi.home{display:none}.bi{font-size:10px}}
+@media(min-width:960px){.bar{display:none}}
+
+/* ---------- bottom sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,10,10,.6);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;top:48px;bottom:0;z-index:90;background:var(--paper);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.sheet.on{transform:translateY(0)}
+.sheet.drag{transition:none}
+.sh-grab{padding:10px 0 6px;display:flex;justify-content:center;touch-action:none;cursor:grab}
+.sh-grab i{width:44px;height:5px;border-radius:5px;background:var(--line)}
+.sh-x{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:3}
+.sh-body{overflow-y:auto;flex:1;padding:0 var(--pad) calc(110px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sh-gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;margin-top:6px}
+.sh-gal::-webkit-scrollbar{display:none}
+.sh-gal img{scroll-snap-align:start;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover}
+.sh-dots{justify-content:center;margin-top:10px;color:var(--ink)}
+.sh-h{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.sh-h .car-name{font-size:clamp(26px,7vw,40px)}
+.sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.sh-grid div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.sh-grid span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sh-grid b{display:block;font-size:16px;margin-top:2px}
+.sh-eq{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.sh-eq span{font-size:13px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.sh-eq .ico{width:13px;height:13px;color:var(--ok)}
+.sh-cta{position:absolute;left:0;right:0;bottom:0;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;z-index:2}
+.sh-cta .btn{min-height:54px}
+.sh-cta .ib{width:54px;padding:0;border:1.5px solid var(--line)}
+.sh-sum{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:16px;border-radius:16px;background:var(--ink);color:var(--paper);gap:10px}
+.sh-sum .price small{color:var(--muted-d)}
+@media(min-width:960px){
+  .sheet{left:50%;right:auto;width:760px;top:40px;bottom:40px;margin-left:-380px;border-radius:26px;transform:translateY(30px);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+  .sheet.on{transform:none;opacity:1;pointer-events:auto}
+  .sh-grab{display:none}
+  .sh-body{padding:56px 32px 120px}
+  .sh-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sh-cta{padding:14px 32px}
+}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;top:16px;z-index:120;transform:translate(-50%,-160%);background:var(--ink);color:var(--paper);border:1px solid var(--ink-3);border-radius:999px;padding:12px 18px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;transition:transform .4s cubic-bezier(.3,1.3,.5,1);max-width:calc(100% - 24px)}
+.toast .ico{color:var(--ok)}
+.toast.on{transform:translate(-50%,0)}
+
+body.lock{overflow:hidden}
+:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arr-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-5a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 8l2 5v4h-3M6 17H3v-4h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 1 1 4 0v6M13 10a2 2 0 1 1 4 0v1M17 11a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3.4-2L9 13"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></symbol>
+  <symbol id="i-eu" viewBox="0 0 24 24"><g fill="#facc15"><circle cx="12" cy="4" r="1.4"/><circle cx="16" cy="5.1" r="1.4"/><circle cx="19" cy="8" r="1.4"/><circle cx="20" cy="12" r="1.4"/><circle cx="19" cy="16" r="1.4"/><circle cx="16" cy="18.9" r="1.4"/><circle cx="12" cy="20" r="1.4"/><circle cx="8" cy="18.9" r="1.4"/><circle cx="5" cy="16" r="1.4"/><circle cx="4" cy="12" r="1.4"/><circle cx="5" cy="8" r="1.4"/><circle cx="8" cy="5.1" r="1.4"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Sebestyén Autó, vissza a tetejére"><b>SEBESTYÉN</b><small>autókereskedés</small></a>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#keszlet" data-nav="keszlet">Készlet</a>
+      <a href="#miert" data-nav="miert">Miért mi</a>
+      <a href="#kalkulator" data-nav="kalkulator">Kalkulátor</a>
+      <a href="#rolunk" data-nav="rolunk">Rólunk</a>
+      <a href="#ajanlat" data-nav="ajanlat">Ajánlatkérés</a>
+    </nav>
+    <a class="callpill" href="tel:+36305466699" data-haptic><i class="dot"></i><svg class="ico"><use href="#i-phone"/></svg><span class="t">+36 30 546 6699</span><span class="sr">Hívás</span></a>
+  </div>
+</header>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-txt">
+      <p class="eyebrow in">Prémium használt autók</p>
+      <h1 class="wide in d1">
+        <span class="out">Válogatott</span>
+        <span class="rot" aria-live="off"><span class="on">Mercedes<i>.</i></span><span>BMW<i>.</i></span><span>Audi<i>.</i></span><span>Volkswagen<i>.</i></span></span>
+        <span class="ser">ellenőrzött múlttal.</span>
+      </h1>
+      <p class="lead in d2">Személyesen kiválasztott, átnézett autók. Finanszírozás, beszámítás és papírmunka egy helyen.</p>
+      <div class="hero-cta in d3">
+        <a href="#keszlet" class="btn btn-fire" data-haptic>Készlet <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span></a>
+        <a href="#kalkulator" class="btn btn-ghost" data-haptic>Havi részlet</a>
+      </div>
+      <div class="hero-meta in d4">
+        <span><svg class="ico"><use href="#i-shield"/></svg>Átvizsgált autók</span>
+        <span><svg class="ico"><use href="#i-calc"/></svg>Hitel és lízing</span>
+        <span><svg class="ico"><use href="#i-swap"/></svg>Beszámítás</span>
+      </div>
+    </div>
+    <div class="hero-vis duo in d3" data-duo>
+      <img src="img/car-e220.jpg" width="1400" height="932" alt="Fekete Mercedes-Benz E-osztály kombi AMG Line" fetchpriority="high">
+      <button class="hero-tag" data-open="e220" data-haptic>Heti kiemelt: E 220 d <span class="arr"><svg class="ico"><use href="#i-arr-ur"/></svg></span></button>
+      <div class="plate" aria-hidden="true"><span class="eu"><svg viewBox="0 0 24 24"><use href="#i-eu"/></svg>H</span><span class="num">SEB-001</span></div>
+      <span class="tapnote"><svg class="ico"><use href="#i-tap"/></svg>Koppints a színhez</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="marq-t">
+    <div><b>Mercedes-Benz</b><svg class="ico ico-f"><use href="#i-star"/></svg><b class="o">BMW</b><svg class="ico ico-f"><use href="#i-star"/></svg><b>Audi</b><svg class="ico ico-f"><use href="#i-star"/></svg><b class="o">Volkswagen</b><svg class="ico ico-f"><use href="#i-star"/></svg><b>Finanszírozás</b><svg class="ico ico-f"><use href="#i-star"/></svg><b class="o">Beszámítás</b><svg class="ico ico-f"><use href="#i-star"/></svg></div>
+    <div><b>Mercedes-Benz</b><svg class="ico ico-f"><use href="#i-star"/></svg><b class="o">BMW</b><svg class="ico ico-f"><use href="#i-star"/></svg><b>Audi</b><svg class="ico ico-f"><use href="#i-star"/></svg><b class="o">Volkswagen</b><svg class="ico ico-f"><use href="#i-star"/></svg><b>Finanszírozás</b><svg class="ico ico-f"><use href="#i-star"/></svg><b class="o">Beszámítás</b><svg class="ico ico-f"><use href="#i-star"/></svg></div>
+  </div>
+</div>
+
+<!-- ============ KÉSZLET ============ -->
+<section class="sec" id="keszlet">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Aktuális kínálat</p>
+        <h2 class="wide h2" style="margin-top:14px">Most a <span class="ser">telepen</span></h2>
+      </div>
+      <p>Koppints egy autóra a részletekért, mentsd el a kedvenceid, és egy gombbal kérj rá ajánlatot vagy próbautat.</p>
+    </div>
+    <div class="rail" role="toolbar" aria-label="Szűrés márka szerint">
+      <button class="chip on" data-f="all">Összes</button>
+      <button class="chip" data-f="Mercedes-Benz">Mercedes-Benz</button>
+      <button class="chip" data-f="BMW">BMW</button>
+      <button class="chip" data-f="fav"><svg class="ico"><use href="#i-heart"/></svg>Kedvencek <span class="n" id="favN">0</span></button>
+      <button class="chip" data-sort><svg class="ico"><use href="#i-swap"/></svg><span id="sortL">Ár szerint</span></button>
+    </div>
+    <div class="strip" id="inv"></div>
+    <p class="inv-empty" id="invEmpty">Még nincs kedvenced. Koppints a szívre egy autón, és itt megtalálod.</p>
+    <div class="strip-ui"><div class="dots" data-dots="inv"></div><span class="swipe">Húzd oldalra <svg class="ico"><use href="#i-arr"/></svg></span></div>
+    <p class="demo-note">Demó kínálat illusztrációs fotókkal: a valós készlet a megrendelés után kerül fel.</p>
+  </div>
+</section>
+
+<!-- ============ MIÉRT ============ -->
+<section class="sec sec-dark" id="miert">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Amit vállalunk</p>
+        <h2 class="wide h2" style="margin-top:14px">Nem autót adunk el. <span class="ser">Nyugalmat.</span></h2>
+      </div>
+      <p>Használt autót venni bizalom kérdése. Ezért minden lépést átláthatóvá teszünk, az első telefontól a kulcsátadásig.</p>
+    </div>
+    <div class="strip s4" id="whyS">
+      <article class="why"><span class="no">01</span><h3>Előélet-ellenőrzés</h3><p>Okmányok, szervizmúlt és kilométer-állás ellenőrzése még a beszerzés előtt.</p><span class="ok"><i></i>Minden autónál</span></article>
+      <article class="why"><span class="no">02</span><h3>Szakszerű átvizsgálás</h3><p>Műszaki átnézés és dokumentált állapot, hogy pontosan tudd, mit veszel.</p><span class="ok"><i></i>Írásban rögzítve</span></article>
+      <article class="why"><span class="no">03</span><h3>Finanszírozás</h3><p>Hitel- és lízingajánlat helyben intézve, akár önerő nélküli konstrukcióval is.</p><span class="ok"><i></i>Gyors bírálat</span></article>
+      <article class="why"><span class="no">04</span><h3>Beszámítás</h3><p>A régi autódat korrekt áron beszámítjuk, az átírást és a papírokat mi intézzük.</p><span class="ok"><i></i>Egy helyen minden</span></article>
+    </div>
+    <div class="strip-ui"><div class="dots" data-dots="whyS"></div><span class="swipe">Húzd oldalra <svg class="ico"><use href="#i-arr"/></svg></span></div>
+    <div class="why-photo duo" data-duo><img src="img/pair.jpg" width="1400" height="933" alt="Fekete BMW és fehér Audi egymás mellett" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ============ KALKULÁTOR ============ -->
+<section class="sec" id="kalkulator">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Részletkalkulátor</p>
+        <h2 class="wide h2" style="margin-top:14px">Mennyi lenne <span class="ser">havonta?</span></h2>
+      </div>
+      <p>Válassz autót, húzd az önerőt, és azonnal látod a becsült havi részletet. A pontos ajánlatot mi készítjük el.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-in">
+        <div class="field">
+          <label for="cCar">Autó</label>
+          <select class="sel" id="cCar"></select>
+        </div>
+        <div class="field">
+          <label for="cDown">Önerő <output id="cDownO">30%</output></label>
+          <input type="range" id="cDown" min="0" max="60" step="5" value="30" aria-describedby="cDownO">
+        </div>
+        <div class="field">
+          <span class="lbl">Futamidő <output id="cTermO">60 hónap</output></span>
+          <div class="seg" id="cTerm" role="radiogroup" aria-label="Futamidő hónapban">
+            <button data-m="24">24</button><button data-m="36">36</button><button data-m="48">48</button><button data-m="60" class="on">60</button><button data-m="72">72</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <img class="calc-img" src="img/interior-s.jpg" width="720" height="480" alt="" loading="lazy">
+        <p class="eyebrow">Becsült havi részlet</p>
+        <div class="big"><span id="cRes">0</span><small>Ft/hó</small></div>
+        <div class="calc-rows">
+          <div>Vételár<b id="cPrice">–</b></div>
+          <div>Önerő<b id="cDownFt">–</b></div>
+          <div>Hitelösszeg<b id="cLoan">–</b></div>
+        </div>
+        <p class="note">Tájékoztató számítás 9,9% éves kamattal. Nem minősül ajánlatnak, a végleges feltételeket a finanszírozó határozza meg.</p>
+        <button class="btn btn-fire" id="cGo" data-haptic>Erre kérek ajánlatot <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOLYAMAT ============ -->
+<section class="sec" id="folyamat" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Így megy</p>
+        <h2 class="wide h2" style="margin-top:14px">Négy lépés a <span class="ser">kulcsig</span></h2>
+      </div>
+    </div>
+    <div class="strip s4" id="stepS">
+      <article class="step"><span class="n">1</span><h3>Kiválasztod</h3><p>Böngéssz a készletben, vagy mondd el, mit keresel: beszerezzük.</p><span class="t"><svg class="ico"><use href="#i-car"/></svg>Online vagy telefonon</span></article>
+      <article class="step"><span class="n">2</span><h3>Megnézed élőben</h3><p>Időpontot egyeztetünk, körbejárod, és elviheted egy próbakörre.</p><span class="t"><svg class="ico"><use href="#i-key"/></svg>Próbaút</span></article>
+      <article class="step"><span class="n">3</span><h3>Intézzük a papírokat</h3><p>Finanszírozás, beszámítás, átírás és biztosítás egy asztalnál.</p><span class="t"><svg class="ico"><use href="#i-shield"/></svg>Nincs rohangálás</span></article>
+      <article class="step"><span class="n">4</span><h3>Átveszed</h3><p>Tisztán, átnézve, teli dokumentációval adjuk át az autót.</p><span class="t"><svg class="ico"><use href="#i-check"/></svg>Jó utat!</span></article>
+    </div>
+    <div class="strip-ui"><div class="dots" data-dots="stepS"></div><span class="swipe">Húzd oldalra <svg class="ico"><use href="#i-arr"/></svg></span></div>
+  </div>
+</section>
+
+<!-- ============ RÓLUNK ============ -->
+<section class="sec sec-dark" id="rolunk">
+  <div class="wrap about">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <p class="eyebrow">A név a garancia</p>
+      <h2 class="wide h2">Egy ember felel <span class="ser">minden autóért.</span></h2>
+      <div class="ab-card">
+        <img src="img/attila.jpg" width="440" height="440" alt="Sebestyén Attila a bemutatóteremben">
+        <div><b>Sebestyén Attila</b><span>tulajdonos, autókereskedő</span></div>
+      </div>
+      <div class="ab-list">
+        <div><svg class="ico"><use href="#i-phone"/></svg><div><b>Közvetlen elérés</b><span>Nem call center: Attilát hívod, ő válaszol.</span></div></div>
+        <div><svg class="ico"><use href="#i-shield"/></svg><div><b>Átlátható állapot</b><span>Amit tudunk az autóról, azt te is tudni fogod.</span></div></div>
+        <div><svg class="ico"><use href="#i-car"/></svg><div><b>Autókeresés megrendelésre</b><span>Ha nincs a kínálatban, felkutatjuk neked.</span></div></div>
+      </div>
+    </div>
+    <div class="ab-photo duo" data-duo><img src="img/row.jpg" width="1400" height="933" alt="Prémium szedánok sorban a kereskedés előtt" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ============ AJÁNLAT ============ -->
+<section class="sec" id="ajanlat">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Ajánlatkérés · próbaút</p>
+        <h2 class="wide h2" style="margin-top:14px">Beszéljünk az <span class="ser">autódról.</span></h2>
+      </div>
+      <p>Hívj, írj SMS-t, vagy töltsd ki az űrlapot: rövid időn belül visszajelzünk.</p>
+    </div>
+    <div class="ct">
+      <div class="chan">
+        <a class="ch main" href="tel:+36305466699" data-haptic><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><div><b>+36 30 546 6699</b><span>Hívás egy koppintással</span></div><svg class="ico go"><use href="#i-arr-ur"/></svg></a>
+        <a class="ch" id="smsL" href="sms:+36305466699" data-haptic><span class="ci"><svg class="ico"><use href="#i-sms"/></svg></span><div><b>SMS küldése</b><span>Előre megírt üzenettel</span></div><svg class="ico go"><use href="#i-arr-ur"/></svg></a>
+        <button class="ch" id="copyMail" data-haptic><span class="ci"><svg class="ico"><use href="#i-copy"/></svg></span><div><b>cunbe007@gmail.com</b><span>Koppints a másoláshoz</span></div><svg class="ico go"><use href="#i-mail"/></svg></button>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="fName">Név *</label><input class="inp" id="fName" name="name" required autocomplete="name" enterkeyhint="next" placeholder="Kovács Péter"></div>
+          <div class="field"><label for="fPhone">Telefon *</label><input class="inp" id="fPhone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 30 123 4567"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="fCar">Melyik autó érdekel? *</label><select class="sel" id="fCar" name="car" required></select></div>
+          <div class="field"><label for="fType">Mit szeretnél?</label><select class="sel" id="fType" name="type"><option>Ajánlatot kérek</option><option>Próbautat foglalnék</option><option>Finanszírozási ajánlatot kérek</option><option>Autót keresek megrendelésre</option></select></div>
+        </div>
+        <button type="button" class="toggle" id="tradeT" aria-pressed="false"><span>Van beszámítandó autóm</span><span class="sw"></span></button>
+        <div class="trade" id="trade">
+          <div class="field"><label for="fTm">Márka, típus</label><input class="inp" id="fTm" name="tradeModel" autocomplete="off" enterkeyhint="next" placeholder="pl. Škoda Octavia"></div>
+          <div class="field"><label for="fTy">Évjárat, km</label><input class="inp" id="fTy" name="tradeYear" inputmode="text" enterkeyhint="next" placeholder="2017, 160 000 km"></div>
+        </div>
+        <div class="field"><label for="fMsg">Üzenet</label><textarea class="inp" id="fMsg" name="msg" enterkeyhint="send" placeholder="Mikor érsz rá, mi fontos neked?"></textarea></div>
+        <button class="btn btn-ink" type="submit" data-haptic>Ajánlatkérés küldése <span class="arr"><svg class="ico"><use href="#i-send"/></svg></span></button>
+        <p class="fine">A küldés megnyitja a levelezőt kitöltött üzenettel. Adataidat csak a kapcsolatfelvételhez használjuk.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="wide ft-big">Sebestyén</div>
+    <div class="ft">
+      <div><a href="#top" class="logo"><b>SEBESTYÉN</b><small>autókereskedés</small></a></div>
+      <div>Telefon: <a href="tel:+36305466699">+36 30 546 6699</a><br>E-mail: <a href="mailto:cunbe007@gmail.com">cunbe007@gmail.com</a><br>Megtekintés előzetes egyeztetéssel</div>
+      <div class="credit">© 2026 Sebestyén Autó · Demó weboldal, készítette: AuraCode<br>Fotók: Pexels (illusztráció)</div>
+    </div>
+  </div>
+</footer>
+
+<!-- átalakuló alsó sáv -->
+<nav class="bar" id="bar" aria-label="Gyorsmenü">
+  <div class="bar-nav">
+    <a class="bi home" href="#top" data-sec="top"><svg class="ico"><use href="#i-home"/></svg>Főoldal</a>
+    <a class="bi" href="#keszlet" data-sec="keszlet"><svg class="ico"><use href="#i-car"/></svg>Készlet</a>
+    <a class="bi call" href="tel:+36305466699" aria-label="Hívás" data-haptic><svg class="ico"><use href="#i-phone"/></svg></a>
+    <a class="bi" href="#kalkulator" data-sec="kalkulator"><svg class="ico"><use href="#i-calc"/></svg>Részlet</a>
+    <a class="bi" href="#ajanlat" data-sec="ajanlat"><svg class="ico"><use href="#i-send"/></svg>Ajánlat</a>
+  </div>
+  <div class="bar-form">
+    <div class="ring" id="ring"><svg viewBox="0 0 42 42"><circle class="bg" cx="21" cy="21" r="18"/><circle class="fg" cx="21" cy="21" r="18"/></svg><b id="ringT">0/3</b></div>
+    <div class="txt"><b id="barT">Töltsd ki az űrlapot</b><span id="barS">Név, telefon, autó</span></div>
+    <button class="btn btn-fire" id="barSend" disabled data-haptic>Küldés</button>
+  </div>
+</nav>
+
+<!-- részletek: bottom sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="sh-grab" id="grab"><i></i></div>
+  <button class="sh-x" id="shX" aria-label="Bezárás"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div class="sh-body" id="shBody"></div>
+  <div class="sh-cta">
+    <a class="btn ib" href="tel:+36305466699" aria-label="Hívás" data-haptic><svg class="ico"><use href="#i-phone"/></svg></a>
+    <button class="btn ib" id="shFav" aria-label="Kedvencekhez"><svg class="ico"><use href="#i-heart"/></svg></button>
+    <button class="btn btn-fire" id="shGo" data-haptic>Érdekel, ajánlatot kérek</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><svg class="ico"><use href="#i-check"/></svg><span id="toastT"></span></div>
+
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const ft=n=>Math.round(n).toLocaleString('hu-HU')+' Ft';
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-haptic]'))buzz()});
+
+/* ---- adatok (demó) ---- */
+const CARS=[
+ {id:'e220',brand:'Mercedes-Benz',name:'E 220 d T-Modell AMG Line',y:2020,km:98000,fuel:'Dízel',gear:'Automata',hp:194,price:14990000,img:['car-e220','open'],eq:['AMG Line csomag','Multibeam LED','Navigáció','Ülésfűtés','Elektromos csomagtér','Holttér-figyelő']},
+ {id:'320d',brand:'BMW',name:'320d M Sport',y:2021,km:76000,fuel:'Dízel',gear:'Automata',hp:190,price:13490000,img:['car-320d','car-320d-side'],eq:['M Sport csomag','Live Cockpit','LED fényszóró','Tolatókamera','Sávtartó','Vezeték nélküli töltés']},
+ {id:'730d',brand:'BMW',name:'730d xDrive',y:2018,km:142000,fuel:'Dízel',gear:'Automata',hp:265,price:15900000,img:['car-730d'],eq:['Összkerékhajtás','Bőr belső','Panorámatető','Masszírozós ülések','Harman Kardon','Head-up kijelző']},
+ {id:'a200',brand:'Mercedes-Benz',name:'A 200 AMG Line',y:2020,km:62000,fuel:'Benzin',gear:'Automata',hp:163,price:9290000,img:['car-a200'],eq:['MBUX','Widescreen kijelző','Ambient világítás','Tolatókamera','Sportülések','Tempomat']},
+ {id:'c300',brand:'Mercedes-Benz',name:'C 300 AMG Line',y:2019,km:88000,fuel:'Benzin',gear:'Automata',hp:258,price:11450000,img:['car-c300'],eq:['AMG Line','Burmester hangrendszer','LED Intelligent Light','Kulcs nélküli nyitás','Digitális műszerfal']},
+ {id:'gla45',brand:'Mercedes-Benz',name:'Mercedes-AMG GLA 45 4MATIC',y:2019,km:71000,fuel:'Benzin',gear:'Automata',hp:381,price:16990000,img:['car-gla45'],eq:['4MATIC','AMG Performance kipufogó','AMG sportfutómű','Recaro-stílusú ülések','Navigáció']},
+ {id:'a45',brand:'Mercedes-Benz',name:'Mercedes-AMG A 45 4MATIC',y:2018,km:84000,fuel:'Benzin',gear:'Automata',hp:381,price:12990000,img:['car-a45'],eq:['Aerodinamikai csomag','AMG kormány','Sportkipufogó','Harman Kardon','Ülésfűtés']},
+];
+const RATE=.099;
+const pmt=(loan,m)=>{const r=RATE/12;return loan<=0?0:loan*r/(1-Math.pow(1+r,-m))};
+const from=c=>pmt(c.price*.7,60);
+
+/* ---- kedvencek (memóriában + óvatos localStorage) ---- */
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('seb-fav')||'[]'))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem('seb-fav',JSON.stringify([...favs]))}catch(e){};$('#favN').textContent=favs.size};
+
+/* ---- készlet ---- */
+const inv=$('#inv');
+let filter='all',sort=0;
+function cardHTML(c){
+ return `<article class="car" data-id="${c.id}">
+  <div class="car-img"><img src="img/${c.img[0]}-s.jpg" width="720" height="480" alt="${c.brand} ${c.name}" loading="lazy"><span class="car-badge"><i></i>Elérhető</span>
+   <button class="fav ${favs.has(c.id)?'on':''}" data-fav="${c.id}" aria-label="Kedvencekhez" aria-pressed="${favs.has(c.id)}"><svg class="ico"><use href="#i-heart"/></svg></button></div>
+  <div class="car-b"><span class="car-brand">${c.brand}</span><h3 class="car-name">${c.name}</h3>
+   <div class="specs"><span>${c.y}</span><span>${c.km.toLocaleString('hu-HU')} km</span><span>${c.fuel}</span><span>${c.gear}</span></div>
+   <div class="car-f"><div class="price">${ft(c.price)}<small>vagy ~${ft(from(c))}/hó-tól</small></div>
+   <button class="more" data-open="${c.id}" aria-label="${c.name} részletei" data-haptic><svg class="ico"><use href="#i-arr-ur"/></svg></button></div></div></article>`;
+}
+function renderInv(){
+ let list=CARS.filter(c=>filter==='all'||(filter==='fav'?favs.has(c.id):c.brand===filter));
+ if(sort===1)list=[...list].sort((a,b)=>a.price-b.price);
+ if(sort===2)list=[...list].sort((a,b)=>b.price-a.price);
+ inv.innerHTML=list.map(cardHTML).join('');
+ $('#invEmpty').style.display=list.length?'none':'block';
+ inv.scrollLeft=0;
+ setupDots(inv);
+}
+$$('.rail .chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
+ $$('.rail .chip[data-f]').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;renderInv();buzz();
+}));
+$('.rail [data-sort]').addEventListener('click',e=>{
+ sort=(sort+1)%3;$('#sortL').textContent=['Ár szerint','Ár: olcsóbb elöl','Ár: drágább elöl'][sort];
+ e.currentTarget.classList.toggle('on',sort>0);renderInv();buzz();
+});
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');
+ if(f){const id=f.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);f.classList.toggle('on',favs.has(id));f.setAttribute('aria-pressed',favs.has(id));saveFav();buzz();
+   toast(favs.has(id)?'Hozzáadva a kedvencekhez':'Eltávolítva a kedvencek közül');if(filter==='fav')renderInv();return}
+ const o=e.target.closest('[data-open]');
+ if(o){openSheet(o.dataset.open);return}
+ const card=e.target.closest('.car');
+ if(card&&!e.target.closest('button'))openSheet(card.dataset.id);
+});
+
+/* ---- lapozópöttyök (IntersectionObserver, root = sáv) ---- */
+const observers=new WeakMap();
+function setupDots(strip){
+ const box=$(`[data-dots="${strip.id}"]`);if(!box)return;
+ const kids=[...strip.children];box.innerHTML=kids.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+ observers.get(strip)?.disconnect();
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=kids.indexOf(en.target);[...box.children].forEach((d,k)=>d.classList.toggle('on',k===i))}})},{root:strip,threshold:.6});
+ kids.forEach(k=>io.observe(k));observers.set(strip,io);
+}
+['whyS','stepS'].forEach(id=>setupDots($('#'+id)));
+
+/* ---- rotáló márkanév (időzítve, nem görgetésre) ---- */
+const rs=$$('.rot span');let ri=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{
+ const cur=rs[ri];ri=(ri+1)%rs.length;const nx=rs[ri];
+ cur.classList.remove('on');cur.classList.add('off');nx.classList.remove('off');nx.classList.add('on');
+ setTimeout(()=>cur.classList.remove('off'),750);
+},2400);
+
+/* ---- duotone -> színes koppintásra ---- */
+$$('[data-duo]').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('button'))return;el.classList.toggle('is-color');buzz()}));
+
+/* ---- bottom sheet ---- */
+const sheet=$('#sheet'),scrim=$('#scrim'),bar=$('#bar');let curCar=null;
+function openSheet(id){
+ const c=CARS.find(x=>x.id===id);if(!c)return;curCar=c;
+ $('#shBody').innerHTML=`<div class="sh-gal" id="shGal">${c.img.map(s=>`<img src="img/${s}.jpg" width="1400" height="930" alt="${c.brand} ${c.name}">`).join('')}</div>
+ ${c.img.length>1?'<div class="dots sh-dots" data-dots="shGal"></div>':''}
+ <div class="sh-h"><span class="car-brand">${c.brand} · demó hirdetés</span><h2 class="car-name" id="shName">${c.name}</h2></div>
+ <div class="sh-grid"><div><span>Évjárat</span><b>${c.y}</b></div><div><span>Futás</span><b>${c.km.toLocaleString('hu-HU')} km</b></div><div><span>Üzemanyag</span><b>${c.fuel}</b></div><div><span>Teljesítmény</span><b>${c.hp} LE</b></div></div>
+ <div class="sh-eq">${c.eq.map(x=>`<span><svg class="ico"><use href="#i-check"/></svg>${x}</span>`).join('')}</div>
+ <div class="sh-sum"><div class="price">${ft(c.price)}<small>~${ft(from(c))}/hó · 30% önerő, 60 hó</small></div><button class="btn btn-paper" id="shCalc" style="min-height:46px;padding:0 16px">Számolj</button></div>`;
+ if(c.img.length>1)setupDots($('#shGal'));
+ $('#shFav').classList.toggle('btn-fire',favs.has(c.id));
+ sheet.classList.add('on');scrim.classList.add('on');bar.classList.add('hide');document.body.classList.add('lock');
+ $('#shBody').scrollTop=0;
+}
+function closeSheet(){sheet.classList.remove('on');sheet.style.transform='';scrim.classList.remove('on');bar.classList.remove('hide');document.body.classList.remove('lock')}
+$('#shX').onclick=closeSheet;scrim.onclick=closeSheet;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#shFav').onclick=()=>{if(!curCar)return;const id=curCar.id;favs.has(id)?favs.delete(id):favs.add(id);saveFav();$('#shFav').classList.toggle('btn-fire',favs.has(id));$$(`[data-fav="${id}"]`).forEach(f=>f.classList.toggle('on',favs.has(id)));buzz();toast(favs.has(id)?'Hozzáadva a kedvencekhez':'Eltávolítva a kedvencek közül')};
+$('#shGo').onclick=()=>{if(!curCar)return;closeSheet();prefill(curCar.id,'Ajánlatot kérek')};
+document.addEventListener('click',e=>{if(e.target.id==='shCalc'&&curCar){closeSheet();$('#cCar').value=curCar.id;calc();setTimeout(()=>$('#kalkulator').scrollIntoView({behavior:'smooth'}),50)}});
+/* lehúzással bezárás */
+(()=>{let y0=null,dy=0;const g=$('#grab');
+ g.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;sheet.classList.add('drag')},{passive:true});
+ g.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sheet.style.transform=`translateY(${dy}px)`},{passive:true});
+ g.addEventListener('touchend',()=>{sheet.classList.remove('drag');if(dy>110)closeSheet();else sheet.style.transform='';y0=null});
+})();
+
+/* ---- kalkulátor ---- */
+const cCar=$('#cCar'),cDown=$('#cDown');let term=60,shown=0,raf;
+cCar.innerHTML=CARS.map(c=>`<option value="${c.id}">${c.brand} ${c.name} · ${ft(c.price)}</option>`).join('');
+function tween(to){cancelAnimationFrame(raf);const st=shown,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);shown=st+(to-st)*e;$('#cRes').textContent=Math.round(shown).toLocaleString('hu-HU');if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function calc(){
+ const c=CARS.find(x=>x.id===cCar.value),d=+cDown.value/100,down=c.price*d,loan=c.price-down;
+ cDown.style.setProperty('--p',(+cDown.value/60*100)+'%');
+ $('#cDownO').textContent=`${cDown.value}% · ${ft(down)}`;$('#cTermO').textContent=term+' hónap';
+ $('#cPrice').textContent=ft(c.price);$('#cDownFt').textContent=ft(down);$('#cLoan').textContent=ft(loan);
+ tween(pmt(loan,term));
+}
+cCar.onchange=calc;cDown.oninput=calc;
+$$('#cTerm button').forEach(b=>b.onclick=()=>{$$('#cTerm button').forEach(x=>x.classList.toggle('on',x===b));term=+b.dataset.m;calc();buzz()});
+$('#cGo').onclick=()=>{const c=CARS.find(x=>x.id===cCar.value);prefill(c.id,'Finanszírozási ajánlatot kérek',`Kalkuláció: ${cDown.value}% önerő, ${term} hónap, kb. ${$('#cRes').textContent} Ft/hó.`)};
+calc();
+
+/* ---- űrlap ---- */
+const fCar=$('#fCar');
+fCar.innerHTML='<option value="">Válassz…</option>'+CARS.map(c=>`<option value="${c.id}">${c.brand} ${c.name}</option>`).join('')+'<option value="egyeb">Más autót keresek</option>';
+function prefill(id,type,msg){
+ fCar.value=id;$('#fType').value=type;if(msg)$('#fMsg').value=msg;
+ progress();$('#ajanlat').scrollIntoView({behavior:'smooth'});
+ setTimeout(()=>toast('Előtöltöttük az ajánlatkérőt'),400);
+}
+$('#tradeT').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('#trade').classList.toggle('on',on);buzz();if(on)$('#fTm').focus({preventScroll:true})};
+const req=[$('#fName'),$('#fPhone'),fCar];
+function progress(){
+ const n=req.filter(x=>x.value.trim()).length,ring=$('#ring');
+ ring.querySelector('.fg').style.strokeDashoffset=113.1*(1-n/3);ring.classList.toggle('full',n===3);
+ $('#ringT').textContent=n+'/3';$('#barSend').disabled=n<3;
+ $('#barT').textContent=n===3?'Minden kész!':'Töltsd ki az űrlapot';
+ $('#barS').textContent=n===3?'Küldhető az ajánlatkérés':['Név, telefon, autó','Még 2 mező','Még 1 mező'][n];
+}
+$('#form').addEventListener('input',progress);$('#form').addEventListener('change',progress);
+/* Enter -> következő mező */
+const order=$$('#form input, #form select, #form textarea');
+order.forEach((el,i)=>el.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&el.tagName!=='TEXTAREA'){e.preventDefault();let j=i+1;while(order[j]&&order[j].offsetParent===null)j++;(order[j]||$('#form [type=submit]')).focus()}
+}));
+function send(e){
+ e&&e.preventDefault();
+ const miss=req.find(x=>!x.value.trim());if(miss){miss.focus();toast('Kérlek, töltsd ki a csillagos mezőket');return}
+ const car=fCar.options[fCar.selectedIndex].text,type=$('#fType').value;
+ const trade=$('#tradeT').getAttribute('aria-pressed')==='true'?`\nBeszámítás: ${$('#fTm').value||'-'} (${$('#fTy').value||'-'})`:'';
+ const body=`Név: ${$('#fName').value}\nTelefon: ${$('#fPhone').value}\nAutó: ${car}\nKérés: ${type}${trade}\n\n${$('#fMsg').value}`;
+ location.href=`mailto:cunbe007@gmail.com?subject=${encodeURIComponent(type+' – '+car)}&body=${encodeURIComponent(body)}`;
+ toast('Megnyitjuk a levelezőt…');
+}
+$('#form').addEventListener('submit',send);$('#barSend').onclick=send;
+
+/* ---- SMS és e-mail másolás ---- */
+const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('#smsL').href=`sms:+36305466699${iOS?'&':'?'}body=${encodeURIComponent('Szia Attila! A weboldalatokról írok, érdekelne egy autó a kínálatból. Mikor hívhatlak?')}`;
+$('#copyMail').onclick=async()=>{const m='cunbe007@gmail.com';try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}toast('E-mail-cím kimásolva')};
+
+/* ---- toast ---- */
+let tt;function toast(m){$('#toastT').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2200)}
+
+/* ---- aktív menüpont + átalakuló sáv (IntersectionObserver) ---- */
+const secs=['top','keszlet','miert','kalkulator','folyamat','rolunk','ajanlat'].map(id=>$('#'+id));
+const vis=new Map();
+const io=new IntersectionObserver(es=>{
+ es.forEach(e=>vis.set(e.target.id,e.intersectionRatio));
+ let best='top',bv=-1;vis.forEach((v,k)=>{if(v>bv){bv=v;best=k}});
+ $$('.bi[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===best||(best==='folyamat'&&a.dataset.sec==='kalkulator')));
+ $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===best));
+},{threshold:[0,.15,.3,.5,.7,1]});
+secs.forEach(s=>io.observe(s));
+new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('form-mode',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'}).observe($('#form'));
+
+saveFav();renderInv();progress();
+})();
+</script>
+</body>
+</html>
