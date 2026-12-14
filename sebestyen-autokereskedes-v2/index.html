@@ -80,9 +80,9 @@ button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:trans
 .ld .odo{font-family:var(--cond);font-stretch:62%;font-weight:900;font-size:clamp(90px,30vw,240px);line-height:1;color:var(--paper)}
 .ld .u{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--mut)}
 .ld .u b{color:var(--lime)}
-.ld .bar{width:160px;height:2px;background:var(--bg3);overflow:hidden;border-radius:2px}
-.ld .bar i{display:block;height:100%;width:100%;background:var(--lime);transform:translateX(-100%);transition:transform 1.5s var(--ease)}
-.ld.go .bar i{transform:none}
+.ld .ldbar{width:160px;height:2px;background:var(--bg3);overflow:hidden;border-radius:2px}
+.ld .ldbar i{display:block;height:100%;width:100%;background:var(--lime);transform:translateX(-100%);transition:transform 1.5s var(--ease)}
+.ld.go .ldbar i{transform:none}
 @media(prefers-reduced-motion:reduce){.ld{display:none}}
 
 /* ===== odométer számjegyek ===== */
@@ -470,7 +470,7 @@ textarea.inp{min-height:100px;padding:14px;resize:vertical}
 <div class="ld" id="ld" aria-hidden="true">
   <div class="odo" id="ldOdo"></div>
   <div class="u">KM/H · <b>SEBESTYÉN</b> · GARÁZS Nº1</div>
-  <div class="bar"><i></i></div>
+  <div class="ldbar"><i></i></div>
 </div>
 
 <!-- menü -->
