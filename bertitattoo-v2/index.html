@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9d6d0">
+<title>Bertitattoo — Egyedi tetoválás, bőrbe írva</title>
+<meta name="description" content="Bertitattoo – Joni Bertalan tetoválóstúdiója. Egyedi, elegáns, prémium munkák, előzetes bejelentkezéssel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/head.glb" as="fetch" crossorigin>
+<style>
+:root{
+  --stone:#d9d6d0;--stone2:#cdc9c2;--stone3:#bfbab2;--ink:#111110;--ink2:#1b1a18;--ink3:#2a2825;
+  --grey:#6f6a63;--accent:#c8341b;
+  --sans:"Archivo",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:16px;--vh:780px;--head:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ico{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cap{font-family:var(--sans);font-weight:600;font-size:11.5px;line-height:1.25;letter-spacing:.02em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.mass{font-family:var(--sans);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:.82}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--stone);display:flex;flex-direction:column;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) var(--pad) calc(22px + env(safe-area-inset-bottom))}
+#loader .row{display:flex;justify-content:space-between}
+#loader .count{font-family:var(--sans);font-weight:900;font-stretch:125%;font-size:min(34vw,300px);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#loader .bar{height:2px;background:#2c2a27;margin-top:14px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#loader .note{color:#8d877e;max-width:22ch;text-align:right}
+
+/* header */
+.head{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);padding-top:env(safe-area-inset-top);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.head>*{pointer-events:auto}
+.brand b{display:block;font-weight:800;font-size:14px;letter-spacing:.01em}
+.brand span{display:flex;gap:8px;align-items:center;color:#9a958d;font-weight:600}
+.brand span i{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.6}
+.menu-btn{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:13px;letter-spacing:.04em}
+.menu-btn .lines{width:26px;height:8px;position:relative}
+.menu-btn .lines::before,.menu-btn .lines::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .4s}
+.menu-btn .lines::before{top:0}.menu-btn .lines::after{bottom:0}
+
+/* menu overlay */
+#menu{position:fixed;inset:0;z-index:90;background:var(--stone);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--head) + 20px) var(--pad) calc(26px + env(safe-area-inset-bottom));clip-path:inset(0 0 100% 0);visibility:hidden}
+#menu nav{display:flex;flex-direction:column}
+#menu nav a{display:flex;align-items:baseline;gap:12px;overflow:hidden;padding:2px 0}
+#menu nav a span.l{display:block;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;font-size:clamp(46px,13vw,150px);line-height:.92;transform:translateY(105%)}
+#menu nav a em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--grey)}
+#menu nav a:hover span.l{color:var(--accent)}
+#menu .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;border-top:1px solid var(--stone3);padding-top:16px}
+#menu .foot .mono{color:var(--grey);display:block;margin-bottom:4px}
+#menu .close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:var(--pad);min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
+
+/* webgl stage */
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+main{position:relative}
+
+/* hero */
+.hero{position:relative;height:var(--hero-h,780px);overflow:hidden}
+.hero .word{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--head) + 6px);z-index:0;white-space:nowrap;display:flex;justify-content:space-between;margin:0}
+.hero .word span span{display:inline-block;transform:translateY(110%)}
+.hero .word-mask{overflow:hidden;display:block;padding-bottom:.04em}
+.hero .lede{position:absolute;left:var(--pad);bottom:calc(82px + env(safe-area-inset-bottom));z-index:2;max-width:26ch;margin:0}
+.hero .bl{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hero .bl a{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.hero .bl a u{text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.hero .scroll{color:var(--grey);display:flex;align-items:center;gap:8px}
+.hero .scroll i{width:1px;height:28px;background:var(--grey);position:relative;overflow:hidden}
+.hero .scroll i::after{content:"";position:absolute;left:0;top:-28px;width:1px;height:28px;background:var(--ink);animation:drip 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drip{to{transform:translateY(56px)}}
+.reveal-up{opacity:0;transform:translateY(16px)}
+
+/* manifesto */
+.manifest{position:relative;z-index:2;padding:22px 0 40px}
+.manifest .grid{display:grid;gap:26px}
+.manifest .lbl{color:var(--grey)}
+.manifest p.big{margin:0;font-weight:500;font-size:clamp(28px,7.4vw,64px);line-height:1.05;letter-spacing:-.025em;max-width:20ch}
+.manifest p.big .w{opacity:.14;transition:none}
+.manifest p.big em{font-family:var(--serif);font-style:italic;font-weight:400}
+.sidenote{border-top:1px solid var(--ink);padding-top:12px;max-width:340px}
+.sidenote .cap{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sidenote .cap::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%}
+.sidenote p{margin:0;font-weight:500;font-size:15px;line-height:1.4}
+
+/* ink pinned */
+.ink{position:relative;z-index:2;height:calc(var(--vh) * 3.4)}
+.ink .sticky{position:sticky;top:0;height:var(--vh);overflow:hidden}
+.ink .tl{position:absolute;top:calc(var(--head) + 8px);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between}
+.ink .pct{position:absolute;left:var(--pad);bottom:calc(84px + env(safe-area-inset-bottom));font-size:clamp(86px,24vw,260px);font-variant-numeric:tabular-nums}
+.ink .pct small{font-size:.32em;vertical-align:top;margin-left:.06em;letter-spacing:0}
+.ink .steps{position:absolute;right:var(--pad);top:calc(var(--head) + 46px);width:min(58%,360px);display:grid;gap:14px}
+.ink .step{border-top:1px solid var(--ink);padding-top:8px;opacity:.18;transition:opacity .5s}
+.ink .step.on{opacity:1}
+.ink .step b{display:block;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.01em}
+.ink .step span{font-size:13.5px;color:var(--ink);display:block;line-height:1.35;margin-top:2px}
+.ink .needle{position:absolute;right:var(--pad);bottom:calc(30px + env(safe-area-inset-bottom));color:var(--grey);text-align:right}
+
+/* everything after here covers the canvas */
+.cover{position:relative;z-index:3;background:var(--stone)}
+
+/* styles horizontal */
+.hs{position:relative;z-index:3;background:var(--stone)}
+.hs .sticky{position:sticky;top:0;height:var(--vh);overflow:hidden;display:flex;flex-direction:column}
+.hs .top{display:flex;justify-content:space-between;padding:calc(var(--head) + 6px) var(--pad) 0;color:var(--grey)}
+.hs .track{flex:1;display:flex;align-items:stretch;gap:14px;padding:16px var(--pad) calc(90px + env(safe-area-inset-bottom));will-change:transform}
+.hs .intro{flex:0 0 auto;display:flex;flex-direction:column;justify-content:flex-end;padding-right:12px}
+.hs .intro h2{margin:0;font-size:clamp(64px,19vw,230px)}
+.hs .intro p{max-width:30ch;margin:16px 0 0;font-weight:500}
+.panel{flex:0 0 min(84vw,520px);display:flex;flex-direction:column;position:relative}
+.panel .ph{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--stone2)}
+.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.panel .num{position:absolute;top:10px;left:12px;color:#fff;mix-blend-mode:difference;z-index:2}
+.panel .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:12px}
+.panel h3{margin:0;font-size:clamp(46px,12vw,92px);line-height:.85}
+.panel p{margin:8px 0 0;font-size:14px;line-height:1.4;color:#36332f;max-width:34ch}
+.want{flex:none;width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--stone);display:grid;place-items:center;transition:transform .2s,background .2s}
+.want:hover{background:var(--accent)}
+.want:active{transform:scale(.92)}
+.want .ico{width:16px;height:16px}
+
+/* shader gallery */
+.gal{position:relative;z-index:3;background:var(--ink);color:var(--stone);height:calc(var(--vh) * 5)}
+.gal .sticky{position:sticky;top:0;height:var(--vh);overflow:hidden}
+#galcv{position:absolute;inset:0;width:100%;height:100%}
+.gal .ov{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--head) + 8px) var(--pad) calc(88px + env(safe-area-inset-bottom))}
+.gal .ov .t{display:flex;justify-content:space-between;mix-blend-mode:difference;color:#fff}
+.gal .ov h2{margin:0;font-size:clamp(54px,15vw,190px);mix-blend-mode:difference;color:#fff}
+.gal .ov .b{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;mix-blend-mode:difference;color:#fff}
+.gal .cnt{font-size:clamp(40px,10vw,110px);font-variant-numeric:tabular-nums}
+.gal .capx{max-width:24ch;text-align:right}
+
+/* artist */
+.artist{padding:90px 0 70px}
+.artist .name{font-size:clamp(60px,17.5vw,300px);margin:18px 0 0}
+.artist .name .it{text-transform:none;font-size:.62em;letter-spacing:-.02em;display:block;margin:.08em 0}
+.artist .cols{display:grid;gap:26px;margin-top:34px}
+.artist .cols p{margin:0;font-weight:500;font-size:clamp(19px,4.6vw,30px);line-height:1.2;letter-spacing:-.015em;max-width:26ch}
+.marq{overflow:hidden;border-block:1px solid var(--ink);padding:12px 0;margin-top:50px;white-space:nowrap}
+.marq div{display:inline-flex;animation:mq 28s linear infinite}
+.marq span{font-family:var(--serif);font-style:italic;font-size:clamp(34px,8vw,80px);line-height:1;padding-right:.5em}
+.marq span::after{content:"";display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--accent);margin-left:.5em;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* process stack */
+.proc{padding:20px 0 90px}
+.proc .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.proc h2{margin:0;font-size:clamp(54px,15vw,190px)}
+.card{will-change:transform;position:sticky;top:calc(var(--head) + var(--i) * 12px);background:var(--ink);color:var(--stone);border-radius:6px;min-height:min(calc(var(--vh) * .62),520px);padding:20px;margin-bottom:18px;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 0}
+.card:nth-child(even){background:#e8e5df;color:var(--ink)}
+.card .n{font-size:clamp(90px,26vw,260px);color:transparent;-webkit-text-stroke:1.2px currentColor}
+.card:nth-child(odd) .n{-webkit-text-stroke-color:#8a847b}
+.card h3{margin:0;font-size:clamp(40px,10vw,96px);line-height:.9}
+.card p{margin:10px 0 0;max-width:36ch;font-size:15px;line-height:1.45;opacity:.85}
+.card .row{display:flex;justify-content:space-between;align-items:flex-start}
+
+/* info */
+.info{padding:40px 0 90px;border-top:1px solid var(--stone3)}
+.info .grid{display:grid;gap:30px}
+.info h2{margin:0;font-size:clamp(46px,12vw,150px)}
+.qa{border-top:1px solid var(--ink)}
+.qa:last-child{border-bottom:1px solid var(--ink)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:64px;cursor:pointer;font-weight:700;font-size:clamp(17px,4.4vw,24px);text-transform:uppercase;letter-spacing:-.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:transform .3s,background .2s,color .2s}
+.qa[open] summary i{transform:rotate(45deg);background:var(--ink);color:var(--stone)}
+.qa p{margin:0 0 20px;max-width:56ch;color:#36332f}
+
+/* booking */
+.book{position:relative;z-index:3;background:var(--ink);color:var(--stone);padding:80px 0 60px;overflow:hidden}
+.book .huge{font-size:clamp(70px,22vw,330px);line-height:.8;margin:0}
+.book .huge .it{text-transform:none;color:var(--accent);font-size:.7em}
+.book .grid{display:grid;gap:30px;margin-top:40px}
+.chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chan a,.chan button{border:1px solid #3a3733;border-radius:6px;min-height:86px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:background .2s,color .2s,transform .15s}
+.chan a:hover,.chan button:hover{background:var(--stone);color:var(--ink)}
+.chan a:active,.chan button:active{transform:scale(.96)}
+.chan small{display:block;color:#8d877e;font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;margin-top:2px}
+form.f{display:grid;gap:0}
+.fld{display:block;border-bottom:1px solid #3a3733;padding:14px 0 10px}
+.fld span{display:block;color:#8d877e;margin-bottom:4px}
+.fld input,.fld textarea,.fld select{width:100%;background:transparent;border:0;outline:none;color:var(--stone);font:inherit;font-size:clamp(19px,4.8vw,26px);font-weight:600;padding:4px 0;-webkit-appearance:none;appearance:none;border-radius:0}
+.fld select option{color:#111}
+.fld textarea{min-height:80px;resize:vertical;font-weight:500;font-size:18px}
+.fld:focus-within{border-color:var(--stone)}
+.fld input::placeholder,.fld textarea::placeholder{color:#4d4a45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 14px;border-bottom:1px solid #3a3733}
+.chips .mono{width:100%;color:#8d877e;margin-bottom:4px}
+.chips button{min-height:40px;padding:0 14px;border:1px solid #3a3733;border-radius:999px;font-weight:600;font-size:13px;transition:background .2s,color .2s}
+.chips button.on{background:var(--stone);color:var(--ink);border-color:var(--stone)}
+.send{margin-top:22px;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:76px;padding:0 24px;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.01em;transition:transform .2s}
+.send:active{transform:scale(.97)}
+.send .ico{width:22px;height:22px}
+.fine{color:#8d877e;font-size:12.5px;margin:12px 0 0}
+
+footer{position:relative;z-index:3;background:var(--stone);padding:26px 0 calc(110px + env(safe-area-inset-bottom))}
+footer .fword{font-size:10vw;margin:0 0 20px;white-space:nowrap}
+footer .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;border-top:1px solid var(--ink);padding-top:16px;font-size:13px}
+footer .cols .mono{display:block;color:var(--grey);margin-bottom:4px}
+footer a:hover{color:var(--accent)}
+
+/* floating CTA (mobile) */
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;display:flex;gap:8px;transform:translateY(150%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fab.show{transform:none}
+.fab a{min-height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+.fab .go{flex:1;background:var(--ink);color:var(--stone)}
+.fab .go i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.fab .call{flex:0 0 56px;background:var(--accent);color:#fff}
+.fab .ico{width:18px;height:18px}
+
+.toast{position:fixed;left:50%;top:calc(var(--head) + 10px);z-index:120;transform:translate(-50%,-20px);opacity:0;background:var(--stone);color:var(--ink);padding:12px 18px;border-radius:999px;font-weight:700;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:150;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:none;align-items:center;justify-content:center;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1)}
+.cur span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#000;opacity:0;transition:opacity .2s;text-transform:uppercase}
+.cur.big{width:88px;height:88px;margin:-44px 0 0 -44px}
+.cur.big span{opacity:1}
+@media (hover:hover) and (pointer:fine){.cur{display:flex}}
+
+@media (min-width:760px){
+  :root{--pad:28px}
+  .manifest .grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}
+  .artist .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .info .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .book .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
+  footer .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .panel{flex-basis:min(40vw,560px)}
+  .card{padding:30px}
+  .ink .steps{width:330px}
+}
+@media (min-width:1000px){
+  .fab{display:none}
+  footer{padding-bottom:30px}
+  .ink .pct{bottom:20px}.hs .track{padding-bottom:26px}.gal .ov{padding-bottom:26px}.hero .lede{bottom:auto;top:calc(var(--head) + 22%)}
+  .manifest{padding:60px 0 80px}
+  .manifest p.big{max-width:17ch}
+  .hs .intro{width:38vw}
+  .hs .intro p{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.hero .scroll i::after,.marq div{animation:none}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div id="loader" aria-hidden="true">
+  <div class="row cap"><span>Bertitattoo</span><span>Egyedi tetoválás</span></div>
+  <div>
+    <div class="row" style="align-items:flex-end"><div class="count" id="lcount">000</div><div class="note mono">A szobor betöltése</div></div>
+    <div class="bar"><i id="lbar"></i></div>
+  </div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="cur" aria-hidden="true"><span>Nézd</span></div>
+
+<header class="head">
+  <a href="#top" class="brand cap" data-link><b>Bertitattoo</b><span><span id="clock">HU --:--</span><i></i>Bejelentkezéssel</span></a>
+  <button class="menu-btn" id="openMenu" aria-expanded="false" aria-controls="menu">MENÜ <span class="lines"></span></button>
+</header>
+
+<div id="menu" role="dialog" aria-label="Menü">
+  <button class="close" id="closeMenu">BEZÁR <svg class="ico"><use href="#i-x"/></svg></button>
+  <nav>
+    <a href="#stilusok" data-link><em>01</em><span class="l">Stílusok</span></a>
+    <a href="#hangulat" data-link><em>02</em><span class="l">Hangulat</span></a>
+    <a href="#muvesz" data-link><em>03</em><span class="l">A művész</span></a>
+    <a href="#folyamat" data-link><em>04</em><span class="l">Folyamat</span></a>
+    <a href="#foglalas" data-link><em>05</em><span class="l">Foglalás</span></a>
+  </nav>
+  <div class="foot">
+    <div><span class="mono">Telefon</span><a href="tel:+36209954809" class="cap">+36 20 995 4809</a></div>
+    <div><span class="mono">E-mail</span><a href="mailto:bertalanjoni88@gmail.com" class="cap" style="word-break:break-all">bertalanjoni88@gmail.com</a></div>
+  </div>
+</div>
+
+<main>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px');r.style.setProperty('--vh',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="top">
+  <h1 class="word mass" id="word" aria-label="Berti"><span class="word-mask"><span>B</span></span><span class="word-mask"><span>E</span></span><span class="word-mask"><span>R</span></span><span class="word-mask"><span>T</span></span><span class="word-mask"><span>I</span></span></h1>
+  <p class="lede cap reveal-up" id="lede">Bertitattoo,<br>egyedi tetoválás<br>Joni Bertalan kezéből</p>
+  <div class="bl">
+    <a href="#foglalas" class="cap reveal-up" data-link><u>Időpontot kérek</u> <svg class="ico"><use href="#i-ne"/></svg></a>
+    <span class="scroll mono reveal-up">Görgess <i></i></span>
+  </div>
+</section>
+
+<section class="manifest" id="rolunk">
+  <div class="wrap grid">
+    <div>
+      <span class="mono lbl">( Rólunk )</span>
+      <p class="big" id="mtext">Minden tetoválás egy darab belőled, ami <em>veled</em> öregszik. Ezért nincs sablon: a te történetedből rajzolunk, és csak akkor fog a tű, ha a terv tényleg a tiéd.</p>
+    </div>
+    <div class="sidenote">
+      <span class="cap">Mellékes</span>
+      <p>Elegáns, prémium munkák, nyugodt tempóban. Egy vendég, egy terv, egy alkalom – teljes figyelem.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ink" id="tinta">
+  <div class="sticky">
+    <div class="tl mono"><span>( Bőrbe írva )</span><span>Görgess tovább</span></div>
+    <div class="steps">
+      <div class="step" data-s="0"><b>01 — Ötlet</b><span>Elmondod, mit szeretnél. Mi csak figyelünk.</span></div>
+      <div class="step" data-s="1"><b>02 — Terv</b><span>Egyedi rajz, ami csak a tiéd lesz.</span></div>
+      <div class="step" data-s="2"><b>03 — Vonal</b><span>Tű, tinta, türelem. Egyszer és örökre.</span></div>
+    </div>
+    <div class="pct mass" id="pct">0<small>%</small></div>
+    <div class="needle mono">Tinta<br>a szobron</div>
+  </div>
+</section>
+
+<section class="hs" id="stilusok">
+  <div class="sticky">
+    <div class="top mono"><span>( Stílusok )</span><span id="hsCount">01 / 06</span></div>
+    <div class="track" id="track">
+      <div class="intro"><h2 class="mass">Stí<br>lu<br>sok</h2><p>Hat nyelv, amin a bőr beszélhet. Válaszd ki a tiédet – a nyíl kitölti helyetted az időpontkérőt.</p></div>
+      <article class="panel"><div class="ph"><img src="img/p1433270.jpg" width="1067" height="1600" alt="Vékony vonalas tetoválás készül (hangulatfotó)"></div><span class="num mono">01</span><div class="meta"><div><h3 class="it">Fine line</h3><p>Hajszálvékony vonalak, apró részletek, letisztult elegancia.</p></div><button class="want" data-style="Fine line" aria-label="Fine line – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p10174672.jpg" width="900" height="1600" alt="Hátra készült sötét tetoválás (hangulatfotó)"></div><span class="num mono">02</span><div class="meta"><div><h3 class="it">Blackwork</h3><p>Tömör fekete, erős kontraszt, grafikai jelenlét.</p></div><button class="want" data-style="Blackwork" aria-label="Blackwork – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p20531495.jpg" width="1067" height="1600" alt="Realisztikus portré tetoválás (hangulatfotó)"></div><span class="num mono">03</span><div class="meta"><div><h3 class="it">Realizmus</h3><p>Fotószerű árnyékolás fekete-szürkében, több ülésben.</p></div><button class="want" data-style="Realisztikus" aria-label="Realisztikus – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p18875614.jpg" width="1068" height="1600" alt="Díszítő minta készül (hangulatfotó)"></div><span class="num mono">04</span><div class="meta"><div><h3 class="it">Ornamental</h3><p>Csipke, mandala, ékszerhatás – a test vonalait követi.</p></div><button class="want" data-style="Ornamental" aria-label="Ornamental – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p6593421.jpg" width="1068" height="1600" alt="Tetoválógép kézben (hangulatfotó)"></div><span class="num mono">05</span><div class="meta"><div><h3 class="it">Lettering</h3><p>Nevek, dátumok, idézetek egyedi betűvel.</p></div><button class="want" data-style="Lettering" aria-label="Lettering – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p19257754.jpg" width="1067" height="1600" alt="Tetoválóművész munka közben (hangulatfotó)"></div><span class="num mono">06</span><div class="meta"><div><h3 class="it">Cover-up</h3><p>A régi, megunt minta új életet kap.</p></div><button class="want" data-style="Cover-up" aria-label="Cover-up – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="hangulat">
+  <div class="sticky">
+    <canvas id="galcv" aria-label="Hangulatképek tinta-átmenettel"></canvas>
+    <div class="ov">
+      <div class="t mono"><span>( Hangulat )</span><span>Illusztrációs fotók</span></div>
+      <h2 class="mass">Tinta<br>& csend</h2>
+      <div class="b"><span class="cnt mass" id="gcnt">01</span><span class="capx cap" id="gcap">Koncentráció – minden vonal számít.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cover">
+  <section class="artist wrap" id="muvesz">
+    <span class="mono" style="color:var(--grey)">( A művész )</span>
+    <h2 class="name mass">Joni<span class="it">a kéz a vonalak mögött</span>Bertalan</h2>
+    <div class="cols">
+      <p>A Bertitattoo egyszemélyes stúdió. Nincs futószalag, nincs sietség – egy vendég, egy terv, egy alkalom.</p>
+      <div class="sidenote"><span class="cap">Mellékes</span><p>Ide kerül Berti bemutatkozása és portréja. A demóban szándékosan nincs idegen arc a neve alatt.</p></div>
+    </div>
+  </section>
+  <div class="marq" aria-hidden="true"><div><span>Fine line</span><span>Blackwork</span><span>Realizmus</span><span>Ornamental</span><span>Lettering</span><span>Cover-up</span><span>Fine line</span><span>Blackwork</span><span>Realizmus</span><span>Ornamental</span><span>Lettering</span><span>Cover-up</span></div></div>
+
+  <section class="proc wrap" id="folyamat" style="padding-top:80px">
+    <div class="hd"><h2 class="mass">Fo<br>lya<br>mat</h2><span class="mono" style="color:var(--grey)">( 4 lépés )</span></div>
+    <div class="stack">
+      <div class="card" style="--i:0"><div class="row"><span class="mono">Lépés</span><span class="n mass">01</span></div><div><h3 class="it">Üzenet</h3><p>Írd meg az ötleted, a helyet és a méretet. Referenciafotó sokat segít.</p></div></div>
+      <div class="card" style="--i:1"><div class="row"><span class="mono">Lépés</span><span class="n mass">02</span></div><div><h3 class="it">Konzultáció</h3><p>Átbeszéljük a stílust, az elhelyezést, az árat és az időtartamot.</p></div></div>
+      <div class="card" style="--i:2"><div class="row"><span class="mono">Lépés</span><span class="n mass">03</span></div><div><h3 class="it">Egyedi terv</h3><p>Elkészül a minta, és addig finomítjuk, amíg tényleg a tiéd nem lesz.</p></div></div>
+      <div class="card" style="--i:3"><div class="row"><span class="mono">Lépés</span><span class="n mass">04</span></div><div><h3 class="it">A nap</h3><p>Stencil, tükör, közös jóváhagyás – és indul a tű. Utána részletes gondozási útmutatót kapsz.</p></div></div>
+    </div>
+  </section>
+
+  <section class="info wrap" id="tudnivalok">
+    <div class="grid">
+      <div><span class="mono" style="color:var(--grey)">( Tudnivalók )</span><h2 class="mass" style="margin-top:14px">Jó<br>tudni</h2></div>
+      <div>
+        <details class="qa" name="qa"><summary>Mennyibe kerül? <i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p>A mérettől, a részletességtől és a helytől függ. Írd meg az ötleted, és pontos ajánlatot kapsz – rejtett költségek nélkül.</p></details>
+        <details class="qa" name="qa"><summary>Hogyan készüljek? <i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p>Aludd ki magad, egyél rendesen előtte, és előző nap kerüld az alkoholt. Kényelmes ruhában gyere, ami szabadon hagyja a helyet.</p></details>
+        <details class="qa" name="qa"><summary>Mennyire fáj? <i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p>Leginkább a helytől függ: a csontos részek (borda, boka, kézfej) érzékenyebbek, a felkar, a comb és a vádli kevésbé.</p></details>
+        <details class="qa" name="qa"><summary>Mi a teendő utána? <i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p>Ne vakard, krémezd vékonyan, és pár hétig kerüld a napozást, a medencét és a szaunát. A pontos útmutatót az alkalom végén kapod meg.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="book" id="foglalas">
+  <div class="wrap">
+    <span class="mono" style="color:#8d877e">( Foglalás )</span>
+    <h2 class="huge mass" style="margin-top:14px">Kezd<br>jük <span class="it">el.</span></h2>
+    <div class="grid">
+      <div>
+        <p style="margin:0 0 22px;font-weight:500;font-size:18px;max-width:30ch;color:#cfcac2">Írd meg, mit képzelsz el – a többit megbeszéljük. Ha gyorsabb, egy koppintás.</p>
+        <div class="chan cap">
+          <a href="tel:+36209954809">Hívás<small>+36 20 995 4809</small></a>
+          <a href="sms:+36209954809" id="sms">SMS<small>előre megírva</small></a>
+          <button type="button" id="copy">E-mail<small>cím másolása</small></button>
+        </div>
+      </div>
+      <form class="f" id="form" novalidate>
+        <label class="fld"><span class="mono">Neved</span><input name="nev" autocomplete="name" enterkeyhint="next" placeholder="Kovács Anna" required></label>
+        <label class="fld"><span class="mono">Telefon</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 30 123 4567" required></label>
+        <div class="chips" id="chips"><span class="mono">Stílus</span><button type="button">Fine line</button><button type="button">Blackwork</button><button type="button">Realisztikus</button><button type="button">Ornamental</button><button type="button">Lettering</button><button type="button">Cover-up</button><button type="button">Még nem tudom</button></div>
+        <label class="fld"><span class="mono">Hová és mekkora?</span><input name="hely" enterkeyhint="next" placeholder="Pl. alkar belső oldal, kb. 10 cm"></label>
+        <label class="fld"><span class="mono">Az ötleted</span><textarea name="otlet" enterkeyhint="done" placeholder="Írd le pár mondatban…" required></textarea></label>
+        <button class="send" type="submit">Elküldöm <svg class="ico"><use href="#i-arrow"/></svg></button>
+        <p class="fine">A küldés megnyitja a leveleződ kitöltött üzenettel – referenciaképet ott csatolhatsz.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="fword mass" id="fword">Bertitattoo</p>
+    <div class="cols">
+      <div><span class="mono">Stúdió</span>Bertitattoo · Joni Bertalan<br>Csak előzetes bejelentkezéssel</div>
+      <div><span class="mono">Kapcsolat</span><a href="tel:+36209954809">+36 20 995 4809</a><br><a href="mailto:bertalanjoni88@gmail.com" style="word-break:break-all">bertalanjoni88@gmail.com</a></div>
+      <div><span class="mono">Forrás</span>3D fej: Lee Perry-Smith / Infinite Realities (CC BY 3.0)<br>Fotók: Pexels</div>
+      <div><span class="mono">Demó</span>Készítette: AuraCode<br><a href="#top" data-link>Vissza a tetejére</a></div>
+    </div>
+  </div>
+</footer>
+</main>
+
+<div class="fab" id="fab"><a href="#foglalas" class="go" data-link><i></i>Időpontot kérek</a><a href="tel:+36209954809" class="call" aria-label="Hívás"><svg class="ico"><use href="#i-phone"/></svg></a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
