@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Egyedi CRM és szoftverfejlesztés kkv-knak | AuraCode</title>
+<meta name="description" content="Egyedi CRM, admin felület és ügyfélportál a saját folyamataidra szabva, szakaszos, előre ismert árakkal.">
+<meta name="theme-color" content="#F4F0E8">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="sub">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.6 2.5l1.4 3-1.5 1.2a8 8 0 0 0 3.8 3.8l1.2-1.5 3 1.4-.4 2.3c-.1.5-.5.8-1 .8A10.6 10.6 0 0 1 2.3 3.9c0-.5.3-.9.8-1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.8"/><path d="M2.5 4.5L8 9l5.5-4.5"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 16 16"><path d="M2.5 4.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5.1c0 1-.8 1.7-1.7 1.7H7l-3 2.5V11h.2c-1 0-1.7-.8-1.7-1.7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.3c0-.6-.5-1.2-1.2-1.2H3.7c-.6 0-1.2.5-1.2 1.2v5.6c0 .7.5 1.2 1.2 1.2H4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14s4.5-4 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 10 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3.2-6 3.2-6-3.2z"/><path d="M2 8.4l6 3.2 6-3.2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 16 16"><path d="M14 2L7 9M14 2l-4.5 12L7 9 2 6.5z"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M2 8h12M10.5 4.5L14 8l-3.5 3.5"/></symbol>
+  <symbol id="i-form" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1.6"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></symbol>
+  <symbol id="i-db" viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 16 16"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3zM6.5 14h3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.6"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.5L8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5z"/></symbol>
+</svg>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="AuraCode – főoldal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="none" stroke="#141615" stroke-width="2"/><path d="M12.5 12.5L9 16l3.5 3.5M19.5 12.5L23 16l-3.5 3.5M17.2 11.5l-2.4 9" fill="none" stroke="#FF6A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aura<b>Code</b></span></a>
+    <div class="nav-links">
+      <a href="../#munkak">Munkák</a>
+      <div class="dd"><button type="button" class="dd-btn active" aria-expanded="false" aria-haspopup="true">Szolgáltatások <svg class="ic s12"><use href="#i-chev"/></svg></button>
+        <div class="dd-panel"><a href="../weboldal-keszites/"><span class="no">01</span><b>Weboldal készítés</b><small>Landing, céges oldal, webshop</small></a><a href="../hirdeteskezeles/"><span class="no">02</span><b>Hirdetéskezelés</b><small>Facebook, Instagram, Google</small></a><a href="../automatizacio/"><span class="no">03</span><b>Automatizáció</b><small>Kevesebb kézi adminisztráció</small></a><a href="../egyedi-szoftver-crm/" aria-current="page"><span class="no">04</span><b>Egyedi szoftver és CRM</b><small>Ügyfélkezelő a saját folyamatodra</small></a></div></div>
+      <a href="../#folyamat">Folyamat</a>
+      <a href="../#gyik">GYIK</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </div>
+    <a href="#kapcsolat" class="btn btn-ink" data-prefill="demo">Ingyenes demót kérek <svg class="ic s14"><use href="#i-arrow"/></svg></a>
+    <a href="tel:+36306489678" class="nav-call" aria-label="Hívás: +36 30 648 9678"><svg class="ic "><use href="#i-phone"/></svg></a>
+  </div>
+</nav>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <nav class="crumb" aria-label="Morzsamenü"><a href="../">Főoldal</a><svg class="ic "><use href="#i-chevr"/></svg><span>Egyedi szoftver és CRM</span></nav>
+      <h1>Egy rendszer, ami úgy működik, <span class="serif">mint a céged.</span></h1>
+      <p class="lead">Egyedi CRM, admin felület vagy ügyfélportál, a saját folyamataid és elnevezéseid szerint. Kicsiben indul, és veled együtt bővül.</p>
+      <div class="tags"><span>CRM</span><span>Admin felület</span><span>Ügyfélportál</span><span>Integrációk</span></div>
+      <div class="hero-ctas"><a href="#kapcsolat" class="btn btn-accent" data-want="Egyedi szoftver / CRM" data-label="Szoftver / CRM">Ingyenes konzultáció <svg class="ic s14"><use href="#i-arrow"/></svg></a><a href="#mit-kapsz" class="btn btn-line">Mit kapsz?</a></div>
+      <div class="facts"><div><b>Moduláris</b><small>kicsiben indul</small></div><div><b>Prototípus</b><small>fejlesztés előtt</small></div><div><b>Szakaszos</b><small>előre ismert árak</small></div></div>
+    </div>
+    <div class="viz" aria-hidden="true"><div class="kb">
+      <div class="kb-h"><div><span class="mini">Minta · Ügyfélkezelő</span><br><b>Értékesítési folyamat</b></div><span>+ Új érdeklődő</span></div>
+      <div class="kb-kpi"><div><b>24</b><small>Nyitott lehetőség</small></div><div><b>11</b><small>Megnyert (hónap)</small></div><div><b>6</b><small>Mai feladat</small></div></div>
+      <div class="kb-cols">
+        <div class="kb-col"><small>Új érdeklődő <span>7</span></small><div class="kb-card"><b>Minta Kft.</b>Weboldal + hirdetés<br><em class="hot">Ma</em></div><div class="kb-card"><b>Példa Stúdió</b>Online foglalás<br></div><div class="kb-card"><b>Teszt Autószerviz</b>Ügyfélportál<br></div></div>
+        <div class="kb-col"><small>Ajánlat kiküldve <span>6</span></small><div class="kb-card"><b>Minta Bisztró</b>Étlap + asztalfoglalás<br><em class="">Holnap</em></div><div class="kb-card"><b>Példa Rendelő</b>Időpontfoglaló<br></div></div>
+        <div class="kb-col"><small>Megnyert <span>11</span></small><div class="kb-card"><b>Minta Szalon</b>Weboldal + CRM<br><em class="ok">Lezárva</em></div><div class="kb-card"><b>Példa Kert</b>Webshop<br><em class="ok">Lezárva</em></div></div>
+      </div></div></div>
+  </div>
+</header>
+<div class="prail" aria-label="Ugrás az oldalon"><a href="#problema">Probléma</a><a href="#mit-kapsz">Mit kapsz</a><a href="#folyamat">Folyamat</a><a href="#kinek">Kinek</a><a href="#arak">Árazás</a><a href="#gyik">GYIK</a></div><section id="problema" data-spy><div class="wrap"><div class="sec-head"><div><div class="eyebrow"><span class="n">01</span> / A probléma</div><h2>Amikor a cég <span class="serif">kinövi a táblázatokat.</span></h2></div><p class="lead">Egy ponton túl az Excel, a jegyzetek és a dobozos programok több időt visznek el, mint amennyit megspórolnak.</p></div><div class="pairs strip" id="pairStrip"><div class="pair"><div><div class="lbl"><i></i>Probléma</div><h3>Táblázatok és jegyzetek között vész el az információ.</h3></div><span class="arr"><svg class="ic "><use href="#i-right"/></svg></span><div class="sol"><div class="lbl"><i></i>Megoldás</div><p>Egy központi rendszerben látod az ügyfeleket, ajánlatokat, feladatokat és határidőket.</p></div></div><div class="pair"><div><div class="lbl"><i></i>Probléma</div><h3>A dobozos CRM túl bonyolult, vagy épp azt nem tudja, ami kell.</h3></div><span class="arr"><svg class="ic "><use href="#i-right"/></svg></span><div class="sol"><div class="lbl"><i></i>Megoldás</div><p>Csak azt építjük meg, amire szükséged van, a saját folyamataid és elnevezéseid szerint.</p></div></div><div class="pair"><div><div class="lbl"><i></i>Probléma</div><h3>Az ügyfelek e-mailben kérdezik, hol tart a munkájuk.</h3></div><span class="arr"><svg class="ic "><use href="#i-right"/></svg></span><div class="sol"><div class="lbl"><i></i>Megoldás</div><p>Ügyfélportált készítünk, ahol bejelentkezve látják az állapotot, a dokumentumokat és a számlákat.</p></div></div><div class="pair"><div><div class="lbl"><i></i>Probléma</div><h3>A programjaid nem beszélnek egymással.</h3></div><span class="arr"><svg class="ic "><use href="#i-right"/></svg></span><div class="sol"><div class="lbl"><i></i>Megoldás</div><p>Összekötjük a rendszert a weboldaladdal, a számlázóval, a naptárral és a többi eszközöddel.</p></div></div></div><div class="swipe-ui"><div class="dots" data-for="pairStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div></div></section><section id="mit-kapsz" data-spy style="padding-top:40px"><div class="wrap"><div class="sec-head"><div><div class="eyebrow"><span class="n">02</span> / Mit kapsz</div><h2>Kicsiben indul, <span class="serif">veled együtt nő.</span></h2></div><p class="lead">Moduláris felépítés: csak azt építjük meg, amire most szükség van.</p></div><div class="feat strip" id="featStrip"><div class="hl"><span class="k">01</span><h3>Egyedi céges CRM</h3><p>Ügyfelek, érdeklődők, ajánlatok és értékesítés egy helyen, a te logikád szerint.</p></div><div class=""><span class="k">02</span><h3>Admin felületek</h3><p>Egyszerű kezelőfelület tartalmakhoz, rendelésekhez, foglalásokhoz vagy készlethez.</p></div><div class=""><span class="k">03</span><h3>Ügyfélportál</h3><p>Bejelentkezős felület, ahol az ügyfeleid a saját adataikat, dokumentumaikat és státuszukat látják.</p></div><div class=""><span class="k">04</span><h3>Integrációk</h3><p>Kapcsolat a weboldaladdal, számlázóval, naptárral és más rendszerekkel API-n keresztül.</p></div><div class=""><span class="k">05</span><h3>Jogosultságok és biztonság</h3><p>Szerepkörök, naplózás és biztonsági mentés, hogy mindenki csak azt lássa, amit kell.</p></div><div class=""><span class="k">06</span><h3>Továbbfejlesztés és támogatás</h3><p>Új funkciók, javítások és felhasználói támogatás, ahogy a céged nő.</p></div></div><div class="swipe-ui"><div class="dots" data-for="featStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div></div></section><section class="dark" id="folyamat" data-spy><div class="wrap"><div class="sec-head"><div><div class="eyebrow"><span class="n">03</span> / Folyamat</div><h2>Lépésről lépésre, <span class="serif">meglepetések nélkül.</span></h2></div><p class="lead">Szakaszokban fejlesztünk, így menet közben is kipróbálhatod a rendszert.</p></div><div class="steps strip" id="stepStrip"><div class="step"><span class="k">01</span><h3>Igényfelmérés</h3><p>Feltérképezzük a folyamataidat, és hogy ki mit csinál a rendszerben.</p></div><div class="step hl"><span class="k">02</span><h3>Specifikáció és prototípus</h3><p>Leírjuk a funkciókat, és kattintható prototípuson mutatjuk meg a működést.</p><span class="badge">Kattintható</span></div><div class="step"><span class="k">03</span><h3>Fejlesztés szakaszokban</h3><p>Rövid ciklusokban fejlesztünk, így menet közben is visszajelezhetsz.</p></div><div class="step"><span class="k">04</span><h3>Bevezetés és betanítás</h3><p>Adatátvitel a régi rendszerekből, élesítés és a csapat betanítása.</p></div><div class="step"><span class="k">05</span><h3>Támogatás és fejlesztés</h3><p>Hibajavítás, karbantartás és új funkciók igény szerint.</p></div></div><div class="swipe-ui"><div class="dots" data-for="stepStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div></div></section><section id="kinek" data-spy style="padding-top:40px"><div class="wrap"><div class="sec-head"><div><div class="eyebrow"><span class="n">04</span> / Kinek ajánljuk</div><h2>Akiknek a dobozos megoldás <span class="serif">kevés.</span></h2></div><p class="lead">Ott éri meg a legjobban, ahol a működés egyedi, és a csapat naponta sok adattal dolgozik.</p></div><div class="who strip" id="whoStrip"><div><h3><i></i>Szolgáltató cégek</h3><p>Ügyfél- és projektkövetés, ajánlatkészítés, határidők.</p></div><div><h3><i></i>Szakiparosok és kivitelezők</h3><p>Munkalapok, felmérések, anyaglisták és ütemezés.</p></div><div><h3><i></i>Szépségipar és szalonláncok</h3><p>Vendégnyilvántartás, bérletek, több telephely kezelése.</p></div><div><h3><i></i>Edzőtermek</h3><p>Tagnyilvántartás, bérletek és riportok.</p></div><div><h3><i></i>Webshopok</h3><p>Egyedi rendelés-, készlet- és beszállítókezelés.</p></div><div><h3><i></i>Oktatás és tanácsadás</h3><p>Ügyfélportál anyagokkal, időpontokkal és számlákkal.</p></div></div><div class="swipe-ui"><div class="dots" data-for="whoStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div></div></section><section id="arak" data-spy style="padding-top:40px"><div class="wrap"><div class="sec-head"><div><div class="eyebrow"><span class="n">05</span> / Árazás</div><h2>Egyedi <span class="serif">árajánlat.</span></h2></div><p class="lead">Egyedi szoftvernél az ár a funkcióktól függ. Az igényfelmérés után részletes, szakaszolt ajánlatot adunk.</p></div>
+<div class="quote"><div><span class="mini">Egyedi árajánlat</span><h3>A pontos árat egy rövid, ingyenes felmérés után adjuk meg.</h3><p>Írásban, tételesen. Ami benne van az ajánlatban, azért nem fizetsz többet.</p><a href="#kapcsolat" class="btn btn-accent" data-want="Egyedi szoftver / CRM" data-label="Szoftver ajánlat">Kérek ajánlatot <svg class="ic s14"><use href="#i-right"/></svg></a></div>
+<div><span class="mini">Mitől függ az ár?</span><ul><li><svg class="ic "><use href="#i-check"/></svg>A funkciók köre és összetettsége</li><li><svg class="ic "><use href="#i-check"/></svg>A felhasználók és jogosultsági szintek száma</li><li><svg class="ic "><use href="#i-check"/></svg>Integrációk más rendszerekkel</li><li><svg class="ic "><use href="#i-check"/></svg>Adatátvitel a meglévő rendszerekből</li><li><svg class="ic "><use href="#i-check"/></svg>Üzemeltetési és támogatási igény</li></ul><small>Szakaszolt fejlesztésnél minden szakasz ára előre ismert.</small></div></div></div></section><section id="gyik" data-spy style="padding-top:40px"><div class="wrap faq-grid"><div><div class="eyebrow"><span class="n">06</span> / GYIK</div><h2>Kérdések az <span class="serif">egyedi szoftverről.</span></h2></div><div><div class="qa open"><button type="button" aria-expanded="true">Miért jobb egy egyedi CRM egy dobozos megoldásnál? <svg class="ic "><use href="#i-plus"/></svg></button><div class="a"><div><p>Mert csak azt tudja, amire szükséged van, és úgy, ahogy ti dolgoztok. Nincs fölösleges menü, nem kell a folyamataidat egy idegen logikához igazítani.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false">Mennyi ideig tart a fejlesztés? <svg class="ic "><use href="#i-plus"/></svg></button><div class="a"><div><p>A funkciók körétől függ. Szakaszokban fejlesztünk, így az első használható rész hamar elkészül, és minden szakasz ütemezése és ára előre ismert.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false">Át tudjátok hozni az adatokat Excelből vagy a régi rendszerből? <svg class="ic "><use href="#i-plus"/></svg></button><div class="a"><div><p>Igen, az adatátvitel a bevezetés része, így nem kell elölről kezdened.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false">Mennyire biztonságos? <svg class="ic "><use href="#i-plus"/></svg></button><div class="a"><div><p>Szerepkörökkel, naplózással és biztonsági mentéssel építjük, hogy mindenki csak azt lássa, amit kell.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false">Mi van, ha később új funkció kell? <svg class="ic "><use href="#i-plus"/></svg></button><div class="a"><div><p>A rendszer moduláris, így bővíthető. Új funkciókat, javításokat és támogatást is vállalunk, ahogy a céged nő.</p></div></div></div></div></div></section><section id="tovabbi" style="padding-top:40px"><div class="wrap"><div class="sec-head"><div><div class="eyebrow"><span class="n">07</span> / Kapcsolódó szolgáltatások</div><h2>Ezekben is <span class="serif">segítünk.</span></h2></div><p class="lead">Egy csapat, egy kapcsolattartó. Nem kell négy különböző céggel egyeztetned.</p></div><div class="related strip" id="relStrip"><a href="../weboldal-keszites/"><span class="no">01</span><h3>Weboldal készítés</h3><p>Landing, céges oldal, webshop</p><div class="go"><span class="mini">Részletek</span><span><svg class="ic "><use href="#i-arrow"/></svg></span></div></a><a href="../hirdeteskezeles/"><span class="no">02</span><h3>Hirdetéskezelés</h3><p>Facebook, Instagram, Google</p><div class="go"><span class="mini">Részletek</span><span><svg class="ic "><use href="#i-arrow"/></svg></span></div></a><a href="../automatizacio/"><span class="no">03</span><h3>Automatizáció</h3><p>Kevesebb kézi adminisztráció</p><div class="go"><span class="mini">Részletek</span><span><svg class="ic "><use href="#i-arrow"/></svg></span></div></a></div><div class="swipe-ui"><div class="dots" data-for="relStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div></div></section><section style="padding:40px 0 100px"><div class="wrap"><div class="cta-band"><div><h2>Beszéljük át, <span class="serif">milyen rendszer kell.</span></h2><p>Egy ingyenes konzultáción átnézzük a mostani működésedet, és javaslatot teszünk, mit érdemes egyedi rendszerre bízni.</p></div><div class="btns"><a href="#kapcsolat" class="btn btn-ink" data-want="Egyedi szoftver / CRM" data-label="Szoftver / CRM">Ingyenes konzultáció <svg class="ic s14"><use href="#i-arrow"/></svg></a><a href="tel:+36306489678" class="btn btn-line"><svg class="ic s14"><use href="#i-phone"/></svg> +36 30 648 9678</a></div></div></div></section>
+<section class="contact" id="kapcsolat" data-spy>
+  <div class="wrap c-grid">
+    <div>
+      <div class="eyebrow"><span class="n">08</span> / Kezdjük el</div>
+      <h2>Mutasd meg, hogyan dolgoztok, <span class="serif">mi rendszert építünk rá.</span></h2>
+      <ul class="c-list">
+        <li class="c-item"><div><small>E-mail</small><strong>info@auracode.hu</strong></div><div class="c-acts"><button type="button" id="copyMail" aria-label="E-mail-cím másolása"><svg class="ic "><use href="#i-copy"/></svg></button><a href="mailto:info@auracode.hu" aria-label="E-mail írása"><svg class="ic "><use href="#i-mail"/></svg></a></div></li>
+        <li class="c-item"><div><small>Telefon</small><strong>+36 30 648 9678</strong></div><div class="c-acts"><a href="sms:+36306489678" id="smsLink" data-body="Szia! Érdekelne egy egyedi CRM a cégemnek. " aria-label="SMS küldése"><svg class="ic "><use href="#i-sms"/></svg></a><a href="tel:+36306489678" aria-label="Hívás"><svg class="ic "><use href="#i-phone"/></svg></a></div></li>
+        <li class="c-item"><div><small>Helyszín</small><strong>Budapest, Magyarország</strong></div><div class="c-acts"><span style="width:44px;height:44px;display:grid;place-items:center;color:var(--muted)"><svg class="ic "><use href="#i-pin"/></svg></span></div></li>
+      </ul>
+      <p class="reply"><i></i>Minden megkeresésre 24 órán belül válaszolunk.</p>
+    </div>
+    <form id="form" novalidate data-pre="Egyedi szoftver / CRM">
+      <div class="row2">
+        <label class="f">Név *<input name="nev" required autocomplete="name" enterkeyhint="next" placeholder="Teljes neved"></label>
+        <label class="f">E-mail *<input name="email" type="email" required inputmode="email" autocomplete="email" enterkeyhint="next" placeholder="email@pelda.hu"></label>
+      </div>
+      <label class="f">Telefon<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 30 123 4567"></label>
+      <fieldset><legend>Mi érdekel?</legend><div class="chips"><label class="chip"><input type="checkbox" name="szolg" value="Ingyenes demóoldal"><span><svg class="ic s14"><use href="#i-check"/></svg>Ingyenes demó</span></label><label class="chip"><input type="checkbox" name="szolg" value="Weboldal / webshop"><span><svg class="ic s14"><use href="#i-check"/></svg>Weboldal / webshop</span></label><label class="chip"><input type="checkbox" name="szolg" value="Hirdetéskezelés"><span><svg class="ic s14"><use href="#i-check"/></svg>Hirdetés</span></label><label class="chip"><input type="checkbox" name="szolg" value="Automatizáció"><span><svg class="ic s14"><use href="#i-check"/></svg>Automatizáció</span></label><label class="chip"><input type="checkbox" name="szolg" value="Egyedi szoftver / CRM"><span><svg class="ic s14"><use href="#i-check"/></svg>Szoftver / CRM</span></label><label class="chip"><input type="checkbox" name="szolg" value="Még nem tudom"><span><svg class="ic s14"><use href="#i-check"/></svg>Még nem tudom</span></label></div></fieldset>
+      <label class="f">Mivel foglalkozol, és mit szeretnél elérni? *<textarea name="leiras" required enterkeyhint="done" placeholder="Pl. Excelben követjük az ügyfeleket, 3 kolléga dolgozik benne, és elvesznek a határidők…"></textarea></label>
+      <label class="consent" id="consentWrap"><input type="checkbox" name="ok" required><span>Elfogadom az <a href="https://auracode.hu/adatvedelem" target="_blank" rel="noopener">adatvédelmi nyilatkozatot</a> és az <a href="https://auracode.hu/aszf" target="_blank" rel="noopener">ÁSZF-et</a>.</span></label>
+      <div class="f-foot">
+        <small>A küldés megnyitja a levelezőt egy kitöltött üzenettel.</small>
+        <button class="btn btn-accent" type="submit">Küldés <svg class="ic s14"><use href="#i-send"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="../" class="logo" aria-label="AuraCode – főoldal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="none" stroke="#F4F0E8" stroke-width="2"/><path d="M12.5 12.5L9 16l3.5 3.5M19.5 12.5L23 16l-3.5 3.5M17.2 11.5l-2.4 9" fill="none" stroke="#FF6A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aura<b>Code</b></span></a>
+        <p>Digitális megoldások kis- és középvállalkozásoknak: weboldal, hirdetéskezelés, automatizáció és egyedi szoftver, a tervezéstől a folyamatos fejlesztésig.</p>
+        <div class="f-badges"><span>30 nap garancia</span><span>Fix árak</span><span>Magyar csapat</span></div>
+      </div>
+      <div><h4>Szolgáltatások</h4><ul><li><a href="../weboldal-keszites/">Weboldal készítés</a></li><li><a href="../hirdeteskezeles/">Hirdetéskezelés</a></li><li><a href="../automatizacio/">Automatizáció</a></li><li><a href="../egyedi-szoftver-crm/">Egyedi szoftver és CRM</a></li></ul></div>
+      <div><h4>Kapcsolat</h4><ul><li><a href="../#munkak">Munkák</a></li><li><a href="mailto:info@auracode.hu">info@auracode.hu</a></li><li><a href="tel:+36306489678">+36 30 648 9678</a></li><li>Budapest</li></ul></div>
+    </div>
+    <div class="f-big">Előbb megmutatjuk<b>.</b></div>
+    <div class="f-bot"><span>© 2026 AuraCode. Minden jog fenntartva.</span><span><a href="https://auracode.hu/adatvedelem">Adatvédelem</a> · <a href="https://auracode.hu/aszf">ÁSZF</a></span></div>
+  </div>
+</footer>
+<nav class="bar" id="bar" aria-label="Gyorsmenü">
+  <div class="mode-nav">
+    <a href="../#munkak" data-sec="munkak"><svg class="ic "><use href="#i-grid"/></svg>Munkák</a>
+    <button type="button" data-sheet><svg class="ic "><use href="#i-layers"/></svg>Szolgáltatás</button>
+    <a href="tel:+36306489678" class="hide-xs"><svg class="ic "><use href="#i-phone"/></svg>Hívás</a>
+    <a href="#kapcsolat" class="cta" data-want="Egyedi szoftver / CRM"><svg class="ic "><use href="#i-arrow"/></svg>Ajánlat</a>
+  </div>
+  <div class="mode-form">
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="17"/><circle class="fg" id="ringFg" cx="20" cy="20" r="17" stroke-dasharray="106.8" stroke-dashoffset="106.8"/></svg><b id="ringTxt">0%</b></div>
+    <div class="lbl"><strong id="barTitle">Ajánlatkérés</strong><span id="barSub">Még 4 mező</span></div>
+    <button type="button" class="cta" id="barSend">Küldés <svg class="ic s14"><use href="#i-send"/></svg></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic "><use href="#i-check"/></svg><span></span></div>
+<div class="sheet-bg" id="sheetBg" data-sheet-close></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Szolgáltatások" aria-hidden="true">
+  <div class="sheet-h"><strong>Szolgáltatások</strong><button type="button" data-sheet-close aria-label="Bezárás"><svg class="ic "><use href="#i-plus"/></svg></button></div>
+  <a href="../weboldal-keszites/"><span class="no">01</span><b>Weboldal készítés</b><small>Landing, céges oldal, webshop</small><svg class="ic "><use href="#i-chevr"/></svg></a><a href="../hirdeteskezeles/"><span class="no">02</span><b>Hirdetéskezelés</b><small>Facebook, Instagram, Google</small><svg class="ic "><use href="#i-chevr"/></svg></a><a href="../automatizacio/"><span class="no">03</span><b>Automatizáció</b><small>Kevesebb kézi adminisztráció</small><svg class="ic "><use href="#i-chevr"/></svg></a><a href="../egyedi-szoftver-crm/" aria-current="page"><span class="no">04</span><b>Egyedi szoftver és CRM</b><small>Ügyfélkezelő a saját folyamatodra</small><svg class="ic "><use href="#i-chevr"/></svg></a><a class="sheet-home" href="../"><svg class="ic s14"><use href="#i-home"/></svg> Vissza a főoldalra</a>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
