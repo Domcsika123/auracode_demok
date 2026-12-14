@@ -69,10 +69,12 @@ h1,h2,h3{text-wrap:balance}
 #menu{position:fixed;inset:0;z-index:90;background:var(--stone);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--head) + 20px) var(--pad) calc(26px + env(safe-area-inset-bottom));clip-path:inset(0 0 100% 0);visibility:hidden}
 #menu nav{display:flex;flex-direction:column}
 #menu nav a{display:flex;align-items:baseline;gap:12px;overflow:hidden;padding:2px 0}
-#menu nav a span.l{display:block;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;font-size:clamp(46px,13vw,150px);line-height:.92;transform:translateY(105%)}
+#menu nav a span.l{display:block;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;font-size:min(10.6vw,150px);line-height:.95;padding-top:.04em;white-space:nowrap}
 #menu nav a em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--grey)}
 #menu nav a:hover span.l{color:var(--accent)}
 #menu .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;border-top:1px solid var(--stone3);padding-top:16px}
+#menu .foot a{text-transform:none;word-break:normal;white-space:nowrap}
+@media (max-width:479px){#menu .foot{grid-template-columns:minmax(0,1fr)}}
 #menu .foot .mono{color:var(--grey);display:block;margin-bottom:4px}
 #menu .close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:var(--pad);min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
 
@@ -320,7 +322,7 @@ footer a:hover{color:var(--accent)}
   </nav>
   <div class="foot">
     <div><span class="mono">Telefon</span><a href="tel:+36209954809" class="cap">+36 20 995 4809</a></div>
-    <div><span class="mono">E-mail</span><a href="mailto:bertalanjoni88@gmail.com" class="cap" style="word-break:break-all">bertalanjoni88@gmail.com</a></div>
+    <div><span class="mono">E-mail</span><a href="mailto:bertalanjoni88@gmail.com" class="cap" >bertalanjoni88@gmail.com</a></div>
   </div>
 </div>
 
@@ -466,6 +468,6 @@ footer a:hover{color:var(--accent)}
 <div class="fab" id="fab"><a href="#foglalas" class="go" data-link><i></i>Időpontot kérek</a><a href="tel:+36209954809" class="call" aria-label="Hívás"><svg class="ico"><use href="#i-phone"/></svg></a></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=8" defer></script>
 </body>
 </html>
