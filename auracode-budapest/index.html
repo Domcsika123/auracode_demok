@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AuraCode – Weboldal, hirdetés, automatizáció kkv-knak | Budapest</title>
+<meta name="description" content="Weboldalt, hirdetést, automatizációt és egyedi szoftvert készítünk kis- és középvállalkozásoknak. Weboldalnál ingyenes demóval kezdünk: előbb megmutatjuk, utána döntesz.">
+<meta name="theme-color" content="#F4F0E8">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F0E8; --paper-2:#EAE4D8; --card:#FBF9F4;
+  --ink:#141615; --ink-2:#1E211F; --muted:#5E625F; --muted-2:#8B8F8B;
+  --line:rgba(20,22,21,.12); --line-d:rgba(244,240,232,.14);
+  --accent:#FF6A3D; --accent-ink:#1a0a04; --teal:#0F3D3E; --mint:#9CC7BE;
+  --r:18px; --nav:68px; --max:1240px;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.s12{width:12px;height:12px}.ic.s14{width:14px;height:14px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow .n{color:var(--ink)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(36px,5.2vw,72px)}
+h2 .serif{font-size:1.08em;line-height:.9}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:56ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .15s ease,background .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{background:#ff7d55}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#2a2e2c}
+.btn-line{border:1.5px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn .ic{transition:transform .2s ease}
+.btn:hover .ic{transform:translate(2px,-2px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid transparent;height:var(--nav)}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.03em}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--accent);font-weight:700}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:9px 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink);background:var(--paper-2)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.nav-call{display:none}
+
+/* hero */
+.hero{min-height:calc(var(--hero-h,720px) - var(--nav));display:flex;flex-direction:column;justify-content:center;padding:40px 0 56px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,108px);line-height:.95;letter-spacing:-.05em;margin:22px 0 26px}
+.hero h1 .serif{font-size:1.1em;color:var(--accent);letter-spacing:-.02em}
+.hero .lead{margin-bottom:34px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;font-size:14.5px;color:var(--muted)}
+.proof span{display:flex;align-items:center;gap:8px}
+.proof .ic{color:var(--teal)}
+.collage{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:end;width:100%}
+.frame{position:absolute;border-radius:14px;overflow:hidden;background:var(--ink);box-shadow:0 30px 60px -20px rgba(20,22,21,.35),0 0 0 1px rgba(20,22,21,.08)}
+.frame.browser{left:0;top:9%;width:88%;padding-top:26px}
+.frame.browser::before{content:"";position:absolute;top:10px;left:12px;width:42px;height:8px;background:radial-gradient(circle at 4px 4px,#ff6a3d 3.5px,transparent 4px),radial-gradient(circle at 21px 4px,#5e625f 3.5px,transparent 4px),radial-gradient(circle at 38px 4px,#5e625f 3.5px,transparent 4px)}
+.frame.browser img{aspect-ratio:16/10;width:100%;height:auto;object-fit:cover}
+.frame.phone{border-radius:30px;padding:7px;width:31%}
+.frame.phone img{border-radius:24px;aspect-ratio:390/844;width:100%;height:auto;object-fit:cover}
+.frame.p1{right:0;top:30%}
+.frame.p2{left:30%;bottom:0;width:27%}
+.tag-float{position:absolute;left:-4%;bottom:14%;background:var(--card);border-radius:14px;padding:12px 16px;font-size:14px;box-shadow:0 14px 30px -12px rgba(20,22,21,.3);display:flex;gap:10px;align-items:center;max-width:240px;line-height:1.3}
+.tag-float i{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 5px rgba(255,106,61,.18)}
+.hero-strip{display:none}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--paper)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head .eyebrow{margin-bottom:18px}
+
+/* work */
+.seg{display:inline-flex;background:var(--paper-2);border-radius:999px;padding:4px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.work{display:flex;flex-direction:column;gap:14px;-webkit-tap-highlight-color:transparent}
+.work .shot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--paper-2);aspect-ratio:16/10}
+.work .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.work .shot .m{opacity:0;object-fit:contain;object-position:center;padding:14px 0;background:var(--paper-2)}
+.mode-m .work .shot .d{opacity:0}
+.mode-m .work .shot .m{opacity:1}
+.work .shot .m{filter:drop-shadow(0 16px 24px rgba(20,22,21,.22))}
+.work:hover .shot .d,.work.tap .shot .d{transform:scale(1.035)}
+.work .go{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;transform:scale(.8);opacity:0;transition:.25s}
+.work:hover .go,.work.tap .go{opacity:1;transform:none}
+.work:hover .go{background:var(--accent)}
+.work .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.work h3{font-size:21px;letter-spacing:-.02em;font-weight:600}
+.work .kind{font-size:14.5px;color:var(--muted)}
+.work .live{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.work .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.work.big{grid-column:span 2}
+.work.big .shot{aspect-ratio:32/9.6}
+.work-note{margin-top:40px;color:var(--muted);font-size:15px;display:flex;gap:10px;align-items:center}
+.swipe-ui{display:none}
+
+/* services */
+.svc-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.svc-side{position:sticky;top:calc(var(--nav) + 32px)}
+.svc-side .lead{margin-top:22px}
+.rail{display:none}
+.svc{border-top:1px solid var(--line)}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc-btn{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) 44px;align-items:center;gap:12px;padding:28px 0;text-align:left;min-height:44px}
+.svc-btn .no{font-family:var(--mono);font-size:13px;color:var(--muted-2)}
+.svc-btn h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;font-weight:600}
+.svc-btn p{color:var(--muted);font-size:15.5px;margin-top:4px}
+.svc-btn .pm{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .2s,border-color .2s}
+.svc.open .svc-btn .pm{transform:rotate(45deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.svc.open .svc-body{grid-template-rows:1fr}
+.svc-body>div{overflow:hidden}
+.svc-in{padding:0 0 32px 64px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.svc-in ul{list-style:none;display:grid;gap:10px}
+.svc-in li{display:flex;gap:12px;align-items:flex-start}
+.svc-in li .ic{margin-top:4px;color:var(--teal)}
+.svc-in .fit{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+
+/* process (dark) */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .eyebrow{color:var(--muted-2)}
+.dark .eyebrow .n{color:var(--paper)}
+.dark .lead{color:#b9bcb8}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line-d);border-radius:var(--r);overflow:hidden;border:1px solid var(--line-d)}
+.step{background:var(--ink);padding:28px 24px 30px;min-height:290px;display:flex;flex-direction:column}
+.step .k{font-family:var(--mono);font-size:13px;color:var(--muted-2)}
+.step h3{font-size:24px;font-weight:600;letter-spacing:-.025em;margin:auto 0 10px;padding-top:40px}
+.step p{font-size:15px;color:#b9bcb8;line-height:1.5}
+.step.hl{background:var(--accent);color:var(--accent-ink)}
+.step.hl .k,.step.hl p{color:rgba(26,10,4,.72)}
+.step .badge{align-self:flex-start;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(26,10,4,.1)}
+
+/* promise */
+.promise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;min-height:220px}
+.pr .big{font-family:var(--serif);font-style:italic;font-size:58px;line-height:1;letter-spacing:-.02em}
+.pr .big small{font-size:.45em;font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:-.01em;margin-left:4px}
+.pr h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:auto}
+.pr p{font-size:15px;color:var(--muted)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;font-size:19px;font-weight:600;letter-spacing:-.015em;min-height:44px}
+.qa button .ic{transition:transform .3s}
+.qa.open button .ic{transform:rotate(45deg)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.qa.open .a{grid-template-rows:1fr}
+.qa .a>div{overflow:hidden}
+.qa .a p{padding:0 40px 24px 0;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--paper-2)}
+.c-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.c-list{list-style:none;margin-top:36px;display:grid;gap:10px}
+.c-item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 18px;min-height:64px}
+.c-item small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2)}
+.c-item strong{font-size:17px;font-weight:600}
+.c-acts{display:flex;gap:6px}
+.c-acts a,.c-acts button{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--paper);transition:background .2s,transform .15s}
+.c-acts a:hover,.c-acts button:hover{background:var(--accent)}
+.c-acts a:active,.c-acts button:active{transform:scale(.94)}
+.reply{margin-top:22px;display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted)}
+.reply i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(15,61,62,.15)}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label.f{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--muted)}
+.f input,.f textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid transparent;border-radius:12px;padding:13px 15px;min-height:50px;width:100%;transition:border-color .2s,background .2s;outline:none}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f textarea:focus{border-color:var(--ink);background:#fff}
+.f.err input,.f.err textarea{border-color:var(--accent)}
+fieldset{border:0;display:grid;gap:9px}
+legend{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper);font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,color .2s;border:1.5px solid transparent}
+.chip span .ic{display:none}
+.chip input:checked+span{background:var(--ink);color:var(--paper)}
+.chip input:checked+span .ic{display:block}
+.chip input:focus-visible+span{border-color:var(--accent)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--muted);cursor:pointer}
+.consent input{width:22px;height:22px;accent-color:var(--ink);margin-top:1px;flex:none}
+.consent a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.consent.err{color:var(--accent)}
+.f-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.f-foot small{color:var(--muted-2);font-size:13px;max-width:34ch}
+
+footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+.f-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:48px;padding-bottom:56px;border-bottom:1px solid var(--line-d)}
+.f-top p{color:#b9bcb8;max-width:44ch;margin-top:18px;font-size:15.5px}
+.f-top h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-weight:500;margin-bottom:16px}
+.f-top ul{list-style:none;display:grid;gap:10px;font-size:15.5px}
+.f-top ul a:hover{color:var(--accent)}
+.f-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.f-badges span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-d);color:#d6d8d4}
+.f-big{font-family:var(--serif);font-style:italic;font-size:clamp(56px,11vw,170px);line-height:.9;letter-spacing:-.03em;padding:48px 0 32px;color:var(--paper)}
+.f-big b{color:var(--accent);font-weight:400}
+.f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted-2)}
+.f-bot a:hover{color:var(--paper)}
+
+/* bottom bar + toast */
+.bar{display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ic{color:var(--accent)}
+
+/* ---------- tablet ---------- */
+@media (max-width:1060px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .collage{justify-self:start;max-width:560px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .promise{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-wrap,.faq-grid,.c-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .svc-side{position:static}
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work.big{grid-column:auto}
+  .work.big .shot{aspect-ratio:16/10}
+  .work:first-child{grid-column:span 2}
+  .work:first-child .shot{aspect-ratio:16/8}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  :root{--nav:60px}
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav-links,.nav .btn{display:none}
+  .nav-call{display:grid;place-items:center;margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper)}
+  .nav-call:active{transform:scale(.94)}
+  .hero{padding:20px 0 28px;justify-content:flex-start}
+  .hero h1{margin:16px 0 18px;font-size:clamp(42px,12.5vw,60px)}
+  .hero .lead{margin-bottom:24px}
+  .hero-ctas{display:grid;grid-template-columns:minmax(0,1fr)}
+  .hero-ctas .btn{width:100%}
+  .collage{display:none}
+  .proof{margin-top:22px;gap:8px 16px;font-size:13.5px}
+  .hero-strip{display:block;margin-top:28px}
+  section{padding:80px 0}
+  .sec-head{margin-bottom:32px;gap:22px}
+  h2{font-size:clamp(34px,10vw,48px)}
+  .marquee span{font-size:22px}
+
+  /* swipe strips */
+  .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px}
+  .strip::-webkit-scrollbar{display:none}
+  .strip>*{scroll-snap-align:start;flex:0 0 82%}
+  .hero-strip .strip>*{flex:0 0 44%}
+  .hero-strip .ph{border-radius:22px;overflow:hidden;background:var(--ink);padding:5px}
+  .hero-strip .ph img{border-radius:18px;aspect-ratio:390/844;width:100%;height:auto;object-fit:cover}
+  .swipe-ui{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .dots{display:flex;gap:6px}
+  .dots i{width:7px;height:7px;border-radius:999px;background:var(--line);transition:width .25s,background .25s}
+  .dots i.on{width:22px;background:var(--ink)}
+  .dark .dots i{background:var(--line-d)}
+  .dark .dots i.on{background:var(--accent)}
+  .hint{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+  .dark .hint{color:var(--muted-2)}
+
+  .work-grid{display:flex;gap:14px}
+  .work.big,.work:first-child{grid-column:auto}
+  .work .shot,.work.big .shot,.work:first-child .shot{aspect-ratio:4/5}
+  .work .shot .d{object-position:left top}
+  .work .meta{flex-direction:column;gap:2px}
+  .work .go{opacity:1;transform:none;width:40px;height:40px}
+  .seg{width:100%}
+  .seg button{flex:1}
+
+  /* services: sticky rail */
+  .rail{display:flex;position:sticky;top:var(--nav);z-index:20;background:var(--paper);gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 8px;padding:10px 20px;border-bottom:1px solid var(--line)}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper-2);font-size:14.5px;font-weight:600;color:var(--muted)}
+  .rail button.on{background:var(--ink);color:var(--paper)}
+  .svc-btn{grid-template-columns:34px minmax(0,1fr) 44px;padding:22px 0}
+  .svc-in{padding:0 0 26px 0;grid-template-columns:minmax(0,1fr)}
+  .svc-in .btn{width:100%}
+
+  .steps{display:flex;background:none;border:0;border-radius:0;gap:12px;overflow-x:auto}
+  .step{border:1px solid var(--line-d);border-radius:var(--r);min-height:260px}
+  .promise{display:flex;gap:12px}
+  .pr{min-height:200px}
+
+  form{padding:22px 18px;border-radius:18px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .f-foot .btn{width:100%}
+  .f-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .f-top>div:first-child{grid-column:1/-1}
+  footer{padding-bottom:120px}
+
+  /* bottom bar */
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:var(--paper);border-radius:22px;padding:6px;gap:4px;box-shadow:0 16px 40px -12px rgba(20,22,21,.5)}
+  .bar a,.bar button{flex:1 1 auto;min-height:52px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:500;color:#c9ccc8;padding:0 6px;transition:background .2s,transform .15s}
+  .bar a:active,.bar button:active{transform:scale(.95)}
+  .bar a.on{color:var(--paper);background:rgba(244,240,232,.08)}
+  .bar .cta{background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .bar .mode-form{display:none}
+  .bar.form .mode-nav{display:none}
+  .bar.form .mode-form{display:flex;align-items:center;gap:10px;width:100%;padding:0 4px 0 10px}
+  .ring{width:40px;height:40px;flex:none;position:relative}
+  .ring svg{width:40px;height:40px;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:4}
+  .ring .bg{stroke:rgba(244,240,232,.16)}
+  .ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .35s ease}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700}
+  .bar .mode-form .lbl{font-size:13px;line-height:1.25;color:#c9ccc8;flex:1;min-width:0}
+  .bar .mode-form .lbl strong{display:block;color:var(--paper);font-size:14px}
+  .bar .mode-form button{flex:none;flex-direction:row;font-size:15px;padding:0 18px;gap:8px}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){
+  .bar a,.bar button{font-size:10.5px;padding:0 3px}
+  .bar .hide-xs{display:none}
+  .hero h1{font-size:40px}
+}
+@media (hover:none){.work:hover .shot .d{transform:none}.work:hover .go{background:var(--paper)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.6 2.5l1.4 3-1.5 1.2a8 8 0 0 0 3.8 3.8l1.2-1.5 3 1.4-.4 2.3c-.1.5-.5.8-1 .8A10.6 10.6 0 0 1 2.3 3.9c0-.5.3-.9.8-1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.8"/><path d="M2.5 4.5L8 9l5.5-4.5"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 16 16"><path d="M2.5 4.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5.1c0 1-.8 1.7-1.7 1.7H7l-3 2.5V11h.2c-1 0-1.7-.8-1.7-1.7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.3c0-.6-.5-1.2-1.2-1.2H3.7c-.6 0-1.2.5-1.2 1.2v5.6c0 .7.5 1.2 1.2 1.2H4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14s4.5-4 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 10 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3.2-6 3.2-6-3.2z"/><path d="M2 8.4l6 3.2 6-3.2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 16 16"><path d="M14 2L7 9M14 2l-4.5 12L7 9 2 6.5z"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M2 8h12M10.5 4.5L14 8l-3.5 3.5"/></symbol>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="AuraCode – az oldal tetejére">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="none" stroke="#141615" stroke-width="2"/><path d="M12.5 12.5L9 16l3.5 3.5M19.5 12.5L23 16l-3.5 3.5M17.2 11.5l-2.4 9" fill="none" stroke="#FF6A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Aura<b>Code</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#munkak">Munkák</a>
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#folyamat">Folyamat</a>
+      <a href="#gyik">GYIK</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </div>
+    <a href="#kapcsolat" class="btn btn-ink" data-prefill="demo">Ingyenes demót kérek <svg class="ic s14"><use href="#i-arrow"/></svg></a>
+    <a href="tel:+36306489678" class="nav-call" aria-label="Hívás: +36 30 648 9678"><svg class="ic"><use href="#i-phone"/></svg></a>
+  </div>
+</nav>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Weboldal · Hirdetés · Automatizáció · Szoftver</div>
+      <h1>Előbb <span class="serif">megmutatjuk.</span><br>Utána döntesz.</h1>
+      <p class="lead">Kis- és középvállalkozásoknak építünk weboldalt, hirdetést, automatizációt és egyedi szoftvert. Weboldalnál egy ingyenes demóval kezdünk: a saját cégedre szabott oldalt látod, mielőtt bármit fizetnél.</p>
+      <div class="hero-ctas">
+        <a href="#kapcsolat" class="btn btn-accent" data-prefill="demo">Kérem az ingyenes demót <svg class="ic s14"><use href="#i-arrow"/></svg></a>
+        <a href="#munkak" class="btn btn-line">Friss munkáink</a>
+      </div>
+      <div class="proof">
+        <span><svg class="ic s14"><use href="#i-check"/></svg>30 nap garancia</span>
+        <span><svg class="ic s14"><use href="#i-check"/></svg>Fix ár, írásban</span>
+        <span><svg class="ic s14"><use href="#i-check"/></svg>Válasz 24 órán belül</span>
+      </div>
+      <div class="hero-strip" aria-label="Friss munkák mobilon">
+        <div class="strip" id="heroStrip">
+          <a class="ph" href="https://domcsika123.github.io/auracode_demok/kolibri-fitness/" target="_blank" rel="noopener"><img src="img/kolibri-fitness-m.webp" width="390" height="844" alt="Kolibri Fitness weboldal mobilon"></a>
+          <a class="ph" href="https://domcsika123.github.io/auracode_demok/babai-gabor-viz-gaz-futes/" target="_blank" rel="noopener"><img src="img/babai-gabor-viz-gaz-futes-m.webp" width="390" height="844" alt="Babai Gábor szerelő weboldal mobilon"></a>
+          <a class="ph" href="https://domcsika123.github.io/auracode_demok/happy-day-boat/" target="_blank" rel="noopener"><img src="img/happy-day-boat-m.webp" width="390" height="844" alt="Happy Day Boat weboldal mobilon"></a>
+          <a class="ph" href="https://domcsika123.github.io/auracode_demok/kati-szalon-mako/" target="_blank" rel="noopener"><img src="img/kati-szalon-mako-m.webp" width="390" height="844" alt="Kati Szalon weboldal mobilon"></a>
+          <a class="ph" href="https://domcsika123.github.io/auracode_demok/sumegi-peter-acs/" target="_blank" rel="noopener"><img src="img/sumegi-peter-acs-m.webp" width="390" height="844" alt="Sümegi Ács weboldal mobilon"></a>
+        </div>
+        <div class="swipe-ui"><div class="dots" data-for="heroStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="frame browser"><img src="img/babai-gabor-viz-gaz-futes.webp" width="1200" height="750" alt=""></div>
+      <div class="frame phone p1"><img src="img/kolibri-fitness-m.webp" width="390" height="844" alt=""></div>
+      <div class="frame phone p2"><img src="img/happy-day-boat-m.webp" width="390" height="844" alt=""></div>
+      <div class="tag-float"><i></i><span><strong>Ingyenes demó</strong><br>a saját szövegeiddel és képeiddel</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Vízszerelő</span><span>Női fitneszterem</span><span>Hajóbérlés</span><span>Szépségszalon</span><span>Vagyonvédelem</span><span>Kávépörkölő</span><span>Ács</span><span>Bútorkészítő</span><span>Portréfestő</span>
+    <span>Vízszerelő</span><span>Női fitneszterem</span><span>Hajóbérlés</span><span>Szépségszalon</span><span>Vagyonvédelem</span><span>Kávépörkölő</span><span>Ács</span><span>Bútorkészítő</span><span>Portréfestő</span>
+  </div>
+</div>
+
+<section id="munkak">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="n">01</span> / Friss munkák</div>
+        <h2>Nem sablon. <span class="serif">Minden cégnek</span><br>a saját oldala.</h2>
+      </div>
+      <div class="seg" role="group" aria-label="Nézet">
+        <button type="button" aria-pressed="true" data-mode="d">Asztali nézet</button>
+        <button type="button" aria-pressed="false" data-mode="m">Mobil nézet</button>
+      </div>
+    </div>
+
+    <div class="work-grid strip" id="workStrip">
+      <a class="work big" href="https://domcsika123.github.io/auracode_demok/babai-gabor-viz-gaz-futes/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/babai-gabor-viz-gaz-futes.webp" width="1200" height="750" alt="Babai Gábor víz-gáz-fűtés weboldal" loading="lazy"><img class="m" src="img/babai-gabor-viz-gaz-futes-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Babai Gábor</h3><div class="kind">Víz-, gáz- és fűtésszerelő</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work" href="https://domcsika123.github.io/auracode_demok/kolibri-fitness/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/kolibri-fitness.webp" width="1200" height="750" alt="Kolibri Fitness weboldal" loading="lazy"><img class="m" src="img/kolibri-fitness-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Kolibri Fitness</h3><div class="kind">Női fitneszterem · Szeged</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work" href="https://domcsika123.github.io/auracode_demok/happy-day-boat/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/happy-day-boat.webp" width="1200" height="750" alt="Happy Day Boat weboldal" loading="lazy"><img class="m" src="img/happy-day-boat-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Happy Day Boat</h3><div class="kind">Privát hajóutak · Budapest</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work" href="https://domcsika123.github.io/auracode_demok/kati-szalon-mako/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/kati-szalon-mako.webp" width="1200" height="750" alt="Kati Szalon weboldal" loading="lazy"><img class="m" src="img/kati-szalon-mako-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Kati Szalon</h3><div class="kind">Szépségszalon · Makó</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work" href="https://domcsika123.github.io/auracode_demok/cc-tactical-budapest/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/cc-tactical-budapest.webp" width="1200" height="750" alt="CC Tactical weboldal" loading="lazy"><img class="m" src="img/cc-tactical-budapest-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>CC Tactical</h3><div class="kind">Vagyonvédelem · Budapest</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work" href="https://domcsika123.github.io/auracode_demok/kezmuves-kavek/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/kezmuves-kavek.webp" width="1200" height="750" alt="Baristar kávé webshop" loading="lazy"><img class="m" src="img/kezmuves-kavek-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Baristar</h3><div class="kind">Webshop · kávépörkölő</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work big" href="https://domcsika123.github.io/auracode_demok/sumegi-peter-acs/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/sumegi-peter-acs.webp" width="1200" height="750" alt="Sümegi Ács weboldal" loading="lazy"><img class="m" src="img/sumegi-peter-acs-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Sümegi Ács</h3><div class="kind">Tetők, kiülők, könnyűszerkezetes házak</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work big" href="https://domcsika123.github.io/auracode_demok/nyir-butor-nyiregyhaza/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/nyir-butor-nyiregyhaza.webp" width="1200" height="750" alt="Nyír Bútor weboldal" loading="lazy"><img class="m" src="img/nyir-butor-nyiregyhaza-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Nyír Bútor</h3><div class="kind">Franciaágyak · Nyíregyháza</div></div><span class="live">Élő demó</span></div>
+      </a>
+      <a class="work" href="https://domcsika123.github.io/auracode_demok/sajtos-anita-portrefesto/" target="_blank" rel="noopener">
+        <div class="shot"><img class="d" src="img/sajtos-anita-portrefesto.webp" width="1200" height="750" alt="Sajtos Anita portréfestő weboldal" loading="lazy"><img class="m" src="img/sajtos-anita-portrefesto-m.webp" width="390" height="844" alt="" loading="lazy"><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <div class="meta"><div><h3>Sajtos Anita</h3><div class="kind">Festett portrék</div></div><span class="live">Élő demó</span></div>
+      </a>
+    </div>
+    <div class="swipe-ui"><div class="dots" data-for="workStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div>
+    <p class="work-note"><svg class="ic s14"><use href="#i-arrow"/></svg>Mindegyik élő oldal: kattints rá, és próbáld ki telefonon is.</p>
+  </div>
+</section>
+
+<section id="szolgaltatasok" style="padding-top:40px">
+  <div class="wrap svc-wrap">
+    <div class="svc-side">
+      <div class="eyebrow"><span class="n">02</span> / Szolgáltatások</div>
+      <h2>Hol akad el<br><span class="serif">most</span> a cég?</h2>
+      <p class="lead">Nem csomagot árulunk. Abból indulunk ki, mi fáj most a vállalkozásnak, és csak azt építjük meg, ami ezt megoldja. Négy terület, egy csapat.</p>
+    </div>
+    <div>
+      <div class="rail" id="rail" role="tablist" aria-label="Szolgáltatások">
+        <button type="button" data-go="0" class="on">Weboldal</button>
+        <button type="button" data-go="1">Hirdetés</button>
+        <button type="button" data-go="2">Automatizáció</button>
+        <button type="button" data-go="3">Szoftver és CRM</button>
+      </div>
+      <div class="svc open" id="svc0">
+        <button class="svc-btn" type="button" aria-expanded="true"><span class="no">01</span><span><h3>Weboldal és webshop</h3><p>Nem találnak meg, vagy nem kérnek ajánlatot?</p></span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+        <div class="svc-body"><div><div class="svc-in">
+          <div><p class="fit">Neked való, ha a mostani oldalad régi, lassú, vagy nincs is.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg>Gyors, mobilra tervezett oldal, nem sablonból</li><li><svg class="ic"><use href="#i-check"/></svg>Egyértelmű ajánlatkérés, hívás és foglalás</li><li><svg class="ic"><use href="#i-check"/></svg>Azonnali értesítés minden megkeresésről</li><li><svg class="ic"><use href="#i-check"/></svg>Ingyenes demó, mielőtt döntesz</li></ul></div>
+          <button class="btn btn-accent" type="button" data-want="Weboldal / webshop">Ezt kérem <svg class="ic s14"><use href="#i-right"/></svg></button>
+        </div></div></div>
+      </div>
+      <div class="svc" id="svc1">
+        <button class="svc-btn" type="button" aria-expanded="false"><span class="no">02</span><span><h3>Hirdetéskezelés</h3><p>Hirdetsz, de nincs eredménye?</p></span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+        <div class="svc-body"><div><div class="svc-in">
+          <div><p class="fit">Neked való, ha elmegy a pénz Facebookon vagy Google-ön, de nem tudod, mit hoz.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg>Meta- és Google-kampányok beállítása és kezelése</li><li><svg class="ic"><use href="#i-check"/></svg>Mérés: mennyibe kerül egy ajánlatkérés</li><li><svg class="ic"><use href="#i-check"/></svg>Érthető havi beszámoló, szakzsargon nélkül</li></ul></div>
+          <button class="btn btn-accent" type="button" data-want="Hirdetéskezelés">Ezt kérem <svg class="ic s14"><use href="#i-right"/></svg></button>
+        </div></div></div>
+      </div>
+      <div class="svc" id="svc2">
+        <button class="svc-btn" type="button" aria-expanded="false"><span class="no">03</span><span><h3>Automatizáció</h3><p>Elúszol a kézi adminisztrációban?</p></span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+        <div class="svc-body"><div><div class="svc-in">
+          <div><p class="fit">Neked való, ha ugyanazokat az e-maileket, táblázatokat és emlékeztetőket csinálod kézzel nap mint nap.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg>Automatikus visszaigazolások és emlékeztetők</li><li><svg class="ic"><use href="#i-check"/></svg>Időpontok, ajánlatkérések egy helyre gyűjtve</li><li><svg class="ic"><use href="#i-check"/></svg>A meglévő eszközeidhez kötve</li></ul></div>
+          <button class="btn btn-accent" type="button" data-want="Automatizáció">Ezt kérem <svg class="ic s14"><use href="#i-right"/></svg></button>
+        </div></div></div>
+      </div>
+      <div class="svc" id="svc3">
+        <button class="svc-btn" type="button" aria-expanded="false"><span class="no">04</span><span><h3>Egyedi szoftver és CRM</h3><p>Elvesznek az érdeklődők?</p></span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+        <div class="svc-body"><div><div class="svc-in">
+          <div><p class="fit">Neked való, ha Excelből, Messengerből és fejből próbálod követni az ügyfeleket.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg>Ügyfélkezelő a saját folyamatodra szabva</li><li><svg class="ic"><use href="#i-check"/></svg>Értékesítési tábla: ki hol tart, mi a következő lépés</li><li><svg class="ic"><use href="#i-check"/></svg>Betanítás és folyamatos fejlesztés</li></ul></div>
+          <button class="btn btn-accent" type="button" data-want="Egyedi szoftver / CRM">Ezt kérem <svg class="ic s14"><use href="#i-right"/></svg></button>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="folyamat">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="n">03</span> / Folyamat</div>
+        <h2>Mindig tudod,<br><span class="serif">hol tartunk.</span></h2>
+      </div>
+      <p class="lead">Öt lépés, mindegyik végén van valami, amit megnézhetsz. Nincs fekete doboz, nincs „majd szólunk”.</p>
+    </div>
+    <div class="steps strip" id="stepStrip">
+      <div class="step"><span class="k">01</span><h3>Igényfelmérés</h3><p>Átbeszéljük a célokat, a mostani működést és azt, hol akad el a cég.</p></div>
+      <div class="step hl"><span class="k">02</span><h3>Tervezés és demó</h3><p>Megoldási terv és részletes, fix árajánlat. Weboldalnál ingyenes demóval.</p><span class="badge">Ingyenes</span></div>
+      <div class="step"><span class="k">03</span><h3>Megvalósítás</h3><p>Fejlesztés, beállítás és tesztelés, közben látod, ahogy halad.</p></div>
+      <div class="step"><span class="k">04</span><h3>Átadás és élesítés</h3><p>Élesítés, beállítások és betanítás, hogy önállóan is boldogulj.</p></div>
+      <div class="step"><span class="k">05</span><h3>Támogatás</h3><p>Mérés, finomhangolás, folyamatos fejlesztés. 30 nap garanciával.</p></div>
+    </div>
+    <div class="swipe-ui"><div class="dots" data-for="stepStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div>
+  </div>
+</section>
+
+<section id="miert">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span class="n">04</span> / Amit vállalunk</div>
+        <h2>Ígéretek helyett <span class="serif">feltételek.</span></h2>
+      </div>
+    </div>
+    <div class="promise strip" id="prStrip">
+      <div class="pr"><div class="big">0<small>Ft</small></div><h3>Ingyenes demó</h3><p>Weboldalnál előbb látod a saját oldaladat, csak utána döntesz.</p></div>
+      <div class="pr"><div class="big">30<small>nap</small></div><h3>Garancia</h3><p>Az átadás után 30 napig minden hibát díjmentesen javítunk.</p></div>
+      <div class="pr"><div class="big">Fix</div><h3>Ár, írásban</h3><p>A tervezés végén kapott ár a végső ár. Nincs utólagos meglepetés.</p></div>
+      <div class="pr"><div class="big">24<small>óra</small></div><h3>Válaszidő</h3><p>Minden ajánlatkérésre 24 órán belül válaszolunk, magyarul.</p></div>
+    </div>
+    <div class="swipe-ui"><div class="dots" data-for="prStrip"></div><span class="hint">Húzd oldalra <svg class="ic s12"><use href="#i-swipe"/></svg></span></div>
+  </div>
+</section>
+
+<section id="gyik" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div>
+      <div class="eyebrow"><span class="n">05</span> / GYIK</div>
+      <h2>Kérdések,<br><span class="serif">röviden.</span></h2>
+    </div>
+    <div>
+      <div class="qa open"><button type="button" aria-expanded="true">Tényleg ingyenes a demó? <svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><div><p>Igen. A demóért nem kell fizetni, és nem kötelez semmire. Ha tetszik, onnan folytatjuk; ha nem, nem tartozol semmivel.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Mennyibe kerül egy projekt? <svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><div><p>Az igényfelmérés után fix árat adunk, írásban. Ez attól függ, mire van szükség: egy bemutatkozó oldal más, mint egy webshop vagy egy CRM.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Mi van, ha átadás után valami nem működik? <svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><div><p>Az átadástól számított 30 napig minden hibát díjmentesen javítunk. Utána is maradunk: mérünk, finomhangolunk, fejlesztünk.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Nekem mit kell előkészítenem? <svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><div><p>Elég, ha elmondod pár mondatban, mivel foglalkozol, és kiknek. Ha vannak saját fotóid vagy meglévő oldalad, az sokat segít, de nem feltétel.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Csak weboldalt csináltok? <svg class="ic"><use href="#i-plus"/></svg></button><div class="a"><div><p>Nem. Hirdetéskezelést, automatizációt és egyedi szoftvert, CRM-et is építünk, így nem kell négy különböző céggel egyeztetned.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kapcsolat">
+  <div class="wrap c-grid">
+    <div>
+      <div class="eyebrow"><span class="n">06</span> / Kezdjük el</div>
+      <h2>Mesélj a cégedről, <span class="serif">mi megmutatjuk.</span></h2>
+      <ul class="c-list">
+        <li class="c-item"><div><small>E-mail</small><strong>info@auracode.hu</strong></div><div class="c-acts"><button type="button" id="copyMail" aria-label="E-mail-cím másolása"><svg class="ic"><use href="#i-copy"/></svg></button><a href="mailto:info@auracode.hu" aria-label="E-mail írása"><svg class="ic"><use href="#i-mail"/></svg></a></div></li>
+        <li class="c-item"><div><small>Telefon</small><strong>+36 30 648 9678</strong></div><div class="c-acts"><a href="sms:+36306489678" id="smsLink" aria-label="SMS küldése"><svg class="ic"><use href="#i-sms"/></svg></a><a href="tel:+36306489678" aria-label="Hívás"><svg class="ic"><use href="#i-phone"/></svg></a></div></li>
+        <li class="c-item"><div><small>Helyszín</small><strong>Budapest, Magyarország</strong></div><div class="c-acts"><span style="width:44px;height:44px;display:grid;place-items:center;color:var(--muted)"><svg class="ic"><use href="#i-pin"/></svg></span></div></li>
+      </ul>
+      <p class="reply"><i></i>Minden megkeresésre 24 órán belül válaszolunk.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="row2">
+        <label class="f">Név *<input name="nev" required autocomplete="name" enterkeyhint="next" placeholder="Teljes neved"></label>
+        <label class="f">E-mail *<input name="email" type="email" required inputmode="email" autocomplete="email" enterkeyhint="next" placeholder="email@pelda.hu"></label>
+      </div>
+      <label class="f">Telefon<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 30 123 4567"></label>
+      <fieldset>
+        <legend>Mi érdekel?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="szolg" value="Ingyenes demóoldal"><span><svg class="ic s14"><use href="#i-check"/></svg>Ingyenes demó</span></label>
+          <label class="chip"><input type="checkbox" name="szolg" value="Weboldal / webshop"><span><svg class="ic s14"><use href="#i-check"/></svg>Weboldal / webshop</span></label>
+          <label class="chip"><input type="checkbox" name="szolg" value="Hirdetéskezelés"><span><svg class="ic s14"><use href="#i-check"/></svg>Hirdetés</span></label>
+          <label class="chip"><input type="checkbox" name="szolg" value="Automatizáció"><span><svg class="ic s14"><use href="#i-check"/></svg>Automatizáció</span></label>
+          <label class="chip"><input type="checkbox" name="szolg" value="Egyedi szoftver / CRM"><span><svg class="ic s14"><use href="#i-check"/></svg>Szoftver / CRM</span></label>
+          <label class="chip"><input type="checkbox" name="szolg" value="Még nem tudom"><span><svg class="ic s14"><use href="#i-check"/></svg>Még nem tudom</span></label>
+        </div>
+      </fieldset>
+      <label class="f">Mivel foglalkozol, és mit szeretnél elérni? *<textarea name="leiras" required enterkeyhint="done" placeholder="Pl. fodrászszalon vagyok Győrben, szeretnék online foglalást…"></textarea></label>
+      <label class="consent" id="consentWrap"><input type="checkbox" name="ok" required><span>Elfogadom az <a href="https://auracode.hu/adatvedelem" target="_blank" rel="noopener">adatvédelmi nyilatkozatot</a> és az <a href="https://auracode.hu/aszf" target="_blank" rel="noopener">ÁSZF-et</a>.</span></label>
+      <div class="f-foot">
+        <small>A küldés megnyitja a levelezőt egy kitöltött üzenettel.</small>
+        <button class="btn btn-accent" type="submit">Küldés <svg class="ic s14"><use href="#i-send"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="#top" class="logo" aria-label="AuraCode – az oldal tetejére"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="none" stroke="#F4F0E8" stroke-width="2"/><path d="M12.5 12.5L9 16l3.5 3.5M19.5 12.5L23 16l-3.5 3.5M17.2 11.5l-2.4 9" fill="none" stroke="#FF6A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aura<b>Code</b></span></a>
+        <p>Digitális megoldások kis- és középvállalkozásoknak: weboldal, hirdetéskezelés, automatizáció és egyedi szoftver, a tervezéstől a folyamatos fejlesztésig.</p>
+        <div class="f-badges"><span>30 nap garancia</span><span>Fix árak</span><span>Magyar csapat</span></div>
+      </div>
+      <div><h4>Oldal</h4><ul><li><a href="#munkak">Munkák</a></li><li><a href="#szolgaltatasok">Szolgáltatások</a></li><li><a href="#folyamat">Folyamat</a></li><li><a href="#gyik">GYIK</a></li></ul></div>
+      <div><h4>Kapcsolat</h4><ul><li><a href="mailto:info@auracode.hu">info@auracode.hu</a></li><li><a href="tel:+36306489678">+36 30 648 9678</a></li><li>Budapest</li></ul></div>
+    </div>
+    <div class="f-big">Előbb megmutatjuk<b>.</b></div>
+    <div class="f-bot"><span>© 2026 AuraCode. Minden jog fenntartva.</span><span><a href="https://auracode.hu/adatvedelem">Adatvédelem</a> · <a href="https://auracode.hu/aszf">ÁSZF</a></span></div>
+  </div>
+</footer>
+
+<nav class="bar" id="bar" aria-label="Gyorsmenü">
+  <div class="mode-nav" style="display:contents">
+    <a href="#munkak" data-sec="munkak"><svg class="ic"><use href="#i-grid"/></svg>Munkák</a>
+    <a href="#szolgaltatasok" data-sec="szolgaltatasok"><svg class="ic"><use href="#i-layers"/></svg>Szolgáltatás</a>
+    <a href="tel:+36306489678" class="hide-xs"><svg class="ic"><use href="#i-phone"/></svg>Hívás</a>
+    <a href="#kapcsolat" class="cta" data-prefill="demo"><svg class="ic"><use href="#i-arrow"/></svg>Ingyenes demó</a>
+  </div>
+  <div class="mode-form">
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="17"/><circle class="fg" id="ringFg" cx="20" cy="20" r="17" stroke-dasharray="106.8" stroke-dashoffset="106.8"/></svg><b id="ringTxt">0%</b></div>
+    <div class="lbl"><strong id="barTitle">Ajánlatkérés</strong><span id="barSub">Még 4 mező</span></div>
+    <button type="button" class="cta" id="barSend">Küldés <svg class="ic s14"><use href="#i-send"/></svg></button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span></span></div>
+
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=(t)=>{const el=$('#toast');$('span',el).textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)};
+$$('.btn,.bar a,.bar button,.c-acts a,.c-acts button,.seg button,.rail button,.chip span').forEach(b=>b.addEventListener('click',buzz,{passive:true}));
+
+/* nav border via sentinel (no scroll listener) */
+new IntersectionObserver(([e])=>$('#nav').classList.toggle('scrolled',!e.isIntersecting)).observe($('#top'));
+
+/* active section highlighting */
+const links=$$('.nav-links a'), barLinks=$$('.bar [data-sec]');
+const secIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  barLinks.forEach(a=>a.classList.toggle('on',a.dataset.sec===id));
+});},{rootMargin:'-45% 0px -50% 0px'});
+['munkak','szolgaltatasok','folyamat','miert','gyik','kapcsolat'].forEach(id=>secIO.observe(document.getElementById(id)));
+
+/* swipe strips + dots */
+$$('.dots').forEach(d=>{
+  const strip=document.getElementById(d.dataset.for); if(!strip)return;
+  const items=[...strip.children];
+  d.innerHTML=items.map(()=>'<i></i>').join('');
+  const dots=[...d.children];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6){const i=items.indexOf(e.target);dots.forEach((x,j)=>x.classList.toggle('on',j===i))}})},{root:strip,threshold:[.6]});
+  items.forEach(it=>io.observe(it)); dots[0]&&dots[0].classList.add('on');
+});
+
+/* work: desktop/mobile toggle */
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#munkak').classList.toggle('mode-m',b.dataset.mode==='m');
+}));
+/* touch: first tap reveals, second opens */
+if(matchMedia('(hover:none)').matches){
+  $$('.work').forEach(w=>w.addEventListener('click',e=>{if(!w.classList.contains('tap')){e.preventDefault();$$('.work.tap').forEach(x=>x.classList.remove('tap'));w.classList.add('tap')}}));
+}
+
+/* services accordion – only one open */
+const svcs=$$('.svc'), railBtns=$$('#rail button');
+const openSvc=(i,force)=>{const close=!force&&svcs[i].classList.contains('open');
+  svcs.forEach((s,j)=>{const on=!close&&j===i;s.classList.toggle('open',on);$('.svc-btn',s).setAttribute('aria-expanded',on)});
+  railBtns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(force){const y=svcs[i].getBoundingClientRect().top+scrollY-(document.documentElement.clientWidth<=760?124:90);scrollTo({top:y,behavior:'smooth'})}};
+svcs.forEach((s,i)=>$('.svc-btn',s).addEventListener('click',()=>openSvc(i,false)));
+railBtns.forEach((b,i)=>b.addEventListener('click',()=>{openSvc(i,true);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}));
+
+/* faq – only one open */
+const qas=$$('.qa');
+qas.forEach(q=>$('button',q).addEventListener('click',()=>{const was=q.classList.contains('open');qas.forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});if(!was){q.classList.add('open');$('button',q).setAttribute('aria-expanded','true')}}));
+
+/* form */
+const form=$('#form');
+const goForm=()=>{const y=form.getBoundingClientRect().top+scrollY-(document.documentElement.clientWidth<=760?72:96);scrollTo({top:y,behavior:'smooth'});setTimeout(()=>{if(matchMedia('(hover:hover)').matches)form.nev.focus({preventScroll:true})},700)};
+const check=v=>{const c=$(`input[name=szolg][value="${v}"]`,form);if(c){c.checked=true}};
+$$('[data-want]').forEach(b=>b.addEventListener('click',()=>{check(b.dataset.want);
+  if(!form.leiras.value.trim())form.leiras.value=`Érdekel: ${b.dataset.want}. `;
+  progress();goForm();toast(`${b.dataset.want} – előtöltve`)}));
+$$('[data-prefill="demo"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();check('Ingyenes demóoldal');progress();goForm()}));
+
+/* enter → next field */
+const order=[form.nev,form.email,form.tel,form.leiras];
+order.slice(0,3).forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();order[i+1].focus()}}));
+
+const req=[form.nev,form.email,form.leiras,form.ok];
+const filled=()=>req.filter(el=>el.type==='checkbox'?el.checked:(el.type==='email'?/\S+@\S+\.\S+/.test(el.value):el.value.trim().length>1)).length;
+function progress(){const n=filled(),p=Math.round(n/req.length*100);
+  $('#ringFg').style.strokeDashoffset=106.8*(1-n/req.length);$('#ringTxt').textContent=p+'%';
+  $('#barSub').textContent=n===req.length?'Minden kész, küldheted':`Még ${req.length-n} mező`;}
+form.addEventListener('input',progress);form.addEventListener('change',progress);
+
+function send(){
+  let ok=true;
+  [form.nev,form.email,form.leiras].forEach(el=>{const bad=el.type==='email'?!/\S+@\S+\.\S+/.test(el.value):!el.value.trim();el.closest('.f').classList.toggle('err',bad);if(bad)ok=false});
+  $('#consentWrap').classList.toggle('err',!form.ok.checked);if(!form.ok.checked)ok=false;
+  if(!ok){toast('Kérlek, töltsd ki a jelölt mezőket');const first=$('.err input,.err textarea',form)||form.ok;first.focus();return}
+  const sz=$$('input[name=szolg]:checked',form).map(c=>c.value).join(', ')||'–';
+  const body=`Név: ${form.nev.value}\nE-mail: ${form.email.value}\nTelefon: ${form.tel.value||'–'}\nÉrdeklődés: ${sz}\n\n${form.leiras.value}`;
+  location.href=`mailto:info@auracode.hu?subject=${encodeURIComponent('Ajánlatkérés – '+form.nev.value)}&body=${encodeURIComponent(body)}`;
+  toast('Megnyitottuk a levelezőt');
+}
+form.addEventListener('submit',e=>{e.preventDefault();send()});
+$('#barSend').addEventListener('click',send);
+$$('.f input,.f textarea').forEach(el=>el.addEventListener('input',()=>el.closest('.f').classList.remove('err')));
+form.ok.addEventListener('change',()=>$('#consentWrap').classList.remove('err'));
+
+/* bottom bar transforms at the form */
+new IntersectionObserver(([e])=>$('#bar').classList.toggle('form',e.isIntersecting),{threshold:.25}).observe(form);
+
+/* copy e-mail */
+$('#copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('info@auracode.hu')}catch(e){const t=document.createElement('textarea');t.value='info@auracode.hu';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast('E-mail-cím kimásolva')});
+
+/* prefilled sms */
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('#smsLink').href=`sms:+36306489678${ios?'&':'?'}body=${encodeURIComponent('Szia! Érdekelne egy ingyenes demóoldal a cégemnek. ')}`;
+progress();
+})();
+</script>
+</body>
+</html>
