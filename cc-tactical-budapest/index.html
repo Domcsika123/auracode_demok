@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CC Tactical | Vagyonvédelem és biztonságmenedzsment</title>
+<meta name="description" content="CC Tactical – vagyonvédelem, rendezvénybiztonság, kockázatelemzés és válságmenedzsment több mint 30 év szakmai tapasztalattal, nemzetközi képesítésekkel.">
+<meta name="theme-color" content="#141413">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141413; --ink2:#1d1c1a; --ink3:#2a2926;
+  --paper:#f3efe7; --paper2:#e9e3d7; --line:#d8d0c1;
+  --muted:#6d675d; --muted-d:#a39d91;
+  --gold:#c9a24a; --gold-d:#a8832f;
+  --hu-r:#b8473d; --hu-g:#3d6b4f;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.ico{width:16px;height:16px;flex:0 0 16px;display:inline-block}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+.dark .eyebrow{color:var(--muted-d)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(36px,6vw,64px)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(17px,2vw,19px);color:var(--muted)}
+.dark{background:var(--ink);color:#ece7dc}
+.dark .lead{color:var(--muted-d)}
+section{padding:clamp(72px,10vw,128px) 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s,background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#d6b260}
+.btn-ghost{border:1px solid rgba(236,231,220,.35);color:#ece7dc}
+.btn-ghost:hover{border-color:#ece7dc}
+.btn-ink{background:var(--ink);color:var(--paper)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--ink);color:#ece7dc;border-bottom:1px solid rgba(255,255,255,.06)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d);margin-top:3px}
+.nav{display:flex;gap:28px;font-size:14px;color:var(--muted-d)}
+.nav a:hover,.nav a.on{color:#ece7dc}
+.hdr .btn{min-height:40px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:var(--hero-h,640px);display:flex;flex-direction:column;justify-content:flex-end;padding:96px 0 32px;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.62)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,19,.55) 0%,rgba(20,20,19,.2) 35%,rgba(20,20,19,.92) 78%,var(--ink) 100%)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(44px,9vw,112px);max-width:14ch;margin:18px 0 22px}
+.hero p.lead{max-width:540px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 40px}
+.tricolor{display:inline-flex;height:10px;width:24px;border-radius:2px;overflow:hidden}
+.tricolor i{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--ink2);padding:22px 22px 20px}
+.stat b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:var(--gold);display:block}
+.stat span{font-size:13px;color:var(--muted-d);display:block;margin-top:8px;line-height:1.4}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.quote{font-family:var(--serif);font-size:clamp(30px,4.2vw,50px);line-height:1.12}
+.quote em{color:var(--gold-d)}
+.intro p+p{margin-top:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.pillar{border-top:1px solid var(--ink);padding-top:14px}
+.pillar b{display:block;font-size:14px}
+.pillar span{font-size:13px;color:var(--muted)}
+
+/* services */
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.svc-head .lead{max-width:440px}
+.rail{display:none}
+.svc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.svc-photo{position:sticky;top:88px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--ink)}
+.svc-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,opacity .35s}
+.svc-photo:hover img,.svc-photo.color img{filter:grayscale(0)}
+.svc-photo figcaption{position:absolute;left:16px;bottom:14px;right:16px;color:#ece7dc;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.svc-list{border-top:1px solid var(--line)}
+.svc{border-bottom:1px solid var(--line)}
+.svc-btn{width:100%;display:flex;align-items:center;gap:18px;padding:22px 4px;text-align:left;min-height:64px}
+.svc-btn .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;width:22px}
+.svc-btn h3{font-size:clamp(24px,2.8vw,32px);flex:1}
+.svc-btn .pm{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .2s}
+.svc.open .pm{transform:rotate(45deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.svc.open .svc-body{grid-template-rows:1fr}
+.svc-body>div{overflow:hidden}
+.svc-in{padding:0 4px 24px 44px;color:var(--muted)}
+.svc-in ul{list-style:none;margin:12px 0 18px;display:grid;gap:6px}
+.svc-in li{display:flex;gap:10px;font-size:15px;color:var(--ink)}
+.svc-in li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px;flex:0 0 6px}
+.want{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink);border-bottom:1px solid var(--gold);padding:8px 0;min-height:44px}
+
+/* method */
+.method-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.swipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{background:var(--ink2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:28px 24px 26px;display:flex;flex-direction:column;min-height:280px}
+.step .k{font-family:var(--serif);font-size:56px;line-height:1;color:var(--gold)}
+.step h3{font-size:28px;margin:auto 0 10px}
+.step p{font-size:14px;color:var(--muted-d)}
+.dots,.hint{display:none}
+
+/* credentials */
+.cred-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,80px)}
+.cred-wrap .lead{margin-top:18px}
+.badge-row{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;background:#fbf9f4}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--hu-g)}
+.creds{list-style:none;border-top:1px solid var(--ink)}
+.creds li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.creds .org{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d)}
+.creds .t{font-size:16px;font-weight:600}
+.more{display:none;width:100%;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:14px;border:1px solid var(--ink);border-radius:999px;font-weight:600;font-size:14px}
+.creds .t small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+
+/* experience */
+.exp{position:relative;overflow:hidden}
+.exp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.exp-img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:relative}
+.exp-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85);transition:filter .5s}
+.exp-img:hover img,.exp-img.color img{filter:grayscale(0) brightness(.95)}
+.exp-img .tag{position:absolute;left:16px;top:16px;background:var(--ink);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.layers{margin-top:30px;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.layer{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.layer span:last-child{color:var(--muted-d);font-size:13px;text-align:right}
+
+/* principles */
+.prin-head{max-width:720px;margin-bottom:44px}
+.prin-head .lead{margin-top:16px}
+.prin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.card{background:#fbf9f4;border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.card .k{font-family:var(--serif);font-size:44px;line-height:1;color:var(--gold-d)}
+.card h3{font-size:24px}
+.card p{font-size:14px;color:var(--muted);margin-top:auto}
+
+/* band */
+.band{position:relative;padding:0;background:var(--ink)}
+.band img{width:100%;aspect-ratio:21/8;object-fit:cover;filter:grayscale(1) brightness(.55);transition:filter .6s}
+.band:hover img,.band.color img{filter:grayscale(0) brightness(.7)}
+.band .cap{position:absolute;inset:auto 0 0 0;padding:clamp(24px,5vw,60px) 0}
+.band .cap p{font-family:var(--serif);color:#ece7dc;font-size:clamp(30px,5vw,60px);line-height:1.05;max-width:14ch}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.channels{display:grid;gap:10px;margin-top:30px}
+.ch{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:#fbf9f4;min-height:64px;transition:border-color .2s,transform .15s;text-align:left;width:100%}
+.ch:hover{border-color:var(--ink)}
+.ch:active{transform:scale(.985)}
+.ch .ci{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;flex:0 0 40px}
+.ch b{display:block;font-size:15px}
+.ch small{color:var(--muted);font-size:13px}
+.ch .go{margin-left:auto;color:var(--muted)}
+.person{margin-top:26px;font-size:14px;color:var(--muted)}
+.person b{color:var(--ink)}
+form{background:var(--ink);color:#ece7dc;border-radius:20px;padding:clamp(22px,4vw,40px)}
+form h3{font-size:34px;margin-bottom:6px}
+form>p{color:var(--muted-d);font-size:14px;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1px solid rgba(236,231,220,.25);border-radius:999px;padding:9px 14px;font-size:13px;min-height:40px;transition:all .2s}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.f-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);font-weight:600}
+.fld input,.fld textarea,.fld select{font:inherit;font-size:16px;color:#ece7dc;background:var(--ink3);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:13px 14px;min-height:50px;outline:none;transition:border-color .2s;width:100%}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--gold)}
+.f-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap}
+.f-foot small{color:var(--muted-d);font-size:12px;max-width:300px}
+.chips-lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);font-weight:600;margin-bottom:10px;display:block}
+
+/* footer */
+footer{background:var(--ink);color:var(--muted-d);padding:56px 0 40px;font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+footer b{color:#ece7dc;font-weight:600;display:block;margin-bottom:10px;font-size:14px}
+footer p+p{margin-top:6px}
+footer a:hover{color:#ece7dc}
+.foot-end{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:20px;grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* bottom bar + toast */
+.bbar{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;background:var(--gold);color:var(--ink);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:80;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== MOBILE ===== */
+@media (max-width:860px){
+  .wrap{width:min(1180px,100% - 32px)}
+  .nav,.hdr .btn{display:none}
+  .hdr .wrap{height:58px}
+  html{scroll-padding-top:66px}
+  .hero{padding:84px 0 104px}
+  .hero-cta .btn{flex:1 1 auto}
+  /* swipe tracks */
+  .stats,.swipe,.prin{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;background:none;border-radius:0}
+  .stats::-webkit-scrollbar,.swipe::-webkit-scrollbar,.prin::-webkit-scrollbar{display:none}
+  .stat{flex:0 0 72%;scroll-snap-align:start;border-radius:var(--r);border:1px solid rgba(255,255,255,.08)}
+  .step{flex:0 0 82%;scroll-snap-align:start;min-height:260px}
+  .card{flex:0 0 80%;scroll-snap-align:start;min-height:280px}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:rgba(128,128,128,.4);transition:all .3s}
+  .dots i.on{width:22px;background:var(--gold)}
+  .hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.06em}
+  .dark .hint{color:var(--muted-d)}
+  .intro .wrap,.method-head,.cred-wrap,.exp .wrap,.contact .wrap,.svc-grid{grid-template-columns:minmax(0,1fr)}
+  .pillars{grid-template-columns:minmax(0,1fr);gap:0}
+  .pillar{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .pillar span{text-align:right}
+  .svc-photo{display:none}
+  /* sticky topic rail */
+  .rail{display:flex;gap:8px;overflow-x:auto;position:sticky;top:58px;z-index:20;background:var(--paper);margin:0 -16px 8px;padding:12px 16px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;min-height:40px;white-space:nowrap;background:#fbf9f4}
+  .rail button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .svc-in{padding-left:4px}
+  .svc-in .mimg{display:block;border-radius:12px;overflow:hidden;margin:4px 0 14px;aspect-ratio:16/10}
+  .svc-in .mimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+  .svc-in .mimg.color img{filter:none}
+  .creds li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .creds.short li:nth-child(n+5){display:none}
+  .more{display:flex!important}
+  .exp-img{aspect-ratio:4/3}
+  .band img{aspect-ratio:4/3}
+  .f-grid{grid-template-columns:minmax(0,1fr)}
+  .f-foot .btn{width:100%}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+  footer{padding-bottom:120px}
+  /* bottom bar */
+  .bbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--ink2);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:6px;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .bbar a,.bbar button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:13px;font-size:11px;font-weight:600;color:var(--muted-d);padding:0 4px;min-width:0}
+  .bbar .ico{width:18px;height:18px;flex-basis:18px}
+  .bbar .on{color:#ece7dc;background:var(--ink3)}
+  .bbar .call{background:var(--gold);color:var(--ink)}
+  .bbar .send-mode{display:none;flex:1;align-items:center;gap:12px;padding:0 6px 0 10px}
+  .bbar.sending>a,.bbar.sending>button.nb{display:none}
+  .bbar.sending .send-mode{display:flex}
+  .ring{width:40px;height:40px;flex:0 0 40px;position:relative}
+  .ring svg{width:40px;height:40px;transform:rotate(-90deg)}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#ece7dc}
+  .send-mode .txt{flex:1;font-size:12px;color:var(--muted-d);line-height:1.3;min-width:0}
+  .send-mode .txt b{color:#ece7dc;display:block;font-size:13px}
+  .bbar .send-mode .btn{min-height:44px;padding:0 18px;font-size:14px;color:var(--ink);flex:0 0 auto;flex-direction:row;background:var(--gold)}
+}
+@media (max-width:360px){
+  .bbar a,.bbar button{font-size:10px}
+  .hero h1{font-size:42px}
+  .send-mode .txt{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.2 2.5 3.4 2.8c-.6.1-1 .7-.9 1.3.7 4.6 4.8 8.7 9.4 9.4.6.1 1.2-.3 1.3-.9l.3-1.8c.1-.5-.2-1-.7-1.2l-2-.8c-.4-.2-.9 0-1.2.3l-.6.8C7.7 9.3 6.7 8.3 6 7l.8-.6c.4-.3.5-.8.3-1.2l-.8-2c-.2-.5-.6-.8-1.1-.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.8c0-.4.4-.8.8-.8h6.7" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 1.8 2.8 3.7v4c0 3.2 2.2 5.6 5.2 6.5 3-.9 5.2-3.3 5.2-6.5v-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 16 16"><circle cx="8" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5.5 9.2-1 5.3L8 12.8l3.5 1.7-1-5.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.5 2.5l3 3-8 8H2.5v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="CC Tactical – vissza a tetejére">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 5 7.5v11C5 28 11.4 35 20 38c8.6-3 15-10 15-19.5v-11z" fill="none" stroke="#c9a24a" stroke-width="1.6"/><text x="20" y="25" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="15" fill="#ece7dc" letter-spacing=".5">CC</text></svg>
+      <span><b>CC Tactical</b><small>European Dynamic Security</small></span>
+    </a>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#modszer">Módszer</a>
+      <a href="#kepesitesek">Képesítések</a>
+      <a href="#tapasztalat">Tapasztalat</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <a href="#kapcsolat" class="btn btn-gold">Ajánlatkérés</a>
+  </div>
+</header>
+
+<main id="top">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero dark" id="fooldal">
+  <div class="hero-bg"><img src="img/hero.jpg" width="1400" height="788" alt="Budapest éjszaka, a Szent István-bazilika felülnézetből" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="eyebrow"><span class="tricolor" aria-hidden="true"><i style="background:var(--hu-r)"></i><i style="background:#ece7dc"></i><i style="background:var(--hu-g)"></i></span>Vagyonvédelem · Biztonságmenedzsment</div>
+    <h1>A biztonság nem <em>improvizáció.</em></h1>
+    <p class="lead">Több mint 30 év szakmai és vezetői tapasztalat, nemzetközi képesítések és stratégiai szemlélet – vállalkozásoknak, intézményeknek és rendezvényeknek.</p>
+    <div class="hero-cta">
+      <a href="#kapcsolat" class="btn btn-gold">Ajánlatot kérek <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="tel:+36209402533" class="btn btn-ghost"><svg class="ico"><use href="#i-phone"/></svg> +36 20 940 2533</a>
+    </div>
+    <div class="stats" id="statTrack">
+      <div class="stat"><b>30+</b><span>év szakmai és vezetői tapasztalat a biztonság minden szintjén</span></div>
+      <div class="stat"><b>10</b><span>nemzetközi képesítés és szakmai tagság</span></div>
+      <div class="stat"><b>7</b><span>szakterület az őrzéstől a válságkezelésig</span></div>
+      <div class="stat"><b>EU</b><span>magyar alapok, európai biztonsági szemlélet</span></div>
+    </div>
+    <div class="dots" data-for="statTrack"></div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Szemléletünk</div>
+      <p class="quote" style="margin-top:22px">„A valódi biztonság nem csupán őrzés-védelem. Alapja a <em>stratégiai gondolkodás</em>, a kockázatok előzetes felismerése és a felelős végrehajtás.”</p>
+    </div>
+    <div>
+      <p class="lead">A CC Tactical professzionális vagyonvédelmi és biztonságmenedzsment-megoldásokat kínál. A biztonsági kérdéseket nem elszigetelt feladatokként, hanem összefüggő rendszerként kezeljük.</p>
+      <p style="margin-top:16px">Tevékenységünk alapja az alapító több mint három évtizedes tapasztalata – a stratégiai tervezéstől és kockázatelemzéstől az operatív irányításon át a válságkezelésig.</p>
+      <div class="pillars">
+        <div class="pillar"><b>Felkészültség</b><span>tervezett, nem rögtönzött</span></div>
+        <div class="pillar"><b>Jogszerűség</b><span>átlátható működés</span></div>
+        <div class="pillar"><b>Megbízhatóság</b><span>dokumentált teljesítés</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="szolgaltatasok" style="padding-top:0">
+  <div class="wrap">
+    <div class="svc-head">
+      <div><div class="eyebrow">Szolgáltatások</div><h2 style="margin-top:16px">Komplex biztonság,<br><em>egy kézből.</em></h2></div>
+      <p class="lead">Hét szakterület, egy szemlélet. Válassza ki, amire szüksége van – az „Ezt kérem” gomb kitölti Önnek az ajánlatkérőt.</p>
+    </div>
+    <div class="rail" id="rail" aria-label="Szolgáltatás gyorsválasztó"></div>
+    <div class="svc-grid">
+      <figure class="svc-photo" id="svcPhoto"><img src="img/objektum.jpg" width="900" height="1125" alt="Biztonsági őrök egy épület üvegbejáratánál" id="svcImg"><figcaption id="svcCap">Objektumvédelem</figcaption></figure>
+      <div class="svc-list" id="svcList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="modszer">
+  <div class="wrap">
+    <div class="method-head">
+      <div><div class="eyebrow">Módszer</div><h2 style="margin-top:16px">Négy lépés a <em>valódi</em> védelemig.</h2></div>
+      <p class="lead">Minden megbízás felméréssel kezdődik, és mérhető kontrollal zárul. Így a védelem nem jelenlét, hanem eredmény.</p>
+    </div>
+    <div class="swipe" id="stepTrack">
+      <div class="step"><span class="k">01</span><h3>Felmérés</h3><p>Helyszíni bejárás, a megbízó céljainak és a meglévő védelemnek a megismerése.</p></div>
+      <div class="step"><span class="k">02</span><h3>Kockázatelemzés</h3><p>A lehetséges veszélyek és sérülékenységek feltárása, prioritások felállítása.</p></div>
+      <div class="step"><span class="k">03</span><h3>Biztonsági terv</h3><p>Személyre szabott protokollok, létszám, eszközök és veszélyhelyzeti forgatókönyvek.</p></div>
+      <div class="step"><span class="k">04</span><h3>Végrehajtás és kontroll</h3><p>Felkészült végrehajtás, folyamatos ellenőrzés és dokumentált beszámolás.</p></div>
+    </div>
+    <div class="dots" data-for="stepTrack"></div>
+    <div class="hint"><svg class="ico"><use href="#i-swipe"/></svg> Húzza oldalra</div>
+  </div>
+</section>
+
+<section id="kepesitesek">
+  <div class="wrap cred-wrap">
+    <div>
+      <div class="eyebrow">Szakmai háttér</div>
+      <h2 style="margin-top:16px">Igazolt tudás, <em>nemzetközi</em> mércével.</h2>
+      <p class="lead">Brit és amerikai képzések, kiberbiztonsági továbbképzés és nemzetközi szakmai tagság – a folyamatos fejlődés iránti elkötelezettség bizonyítékai.</p>
+      <div class="badge-row">
+        <span class="badge"><i></i>QLS Level 5</span>
+        <span class="badge"><i style="background:var(--hu-r)"></i>FEMA × 6</span>
+        <span class="badge"><i style="background:var(--gold)"></i>IBSSA tag</span>
+      </div>
+    </div>
+    <div><ul class="creds short" id="creds">
+      <li><span class="org">QLS · UK</span><span class="t">Level 5 – Security Management<small>Biztonságmenedzsment</small></span></li>
+      <li><span class="org">QLS · UK</span><span class="t">Level 5 – Crisis Management<small>Válságmenedzsment</small></span></li>
+      <li><span class="org">FEMA · USA</span><span class="t">IS-1300.a<small>Introduction to Continuity – működésfolytonosság</small></span></li>
+      <li><span class="org">FEMA · USA</span><span class="t">IS-100.c<small>Introduction to the Incident Command System</small></span></li>
+      <li><span class="org">FEMA · USA</span><span class="t">IS-200.c<small>Basic Incident Command System</small></span></li>
+      <li><span class="org">FEMA · USA</span><span class="t">IS-235.c<small>Emergency Planning – veszélyhelyzeti tervezés</small></span></li>
+      <li><span class="org">FEMA · USA</span><span class="t">IS-917<small>Active Shooter Leadership</small></span></li>
+      <li><span class="org">FEMA · USA</span><span class="t">IS-15.b<small>Special Events Contingency Planning</small></span></li>
+      <li><span class="org">NIS2 · HU</span><span class="t">NIS2 / CISO továbbképzés<small>Elektronikus információs rendszerek biztonsága</small></span></li>
+      <li><span class="org">IBSSA</span><span class="t">Nemzetközi szakmai tagság<small>International Bodyguard &amp; Security Services Association</small></span></li>
+    </ul>
+    <button class="more" id="more" type="button">Mind a 10 képesítés <svg class="ico"><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="dark exp" id="tapasztalat">
+  <div class="wrap">
+    <figure class="exp-img tapcolor"><img src="img/csapat.jpg" width="900" height="1601" alt="Két biztonsági szakember egy modern épület előtt egyeztet"><span class="tag">30+ év</span></figure>
+    <div>
+      <div class="eyebrow">Tapasztalat</div>
+      <h2 style="margin-top:16px">A tapasztalat érték. A felkészültség <em>felelősség.</em></h2>
+      <p class="lead" style="margin-top:18px">Három évtized a biztonsági terület minden szintjén. Ez teszi lehetővé, hogy ne csak reagáljunk – hanem előre lássunk.</p>
+      <div class="layers">
+        <div class="layer"><span>Stratégiai biztonságtervezés</span><span>vezetői szint</span></div>
+        <div class="layer"><span>Kockázatelemzés</span><span>megelőzés</span></div>
+        <div class="layer"><span>Operatív irányítás</span><span>végrehajtás</span></div>
+        <div class="layer"><span>Válságkezelés</span><span>rendkívüli helyzet</span></div>
+        <div class="layer"><span>Rendszerek összehangolása</span><span>integráció</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jovokep">
+  <div class="wrap">
+    <div class="prin-head">
+      <div class="eyebrow">Szakmai megújulás</div>
+      <h2 style="margin-top:16px">Öt alapelv az <em>ágazat</em> jövőjéért.</h2>
+      <p class="lead">A vagyonvédelem nem lehet csupán árverseny. Olyan szakmát képviselünk, ahol a felkészültség, a jogszerűség és a dokumentált teljesítmény az érték.</p>
+    </div>
+    <div class="prin" id="prinTrack">
+      <article class="card"><span class="k">I.</span><h3>Tisztességes piac</h3><p>Verseny valós teljesítmény, felkészültség és jogszerű működés alapján.</p></article>
+      <article class="card"><span class="k">II.</span><h3>Esély a KKV-knak</h3><p>Valós lehetőség a felkészült, szabályosan működő vállalkozásoknak – a tendereken is.</p></article>
+      <article class="card"><span class="k">III.</span><h3>Minőség, nem csak ár</h3><p>Szaktudás, vezetői háttér és ellenőrizhető teljesítés együtt adják az értéket.</p></article>
+      <article class="card"><span class="k">IV.</span><h3>Jogszerű foglalkoztatás</h3><p>A munkavállalók megbecsülése és átlátható működés nélkül nincs fenntartható védelem.</p></article>
+      <article class="card"><span class="k">V.</span><h3>Korszerű működés</h3><p>Lépéstartás a technológiával, a kihívásokkal és a megbízói elvárásokkal.</p></article>
+    </div>
+    <div class="dots" data-for="prinTrack"></div>
+    <div class="hint"><svg class="ico"><use href="#i-swipe"/></svg> Húzza oldalra</div>
+  </div>
+</section>
+
+<section class="band tapcolor" aria-label="Magyar alapok, nemzetközi szemlélet">
+  <img src="img/hid.jpg" width="1400" height="728" alt="A Lánchíd és a Parlament éjszaka">
+  <div class="cap"><div class="wrap"><p>Magyar alapok. Nemzetközi szemlélet.</p></div></div>
+</section>
+
+<section class="contact" id="kapcsolat">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Kapcsolat</div>
+      <h2 style="margin-top:16px">Beszéljünk a <em>biztonságáról.</em></h2>
+      <p class="lead" style="margin-top:18px">Vállalkozás, létesítmény vagy rendezvény – kérjen díjmentes előzetes konzultációt.</p>
+      <div class="channels">
+        <a class="ch" href="tel:+36209402533"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>+36 20 940 2533</b><small>Hívás egy koppintással</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+        <a class="ch" id="smsLink" href="sms:+36209402533"><span class="ci"><svg class="ico"><use href="#i-sms"/></svg></span><span><b>SMS küldése</b><small>Előre megírt üzenettel</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+        <button class="ch" type="button" id="copyMail"><span class="ci"><svg class="ico"><use href="#i-mail"/></svg></span><span><b>ops@cctactical.hu</b><small>Koppintson a cím másolásához</small></span><svg class="ico go"><use href="#i-copy"/></svg></button>
+      </div>
+      <p class="person">Kapcsolattartó: <b>Szűcs János</b> · Székhely: 1023 Budapest, Lajos utca 35.</p>
+    </div>
+
+    <form id="quote" novalidate>
+      <h3>Ajánlatkérés</h3>
+      <p>Pár adat, és 1 munkanapon belül jelentkezünk.</p>
+      <span class="chips-lbl">Mire van szüksége?</span>
+      <div class="chips" id="chips"></div>
+      <div class="f-grid">
+        <div class="fld"><label for="f-nev">Név</label><input id="f-nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+        <div class="fld"><label for="f-ceg">Cég / intézmény</label><input id="f-ceg" name="ceg" autocomplete="organization" enterkeyhint="next"></div>
+        <div class="fld"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></div>
+        <div class="fld"><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required></div>
+        <div class="fld full"><label for="f-hely">Helyszín / időpont</label><input id="f-hely" name="hely" autocomplete="address-level2" enterkeyhint="next" placeholder="pl. Budapest, 2027. március"></div>
+        <div class="fld full"><label for="f-msg">Röviden a feladatról</label><textarea id="f-msg" name="msg" enterkeyhint="send"></textarea></div>
+      </div>
+      <div class="f-foot">
+        <small>A küldés megnyitja levelezőjét az előre kitöltött üzenettel.</small>
+        <button class="btn btn-gold" type="submit">Ajánlatkérés küldése <svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>CC Tactical</b>
+      <p>Biztonság. Felkészültség. Megbízhatóság.</p>
+      <p style="margin-top:12px">A CC Tactical a Clean Cleaning Kft. szakmailag és operatíve önálló vagyonvédelmi és taktikai divíziója.</p>
+    </div>
+    <div>
+      <b>Cégadatok</b>
+      <p>Clean Cleaning Kft.</p>
+      <p>Cégjegyzékszám: 01-09-403936</p>
+      <p>Adószám: 32038822-2-41</p>
+      <p>1023 Budapest, Lajos utca 35.</p>
+    </div>
+    <div>
+      <b>Elérhetőség</b>
+      <p><a href="tel:+36209402533">+36 20 940 2533</a></p>
+      <p><a href="mailto:ops@cctactical.hu">ops@cctactical.hu</a></p>
+      <p><a href="https://www.cctactical.hu/adatkezelesi-tajekoztato/">Adatkezelési tájékoztató</a></p>
+    </div>
+    <div class="foot-end"><span>© 2026 CC Tactical | Clean Cleaning Kft.</span><span>Illusztrációk: Pexels</span></div>
+  </div>
+</footer>
+
+<nav class="bbar" id="bbar" aria-label="Mobil menü">
+  <a href="#szolgaltatasok" data-sec="szolgaltatasok"><svg class="ico"><use href="#i-grid"/></svg>Szolgáltatás</a>
+  <a href="#kepesitesek" data-sec="kepesitesek"><svg class="ico"><use href="#i-award"/></svg>Képesítés</a>
+  <a href="#kapcsolat" data-sec="kapcsolat"><svg class="ico"><use href="#i-pen"/></svg>Ajánlat</a>
+  <a href="tel:+36209402533" class="call"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+  <div class="send-mode">
+    <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle id="ringArc" cx="20" cy="20" r="16" fill="none" stroke="#c9a24a" stroke-width="3" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" style="transition:stroke-dashoffset .4s"/></svg><b id="ringTxt">0%</b></div>
+    <div class="txt"><b id="ringHead">Ajánlatkérés</b><span id="ringSub">Töltse ki a mezőket</span></div>
+    <button class="btn btn-gold" type="button" id="bbSend">Küldés</button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SVC=[
+ {id:'objektum',t:'Objektumvédelem',img:'objektum.jpg',w:900,h:1125,alt:'Biztonsági őrök egy épület üvegbejáratánál',d:'Ingatlanok, telephelyek, vállalati létesítmények és értékek őrzése – felkészült személyzettel, írott protokollok szerint.',l:['Recepció- és beléptetőszolgálat','Telephely- és ipari őrzés','Értékőrzés, eszközvédelem']},
+ {id:'rendezveny',t:'Rendezvénybiztonság',img:'rendezveny.jpg',w:1200,h:674,alt:'Öltönyös biztonsági személyzet egy elegáns eseményen',d:'Rendezvények biztonsági feladatainak tervezése és biztosítása, a FEMA eseménytervezési szemlélete alapján.',l:['Előzetes kockázat- és helyszínfelmérés','Beléptetés, tömegkezelés','Kiürítési és veszélyhelyzeti terv']},
+ {id:'jaror',t:'Mobil járőrszolgálat',img:'csapat.jpg',w:900,h:1601,alt:'Biztonsági szakemberek egy modern épület előtt',d:'Ellenőrző és járőrfeladatok ellátása, előre egyeztetett útvonalon és gyakorisággal, dokumentált jelentésekkel.',l:['Éjszakai és hétvégi ellenőrzés','Riasztásra történő kivonulás','Ellenőrzési napló, jelentés']},
+ {id:'kockazat',t:'Biztonsági kockázatelemzés',img:'kamera.jpg',w:900,h:1200,alt:'Biztonsági kamera egy modern épület homlokzatán',d:'A potenciális veszélyek és biztonsági kockázatok felismerése, mielőtt bajt okoznának.',l:['Helyszíni bejárás, sérülékenységvizsgálat','Írásos kockázati jelentés','Javaslatok, prioritási sorrend']},
+ {id:'valsag',t:'Válság- és krízismenedzsment',img:'castle.jpg',w:1400,h:933,alt:'A budai Vár éjszakai kivilágításban',d:'Felkészülés rendkívüli és veszélyhelyzetekre – QLS Level 5 válságmenedzsment-képesítéssel.',l:['Válságkezelési terv és szerepkörök','Működésfolytonossági (BCP) tervezés','Gyakorlatok, szimulációk']},
+ {id:'vezetoi',t:'Vezetői felkészítés',img:'rendezveny.jpg',w:1200,h:674,alt:'Biztonsági személyzet egy formális eseményen',d:'Biztonságtudatos szemlélet és felelősségteljes döntéshozatal támogatása a vezetői szinten.',l:['Vezetői biztonsági tréning','Incidensirányítási (ICS) alapok','NIS2-szemléletű tudatosság']},
+ {id:'tervezes',t:'Veszélyhelyzeti tervezés és koordináció',img:'hid.jpg',w:1400,h:728,alt:'A Lánchíd és a Parlament éjszaka',d:'Biztonsági feladatok átgondolt előkészítése és összehangolása több szereplő között.',l:['Veszélyhelyzeti forgatókönyvek','Szereplők és erőforrások koordinálása','Utólagos értékelés, fejlesztés']}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const mob=matchMedia('(max-width:860px)');
+
+/* services */
+const list=$('#svcList'),rail=$('#rail'),chips=$('#chips');
+SVC.forEach((s,i)=>{
+  const el=document.createElement('div');el.className='svc';el.id='svc-'+s.id;
+  el.innerHTML=`<button class="svc-btn" aria-expanded="false"><span class="n">0${i+1}</span><h3>${s.t}</h3><span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></button>
+  <div class="svc-body"><div><div class="svc-in"><span class="mimg tapcolor" style="display:none"><img src="img/${s.img}" width="${s.w}" height="${s.h}" alt="${s.alt}"></span><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="want" data-svc="${s.t}">Ezt kérem <svg class="ico"><use href="#i-arrow"/></svg></button></div></div></div>`;
+  list.appendChild(el);
+  const r=document.createElement('button');r.textContent=['Objektum','Rendezvény','Járőr','Kockázat','Válság','Vezetői','Tervezés'][i];r.dataset.i=i;rail.appendChild(r);
+  const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=s.t;c.setAttribute('aria-pressed','false');chips.appendChild(c);
+});
+const mimgs=()=>$$('.svc-in .mimg').forEach(m=>m.style.display=mob.matches?'block':'none');mimgs();mob.addEventListener('change',mimgs);
+function openSvc(i,scroll){
+  $$('.svc').forEach((e,j)=>{const o=j===i&&!(e.classList.contains('open')&&!scroll);e.classList.toggle('open',o);e.querySelector('.svc-btn').setAttribute('aria-expanded',o)});
+  $$('#rail button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  const s=SVC[i],img=$('#svcImg');
+  if(!img.src.endsWith(s.img)){img.style.opacity=0;setTimeout(()=>{img.src='img/'+s.img;img.alt=s.alt;$('#svcCap').textContent=s.t;img.style.opacity=1},200)}
+  const rb=$$('#rail button')[i];rb&&rail.scrollTo({left:rb.offsetLeft-16,behavior:'smooth'});
+  if(scroll){const el=$$('.svc')[i];setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+}
+$$('.svc-btn').forEach((b,i)=>b.addEventListener('click',()=>{buzz();openSvc(i,false)}));
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz();openSvc(+b.dataset.i,true)}});
+openSvc(0,false);
+if(mob.matches) $$('.svc')[0].classList.remove('open'),$$('.svc-btn')[0].setAttribute('aria-expanded',false);
+
+/* chips + want */
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;buzz();c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');prog()});
+list.addEventListener('click',e=>{const w=e.target.closest('.want');if(!w)return;buzz();
+  $$('.chip').forEach(c=>{if(c.textContent===w.dataset.svc)c.setAttribute('aria-pressed','true')});
+  const m=$('#f-msg');if(!m.value)m.value=`Érdeklődöm a(z) ${w.dataset.svc.toLowerCase()} szolgáltatás iránt.`;
+  prog();$('#kapcsolat').scrollIntoView({behavior:'smooth'});toast('Hozzáadva: '+w.dataset.svc)});
+
+/* tap-to-color photos (touch) */
+document.addEventListener('click',e=>{const t=e.target.closest('.tapcolor,.svc-photo');if(t)t.classList.toggle('color')});
+
+/* swipe dots */
+$$('.dots').forEach(d=>{const tr=document.getElementById(d.dataset.for),items=[...tr.children];
+  items.forEach(()=>d.appendChild(document.createElement('i')));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const k=items.indexOf(en.target);[...d.children].forEach((x,j)=>x.classList.toggle('on',j===k))}}),{root:tr,threshold:[.6]});
+  items.forEach(i=>io.observe(i));d.children[0].classList.add('on')});
+
+/* creds toggle */
+$('#more').addEventListener('click',e=>{buzz();const c=$('#creds');const s=c.classList.toggle('short');e.currentTarget.firstChild.textContent=s?'Mind a 10 képesítés ':'Kevesebb ';});
+/* SMS */
+{const body='Jó napot! Biztonsági szolgáltatással kapcsolatban szeretnék ajánlatot kérni. ';const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ $('#smsLink').href='sms:+36209402533'+(ios?'&':'?')+'body='+encodeURIComponent(body);}
+/* copy mail */
+$('#copyMail').addEventListener('click',async()=>{buzz();try{await navigator.clipboard.writeText('ops@cctactical.hu');toast('E-mail-cím kimásolva')}catch(e){location.href='mailto:ops@cctactical.hu'}});
+
+/* form */
+const form=$('#quote'),flds=['#f-nev','#f-tel','#f-mail','#f-msg'].map(s=>$(s));
+function prog(){const n=flds.filter(f=>f.value.trim()).length+($$('.chip[aria-pressed="true"]').length?1:0),p=Math.round(n/5*100);
+  $('#ringArc').style.strokeDashoffset=100.5*(1-p/100);$('#ringTxt').textContent=p+'%';
+  $('#ringSub').textContent=p===100?'Minden kész, küldheti':p>=60?'Már majdnem kész':'Töltse ki a mezőket';return p}
+form.addEventListener('input',prog);
+$$('#quote input').forEach((inp,i,a)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(a[i+1]||$('#f-msg')).focus()}}));
+function send(){
+  const v=id=>$(id).value.trim();
+  if(!v('#f-nev')||(!v('#f-tel')&&!v('#f-mail'))){toast('Kérjük, adja meg nevét és elérhetőségét');(v('#f-nev')?$('#f-tel'):$('#f-nev')).focus();return}
+  const svc=$$('.chip[aria-pressed="true"]').map(c=>c.textContent).join(', ')||'–';
+  const body=`Név: ${v('#f-nev')}\nCég: ${v('#f-ceg')||'–'}\nTelefon: ${v('#f-tel')||'–'}\nE-mail: ${v('#f-mail')||'–'}\nSzolgáltatás: ${svc}\nHelyszín / időpont: ${v('#f-hely')||'–'}\n\n${v('#f-msg')}`;
+  buzz();location.href='mailto:ops@cctactical.hu?subject='+encodeURIComponent('Ajánlatkérés – '+v('#f-nev'))+'&body='+encodeURIComponent(body);
+}
+form.addEventListener('submit',e=>{e.preventDefault();send()});
+$('#bbSend').addEventListener('click',send);
+
+/* bottom bar active + morph */
+const bbar=$('#bbar');
+const secIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;$$('.bbar a[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===id));$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['szolgaltatasok','modszer','kepesitesek','tapasztalat','jovokep','kapcsolat'].forEach(id=>secIO.observe(document.getElementById(id)));
+new IntersectionObserver(es=>es.forEach(en=>bbar.classList.toggle('sending',en.isIntersecting)),{threshold:.25}).observe(form);
+prog();
+</script>
+</body>
+</html>
