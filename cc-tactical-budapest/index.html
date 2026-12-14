@@ -33,7 +33,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dark .eyebrow{color:var(--muted-d)}
 h1,h2,h3{font-family:var(--serif);font-weight:800;font-stretch:62%;line-height:.94;letter-spacing:0;text-transform:uppercase}
 h3{font-weight:700;font-stretch:75%;line-height:1}
-h2{font-size:clamp(40px,6.4vw,76px)}
+h2{font-size:clamp(34px,10vw,76px)}
+h2,h3{overflow-wrap:break-word}
 h2 em,h1 em{font-style:normal;color:var(--gold)}
 em{font-style:normal}
 .lead{font-size:clamp(17px,2vw,19px);color:var(--muted)}
@@ -67,7 +68,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.62)}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,19,.55) 0%,rgba(20,20,19,.2) 35%,rgba(20,20,19,.92) 78%,var(--ink) 100%)}
 .hero .wrap{position:relative}
-.hero h1{font-size:clamp(52px,10vw,128px);max-width:14ch;margin:18px 0 22px}
+.hero h1{font-size:clamp(36px,11.5vw,128px);max-width:14ch;margin:18px 0 22px}
 .hero p.lead{max-width:540px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 40px}
 .tricolor{display:inline-flex;height:10px;width:24px;border-radius:2px;overflow:hidden}
@@ -100,8 +101,8 @@ section{padding:clamp(72px,10vw,128px) 0}
 .svc{border-bottom:1px solid var(--line)}
 .svc-btn{width:100%;display:flex;align-items:center;gap:18px;padding:22px 4px;text-align:left;min-height:64px}
 .svc-btn .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;width:22px}
-.svc-btn h3{font-size:clamp(22px,2.6vw,30px);flex:1}
-.svc-btn .pm{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .2s}
+.svc-btn h3{font-size:clamp(21px,2.6vw,30px);flex:1;min-width:0}
+.svc-btn .pm{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .2s}
 .svc.open .pm{transform:rotate(45deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
 .svc.open .svc-body{grid-template-rows:1fr}
@@ -120,6 +121,17 @@ section{padding:clamp(72px,10vw,128px) 0}
 .step h3{font-size:28px;margin:auto 0 10px}
 .step p{font-size:14px;color:var(--muted-d)}
 .dots,.hint{display:none}
+.swipe.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.swipe.six .step{min-height:220px}
+.prin.gear{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prin.gear .card{min-height:230px}
+.ethics{background:var(--paper2)}
+.eth-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:40px}
+.eth{background:var(--paper);padding:22px 20px}
+.eth b{display:block;font-family:var(--serif);font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:26px;line-height:1}
+.eth b i{font-style:normal;color:var(--gold-d);margin-right:8px}
+.eth span{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.eth-quote{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
 
 /* credentials */
 .cred-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,80px)}
@@ -237,6 +249,10 @@ footer a:hover{color:#ece7dc}
   .svc-in .mimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
   .svc-in .mimg.color img{filter:none}
   .creds li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .eth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eth{padding:18px 14px}
+  .eth b{font-size:21px}
+  .eth b i{display:block;margin:0 0 4px}
   .creds.short li:nth-child(n+5){display:none}
   .more{display:flex!important}
   .exp-img{aspect-ratio:4/3}
@@ -263,7 +279,6 @@ footer a:hover{color:#ece7dc}
 }
 @media (max-width:360px){
   .bbar a,.bbar button{font-size:10px}
-  .hero h1{font-size:48px}
   .send-mode .txt{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -282,6 +297,7 @@ footer a:hover{color:#ece7dc}
   <symbol id="i-grid" viewBox="0 0 16 16"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   <symbol id="i-award" viewBox="0 0 16 16"><circle cx="8" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5.5 9.2-1 5.3L8 12.8l3.5 1.7-1-5.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
   <symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.5 2.5l3 3-8 8H2.5v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 16 16"><path d="M9.2 14V8.6h1.8l.3-2.1H9.2V5.2c0-.6.2-1 1-1h1.1V2.3c-.2 0-.9-.1-1.6-.1-1.6 0-2.7 1-2.7 2.8v1.5H5.2v2.1H7V14z" fill="currentColor"/></symbol>
   <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -293,10 +309,10 @@ footer a:hover{color:#ece7dc}
     </a>
     <nav class="nav" aria-label="Fő menü">
       <a href="#szolgaltatasok">Szolgáltatások</a>
-      <a href="#modszer">Módszer</a>
+      <a href="#modszer">Alapelvek</a>
+      <a href="#eszkozok">Eszközpark</a>
       <a href="#kepesitesek">Képesítések</a>
-      <a href="#tapasztalat">Tapasztalat</a>
-      <a href="#kapcsolat">Kapcsolat</a>
+            <a href="#kapcsolat">Kapcsolat</a>
     </nav>
     <a href="#kapcsolat" class="btn btn-gold">Ajánlatkérés</a>
   </div>
@@ -319,8 +335,8 @@ footer a:hover{color:#ece7dc}
     <div class="stats" id="statTrack">
       <div class="stat"><b>30+</b><span>év szakmai és vezetői tapasztalat a biztonság minden szintjén</span></div>
       <div class="stat"><b>10</b><span>nemzetközi képesítés és szakmai tagság</span></div>
-      <div class="stat"><b>7</b><span>szakterület az őrzéstől a válságkezelésig</span></div>
-      <div class="stat"><b>EU</b><span>magyar alapok, európai biztonsági szemlélet</span></div>
+      <div class="stat"><b>0–24</b><span>órás diszpécserszolgálat a +36 20 940 2533 számon</span></div>
+      <div class="stat"><b>20 láb</b><span>méretű mobil biztonsági és koordinációs központ rendezvényekhez</span></div>
     </div>
     <div class="dots" data-for="statTrack"></div>
   </div>
@@ -348,11 +364,11 @@ footer a:hover{color:#ece7dc}
   <div class="wrap">
     <div class="svc-head">
       <div><div class="eyebrow">Szolgáltatások</div><h2 style="margin-top:16px">Komplex biztonság,<br><em>egy kézből.</em></h2></div>
-      <p class="lead">Hét szakterület, egy szemlélet. Válassza ki, amire szüksége van – az „Ezt kérem” gomb kitölti Önnek az ajánlatkérőt.</p>
+      <p class="lead">Vállalatoknak, intézményeknek, rendezvényszervezőknek és magánügyfeleknek. Válassza ki, amire szüksége van – az „Ezt kérem” gomb kitölti Önnek az ajánlatkérőt.</p>
     </div>
     <div class="rail" id="rail" aria-label="Szolgáltatás gyorsválasztó"></div>
     <div class="svc-grid">
-      <figure class="svc-photo" id="svcPhoto"><img src="img/objektum.jpg" width="900" height="1125" alt="Biztonsági őrök egy épület üvegbejáratánál" id="svcImg"><figcaption id="svcCap">Objektumvédelem</figcaption></figure>
+      <figure class="svc-photo" id="svcPhoto"><img src="img/rendezveny.jpg" width="1200" height="674" alt="Öltönyös biztonsági személyzet egy elegáns eseményen" id="svcImg"><figcaption id="svcCap">Rendezvényvédelem</figcaption></figure>
       <div class="svc-list" id="svcList"></div>
     </div>
   </div>
@@ -361,16 +377,38 @@ footer a:hover{color:#ece7dc}
 <section class="dark" id="modszer">
   <div class="wrap">
     <div class="method-head">
-      <div><div class="eyebrow">Módszer</div><h2 style="margin-top:16px">Négy lépés a <em>valódi</em> védelemig.</h2></div>
-      <p class="lead">Minden megbízás felméréssel kezdődik, és mérhető kontrollal zárul. Így a védelem nem jelenlét, hanem eredmény.</p>
+      <div><div class="eyebrow">Szakmai alapelveink</div><h2 style="margin-top:16px">Felkészültség a <em>rögtönzés</em> helyett.</h2></div>
+      <p class="lead">A biztonság nemcsak az, amit megvédünk – hanem az is, ahogyan közben eljárunk. Hat elv, amely minden megbízásunkat meghatározza.</p>
     </div>
-    <div class="swipe" id="stepTrack">
-      <div class="step"><span class="k">01</span><h3>Felmérés</h3><p>Helyszíni bejárás, a megbízó céljainak és a meglévő védelemnek a megismerése.</p></div>
-      <div class="step"><span class="k">02</span><h3>Kockázatelemzés</h3><p>A lehetséges veszélyek és sérülékenységek feltárása, prioritások felállítása.</p></div>
-      <div class="step"><span class="k">03</span><h3>Biztonsági terv</h3><p>Személyre szabott protokollok, létszám, eszközök és veszélyhelyzeti forgatókönyvek.</p></div>
-      <div class="step"><span class="k">04</span><h3>Végrehajtás és kontroll</h3><p>Felkészült végrehajtás, folyamatos ellenőrzés és dokumentált beszámolás.</p></div>
+    <div class="swipe six" id="stepTrack">
+      <div class="step"><span class="k">01</span><h3>Megelőzés</h3><p>a puszta reagálás helyett.</p></div>
+      <div class="step"><span class="k">02</span><h3>Kockázatalapú gondolkodás</h3><p>a sablonmegoldások helyett.</p></div>
+      <div class="step"><span class="k">03</span><h3>Felkészültség</h3><p>a rögtönzés helyett.</p></div>
+      <div class="step"><span class="k">04</span><h3>Felelősség</h3><p>Felelősségvállalás a puszta jelenlét helyett.</p></div>
+      <div class="step"><span class="k">05</span><h3>Folyamatos fejlődés</h3><p>a megszokott rutin helyett.</p></div>
+      <div class="step"><span class="k">06</span><h3>Diszkréció</h3><p>megbízhatóság és következetesség minden együttműködésben.</p></div>
     </div>
     <div class="dots" data-for="stepTrack"></div>
+    <div class="hint"><svg class="ico"><use href="#i-swipe"/></svg> Húzza oldalra</div>
+  </div>
+</section>
+
+<section id="eszkozok">
+  <div class="wrap">
+    <div class="prin-head">
+      <div class="eyebrow">Eszközpark és megjelenés</div>
+      <h2 style="margin-top:16px">Jogszerű felszerelés. <em>Elit</em> megjelenés.</h2>
+      <p class="lead">Megbízható, korszerű és a hatályos magyar jogszabályoknak megfelelő eszközök – diszkrét kommunikációval, egységes szolgálati ruházatban.</p>
+    </div>
+    <div class="prin gear" id="gearTrack">
+      <article class="card"><span class="k">01</span><h3>URH hírrendszer</h3><p>12 állomásos Motorola rádiókommunikáció, diszkrét fülhallgatós kiegészítőkkel.</p></article>
+      <article class="card"><span class="k">02</span><h3>Moduláris mellény</h3><p>Könnyített Plate Carrier rendszer, rendszerezett felszereléselhelyezéssel.</p></article>
+      <article class="card"><span class="k">03</span><h3>Taktikai lámpák</h3><p>Nagy fényerejű, robusztus alumíniumházas világítóeszközök.</p></article>
+      <article class="card"><span class="k">04</span><h3>Védelmi eszközök</h3><p>Jogszerűen alkalmazható folyadéksugár-kilövők és taktikai tonfák.</p></article>
+      <article class="card"><span class="k">05</span><h3>Műszaki és kármentesítő</h3><p>Speciális kéziszerszámok és felszerelések műszaki és kármentesítési feladatokhoz.</p></article>
+      <article class="card"><span class="k">06</span><h3>Évszakos szolgálati ruházat</h3><p>Coyote és matt fekete kollekció tavaszra, nyárra, őszre és télre – Trooper Jacket MK2, Urban Tactical Pants.</p></article>
+    </div>
+    <div class="dots" data-for="gearTrack"></div>
     <div class="hint"><svg class="ico"><use href="#i-swipe"/></svg> Húzza oldalra</div>
   </div>
 </section>
@@ -380,7 +418,7 @@ footer a:hover{color:#ece7dc}
     <div>
       <div class="eyebrow">Szakmai háttér</div>
       <h2 style="margin-top:16px">Igazolt tudás, <em>nemzetközi</em> mércével.</h2>
-      <p class="lead">Brit és amerikai képzések, kiberbiztonsági továbbképzés és nemzetközi szakmai tagság – a folyamatos fejlődés iránti elkötelezettség bizonyítékai.</p>
+      <p class="lead">Brit és amerikai képzések, információbiztonsági továbbképzés és nemzetközi szakmai tagság – a folyamatos fejlődés iránti elkötelezettség bizonyítékai.</p>
       <div class="badge-row">
         <span class="badge"><i></i>QLS Level 5</span>
         <span class="badge"><i style="background:var(--hu-r)"></i>FEMA × 6</span>
@@ -396,9 +434,10 @@ footer a:hover{color:#ece7dc}
       <li><span class="org">FEMA · USA</span><span class="t">IS-235.c<small>Emergency Planning – veszélyhelyzeti tervezés</small></span></li>
       <li><span class="org">FEMA · USA</span><span class="t">IS-917<small>Active Shooter Leadership</small></span></li>
       <li><span class="org">FEMA · USA</span><span class="t">IS-15.b<small>Special Events Contingency Planning</small></span></li>
-      <li><span class="org">NIS2 · HU</span><span class="t">NIS2 / CISO továbbképzés<small>Elektronikus információs rendszerek biztonsága</small></span></li>
+      <li><span class="org">NIS2 · HU</span><span class="t">NIS2 / CISO továbbképzés<small>Az elektronikus információs rendszer biztonságáért felelős személy továbbképzése · 17/2025. EM rendelet · NIS2/CISO/KP/2026</small></span></li>
       <li><span class="org">IBSSA</span><span class="t">Nemzetközi szakmai tagság<small>International Bodyguard &amp; Security Services Association</small></span></li>
     </ul>
+    <p style="font-size:13px;color:var(--muted);margin-top:14px">A képesítések a szakmai háttér és szemlélet részei, nem önálló szolgáltatási ígéretek.</p>
     <button class="more" id="more" type="button">Mind a 10 képesítés <svg class="ico"><use href="#i-plus"/></svg></button>
     </div>
   </div>
@@ -441,6 +480,24 @@ footer a:hover{color:#ece7dc}
   </div>
 </section>
 
+<section class="ethics" id="etika">
+  <div class="wrap">
+    <div class="eth-quote">
+      <div><div class="eyebrow">Etikai kódex</div><h2 style="margin-top:16px">A bizalom alapja az <em>etikus</em> magatartás.</h2></div>
+    </div>
+    <div class="eth-grid">
+      <div class="eth"><b><i>1</i>Integritás</b><span>Tisztesség minden helyzetben.</span></div>
+      <div class="eth"><b><i>2</i>Tisztelet</b><span>Minden ember méltósága számít.</span></div>
+      <div class="eth"><b><i>3</i>Felelősség</b><span>Döntéseinknek következménye van.</span></div>
+      <div class="eth"><b><i>4</i>Szakmaiság</b><span>Felkészültség és folyamatos fejlődés.</span></div>
+      <div class="eth"><b><i>5</i>Bizalmasság</b><span>Az információ érték és felelősség.</span></div>
+      <div class="eth"><b><i>6</i>Jogkövetés</b><span>A jogszabályok tisztelete.</span></div>
+      <div class="eth"><b><i>7</i>Lojalitás</b><span>Korrekt és megbízható partnerség.</span></div>
+      <div class="eth"><b><i>8</i>Fenntarthatóság</b><span>Felelősség a jövőért.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="band tapcolor" aria-label="Magyar alapok, nemzetközi szemlélet">
   <img src="img/hid.jpg" width="1400" height="728" alt="A Lánchíd és a Parlament éjszaka">
   <div class="cap"><div class="wrap"><p>Magyar alapok. Nemzetközi szemlélet.</p></div></div>
@@ -451,18 +508,19 @@ footer a:hover{color:#ece7dc}
     <div>
       <div class="eyebrow">Kapcsolat</div>
       <h2 style="margin-top:16px">Beszéljünk a <em>biztonságáról.</em></h2>
-      <p class="lead" style="margin-top:18px">Vállalkozás, létesítmény vagy rendezvény – kérjen díjmentes előzetes konzultációt.</p>
+      <p class="lead" style="margin-top:18px">Vállalkozás, létesítmény vagy rendezvény – kérjen egyedi ajánlatot vagy diszkrét szakmai konzultációt.</p>
       <div class="channels">
-        <a class="ch" href="tel:+36209402533"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>+36 20 940 2533</b><small>Hívás egy koppintással</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+        <a class="ch" href="tel:+36209402533"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>+36 20 940 2533</b><small>0–24 órás diszpécserszolgálat · hívás egy koppintással</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
         <a class="ch" id="smsLink" href="sms:+36209402533"><span class="ci"><svg class="ico"><use href="#i-sms"/></svg></span><span><b>SMS küldése</b><small>Előre megírt üzenettel</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
         <button class="ch" type="button" id="copyMail"><span class="ci"><svg class="ico"><use href="#i-mail"/></svg></span><span><b>ops@cctactical.hu</b><small>Koppintson a cím másolásához</small></span><svg class="ico go"><use href="#i-copy"/></svg></button>
+        <a class="ch" href="https://www.facebook.com/cctactical" target="_blank" rel="noopener"><span class="ci"><svg class="ico"><use href="#i-fb"/></svg></span><span><b>Facebook</b><small>facebook.com/cctactical</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
       </div>
       <p class="person">Kapcsolattartó: <b>Szűcs János</b> · Székhely: 1023 Budapest, Lajos utca 35.</p>
     </div>
 
     <form id="quote" novalidate>
       <h3>Ajánlatkérés</h3>
-      <p>Pár adat, és 1 munkanapon belül jelentkezünk.</p>
+      <p>Indítsa el a diszkrét egyeztetést – pár adat elég, és felvesszük Önnel a kapcsolatot.</p>
       <span class="chips-lbl">Mire van szüksége?</span>
       <div class="chips" id="chips"></div>
       <div class="f-grid">
@@ -498,8 +556,9 @@ footer a:hover{color:#ece7dc}
     </div>
     <div>
       <b>Elérhetőség</b>
-      <p><a href="tel:+36209402533">+36 20 940 2533</a></p>
+      <p><a href="tel:+36209402533">+36 20 940 2533</a> (0–24)</p>
       <p><a href="mailto:ops@cctactical.hu">ops@cctactical.hu</a></p>
+      <p><a href="https://www.facebook.com/cctactical" target="_blank" rel="noopener">Facebook</a></p>
       <p><a href="https://www.cctactical.hu/adatkezelesi-tajekoztato/">Adatkezelési tájékoztató</a></p>
     </div>
     <div class="foot-end"><span>© 2026 CC Tactical | Clean Cleaning Kft.</span><span>Illusztrációk: Pexels</span></div>
@@ -521,13 +580,12 @@ footer a:hover{color:#ece7dc}
 
 <script>
 const SVC=[
- {id:'objektum',t:'Objektumvédelem',img:'objektum.jpg',w:900,h:1125,alt:'Biztonsági őrök egy épület üvegbejáratánál',d:'Ingatlanok, telephelyek, vállalati létesítmények és értékek őrzése – felkészült személyzettel, írott protokollok szerint.',l:['Recepció- és beléptetőszolgálat','Telephely- és ipari őrzés','Értékőrzés, eszközvédelem']},
- {id:'rendezveny',t:'Rendezvénybiztonság',img:'rendezveny.jpg',w:1200,h:674,alt:'Öltönyös biztonsági személyzet egy elegáns eseményen',d:'Rendezvények biztonsági feladatainak tervezése és biztosítása, a FEMA eseménytervezési szemlélete alapján.',l:['Előzetes kockázat- és helyszínfelmérés','Beléptetés, tömegkezelés','Kiürítési és veszélyhelyzeti terv']},
- {id:'jaror',t:'Mobil járőrszolgálat',img:'csapat.jpg',w:900,h:1601,alt:'Biztonsági szakemberek egy modern épület előtt',d:'Ellenőrző és járőrfeladatok ellátása, előre egyeztetett útvonalon és gyakorisággal, dokumentált jelentésekkel.',l:['Éjszakai és hétvégi ellenőrzés','Riasztásra történő kivonulás','Ellenőrzési napló, jelentés']},
- {id:'kockazat',t:'Biztonsági kockázatelemzés',img:'kamera.jpg',w:900,h:1200,alt:'Biztonsági kamera egy modern épület homlokzatán',d:'A potenciális veszélyek és biztonsági kockázatok felismerése, mielőtt bajt okoznának.',l:['Helyszíni bejárás, sérülékenységvizsgálat','Írásos kockázati jelentés','Javaslatok, prioritási sorrend']},
- {id:'valsag',t:'Válság- és krízismenedzsment',img:'castle.jpg',w:1400,h:933,alt:'A budai Vár éjszakai kivilágításban',d:'Felkészülés rendkívüli és veszélyhelyzetekre – QLS Level 5 válságmenedzsment-képesítéssel.',l:['Válságkezelési terv és szerepkörök','Működésfolytonossági (BCP) tervezés','Gyakorlatok, szimulációk']},
- {id:'vezetoi',t:'Vezetői felkészítés',img:'rendezveny.jpg',w:1200,h:674,alt:'Biztonsági személyzet egy formális eseményen',d:'Biztonságtudatos szemlélet és felelősségteljes döntéshozatal támogatása a vezetői szinten.',l:['Vezetői biztonsági tréning','Incidensirányítási (ICS) alapok','NIS2-szemléletű tudatosság']},
- {id:'tervezes',t:'Veszélyhelyzeti tervezés és koordináció',img:'hid.jpg',w:1400,h:728,alt:'A Lánchíd és a Parlament éjszaka',d:'Biztonsági feladatok átgondolt előkészítése és összehangolása több szereplő között.',l:['Veszélyhelyzeti forgatókönyvek','Szereplők és erőforrások koordinálása','Utólagos értékelés, fejlesztés']}
+ {id:'rendezveny',t:'Rendezvényvédelem és biztonsági tervezés',img:'rendezveny.jpg',w:1200,h:674,alt:'Öltönyös biztonsági személyzet egy elegáns eseményen',d:'Rendezvények, konferenciák, vállalati események és kulturális programok biztonságos, diszkrét lebonyolítása – a kockázatelemzéstől a helyszíni végrehajtásig.',l:['Kockázatelemzés és tervezés','Beléptetés és tömegkezelés','VIP-védelem','Incidens- és krízisreagálás']},
+ {id:'objektum',t:'Komplex objektum- és vagyonvédelem',img:'objektum.jpg',w:900,h:1125,alt:'Biztonsági őrök egy épület üvegbejáratánál',d:'Irodaházak, ipari létesítmények, logisztikai központok és raktárbázisok teljes körű védelme, képzett személyzettel.',l:['Objektumőrzés','Porta- és recepciószolgálat','Mobil járőrszolgálat, riasztáskezelés','Technikai védelem: kamera, beléptető, riasztó']},
+ {id:'kozterulet',t:'Közterületi járőrszolgálat',img:'csapat.jpg',w:900,h:1601,alt:'Biztonsági szakemberek egy modern épület előtt',d:'Aktív jelenlét, megelőzés és gyors reagálás a kijelölt területeken – önkormányzatok, vállalkozások és intézmények támogatására.',l:['Preventív jelenlét','Területi ellenőrzés','Eseménykezelés','Együttműködés hatóságokkal és partnerekkel']},
+ {id:'tanacsadas',t:'Biztonsági tanácsadás és kockázatelemzés',img:'kamera.jpg',w:900,h:1200,alt:'Biztonsági kamera egy modern épület homlokzatán',d:'A biztonsági kockázatok feltárása, megfelelő védelmi intézkedések kialakítása és a biztonsági folyamatok fejlesztése.',l:['Biztonsági audit, kockázatfelmérés','Védelmi tervek és eljárásrendek','Képzés és szakmai fejlesztés','Veszély- és fenyegetettség-elemzés']},
+ {id:'valsag',t:'Válság- és krízismenedzsment',img:'castle.jpg',w:1400,h:933,alt:'A budai Vár éjszakai kivilágításban',d:'Felkészülés rendkívüli és veszélyhelyzetekre, a biztonsági feladatok átgondolt előkészítése és összehangolása.',l:['Válság- és krízishelyzetek kezelése','Veszélyhelyzeti tervezés és koordináció','Vezetői felkészítés, biztonságtudatos döntéshozatal']},
+ {id:'mobil',t:'Mobil biztonsági és koordinációs központ',img:'hid.jpg',w:1400,h:728,alt:'A Lánchíd és a Parlament éjszaka',d:'20 lábas mobil támogató konténer a rendezvénybiztonsági feladatok helyszíni koordinációjához. Projektalapon, egyedi bérleti vagy szolgáltatási konstrukcióban is rendelhető.',l:['Kommunikációs és megfigyelőközpont: CCTV, rádió, eseménykövetés','Elsősegélynyújtó tér','Felszerelés- és tárolóhelyiség','Személyzeti pihenőtér és higiéniai blokk']}
 ];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
@@ -541,7 +599,7 @@ SVC.forEach((s,i)=>{
   el.innerHTML=`<button class="svc-btn" aria-expanded="false"><span class="n">0${i+1}</span><h3>${s.t}</h3><span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></button>
   <div class="svc-body"><div><div class="svc-in"><span class="mimg tapcolor" style="display:none"><img src="img/${s.img}" width="${s.w}" height="${s.h}" alt="${s.alt}"></span><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="want" data-svc="${s.t}">Ezt kérem <svg class="ico"><use href="#i-arrow"/></svg></button></div></div></div>`;
   list.appendChild(el);
-  const r=document.createElement('button');r.textContent=['Objektum','Rendezvény','Járőr','Kockázat','Válság','Vezetői','Tervezés'][i];r.dataset.i=i;rail.appendChild(r);
+  const r=document.createElement('button');r.textContent=['Rendezvény','Objektum','Közterület','Tanácsadás','Válság','Mobil központ'][i];r.dataset.i=i;rail.appendChild(r);
   const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=s.t;c.setAttribute('aria-pressed','false');chips.appendChild(c);
 });
 const mimgs=()=>$$('.svc-in .mimg').forEach(m=>m.style.display=mob.matches?'block':'none');mimgs();mob.addEventListener('change',mimgs);
@@ -602,7 +660,7 @@ $('#bbSend').addEventListener('click',send);
 /* bottom bar active + morph */
 const bbar=$('#bbar');
 const secIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;$$('.bbar a[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===id));$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['szolgaltatasok','modszer','kepesitesek','tapasztalat','jovokep','kapcsolat'].forEach(id=>secIO.observe(document.getElementById(id)));
+['szolgaltatasok','modszer','eszkozok','kepesitesek','tapasztalat','jovokep','etika','kapcsolat'].forEach(id=>secIO.observe(document.getElementById(id)));
 new IntersectionObserver(es=>es.forEach(en=>bbar.classList.toggle('sending',en.isIntersecting)),{threshold:.25}).observe(form);
 prog();
 </script>
