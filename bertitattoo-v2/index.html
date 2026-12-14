@@ -82,6 +82,8 @@ main{position:relative}
 @keyframes drip{to{transform:translateY(56px)}}
 .reveal-up{opacity:0;transform:translateY(16px)}
 
+.nogl #headImg{display:block}
+#headImg{display:none;position:absolute;z-index:1;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));width:min(92%,640px);height:auto;opacity:0;pointer-events:none}
 /* manifesto */
 .manifest{position:relative;z-index:2;padding:22px 0 40px}
 .manifest .grid{display:grid;gap:26px}
@@ -299,6 +301,7 @@ footer a:hover{color:var(--accent)}
 </script>
 <section class="hero" id="top">
   <h1 class="word mass" id="word" aria-label="Berti"><span class="word-mask"><span>B</span></span><span class="word-mask"><span>E</span></span><span class="word-mask"><span>R</span></span><span class="word-mask"><span>T</span></span><span class="word-mask"><span>I</span></span></h1>
+  <img id="headImg" src="assets/head.webp" width="717" height="714" alt="" aria-hidden="true">
   <p class="lede cap reveal-up" id="lede">Bertitattoo,<br>egyedi tetoválás<br>Joni Bertalan kezéből</p>
   <div class="bl">
     <a href="#foglalas" class="cap reveal-up" data-link><u>Időpontot kérek</u> <svg class="ico"><use href="#i-ne"/></svg></a>
