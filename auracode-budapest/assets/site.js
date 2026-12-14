@@ -116,4 +116,8 @@ if(cm) cm.addEventListener('click',async()=>{try{await navigator.clipboard.write
 const sl=$('#smsLink');
 if(sl){const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   sl.href=`sms:+36306489678${ios?'&':'?'}body=${encodeURIComponent(sl.dataset.body||'Szia! Érdekelne egy ingyenes demóoldal a cégemnek. ')}`;}
+/* pair flip, price more, tap-to-color photos */
+$$('.flip').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.pair');const on=p.classList.toggle('on');b.setAttribute('aria-expanded',on);buzz()}));
+$$('.price .more').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.price');const on=p.classList.toggle('all');b.setAttribute('aria-expanded',on);buzz()}));
+if(matchMedia('(hover:none)').matches){$$('.tapc').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on'),{passive:true}));}
 })();
