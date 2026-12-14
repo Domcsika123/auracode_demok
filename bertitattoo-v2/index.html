@@ -6,9 +6,19 @@
 <meta name="theme-color" content="#d9d6d0">
 <title>Bertitattoo — Egyedi tetoválás, bőrbe írva</title>
 <meta name="description" content="Bertitattoo – Joni Bertalan tetoválóstúdiója. Egyedi, elegáns, prémium munkák, előzetes bejelentkezéssel.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-display:swap;font-weight:400;src:url(fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-display:swap;font-weight:400;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jetbrains-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/jetbrains-mono-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+</style>
 <link rel="preload" href="assets/head.glb" as="fetch" crossorigin>
 <style>
 :root{
@@ -32,6 +42,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mass{font-family:var(--sans);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:.82}
 .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 .wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.fit{display:block;white-space:nowrap}
+p,.cap,.step span{text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
+h1,h2,h3{text-wrap:balance}
 
 /* loader */
 #loader{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--stone);display:flex;flex-direction:column;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) var(--pad) calc(22px + env(safe-area-inset-bottom))}
@@ -117,15 +130,16 @@ main{position:relative}
 .hs .sticky{position:sticky;top:0;height:var(--vh);overflow:hidden;display:flex;flex-direction:column}
 .hs .top{display:flex;justify-content:space-between;padding:calc(var(--head) + 6px) var(--pad) 0;color:var(--grey)}
 .hs .track{flex:1;display:flex;align-items:stretch;gap:14px;padding:16px var(--pad) calc(90px + env(safe-area-inset-bottom));will-change:transform}
-.hs .intro{flex:0 0 auto;display:flex;flex-direction:column;justify-content:flex-end;padding-right:12px}
-.hs .intro h2{margin:0;font-size:clamp(64px,19vw,230px)}
+.hs .intro{flex:0 0 min(84vw,520px);display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.hs .intro h2{margin:0}
 .hs .intro p{max-width:30ch;margin:16px 0 0;font-weight:500}
 .panel{flex:0 0 min(84vw,520px);display:flex;flex-direction:column;position:relative}
-.panel .ph{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--stone2)}
+.panel .ph{position:relative;flex:1 1 auto;min-height:44%;overflow:hidden;background:var(--stone2)}
 .panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
 .panel .num{position:absolute;top:10px;left:12px;color:#fff;mix-blend-mode:difference;z-index:2}
 .panel .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:12px}
-.panel h3{margin:0;font-size:clamp(46px,12vw,92px);line-height:.85}
+.panel h3{margin:0;line-height:.9}
+.panel .meta>div{min-width:0;flex:1}
 .panel p{margin:8px 0 0;font-size:14px;line-height:1.4;color:#36332f;max-width:34ch}
 .want{flex:none;width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--stone);display:grid;place-items:center;transition:transform .2s,background .2s}
 .want:hover{background:var(--accent)}
@@ -138,15 +152,15 @@ main{position:relative}
 #galcv{position:absolute;inset:0;width:100%;height:100%}
 .gal .ov{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--head) + 8px) var(--pad) calc(88px + env(safe-area-inset-bottom))}
 .gal .ov .t{display:flex;justify-content:space-between;mix-blend-mode:difference;color:#fff}
-.gal .ov h2{margin:0;font-size:clamp(54px,15vw,190px);mix-blend-mode:difference;color:#fff}
+.gal .ov h2{margin:0;mix-blend-mode:difference;color:#fff;max-width:100%}
 .gal .ov .b{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;mix-blend-mode:difference;color:#fff}
 .gal .cnt{font-size:clamp(40px,10vw,110px);font-variant-numeric:tabular-nums}
 .gal .capx{max-width:24ch;text-align:right}
 
 /* artist */
 .artist{padding:90px 0 70px}
-.artist .name{font-size:clamp(60px,17.5vw,300px);margin:18px 0 0}
-.artist .name .it{text-transform:none;font-size:.62em;letter-spacing:-.02em;display:block;margin:.08em 0}
+.artist .name{margin:18px 0 0}
+.artist .name .it{text-transform:none;letter-spacing:-.01em;margin:.1em 0 .14em;line-height:1}
 .artist .cols{display:grid;gap:26px;margin-top:34px}
 .artist .cols p{margin:0;font-weight:500;font-size:clamp(19px,4.6vw,30px);line-height:1.2;letter-spacing:-.015em;max-width:26ch}
 .marq{overflow:hidden;border-block:1px solid var(--ink);padding:12px 0;margin-top:50px;white-space:nowrap}
@@ -158,19 +172,23 @@ main{position:relative}
 /* process stack */
 .proc{padding:20px 0 90px}
 .proc .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
-.proc h2{margin:0;font-size:clamp(54px,15vw,190px)}
-.card{will-change:transform;position:sticky;top:calc(var(--head) + var(--i) * 12px);background:var(--ink);color:var(--stone);border-radius:6px;min-height:min(calc(var(--vh) * .62),520px);padding:20px;margin-bottom:18px;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 0}
+.proc h2{margin:0}
+.proc .hd{display:block}
+.card{will-change:transform;position:sticky;top:calc(var(--head) + var(--i) * 10px);background:var(--ink);color:var(--stone);border-radius:6px;padding:10px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;transform-origin:50% 0}
+.cimg{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:16/10;background:var(--ink3)}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cimg .n{position:absolute;right:10px;bottom:6px;font-size:clamp(64px,20vw,170px);color:transparent;-webkit-text-stroke:1.2px #fff}
+.cbody{padding:0 8px 10px}
+.cbody .mono{opacity:.6;display:block;margin-bottom:8px}
 .card:nth-child(even){background:#e8e5df;color:var(--ink)}
-.card .n{font-size:clamp(90px,26vw,260px);color:transparent;-webkit-text-stroke:1.2px currentColor}
-.card:nth-child(odd) .n{-webkit-text-stroke-color:#8a847b}
-.card h3{margin:0;font-size:clamp(40px,10vw,96px);line-height:.9}
+.card h3{margin:0;line-height:.95}
 .card p{margin:10px 0 0;max-width:36ch;font-size:15px;line-height:1.45;opacity:.85}
-.card .row{display:flex;justify-content:space-between;align-items:flex-start}
+
 
 /* info */
 .info{padding:40px 0 90px;border-top:1px solid var(--stone3)}
 .info .grid{display:grid;gap:30px}
-.info h2{margin:0;font-size:clamp(46px,12vw,150px)}
+.info h2{margin:0}
 .qa{border-top:1px solid var(--ink)}
 .qa:last-child{border-bottom:1px solid var(--ink)}
 .qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:64px;cursor:pointer;font-weight:700;font-size:clamp(17px,4.4vw,24px);text-transform:uppercase;letter-spacing:-.01em}
@@ -181,10 +199,12 @@ main{position:relative}
 
 /* booking */
 .book{position:relative;z-index:3;background:var(--ink);color:var(--stone);padding:80px 0 60px;overflow:hidden}
-.book .huge{font-size:clamp(70px,22vw,330px);line-height:.8;margin:0}
-.book .huge .it{text-transform:none;color:var(--accent);font-size:.7em}
+.book .huge{line-height:.84;margin:0}
+.book .huge .it{text-transform:none;color:var(--accent);letter-spacing:-.02em;line-height:.9}
 .book .grid{display:grid;gap:30px;margin-top:40px}
 .chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:419px){.chan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chan a:first-child{grid-column:1/-1;min-height:64px}footer .wrap .cols{grid-template-columns:minmax(0,1fr)}}
+.chan small{white-space:nowrap}
 .chan a,.chan button{border:1px solid #3a3733;border-radius:6px;min-height:86px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:background .2s,color .2s,transform .15s}
 .chan a:hover,.chan button:hover{background:var(--stone);color:var(--ink)}
 .chan a:active,.chan button:active{transform:scale(.96)}
@@ -231,6 +251,15 @@ footer a:hover{color:var(--accent)}
 .cur.big span{opacity:1}
 @media (hover:hover) and (pointer:fine){.cur{display:flex}}
 
+@media (max-width:759px){
+  .ink .steps{top:auto;bottom:calc(94px + 20vw + 22px + env(safe-area-inset-bottom));left:var(--pad);right:var(--pad);width:auto;display:block;height:64px}
+  .ink .step{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+  .ink .step.now{opacity:1;transform:none}
+  .ink .step.on:not(.now){opacity:0}
+  .ink .pct{font-size:24vw;bottom:calc(94px + env(safe-area-inset-bottom))}
+  .ink .needle{display:none}
+  .hero .lede{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
 @media (min-width:760px){
   :root{--pad:28px}
   .manifest .grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}
@@ -239,13 +268,13 @@ footer a:hover{color:var(--accent)}
   .book .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
   footer .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
   .panel{flex-basis:min(40vw,560px)}
-  .card{padding:30px}
+  .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px;align-items:end}.cimg{aspect-ratio:4/3}
   .ink .steps{width:330px}
 }
 @media (min-width:1000px){
   .fab{display:none}
   footer{padding-bottom:30px}
-  .ink .pct{bottom:20px}.hs .track{padding-bottom:26px}.gal .ov{padding-bottom:26px}.hero .lede{bottom:auto;top:calc(var(--head) + 22%)}
+  .ink .pct{bottom:20px}.hs .track{padding-bottom:26px}.gal .ov{padding-bottom:26px}.hero .lede{bottom:86px}
   .manifest{padding:60px 0 80px}
   .manifest p.big{max-width:17ch}
   .hs .intro{width:38vw}
@@ -339,13 +368,13 @@ footer a:hover{color:var(--accent)}
   <div class="sticky">
     <div class="top mono"><span>( Stílusok )</span><span id="hsCount">01 / 06</span></div>
     <div class="track" id="track">
-      <div class="intro"><h2 class="mass">Stí<br>lu<br>sok</h2><p>Hat nyelv, amin a bőr beszélhet. Válaszd ki a tiédet – a nyíl kitölti helyetted az időpontkérőt.</p></div>
-      <article class="panel"><div class="ph"><img src="img/p1433270.jpg" width="1067" height="1600" alt="Vékony vonalas tetoválás készül (hangulatfotó)"></div><span class="num mono">01</span><div class="meta"><div><h3 class="it">Fine line</h3><p>Hajszálvékony vonalak, apró részletek, letisztult elegancia.</p></div><button class="want" data-style="Fine line" aria-label="Fine line – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
-      <article class="panel"><div class="ph"><img src="img/p10174672.jpg" width="900" height="1600" alt="Hátra készült sötét tetoválás (hangulatfotó)"></div><span class="num mono">02</span><div class="meta"><div><h3 class="it">Blackwork</h3><p>Tömör fekete, erős kontraszt, grafikai jelenlét.</p></div><button class="want" data-style="Blackwork" aria-label="Blackwork – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
-      <article class="panel"><div class="ph"><img src="img/p20531495.jpg" width="1067" height="1600" alt="Realisztikus portré tetoválás (hangulatfotó)"></div><span class="num mono">03</span><div class="meta"><div><h3 class="it">Realizmus</h3><p>Fotószerű árnyékolás fekete-szürkében, több ülésben.</p></div><button class="want" data-style="Realisztikus" aria-label="Realisztikus – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
-      <article class="panel"><div class="ph"><img src="img/p18875614.jpg" width="1068" height="1600" alt="Díszítő minta készül (hangulatfotó)"></div><span class="num mono">04</span><div class="meta"><div><h3 class="it">Ornamental</h3><p>Csipke, mandala, ékszerhatás – a test vonalait követi.</p></div><button class="want" data-style="Ornamental" aria-label="Ornamental – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
-      <article class="panel"><div class="ph"><img src="img/p6593421.jpg" width="1068" height="1600" alt="Tetoválógép kézben (hangulatfotó)"></div><span class="num mono">05</span><div class="meta"><div><h3 class="it">Lettering</h3><p>Nevek, dátumok, idézetek egyedi betűvel.</p></div><button class="want" data-style="Lettering" aria-label="Lettering – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
-      <article class="panel"><div class="ph"><img src="img/p19257754.jpg" width="1067" height="1600" alt="Tetoválóművész munka közben (hangulatfotó)"></div><span class="num mono">06</span><div class="meta"><div><h3 class="it">Cover-up</h3><p>A régi, megunt minta új életet kap.</p></div><button class="want" data-style="Cover-up" aria-label="Cover-up – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <div class="intro"><h2 class="mass fit" data-max="230">Stílusok</h2><p>Hat nyelv, amin a bőr beszélhet. Válaszd ki a tiédet – a nyíl kitölti helyetted az időpontkérőt.</p></div>
+      <article class="panel"><div class="ph"><img src="img/p1433270.jpg" width="1067" height="1600" alt="Vékony vonalas tetoválás készül (hangulatfotó)"></div><span class="num mono">01</span><div class="meta"><div><h3 class="it fit" data-max="92">Fine line</h3><p>Hajszálvékony vonalak, apró részletek, letisztult elegancia.</p></div><button class="want" data-style="Fine line" aria-label="Fine line – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p10174672.jpg" width="900" height="1600" alt="Hátra készült sötét tetoválás (hangulatfotó)"></div><span class="num mono">02</span><div class="meta"><div><h3 class="it fit" data-max="92">Blackwork</h3><p>Tömör fekete, erős kontraszt, grafikai jelenlét.</p></div><button class="want" data-style="Blackwork" aria-label="Blackwork – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p20531495.jpg" width="1067" height="1600" alt="Realisztikus portré tetoválás (hangulatfotó)"></div><span class="num mono">03</span><div class="meta"><div><h3 class="it fit" data-max="92">Realizmus</h3><p>Fotószerű árnyékolás fekete-szürkében, több ülésben.</p></div><button class="want" data-style="Realisztikus" aria-label="Realisztikus – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p18875614.jpg" width="1068" height="1600" alt="Díszítő minta készül (hangulatfotó)"></div><span class="num mono">04</span><div class="meta"><div><h3 class="it fit" data-max="92">Ornamental</h3><p>Csipke, mandala, ékszerhatás – a test vonalait követi.</p></div><button class="want" data-style="Ornamental" aria-label="Ornamental – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p6593421.jpg" width="1068" height="1600" alt="Tetoválógép kézben (hangulatfotó)"></div><span class="num mono">05</span><div class="meta"><div><h3 class="it fit" data-max="92">Lettering</h3><p>Nevek, dátumok, idézetek egyedi betűvel.</p></div><button class="want" data-style="Lettering" aria-label="Lettering – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
+      <article class="panel"><div class="ph"><img src="img/p19257754.jpg" width="1067" height="1600" alt="Tetoválóművész munka közben (hangulatfotó)"></div><span class="num mono">06</span><div class="meta"><div><h3 class="it fit" data-max="92">Cover-up</h3><p>A régi, megunt minta új életet kap.</p></div><button class="want" data-style="Cover-up" aria-label="Cover-up – ezt kérem"><svg class="ico"><use href="#i-ne"/></svg></button></div></article>
     </div>
   </div>
 </section>
@@ -355,7 +384,7 @@ footer a:hover{color:var(--accent)}
     <canvas id="galcv" aria-label="Hangulatképek tinta-átmenettel"></canvas>
     <div class="ov">
       <div class="t mono"><span>( Hangulat )</span><span>Illusztrációs fotók</span></div>
-      <h2 class="mass">Tinta<br>& csend</h2>
+      <h2 class="mass"><span class="fit" data-max="190">Tinta &amp;</span><span class="fit" data-max="190">csend</span></h2>
       <div class="b"><span class="cnt mass" id="gcnt">01</span><span class="capx cap" id="gcap">Koncentráció – minden vonal számít.</span></div>
     </div>
   </div>
@@ -364,7 +393,7 @@ footer a:hover{color:var(--accent)}
 <div class="cover">
   <section class="artist wrap" id="muvesz">
     <span class="mono" style="color:var(--grey)">( A művész )</span>
-    <h2 class="name mass">Joni<span class="it">a kéz a vonalak mögött</span>Bertalan</h2>
+    <h2 class="name mass"><span class="fit" data-max="300">Joni</span><span class="it fit" data-max="140">a kéz a vonalak mögött</span><span class="fit" data-max="300">Bertalan</span></h2>
     <div class="cols">
       <p>A Bertitattoo egyszemélyes stúdió. Nincs futószalag, nincs sietség – egy vendég, egy terv, egy alkalom.</p>
       <div class="sidenote"><span class="cap">Mellékes</span><p>Ide kerül Berti bemutatkozása és portréja. A demóban szándékosan nincs idegen arc a neve alatt.</p></div>
@@ -373,18 +402,18 @@ footer a:hover{color:var(--accent)}
   <div class="marq" aria-hidden="true"><div><span>Fine line</span><span>Blackwork</span><span>Realizmus</span><span>Ornamental</span><span>Lettering</span><span>Cover-up</span><span>Fine line</span><span>Blackwork</span><span>Realizmus</span><span>Ornamental</span><span>Lettering</span><span>Cover-up</span></div></div>
 
   <section class="proc wrap" id="folyamat" style="padding-top:80px">
-    <div class="hd"><h2 class="mass">Fo<br>lya<br>mat</h2><span class="mono" style="color:var(--grey)">( 4 lépés )</span></div>
+    <div class="hd"><h2 class="mass fit" data-max="190">Folyamat</h2><span class="mono" style="color:var(--grey)">( 4 lépés )</span></div>
     <div class="stack">
-      <div class="card" style="--i:0"><div class="row"><span class="mono">Lépés</span><span class="n mass">01</span></div><div><h3 class="it">Üzenet</h3><p>Írd meg az ötleted, a helyet és a méretet. Referenciafotó sokat segít.</p></div></div>
-      <div class="card" style="--i:1"><div class="row"><span class="mono">Lépés</span><span class="n mass">02</span></div><div><h3 class="it">Konzultáció</h3><p>Átbeszéljük a stílust, az elhelyezést, az árat és az időtartamot.</p></div></div>
-      <div class="card" style="--i:2"><div class="row"><span class="mono">Lépés</span><span class="n mass">03</span></div><div><h3 class="it">Egyedi terv</h3><p>Elkészül a minta, és addig finomítjuk, amíg tényleg a tiéd nem lesz.</p></div></div>
-      <div class="card" style="--i:3"><div class="row"><span class="mono">Lépés</span><span class="n mass">04</span></div><div><h3 class="it">A nap</h3><p>Stencil, tükör, közös jóváhagyás – és indul a tű. Utána részletes gondozási útmutatót kapsz.</p></div></div>
+      <div class="card" style="--i:0"><div class="cimg"><img src="img/p14086379.jpg" alt="" width="1100" height="1400"><span class="n mass">01</span></div><div class="cbody"><span class="mono">Lépés 01 / 04</span><h3 class="it fit" data-max="92">Üzenet</h3><p>Írd meg az ötleted, a helyet és a méretet. Referenciafotó sokat segít.</p></div></div>
+      <div class="card" style="--i:1"><div class="cimg"><img src="img/p5801024.jpg" alt="" width="1100" height="1400"><span class="n mass">02</span></div><div class="cbody"><span class="mono">Lépés 02 / 04</span><h3 class="it fit" data-max="92">Konzultáció</h3><p>Átbeszéljük a stílust, az elhelyezést, az árat és az időtartamot.</p></div></div>
+      <div class="card" style="--i:2"><div class="cimg"><img src="img/p18875614.jpg" alt="" width="1100" height="1400"><span class="n mass">03</span></div><div class="cbody"><span class="mono">Lépés 03 / 04</span><h3 class="it fit" data-max="92">Egyedi terv</h3><p>Elkészül a minta, és addig finomítjuk, amíg tényleg a tiéd nem lesz.</p></div></div>
+      <div class="card" style="--i:3"><div class="cimg"><img src="img/p19257754.jpg" alt="" width="1100" height="1400"><span class="n mass">04</span></div><div class="cbody"><span class="mono">Lépés 04 / 04</span><h3 class="it fit" data-max="92">A nap</h3><p>Stencil, tükör, közös jóváhagyás – és indul a tű. Utána részletes gondozási útmutatót kapsz.</p></div></div>
     </div>
   </section>
 
   <section class="info wrap" id="tudnivalok">
     <div class="grid">
-      <div><span class="mono" style="color:var(--grey)">( Tudnivalók )</span><h2 class="mass" style="margin-top:14px">Jó<br>tudni</h2></div>
+      <div><span class="mono" style="color:var(--grey)">( Tudnivalók )</span><h2 class="mass fit" data-max="150" style="margin-top:14px">Jó tudni</h2></div>
       <div>
         <details class="qa" name="qa"><summary>Mennyibe kerül? <i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p>A mérettől, a részletességtől és a helytől függ. Írd meg az ötleted, és pontos ajánlatot kapsz – rejtett költségek nélkül.</p></details>
         <details class="qa" name="qa"><summary>Hogyan készüljek? <i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p>Aludd ki magad, egyél rendesen előtte, és előző nap kerüld az alkoholt. Kényelmes ruhában gyere, ami szabadon hagyja a helyet.</p></details>
@@ -398,7 +427,7 @@ footer a:hover{color:var(--accent)}
 <section class="book" id="foglalas">
   <div class="wrap">
     <span class="mono" style="color:#8d877e">( Foglalás )</span>
-    <h2 class="huge mass" style="margin-top:14px">Kezd<br>jük <span class="it">el.</span></h2>
+    <h2 class="huge mass" style="margin-top:14px"><span class="fit" data-max="330">Kezdjük</span><span class="fit it" data-max="150">el.</span></h2>
     <div class="grid">
       <div>
         <p style="margin:0 0 22px;font-weight:500;font-size:18px;max-width:30ch;color:#cfcac2">Írd meg, mit képzelsz el – a többit megbeszéljük. Ha gyorsabb, egy koppintás.</p>
@@ -437,6 +466,6 @@ footer a:hover{color:var(--accent)}
 <div class="fab" id="fab"><a href="#foglalas" class="go" data-link><i></i>Időpontot kérek</a><a href="tel:+36209954809" class="call" aria-label="Hívás"><svg class="ico"><use href="#i-phone"/></svg></a></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>
