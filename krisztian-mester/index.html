@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hu"><head><meta charset="utf-8">
-<title>Gazsó Krisztián</title>
+<title>Ciprian Krisztián</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ezermester: csap, polc, ajtó, lámpa, festés. Állítsd össze a listát, küldd el, és írásos árat kapsz.">
 <meta name="theme-color" content="#f2f1ec">
@@ -69,7 +69,7 @@ header .tel{font-weight:700;text-decoration:none;display:flex;gap:8px;align-item
  .hero h1{font-size:clamp(44px,14.2vw,68px);padding-block:22px 18px}
 }
 </style>
-<header class="wrap"><a class="logo" href="#top"><i><svg class="i"><use href="#ok"/></svg></i>Gazsó Krisztián</a>
+<header class="wrap"><a class="logo" href="#top"><i><svg class="i"><use href="#ok"/></svg></i>Ciprian Krisztián</a>
 <nav aria-label="Fő menü"><a href="#munkak">Miben segítek</a><a href="#kesz">Munkák</a><a href="#ido">Mennyi idő</a><a href="#ajanlat">Ajánlat</a></nav>
 <a class="tel" href="tel:+36305550100" aria-label="Hívás: 06 30 555 0100"><svg class="i"><use href="#tel"/></svg><span>06 30 555 0100</span></a></header>
 <main id="top">
@@ -153,7 +153,7 @@ header .tel{font-weight:700;text-decoration:none;display:flex;gap:8px;align-item
 .gombok{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.gombok .btn.k{flex:1 1 150px}.err{color:#b02600;font-weight:500;min-height:26px;margin-top:8px}.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:14px 14px 14px 3px;padding:16px 18px}
 @media(max-width:820px){.ag{grid-template-columns:minmax(0,1fr)}.urlap{margin-inline:calc(var(--g)*-1 + 8px)}}
 </style>
-<section class="aj sec" id="ajanlat"><div class="wrap ag"><div><h2>Küldd el, és írok egy árat</h2><p>A listád már benne van. Ha inkább beszélnél, hívj.</p><address><a href="tel:+36305550100">06 30 555 0100</a><button id="mailc" type="button">hello@gazsokrisztian.example</button></address></div>
+<section class="aj sec" id="ajanlat"><div class="wrap ag"><div><h2>Küldd el, és írok egy árat</h2><p>A listád már benne van. Ha inkább beszélnél, hívj.</p><address><a href="tel:+36305550100">06 30 555 0100</a><button id="mailc" type="button">hello@cipriankrisztian.example</button></address></div>
 <form class="urlap" id="u" novalidate><div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 <fieldset class="on"><legend>Mit kell megcsinálni?</legend><label class="sr" for="mi">Feladatok</label><textarea id="mi" placeholder="Például: csöpög a csap, leszakadt egy polc"></textarea></fieldset>
 <fieldset><legend>Hol és mikor?</legend><label class="l" for="hol">Település vagy kerület</label><input type="text" id="hol" autocomplete="address-level2" enterkeyhint="next"><p class="l" style="font-weight:500;margin:16px 0 6px">Mennyire sürgős?</p><div class="mik"><label><input type="radio" name="m" value="minél előbb">Minél előbb</label><label><input type="radio" name="m" value="pár héten belül" checked>Pár héten belül</label><label><input type="radio" name="m" value="ráér">Ráér</label></div></fieldset>
@@ -212,13 +212,13 @@ footer{background:var(--ink);color:#fff;padding-block:clamp(40px,6vw,80px) 30px;
  footer{padding-bottom:96px}
 }
 </style>
-<footer class="wrap"><b>Gazsó Krisztián</b><p><span>Demó oldal. Az elérhetőség és a szövegek minták.</span><span>Fotók: Pexels</span></p></footer>
+<footer class="wrap"><b>Ciprian Krisztián</b><p><span>Demó oldal. Az elérhetőség és a szövegek minták.</span><span>Fotók: Pexels</span></p></footer>
 <div class="bar" id="bar"><button class="al li" id="blist" type="button" aria-expanded="false" aria-controls="side"><span class="n" id="bn">0</span><span id="blt">Listám</span></button><a class="al ti" href="tel:+36305550100" aria-label="Hívás"><svg class="i"><use href="#tel"/></svg></a><a class="fo al" href="#ajanlat">Árat kérek</a><div class="ur gy" id="gy"><span id="gyt">0/3</span></div><button class="ur fo" id="btov" type="button">Tovább</button></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ic=n=>`<svg class="i"><use href="#${n}"/></svg>`,esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-const TEL='+36305550100',MAIL='hello@gazsokrisztian.example';
+const TEL='+36305550100',MAIL='hello@cipriankrisztian.example';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // [név, óra, x%, y%]: a pontok a hero fotóján
 const HOT=[['Csaptelep csere',1,22.7,50],['Szekrényajtó beállítás',.5,23,24],['Polc felrakása',.5,56.5,21.5],['Sütő beszerelése',1,46.5,63],['Lámpa felszerelése',.5,83,16],['Falfestés',8,68,36],['Széklábak rögzítése',.5,86,67],['Karnis felrakása',1,93,31],['Csempe javítás',2,38,42],['Szegélyléc pótlása',1.5,66,77.5]];
