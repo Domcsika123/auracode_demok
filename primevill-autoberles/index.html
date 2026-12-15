@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Primevill | Prémium autóbérlés</title>
-<meta name="description" content="Prémium autók bérbeadása napokra, hétvégére vagy hosszabb útra. Válassz autót, jelöld ki a napokat, és azonnal látod az árat.">
+<title>Primevill | Autóbérlés</title>
+<meta name="description" content="Megbízható bérautók egy naptól több hétig: kompakt, családi, SUV és kisbusz. Válassz autót, jelöld ki a napokat, és azonnal látod az árat.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="Primevill | Prémium autóbérlés">
+<meta property="og:title" content="Primevill | Autóbérlés">
 <meta property="og:image" content="https://domcsika123.github.io/auracode_demok/primevill-autoberles/img/og.jpg">
 <link rel="preload" href="fonts/imbue-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/cut-m4.webp" as="image">
+<link rel="preload" href="img/cut-duster.webp" as="image">
 <style>
 @font-face{font-family:Imbue;src:url(fonts/imbue-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Imbue;src:url(fonts/imbue-latin-ext-standard-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
@@ -48,7 +48,7 @@ h2{font-size:clamp(50px,7.4vw,112px)}
 .hero{position:relative;min-height:var(--hero-h,640px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(60% 46% at 50% 74%,#26282b 0,#0c0d0e 60%,#000 100%)}
 .hero-t{padding:clamp(88px,11vw,118px) var(--gut) 0;text-align:center;position:relative;z-index:3}
 .hero h1{font-size:clamp(54px,7.200vw,108px)}
-.hero-t p{color:#c9cacd;max-width:44ch;margin:12px auto 0}
+.hero-t p{color:#c9cacd;max-width:44ch;margin:12px auto 0;text-wrap:balance}
 .stage{flex:1 1 0;min-height:270px;container-type:size;position:relative;margin-top:10px;touch-action:pan-y}
 .car{--u:min(43cqw,108cqh);position:absolute;left:50%;bottom:9cqh;width:calc(var(--u)*var(--w));padding:0;translate:calc(-50% + var(--p)*var(--u)*var(--o,.9)) 0;scale:.8;transform-origin:50% 100%;transition:translate .75s var(--ease),scale .75s var(--ease);z-index:1}
 .car img{width:100%;height:auto;filter:brightness(.3) saturate(.25);transition:filter .6s}
@@ -74,15 +74,15 @@ h2{font-size:clamp(50px,7.4vw,112px)}
 .pick-p{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* állítás */
-.say{background:var(--asphalt);padding:clamp(90px,13vw,200px) var(--gut)}
+.say{background:var(--paper);color:var(--ink);padding:clamp(90px,13vw,200px) var(--gut)}
 .say p{font-family:var(--serif);font-size:clamp(46px,7.600vw,124px);line-height:1.04;letter-spacing:-.015em;max-width:19ch;text-wrap:pretty}
-.say div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:clamp(48px,7vw,100px);border-top:1px solid var(--line);padding-top:24px;color:#cfd0d2}
-.say b{display:block;color:#fff;font-weight:600}
+.say div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:clamp(48px,7vw,100px);border-top:1px solid #b9b8b2;padding-top:24px;color:#4b4c4f}
+.say b{display:block;color:var(--ink);font-weight:600}
 
 /* menete */
 .how{position:relative;overflow:hidden;background:#0b0b0c}
 .how-bg{position:absolute;inset:-60px;opacity:0;transition:opacity .7s}
-.how-bg img{width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.42)}
+.how-bg img{width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.32)}
 .how-bg.on{opacity:1}
 .how-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);padding:clamp(80px,9vw,140px) var(--gut);align-items:center}
 .how-ph{position:relative;aspect-ratio:1;max-height:640px;width:100%}
@@ -176,8 +176,8 @@ details p{color:#cfd0d2;padding:0 40px 26px 0;max-width:62ch}
 
 /* zárás */
 .end{position:relative;background:#05080c}
-.end>img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 88%}
-.end-t{position:absolute;right:var(--gut);top:50%;translate:0 -50%;width:min(46%,680px)}
+.end>img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 72%}
+.end-t{position:absolute;left:var(--gut);top:50%;translate:0 -50%;width:min(40%,600px)}
 .end h2{margin-bottom:28px}
 footer{padding:44px var(--gut) 130px;display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;color:var(--fog);font-size:15px}
 footer p{max-width:60ch}footer button{min-height:44px;text-decoration:underline;text-underline-offset:4px;padding:0}footer a{display:inline-flex;min-height:44px;align-items:center}
@@ -216,6 +216,7 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
  .tel span{display:none}.tel .ic{width:20px;height:20px}
  .hero-t p{font-size:16px;max-width:32ch}
  .car{--u:min(88cqw,120cqh);--o:.8;bottom:15cqh}
+ .car{width:min(calc(var(--u)*var(--w)),94cqw)}
  .car img{filter:brightness(.5) saturate(.4)}
  .hero h1{font-size:clamp(50px,16.500vw,76px)}
  .car:not(.on){scale:.72}
@@ -250,7 +251,7 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
  .cars{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gut)*-1);padding:0 var(--gut);scroll-padding-left:var(--gut);scrollbar-width:none}
  .cars button{flex:0 0 44%;scroll-snap-align:start}
  .bill{position:static;margin-inline:calc(var(--gut)*-1);padding:34px var(--gut)}
- .end>img{aspect-ratio:4/5;object-position:28% 100%}
+ .end>img{aspect-ratio:4/5;object-position:88% 100%}
  .end-t{inset:36px var(--gut) auto;translate:none;width:auto}
  .dock .red{padding:0 18px}
 }
@@ -272,8 +273,8 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
 </script>
 <section class="hero first" id="hero">
   <div class="hero-t">
-    <h1>Melyik kulcsot kéred?</h1>
-    <p>Prémium autók bérbe egy napra, egy hétvégére vagy egy hosszú útra.</p>
+    <h1>Melyik autóval mész?</h1>
+    <p>Megbízható bérautók munkára, hétvégére és családi nyaralásra.</p>
   </div>
   <div class="stage" id="stage"></div>
   <div class="pick">
@@ -284,11 +285,11 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
 </section>
 
 <section class="say">
-  <p>Vezesd azt az autót, amelyik után eddig csak megfordultál.</p>
+  <p>Kell egy autó pár napra? Válassz, foglalj, indulj.</p>
   <div>
     <span><b>Az autó hozzád megy</b>Átveheted nálunk, vagy odavisszük, ahol vagy.</span>
     <span><b>Az ár előre látszik</b>Napok, kilométer, extrák: minden tétel külön sorban.</span>
-    <span><b>Átadjuk, be is mutatjuk</b>Indulás előtt végigmegyünk veled az autón.</span>
+    <span><b>Tiszta és átnézett</b>Minden autót kitakarítva, tele tankkal adunk át.</span>
   </div>
 </section>
 
@@ -296,7 +297,7 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
   <div id="hbg"></div>
   <div class="how-in">
     <div class="how-ph" id="hph"></div>
-    <div><h2>Így jutsz a volán mögé</h2><div class="steps" id="steps"></div></div>
+    <div><h2>Így bérelsz autót</h2><div class="steps" id="steps"></div></div>
   </div>
 </section>
 
@@ -321,8 +322,9 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
         <div class="cal" id="cal"></div></div>
       <div class="f"><label class="f-h" for="km">Tervezett út <span id="kl"></span></label><input type="range" id="km" min="100" max="3000" step="50" value="250"></div>
       <div class="f" style="padding-bottom:0"><div class="f-h">Extrák</div>
-        <label class="ck"><input type="checkbox" data-x="0"><span>Kiszállítás és elhozatal</span><b>20 000 Ft</b></label>
-        <label class="ck"><input type="checkbox" data-x="1"><span>Második vezető</span><b>10 000 Ft</b></label>
+        <label class="ck"><input type="checkbox" data-x="0"><span>Kiszállítás és elhozatal</span><b>8 000 Ft</b></label>
+        <label class="ck"><input type="checkbox" data-x="1"><span>Második vezető</span><b>3 000 Ft</b></label>
+        <label class="ck"><input type="checkbox" data-x="2"><span>Gyerekülés</span><b>3 000 Ft</b></label>
       </div>
     </div>
     <aside class="bill">
@@ -341,8 +343,8 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
 <section class="terms" id="feltetelek">
   <h2>Mielőtt elviszed</h2>
   <div>
-    <details name="t" open><summary>Ki bérelhet?</summary><p>Aki elmúlt 25 éves, és legalább 3 éve van B kategóriás jogosítványa. Az átvételhez személyi igazolvány, lakcímkártya és jogosítvány kell.</p></details>
-    <details name="t"><summary>Mennyi a kaució?</summary><p>Autótól függően 300 000 és 2 000 000 Ft között. Visszavételkor, az autó átnézése után kapod vissza.</p></details>
+    <details name="t" open><summary>Ki bérelhet?</summary><p>Aki elmúlt 21 éves, és legalább 1 éve van B kategóriás jogosítványa. Az átvételhez személyi igazolvány, lakcímkártya és jogosítvány kell.</p></details>
+    <details name="t"><summary>Mennyi a kaució?</summary><p>Autótól függően 80 000 és 250 000 Ft között. Visszavételkor, az autó átnézése után kapod vissza.</p></details>
     <details name="t"><summary>Mennyit mehetek vele?</summary><p>Napi 250 km benne van az árban. E fölött kilométerdíj van, amit a kalkulátor előre kiszámol.</p></details>
     <details name="t"><summary>Kivihetem külföldre?</summary><p>Igen, az Európai Unióba, előzetes egyeztetéssel. A kérésnél írd meg, merre indulsz.</p></details>
     <details name="t"><summary>Tele tankkal kell visszahozni?</summary><p>Igen. Tele tankkal adjuk át, és úgy kérjük vissza.</p></details>
@@ -350,8 +352,8 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
 </section>
 
 <section class="end">
-  <img src="img/finale.webp" srcset="img/finale-s.webp 800w,img/finale.webp 1500w" sizes="100vw" width="1500" height="1001" loading="lazy" alt="Piros sportautó bekapcsolt fényszórókkal egy éjszakai parkolóban">
-  <div class="end-t"><h2>Már jár a motor.</h2><a class="btn red" href="#foglalas">Megnézem az árat</a></div>
+  <img src="img/finale.webp" srcset="img/finale-s.webp 800w,img/finale.webp 1500w" sizes="100vw" width="1500" height="1575" loading="lazy" alt="Narancssárga SUV egy nyílt országúton">
+  <div class="end-t"><h2>Merre indulsz?</h2><a class="btn red" href="#foglalas">Megnézem az árat</a></div>
 </section>
 </main>
 <footer>
@@ -369,29 +371,29 @@ dialog>p{padding:20px var(--gut) 34px;color:var(--fog)}
 <dialog id="menu" aria-label="Menü">
   <div class="top"><span></span><span class="logo">Primevill</span><button class="menu-btn" id="mc">Bezárás</button></div>
   <nav><a href="#flotta">Flotta</a><a href="#menete">Így megy</a><a href="#foglalas">Árkalkulátor</a><a href="#feltetelek">Feltételek</a></nav>
-  <p>Prémium autóbérlés</p>
+  <p>Autóbérlés egy naptól több hétig</p>
 </dialog>
 
 <script>
 /* ===== Cserélhető adatok (MINTA) ===== */
 const TEL='+36 70 000 0000', MAIL='foglalas@primevill.example';
 const CARS=[
- {id:'m4',n:'BMW M4',k:'Sportkupé',le:431,s:'4,1',f:4,p:75000,x:150,t:'Négy ülés, hátsókerék-hajtás, és egy sorhatos, amiért érdemes letekerni az ablakot.',op:'50% 60%'},
- {id:'g63',n:'Mercedes-AMG G\u00a063',k:'Terepjáró',le:571,s:'5,4',f:5,p:130000,x:250,t:'Magasan ülsz, öten fértek, és minden ajtócsukás úgy szól, mint egy széfé.',op:'45% 60%'},
- {id:'720s',n:'McLaren 720S',k:'Szupersport',le:720,s:'2,9',f:2,p:330000,x:700,t:'Karbonváz, felfelé nyíló ajtók. Egy nap, amire évek múlva is emlékszel.',op:'50% 70%'},
- {id:'huracan',n:'Lamborghini Huracán',k:'Szupersport',le:610,s:'3,2',f:2,p:350000,x:750,t:'Szívó V10-es a hátad mögött. Alagútban a legjobb.',op:'60% 55%'},
- {id:'gtr',n:'Mercedes-AMG GT R',k:'Sportkupé',le:585,s:'3,6',f:2,p:230000,x:500,t:'Hosszú orr, rövid hátsó, pályára hangolt futómű, rendszámmal.',op:'50% 60%'},
- {id:'conti',n:'Bentley Continental GT',k:'Gran turismo',le:560,s:'4,8',f:4,p:120000,x:300,t:'Esküvőre, évfordulóra vagy egy csendes ezer kilométerre.',op:'50% 50%'}];
-const XTRA=[['Kiszállítás és elhozatal',20000],['Második vezető',10000]], KMDAY=250;
-const STEPS=[['Kiválasztod','Autó, napok, kilométer. A végösszeget rögtön látod.','valaszt'],['Átveszed','Aláírjuk a szerződést, átnézzük együtt az autót, és tiéd a kulcs.','kulcs'],['Elindulsz','Tele tank, matrica, biztosítás rendben. Neked csak vezetni kell.','start'],['Visszahozod','Átnézzük az autót, és visszakapod a kauciót.','garazs']];
+ {id:'focus',n:'Ford Focus',k:'Kompakt',f:5,c:'316 l',v:'kézi',p:14000,x:40,t:'Városba és országútra is jó. Könnyű parkolni vele, és keveset eszik.',op:'50% 60%'},
+ {id:'golf',n:'Volkswagen Golf',k:'Kompakt',f:5,c:'380 l',v:'automata',p:18000,x:45,t:'Automata váltó, kényelmes ülések. Hosszabb úton sem fáradsz el benne.',op:'50% 60%'},
+ {id:'duster',n:'Dacia Duster',k:'SUV',f:5,c:'467 l',v:'kézi',p:17000,x:45,t:'Magasan ülsz, sok csomag elfér, és egy földúttól sem ijed meg.',op:'50% 60%'},
+ {id:'superb',n:'Škoda Superb',k:'Családi',f:5,c:'625 l',v:'automata',p:26000,x:55,t:'Óriási hátsó lábtér és csomagtartó. Családnak és üzleti útra is.',op:'50% 60%'},
+ {id:'santafe',n:'Hyundai Santa Fe',k:'SUV',f:5,c:'634 l',v:'automata',p:32000,x:60,t:'Tágas SUV nyaralásra: babakocsi, bőröndök és a kutya is befér.',op:'50% 60%'},
+ {id:'transit',n:'Ford Transit',k:'Kisbusz',f:9,c:'tágas',v:'kézi',p:38000,x:70,t:'Kilencen egy autóban, B kategóriás jogosítvánnyal. Csapatnak, baráti útra.',op:'50% 70%'}];
+const XTRA=[['Kiszállítás és elhozatal',8000],['Második vezető',3000],['Gyerekülés',3000]], KMDAY=250;
+const STEPS=[['Kiválasztod','Autó, napok, kilométer. A végösszeget rögtön látod.','valaszt'],['Átveszed','Aláírjuk a szerződést, átnézzük együtt az autót, és tiéd a kulcs.','kulcs'],['Elindulsz','Tele tankkal, biztosítással, autópálya-matricával kapod az autót.','start'],['Visszahozod','Átnézzük az autót, és visszakapod a kauciót.','vissza']];
 /* cut-out autók a hero-ban: szélesség, fényszórók helye */
-const HERO=[{c:1,w:.84,r:[1100,1064],l:['18%','82%','53%'],f:'cut-g63'},{c:0,w:1,r:[944,711],l:['14%','88%','43%'],f:'cut-m4'},{c:2,w:1.06,r:[1200,782],l:['9%','92%','55%'],f:'cut-720s'}];
+const HERO=[{c:1,w:.92,r:[1150,934],l:['13%','87%','65%'],f:'cut-golf'},{c:2,w:1.3,r:[1500,742],l:['70%','95%','50%'],f:'cut-duster'},{c:4,w:.92,r:[887,679],l:['14%','88%','45%'],f:'cut-santafe'}];
 
 const $=s=>document.getElementById(s),ft=n=>n.toLocaleString('hu-HU').replace(/\s/g,' ')+' Ft';
 const buzz=()=>navigator.vibrate&&matchMedia('(pointer:coarse)').matches&&navigator.vibrate(8);
-const rate=(c,d)=>Math.round(c.p*(d>=7?.78:d>=3?.88:1)/1000)*1000;
+const rate=(c,d)=>Math.round(c.p*(d>=7?.78:d>=3?.88:1)/500)*500;
 const mob=matchMedia('(max-width:860px)');
-let car=0,tier=1,a=null,b=null,touched=true;
+let car=2,tier=1,a=null,b=null,touched=true;
 const go=id=>$(id).scrollIntoView();
 const press=(box,el)=>[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===el));
 
@@ -404,7 +406,7 @@ let h=1;
 $('stage').innerHTML=HERO.map((x,i)=>`<button class="car" data-i="${i}" style="--w:${x.w};--l1:${x.l[0]};--l2:${x.l[1]};--ly:${x.l[2]}" aria-label="${CARS[x.c].n}"><img src="img/${x.f}.webp" width="${x.r[0]}" height="${x.r[1]}" alt=""><img class="refl" src="img/${x.f}.webp" width="${x.r[0]}" height="${x.r[1]}" alt=""><i></i><i></i></button>`).join('');
 const hc=[...$('stage').children];
 function hero(n,user){h=(n+3)%3;hc.forEach((e,i)=>{let p=i-h;if(p>1)p-=3;if(p<-1)p+=3;e.style.setProperty('--p',p);e.classList.toggle('on',!p)});
- const c=CARS[HERO[h].c];$('pn').textContent=c.n;$('ps').textContent=`${c.le} lóerő, ${c.s} s százra`;$('pp').textContent=ft(c.p)+'/nap';
+ const c=CARS[HERO[h].c];$('pn').textContent=c.n;$('ps').textContent=`${c.f} ülés, ${c.c} csomagtér, ${c.v}`;$('pp').textContent=ft(c.p)+'/nap';
  if(user){$('hero').classList.remove('first');buzz();setCar(HERO[h].c)}}
 hc.forEach((e,i)=>e.onclick=()=>i!==h&&hero(i,1));
 $('prev').onclick=()=>hero(h-1,1);$('next').onclick=()=>hero(h+1,1);
@@ -423,7 +425,7 @@ const st=n=>['steps','hph','hbg'].forEach(k=>[...$(k).children].forEach((e,i)=>{
 const kinds=['Mind',...new Set(CARS.map(c=>c.k))];
 $('chips').innerHTML=kinds.map((k,i)=>`<button class="chip" aria-pressed="${!i}">${k}</button>`).join('');
 $('seg').innerHTML=[['1–2 nap',1],['3–6 nap',3],['7 naptól',7]].map((s,i)=>`<button data-d="${s[1]}" aria-pressed="${!i}">${s[0]}</button>`).join('');
-$('rows').innerHTML=CARS.map((c,i)=>`<article class="row" data-k="${c.k}"><div class="row-t"><div><h3>${c.n}</h3><p>${c.t}</p></div><div><dl class="spec"><dt>lóerő</dt><dd>${c.le}</dd><dt>0–100 km/h</dt><dd>${c.s} s</dd><dt>ülés</dt><dd>${c.f}</dd></dl><div class="buy"><span class="pr"><span data-pr="${i}"></span> <small>/ nap</small></span><button class="btn ghost" data-b="${i}">Ezt kérem</button></div></div></div><div class="row-i"><img src="img/${c.id}.webp" srcset="img/${c.id}-s.webp 800w,img/${c.id}.webp 1500w" sizes="(max-width:860px) 86vw,58vw" style="--op:${c.op}" loading="lazy" alt="${c.n}"></div></article>`).join('');
+$('rows').innerHTML=CARS.map((c,i)=>`<article class="row" data-k="${c.k}"><div class="row-t"><div><h3>${c.n}</h3><p>${c.t}</p></div><div><dl class="spec"><dt>ülés</dt><dd>${c.f}</dd><dt>csomagtér</dt><dd>${c.c}</dd><dt>váltó</dt><dd>${c.v}</dd></dl><div class="buy"><span class="pr"><span data-pr="${i}"></span> <small>/ nap</small></span><button class="btn ghost" data-b="${i}">Ezt kérem</button></div></div></div><div class="row-i"><img src="img/${c.id}.webp" srcset="img/${c.id}-s.webp 800w,img/${c.id}.webp 1500w" sizes="(max-width:860px) 86vw,58vw" style="--op:${c.op}" loading="lazy" alt="${c.n}"></div></article>`).join('');
 $('dots').innerHTML=CARS.map(()=>'<i></i>').join('');
 const rows=[...$('rows').children],dots=[...$('dots').children];
 const prices=()=>document.querySelectorAll('[data-pr]').forEach(e=>e.textContent=ft(rate(CARS[e.dataset.pr],tier)));
@@ -483,7 +485,7 @@ let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on')
 $('cpm').onclick=async()=>{try{await navigator.clipboard.writeText(MAIL);toast('E-mail-cím másolva')}catch{toast(MAIL)}};
 const M=$('menu');$('mo').onclick=()=>M.showModal();$('mc').onclick=()=>M.close();M.querySelectorAll('nav a').forEach(x=>x.onclick=()=>M.close());
 
-hero(1);press($('cars'),$('cars').children[0]);cal();calc();
+hero(1);press($('cars'),$('cars').children[car]);cal();calc();
 </script>
 </body>
 </html>
