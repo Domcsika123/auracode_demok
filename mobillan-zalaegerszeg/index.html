@@ -171,17 +171,25 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 .map .p.f{fill:var(--ink);stroke:#a59c99;stroke-width:1.800}
 .map .p.sel{stroke:#fff;stroke-width:3}
 .map .lab{font-size:16px;font-weight:700;fill:#fff;paint-order:stroke;stroke:var(--ink);stroke-width:6px;stroke-linejoin:round}
-.leg{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:24px;font-size:15.500px}
-.leg span{display:flex;align-items:center;gap:9px}
-.leg i{width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px var(--b,transparent)}
-.place{margin-top:26px;border-top:1px solid #54494a;padding-top:22px;min-height:168px}
+.place{margin:30px 0 26px;min-height:150px}
 .place h3{font-size:30px;font-stretch:112%;font-weight:800}
 .place p{color:#e2dcd9;margin:6px 0 16px;max-width:46ch}
-.towns{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
-.towns button{min-height:36px;padding:0 13px;border-radius:99px;background:#3a2f30;font-size:15px;font-weight:500;white-space:nowrap}
-.towns button:hover{background:#54494a}
-.towns button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.towns button.f{background:none;box-shadow:inset 0 0 0 1px #6f6364}
+.grp{border-top:1px solid #54494a}
+.grp:last-child{border-bottom:1px solid #54494a}
+.grp>button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;text-align:left;font-size:18px;font-weight:700}
+.grp>button i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px var(--b,transparent);flex:none}
+.grp>button small{font-size:15px;font-weight:400;color:#cdc6c3;margin-left:auto}
+.grp>button::after{content:"";width:14px;height:14px;flex:none;margin-right:4px;background:linear-gradient(currentColor,currentColor) 50%/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 14px no-repeat;transition:transform .25s}
+.grp>button[aria-expanded=true]::after{transform:rotate(45deg)}
+.grp ul{columns:3 130px;column-gap:20px;padding:0 0 18px 28px}
+.grp ul[hidden]{display:none}
+.grp li{break-inside:avoid}
+.grp li button{min-height:34px;font-size:16px;color:#e2dcd9;text-align:left}
+.grp li button:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.grp li button[aria-pressed=true]{color:var(--yellow);font-weight:700}
+.map .p,.map .nm{transition:r .2s,opacity .25s}
+.map .dim{opacity:.16}
+.map .nm{font-size:12.500px;fill:#bdb4b1}
 
 /* tv + telefon */
 .tv{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -306,9 +314,12 @@ footer .demo{grid-column:1/-1;border-top:1px solid #3a2f30;padding-top:20px;font
  .speeds button{padding:12px 11px}
  .speeds span{font-size:13.500px}
  .quiz .q>span{flex-basis:100%}
- .towns,.mail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
- .towns button,.mail button{min-height:44px;flex:none}
+ .mail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
+ .mail button{min-height:44px;flex:none}
  .place{min-height:186px}
+ .grp ul{columns:2}
+ .grp li button{min-height:44px;width:100%}
+ .cg{gap:0}.cg>div:first-child{display:contents}.cg .map{order:1;margin-top:28px}.cg .place{order:2}.cg #towns{order:3}
  .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border:0;margin:26px calc(var(--pad)*-1) 0;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
  .plan,.plan:first-child{flex:0 0 80%;scroll-snap-align:start;border:0;background:var(--paper);border-radius:12px;padding:22px}
  .dots{display:flex;gap:7px;align-items:center;margin-top:16px;font-size:15px;color:var(--grey)}
@@ -338,6 +349,7 @@ footer .demo{grid-column:1/-1;border-top:1px solid #3a2f30;padding-top:20px;font
 }
 @media (max-width:350px){.speeds b{font-size:26px}.mbar a,.mbar button{font-size:14.500px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}html{scroll-behavior:auto}}
+@media (min-width:861px){.cg{align-items:start}}
 </style>
 </head>
 <body>
@@ -401,10 +413,9 @@ footer .demo{grid-column:1/-1;border-top:1px solid #3a2f30;padding-top:20px;font
 </div></section>
 
 <section class="sec cover" id="lefedettseg"><div class="wrap cg">
- <div><h2>Ahová elérünk</h2><p class="lead" style="margin-top:14px">Koppintson egy pontra vagy egy névre, és megmutatjuk, mi érhető el ott.</p>
-  <div class="leg"><span><i style="--c:var(--yellow)"></i>Optika és mikrohullám</span><span><i style="--c:#58b9ec"></i>Mikrohullám</span><span><i style="--c:transparent;--b:#a59c99"></i>Tervezett</span></div>
+ <div><h2>Ahová elérünk</h2><p class="lead" style="margin-top:14px">Koppintson a térképre, vagy keresse meg a települését a listában.</p>
   <div class="place" id="place" aria-live="polite"></div>
-  <div class="towns" id="towns"></div>
+  <div id="towns"></div>
  </div>
  <div class="map" id="map"></div>
 </div></section>
@@ -562,15 +573,19 @@ $('#fa').addEventListener('input',()=>S.auto=0);
 
 /* ---- térkép ---- */
 const X=l=>(l-16.55)*761,Y=l=>(47.135-l)*1112,zx=X(16.851),zy=Y(46.839);
-const dots=T.filter(t=>t.lat);
-$('#map').innerHTML=`<svg viewBox="0 0 404 500" role="img" aria-label="Lefedettségi térkép Zalaegerszeg körül"><g>${[10,20,30].map(k=>`<circle class="ring" cx="${zx}" cy="${zy}" r="${k*10}"/>`).join('')}<text x="${zx+86}" y="${zy-62}">10 km</text><text x="${zx+146}" y="${zy-146}">20 km</text></g>${dots.map(t=>`<circle class="p ${t.k==='m'?'':t.k==='c'?'z':t.k}" data-n="${t.n}" cx="${X(t.lon).toFixed(1)}" cy="${Y(t.lat).toFixed(1)}" r="${t.k==='c'?13:t.k==='f'?5:6.5}"/>`).join('')}<text class="lab" id="lab"></text></svg>`;
-const ord=T.filter(t=>t.k==='c').concat(T.filter(t=>t.k!=='c').sort((a,b)=>(a.k==='f')-(b.k==='f')||a.n.localeCompare(b.n,'hu')));
-$('#towns').innerHTML=ord.map(t=>`<button type="button" class="press ${t.k==='f'?'f':''}" data-n="${t.n}">${t.n}</button>`).join('');
-function pick(t){S.place=t;const r=info(t);$$('#towns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===t.n));
+const dots=T.filter(t=>t.lat),NM=['Zalalövő','Vasvár','Bak','Egervár','Vaspör','Zalatárnok','Pacsa','Kustánszeg','Bezeréd'];
+$('#map').innerHTML=`<svg viewBox="0 0 432 534" role="img" aria-label="Lefedettségi térkép Zalaegerszeg körül"><g>${[10,20].map(k=>`<circle class="ring" cx="${zx}" cy="${zy}" r="${k*10}"/>`).join('')}<text x="${zx+86}" y="${zy-62}">10 km</text><text x="${zx+146}" y="${zy-146}">20 km</text></g>${dots.map(t=>`<circle class="p ${t.k==='m'?'':t.k==='c'?'z':t.k}" data-n="${t.n}" cx="${X(t.lon).toFixed(1)}" cy="${Y(t.lat).toFixed(1)}" r="${t.k==='c'?13:t.k==='f'?5:6.5}"/>`).join('')}${NM.map(n=>{const t=find(n),e=X(t.lon)>330,v={'Zalalövő':-13,'Kustánszeg':20}[n];if(v)return `<text class="nm" data-n="${n}" x="${X(t.lon).toFixed(1)}" y="${(Y(t.lat)+v).toFixed(1)}" text-anchor="middle">${n}</text>`;return `<text class="nm" data-n="${n}" x="${(X(t.lon)+(e?-11:11)).toFixed(1)}" y="${(Y(t.lat)+4).toFixed(1)}" text-anchor="${e?"end":"start"}">${n}</text>`}).join('')}<text class="lab" id="lab"></text></svg>`;
+const G=[['Zalaegerszeg és városrészei','cz','--c:var(--yellow)'],['Környező települések','m','--c:#58b9ec'],['Ahová tervezzük','f','--c:transparent;--b:#a59c99']];
+$('#towns').innerHTML=G.map(([h,k,c],i)=>{const l=T.filter(t=>k.includes(t.k)).sort((a,b)=>(b.k==='c')-(a.k==='c')||a.n.localeCompare(b.n,'hu'));return `<div class="grp"><button type="button" aria-expanded="false" aria-controls="gl${i}" data-g="${k}"><i style="${c}"></i>${h}<small>${l.length}</small></button><ul id="gl${i}" hidden>${l.map(t=>`<li><button type="button" data-n="${t.n}">${t.n}</button></li>`).join('')}</ul></div>`}).join('');
+// a nyitott csoport kiemelkedik a térképen, a többi elhalványul
+function group(k){$$('#towns [data-g]').forEach(b=>{const o=b.dataset.g===k;b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o});$$('#map .p,#map .nm').forEach(c=>c.classList.toggle('dim',!!k&&!k.includes(find(c.dataset.n).k)))}
+function pick(t){S.place=t;const r=info(t);$$('#towns li button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===t.n));
+ const og=$('#towns [aria-expanded=true]');if(og&&!og.dataset.g.includes(t.k))group('');
+ $$('#map .nm').forEach(x=>x.style.display=x.dataset.n===t.n?'none':'');
  $$('#map .p').forEach(c=>{const s=c.dataset.n===t.n;c.classList.toggle('sel',s);c.setAttribute('r',(s?3:0)+(c.classList.contains('z')&&c.dataset.n==='Zalaegerszeg'?13:c.classList.contains('f')?5:6.500))});
  const l=$('#lab');if(t.lat){const x=X(t.lon),rt=x>250;l.textContent=t.n;l.setAttribute('x',x+(rt?-16:18));l.setAttribute('y',Y(t.lat)+(t.k==='c'?-24:5));l.setAttribute('text-anchor',rt?'end':'start');if(t.k==='c'){l.setAttribute('x',x);l.setAttribute('text-anchor','middle')}}else l.textContent='';
  $('#place').innerHTML=`<h3>${t.n}</h3><p>${r.p}</p><a class="btn btn-y" href="${r.ok?'#csomagok':'#ajanlat'}" ${r.ok?`data-tech="${r.tech}"`:`data-req="Visszahívás: ${t.n}"`}>${r.ok?'Csomagot választok':'Szóljanak, ha indul'}</a>`}
-$('#towns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz();pick(find(b.dataset.n))}});
+$('#towns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();if(b.dataset.g)group(b.getAttribute('aria-expanded')==='true'?'':b.dataset.g);else{pick(find(b.dataset.n));if(innerWidth<=860)$('#map').scrollIntoView()}});
 // bárhová koppint, a legközelebbi települést választjuk
 $('#map svg').addEventListener('click',e=>{const s=e.currentTarget,m=s.getScreenCTM();const x=(e.clientX-m.e)/m.a,y=(e.clientY-m.f)/m.d;let b,bd=1e9;dots.forEach(t=>{const d=Math.hypot(X(t.lon)-x,Y(t.lat)-y)-(t.k==='c'?8:0);if(d<bd){bd=d;b=t}});if(bd<45){buzz();pick(b)}});
 pick(T[0]);S.place=null;
