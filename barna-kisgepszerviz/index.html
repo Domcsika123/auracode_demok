@@ -109,22 +109,6 @@ h1{font-size:clamp(50px,6.2vw,88px);line-height:.92}
 .ered .apro{font-size:14.5px;color:var(--halk);line-height:1.4}
 .ures-allapot{align-self:center;display:grid;gap:14px}
 
-/* naptár */
-.honapok{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g)*-1) 14px;padding:4px var(--g)}
-.honapok::-webkit-scrollbar{display:none}
-.honapok .chip{flex:1 0 auto;border-color:var(--grafit);padding:6px 10px;font-size:15px}
-.sorok{border-top:2px solid var(--grafit)}
-.sorok li{display:grid;grid-template-columns:minmax(150px,2fr) minmax(0,7fr) 110px;gap:20px;align-items:center;border-bottom:1px solid var(--grafit);padding:7px 0}
-.sorok .nev{font-family:SX,Impact,sans-serif;font-weight:800;font-size:23px;line-height:1.1}
-.ev{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
-.ev i{height:20px;border-radius:4px;background:#E4DFCD}
-.ev i.h{background:var(--fu)}.ev i.a{background:var(--nap)}
-.ev i.most{outline:3px solid var(--grafit);outline-offset:1px}
-.sorok .cimke{justify-self:end;min-width:100px;font-size:14px;padding:1px 8px;text-align:center}
-.sorok .cimke.p{background:transparent;border-color:#8d8f84;color:var(--halk)}
-.jelek{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14.5px;font-weight:600}.jelek span{display:inline-flex;align-items:center;gap:8px}.jelek i{width:22px;height:16px;border-radius:4px}
-.naptar-szoveg{margin-top:10px;font-size:16.5px;line-height:1.45;max-width:72ch;min-height:1.5em}
-
 /* menete */
 .menet{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
 .kepek{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:end}
@@ -177,8 +161,6 @@ footer .also strong{color:var(--nap)}
  nav a{padding:0 10px}
  .kereso,.menet,.kerdes,.urlap .racs{grid-template-columns:minmax(0,1fr)}
  .menet h2{margin-bottom:28px}
- .sorok li{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
- .sorok .ev{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:800px){
  body{padding-bottom:84px;background:linear-gradient(var(--papir) 60%,var(--grafit) 60%)}
@@ -224,12 +206,6 @@ footer .also strong{color:var(--nap)}
  .gepv .chip{flex:none}
  .ered{min-height:0}
  .ered .gomb{width:100%}
- .ev i{height:9px;border-radius:2px}
- .ev{gap:2px}
- .ev i.most{outline-width:2px}
- .sorok li{gap:6px 12px;padding:8px 0}
- .sorok .nev{font-size:21px}
- .sorok .cimke{min-width:84px;font-size:13.5px}
  .menet{gap:22px}
  .menet>div:last-child{order:-1}
  .kepek{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -268,10 +244,10 @@ footer .also strong{color:var(--nap)}
 <header>
  <a class="logo" href="#fent">Barna <b>Kisgépszerviz</b></a>
  <nav class="lapos" aria-label="Fő menü"><ul>
-  <li><a href="#gepek">Gépek</a></li><li><a href="#hibakereso">Hibakereső</a></li><li><a href="#naptar">Mikor hozd?</a></li><li><a href="#menete">Hogy megy?</a></li><li><a href="#uzenet">Üzenet</a></li>
+  <li><a href="#gepek">Gépek</a></li><li><a href="#hibakereso">Hibakereső</a></li><li><a href="#menete">Hogy megy?</a></li><li><a href="#kerdesek">Kérdések</a></li><li><a href="#uzenet">Üzenet</a></li>
  </ul></nav>
  <details class="menu"><summary>Menü</summary><ul>
-  <li><a href="#gepek">Gépek</a></li><li><a href="#hibakereso">Hibakereső</a></li><li><a href="#naptar">Mikor hozd?</a></li><li><a href="#menete">Hogy megy?</a></li><li><a href="#kerdesek">Kérdések</a></li><li><a href="#uzenet">Üzenet</a></li>
+  <li><a href="#gepek">Gépek</a></li><li><a href="#hibakereso">Hibakereső</a></li><li><a href="#menete">Hogy megy?</a></li><li><a href="#kerdesek">Kérdések</a></li><li><a href="#uzenet">Üzenet</a></li>
  </ul></details>
 </header>
 
@@ -312,15 +288,7 @@ footer .also strong{color:var(--nap)}
  </div>
 </section>
 
-<section id="naptar">
- <div class="fejsor"><h2>Mikor hozd átnézni?</h2><p>A legjobb még a szezon előtt. Válassz egy hónapot, és látod, melyik gépnek mi a dolga.</p></div>
- <div class="honapok" id="honapok" role="group" aria-label="Hónap"></div>
- <ul class="sorok" id="sorok"></ul>
- <p class="jelek"><span><i style="background:var(--nap)"></i>Ekkor hozd átnézni</span><span><i style="background:var(--fu)"></i>Ekkor dolgozik</span></p>
- <p class="naptar-szoveg" id="nszov" aria-live="polite"></p>
-</section>
-
-<section id="menete" style="padding-top:0">
+<section id="menete">
  <div class="menet">
   <div class="kepek">
    <figure><div class="kep"><img src="img/karburator.webp" width="1000" height="1094" loading="lazy" alt="Karburátort szerelnek csavarhúzóval"></div><figcaption>Karburátor szerelés közben</figcaption></figure>
@@ -343,6 +311,7 @@ footer .also strong{color:var(--nap)}
  <div>
   <details class="k" name="k" open><summary>Mit írjak meg a gépemről?<svg class="ik"><use href="#plusz"/></svg></summary><p>A gép típusát, a hibát, és azt, hogy mikor kezdődött. Ha fura hangja van vagy füstöl, azt is írd meg. A típust általában a gépen lévő kis táblán találod.</p></details>
   <details class="k" name="k"><summary>Mennyibe kerül a javítás?<svg class="ik"><use href="#plusz"/></svg></summary><p>Ez a hibától és az alkatrésztől függ. Először átnézem a gépet, utána mondok árat. Addig nem kezdek bele a javításba.</p></details>
+  <details class="k" name="k"><summary>Mikor érdemes átnézetni a gépet?<svg class="ik"><use href="#plusz"/></svg></summary><p>Még a szezon előtt. A fűkaszát, a kapálógépet és a fűnyíró traktort tél végén, a láncfűrészt és a rönkhasítót nyár végén.</p></details>
   <details class="k" name="k"><summary>Szállítás előtt mire figyeljek?<svg class="ik"><use href="#plusz"/></svg></summary><p>Várd meg, amíg a motor kihűl. Állítva vidd a gépet, hogy ne folyjon ki belőle az üzemanyag és az olaj. A láncfűrészre tedd rá a láncvédőt.</p></details>
   <details class="k" name="k"><summary>Maradhat télen benzin a gépben?<svg class="ik"><use href="#plusz"/></svg></summary><p>Hosszabb állás előtt jobb leengedni. Az állott benzin lerakódhat a karburátorban, és tavasszal emiatt nem indul a gép. A pontos tárolási lépéseket a géped kézikönyvében találod.</p></details>
  </div>
@@ -374,7 +343,7 @@ footer .also strong{color:var(--nap)}
 <footer>
  <p class="nagy">Barna Kisgépszerviz</p>
  <div class="also">
-  <p><strong>Ez egy bemutató oldal.</strong> Minta adat: a cégnév, a telefonszám, az e-mail-cím, a javítás menete és a kérdésekre adott válaszok. A hibakereső és a naptár általános tájékoztató, a pontos hibát átnézés után lehet megmondani. A fotók és a videó a Pexelsről valók, nem a műhelyben készültek.</p>
+  <p><strong>Ez egy bemutató oldal.</strong> Minta adat: a cégnév, a telefonszám, az e-mail-cím, a javítás menete és a kérdésekre adott válaszok. A hibakereső általános tájékoztató, a pontos hibát átnézés után lehet megmondani. A fotók és a videó a Pexelsről valók, nem a műhelyben készültek.</p>
   <p>Készítette: AuraCode</p>
  </div>
 </footer>
@@ -398,31 +367,31 @@ const ik=n=>`<svg class="ik" aria-hidden="true"><use href="#${n}"/></svg>`;
 /* ---- adatok ---- */
 const UZ=['Állott vagy rossz keverékű üzemanyag','Elhasznált gyújtógyertya','Elkoszolódott karburátor'];
 const GEPEK=[
-{id:'lancfuresz',nev:'Láncfűrész',kep:'lancfuresz-kezben',m:[1400,934],alt:'Kesztyűs férfi benzines láncfűrészt tart a kezében',pos:'50% 50%',hasz:[10,11,12,1,2],atn:[8,9],h:{
+{id:'lancfuresz',nev:'Láncfűrész',kep:'lancfuresz-kezben',m:[1400,934],alt:'Kesztyűs férfi benzines láncfűrészt tart a kezében',pos:'50% 50%',h:{
  'Nem indul':[UZ,['Friss keverék van-e benne?','Üzemi állásban van-e a kapcsoló?']],
  'Beindul, aztán leáll':[['Eltömődött levegőszűrő','Eltömődött üzemanyagszűrő','Rosszul beállított karburátor'],['Tiszta-e a levegőszűrő?','Van-e elég üzemanyag a tartályban?']],
  'Nem vág rendesen':[['Életlen lánc','Rosszul feszített lánc','Kopott láncvezető'],['Forgács helyett finom por jön belőle? Akkor életlen a lánc.','Leálló motornál nézd meg, nem lóg-e a lánc.']],
  'Nem kap olajat a lánc':[['Eltömődött olajfurat','Hibás olajszivattyú'],['Van-e lánckenő olaj a tartályban?']],
  'Jár a motor, de áll a lánc':[['Behúzva maradt láncfék','Kopott kuplung'],['Ki van-e oldva a láncfék?']]}},
-{id:'kapalogep',nev:'Kapálógép',kep:'kapalogep',m:[1400,934],alt:'Zöld, kézzel tolt kapálógép felásott földön',pos:'30% 50%',hasz:[3,4,5,6,9,10],atn:[2],h:{
+{id:'kapalogep',nev:'Kapálógép',kep:'kapalogep',m:[1400,934],alt:'Zöld, kézzel tolt kapálógép felásott földön',pos:'30% 50%',h:{
  'Nem indul':[['Állott benzin','Elhasznált gyújtógyertya','Elkoszolódott karburátor'],['Nyitva van-e a benzincsap?','Elég-e a motorolaj?']],
  'Munka közben lefullad':[['Eltömődött levegőszűrő','Elkoszolódott karburátor','Túl mélyre állított kapa'],['Tiszta-e a levegőszűrő?']],
  'Nem forognak a kapák':[['Kopott vagy laza ékszíj','Megnyúlt bowden','Sérült hajtómű'],['Álló, kihűlt motornál nézd meg, nem tekeredett-e valami a kapákra.']],
  'Folyik belőle az olaj':[['Elkopott tömítés','Laza leeresztő csavar'],['Honnan csöpög? Egy fotó sokat segít.']],
  'Nagyon füstöl':[['Túl sok motorolaj','Kopott dugattyúgyűrű'],['Nézd meg az olajszintet vízszintes talajon.']]}},
-{id:'ronkhasito',nev:'Rönkhasító',kep:'tuzifa',m:[1400,934],alt:'Felhasított, egymásra rakott tűzifa',fel:'A képen hasított tűzifa látszik',pos:'50% 50%',hasz:[10,11,12,1,2,3],atn:[9],h:{
+{id:'ronkhasito',nev:'Rönkhasító',kep:'tuzifa',m:[1400,934],alt:'Felhasított, egymásra rakott tűzifa',fel:'A képen hasított tűzifa látszik',pos:'50% 50%',h:{
  'Nem indul a motorja':[['Állott benzin','Elhasznált gyújtógyertya','Elkoszolódott karburátor'],['Nyitva van-e a benzincsap?','Elég-e a motorolaj?']],
  'Nem mozdul az ék':[['Kevés hidraulikaolaj','Hibás szivattyú','Hibás vezérlőszelep'],['Nézd meg a hidraulikaolaj szintjét.']],
  'Gyenge, megakad a rönkben':[['Eltömődött hidraulikaszűrő','Kopott szivattyú','Rosszul beállított nyomás'],['Száraz, görcsmentes rönkkel is megakad?']],
  'Lassan húz vissza az ék':[['Levegős hidraulika','Hibás vezérlőszelep'],['Nézd meg a hidraulikaolaj szintjét.']],
  'Folyik belőle az olaj':[['Sérült tömlő','Elkopott tömítés'],['Ne nyúlj a tömlőhöz, amíg nyomás van benne. Állítsd le a gépet.']]}},
-{id:'fukasza',nev:'Fűkasza',kep:'fukasza',m:[1300,1042],alt:'Magas füvet vágnak benzines fűkaszával',pos:'45% 50%',hasz:[4,5,6,7,8,9,10],atn:[3],h:{
+{id:'fukasza',nev:'Fűkasza',kep:'fukasza',m:[1300,1042],alt:'Magas füvet vágnak benzines fűkaszával',pos:'45% 50%',h:{
  'Nem indul':[UZ,['Friss keverék van-e benne?','Üzemi állásban van-e a kapcsoló?']],
  'Gázadásra leáll':[['Elkoszolódott karburátor','Eltömődött levegőszűrő','Eltömődött kipufogórács'],['Tiszta-e a levegőszűrő?']],
  'Nem forog a feje':[['Kopott kuplung','Sérült hajtótengely','Kopott szögfej'],['Álló motornál nézd meg, nem tekeredett-e fű a fejre.']],
  'Erősen rázkódik':[['Sérült vagy rosszul rögzített vágókés','Kopott csapágy'],['Állítsd le, és nézd meg, ép-e a kés. Sérült késsel ne használd.']],
  'Nem adja a damilt':[['Összeragadt damil','Kopott damilfej'],['Jó vastagságú damil van-e benne?']]}},
-{id:'traktor',nev:'Fűnyíró traktor',kep:'traktor',m:[1400,934],alt:'Fekete fűnyíró traktor a gyepen, piros faház mellett',pos:'25% 50%',hasz:[4,5,6,7,8,9,10],atn:[2,3],h:{
+{id:'traktor',nev:'Fűnyíró traktor',kep:'traktor',m:[1400,934],alt:'Fekete fűnyíró traktor a gyepen, piros faház mellett',pos:'25% 50%',h:{
  'Meg sem nyikkan':[['Lemerült akkumulátor','Laza vagy oxidált saru','Hibás biztonsági kapcsoló'],['Ülsz az ülésen, és be van nyomva a fék?','Tiszták-e az akkumulátor sarui?']],
  'Teker, de nem indul':[['Állott benzin','Elhasznált gyújtógyertya','Elkoszolódott karburátor'],['Van-e benne friss benzin?']],
  'Egyenetlenül nyír':[['Életlen vagy elgörbült kés','Rosszul beállított vágóasztal'],['Egyforma-e a nyomás a kerekekben?']],
@@ -473,21 +442,6 @@ $('#tunetek').addEventListener('click',e=>{const b=e.target.closest('.chip');if(
 const kitolt=(id,h)=>{$('#gep').value=G(id).nev;const l=$('#leiras');if(h&&(!l.value.trim()||l.dataset.auto===l.value)){l.value=h+'.';l.dataset.auto=l.value}hibaki($('#gep'),'');if(h)hibaki(l,'');halad();$('#uzenet').scrollIntoView();toast(G(id).nev+' beírva az üzenetbe');rezg(8)};
 $('#ered').addEventListener('click',e=>{if(e.target.closest('#megir'))kitolt(vg,vt)});
 $('#sav').addEventListener('click',e=>{const b=e.target.closest('[data-kerem]');if(b)kitolt(b.dataset.kerem)});
-
-/* ---- naptár ---- */
-const HO=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
-let ho=new Date().getMonth()+1;
-const nagyb=s=>s[0].toUpperCase()+s.slice(1),sorol=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' és '+a.at(-1);
-const naptar=()=>{
- $$('#honapok .chip').forEach((c,i)=>c.setAttribute('aria-pressed',i+1===ho));
- $('#sorok').innerHTML=GEPEK.map(g=>{const a=g.atn.includes(ho),h=g.hasz.includes(ho);return `<li><span class="nev">${g.nev}</span><span class="ev" aria-hidden="true">${HO.map((_,i)=>`<i class="${g.atn.includes(i+1)?'a':g.hasz.includes(i+1)?'h':''}${i+1===ho?' most':''}"></i>`).join('')}</span><span class="cimke ${a?'':h?'zold':'p'}">${a?'Átnézés':h?'Dolgozik':'Pihen'}</span></li>`}).join('');
- const a=GEPEK.filter(g=>g.atn.includes(ho)).map(g=>g.nev.toLowerCase());
- let k=ho,m=[];if(!a.length)for(let i=1;i<12&&!m.length;i++){k=(ho-1+i)%12+1;m=GEPEK.filter(g=>g.atn.includes(k)).map(g=>g.nev.toLowerCase())}
- const ban=s=>s+(/ber$/.test(s)?'ben':'ban');
- $('#nszov').textContent=a.length?`${nagyb(ban(HO[ho-1]))} ezt érdemes átnézetni: ${sorol(a)}. Így a szezon elején már nem kell várnod rá.`:`${nagyb(ban(HO[ho-1]))} egyik gépnek sincs itt az átnézés ideje. Legközelebb ${ban(HO[k-1])} jön: ${sorol(m)}.`};
-$('#honapok').innerHTML=HO.map(h=>`<button class="chip" type="button">${nagyb(h)}</button>`).join('');naptar();
-{const r=$('#honapok'),c=$$('#honapok .chip');r.scrollLeft=c[ho-1].offsetLeft-r.offsetLeft-r.clientWidth/2+c[ho-1].offsetWidth/2;
-r.addEventListener('click',e=>{const i=c.indexOf(e.target.closest('.chip'));if(i<0)return;ho=i+1;naptar();rezg(8);c[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
 
 /* ---- űrlap ---- */
 $('#gep').insertAdjacentHTML('beforeend',GEPEK.map(g=>`<option>${g.nev}</option>`).join('')+'<option>Más benzines gép</option>');
