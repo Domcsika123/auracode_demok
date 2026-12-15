@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobillan-Sat Kft. – Internet, tévé és telefon Zalaegerszegen és környékén</title>
+<meta name="description" content="Optikai és mikrohullámú internet, IPTV és telefon Zalaegerszegen és a környező településeken. Nézze meg, mi érhető el Önnél, és állítsa össze a csomagját.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Mobillan-Sat Kft. – Internet, tévé, telefon Zalában">
+<meta property="og:description" content="Nézze meg, mi érhető el Önnél, és állítsa össze a csomagját.">
+<meta property="og:image" content="https://domcsika123.github.io/auracode_demok/mobillan-zalaegerszeg/img/torony-m.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23231a1b'/%3E%3Cpath d='M10 6h6v15h8v5H10z' fill='%23ffc400'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+150-151,U+170-171}
+:root{--ink:#231a1b;--night:#171213;--paper:#f3f4f2;--white:#fff;--line:#d7d9d4;--grey:#5c5856;--yellow:#ffc400;--blue:#0a86c8;--green:#1c7c4a;--pad:clamp(18px,4.4vw,64px);--max:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+h1,h2{font-stretch:116%;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(30px,4.3vw,54px)}
+h3{font-size:21px;line-height:1.25;font-weight:700}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--grey);max-width:56ch}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .12s,background-color .2s,color .2s}
+.btn:active,.press:active{transform:scale(.97)}
+.btn-y{background:var(--yellow);color:var(--ink)}.btn-y:hover{background:#ffd23d}
+.btn-k{background:var(--ink);color:#fff}.btn-k:hover{background:#3b2e2f}
+.btn-o{box-shadow:inset 0 0 0 2px currentColor}.btn-o:hover{background:rgba(127,120,118,.16)}
+.ic{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.i-tel{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 1 1.8 2.2C1 8.5 7.5 15 13.800 14.200L15 11.400l-3.600-2.200-1.700 1.500C7.900 9.800 6.200 8.100 5.300 6.300l1.500-1.700z'/%3E%3C/svg%3E")}
+.i-pin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 .8a5.200 5.200 0 0 0-5.200 5.200C2.800 9.800 8 15.200 8 15.200s5.200-5.400 5.200-9.200A5.200 5.200 0 0 0 8 .8zm0 7.200a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E")}
+.i-copy{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 1h9v10h-2V3H5zM2 5h8v10H2z'/%3E%3C/svg%3E")}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo svg{height:34px;width:auto;display:block}
+.logo span{font-size:13px;line-height:1.2;color:var(--grey);font-weight:500}
+.top nav{display:flex;gap:4px}
+.top nav a{padding:12px;text-decoration:none;font-weight:600;font-size:15.500px;border-radius:6px}
+.top nav a:hover{background:var(--paper)}
+.top nav a.on{box-shadow:inset 0 -3px var(--yellow);border-radius:0}
+.top .btn{min-height:44px;padding:0 18px;font-size:15.500px}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(var(--hero-h,700px) - 69px);background:var(--night);color:#fff;display:flex;flex-direction:column}
+.hero-photo{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .7s}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 70%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .wrap{width:100%;flex:1;display:flex;flex-direction:column;padding-top:clamp(28px,4.600vw,66px);padding-bottom:clamp(20px,3vw,44px)}
+.hero h1{font-size:clamp(40px,6.200vw,84px);max-width:11.500em;font-stretch:120%;transition:color .5s}
+.hero .sub{margin-top:18px;max-width:39ch;font-size:clamp(17px,1.500vw,20px);color:#d9d4d0;transition:color .5s}
+.hero[data-t=mw]{color:var(--ink);background:#c7d8e6}
+.hero[data-t=mw] .hero-photo{opacity:1}
+.hero[data-t=mw] .sub{color:#37322f}
+.sw{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;background:rgba(255,255,255,.14);border-radius:10px;padding:4px;margin-top:26px;align-self:flex-start;isolation:isolate}
+.sw button{min-height:46px;padding:0 20px;font-weight:700;border-radius:7px;transition:color .25s}
+.sw::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--yellow);border-radius:7px;transition:transform .35s cubic-bezier(.3,1.300,.5,1),background-color .3s}
+.sw button[aria-pressed=true]{color:var(--ink)}
+[data-t=mw]>.wrap>.sw::before,[data-t=mw] .sw::before{transform:translateX(100%);background:#fff}
+.hero[data-t=mw] .sw{background:rgba(35,26,27,.2)}
+.check{margin-top:auto;background:#fff;color:var(--ink);border-radius:14px;padding:clamp(16px,2vw,26px);max-width:860px;width:100%;box-shadow:0 18px 50px rgba(20,10,10,.28)}
+.hero .gap{flex:1;min-height:56px}
+.check label{display:block;font-weight:700;font-size:20px;font-stretch:108%;margin-bottom:12px}
+.row{display:flex;gap:10px}
+.field{position:relative;flex:1;min-width:0}
+.field input,.form input,.form textarea{width:100%;min-height:54px;border:2px solid var(--line);border-radius:8px;padding:0 16px;background:#fff;font-size:17px;transition:border-color .2s}
+.field input:focus,.form input:focus,.form textarea:focus{outline:0;border-color:var(--ink)}
+.sug{position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 12px 40px rgba(20,10,10,.28);overflow:hidden;z-index:5}
+.sug button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 16px;min-height:46px}
+.sug button:hover,.sug button.hi{background:var(--paper)}
+.sug small{color:var(--grey);font-size:14px}
+.quick{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;font-size:15px;color:var(--grey);align-items:center}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;background:var(--paper);font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap;transition:background-color .2s,color .2s}
+.chip:hover{background:#e4e6e1}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center}
+.res .dot{width:46px;height:46px;border-radius:50%;background:var(--c);grid-row:span 2;display:grid;place-items:center}
+.res .dot svg{width:22px;height:22px}
+.res strong{font-size:22px;line-height:1.200;font-stretch:108%;align-self:end}
+.res p{grid-column:2;font-size:16px;color:var(--grey);align-self:start}
+.res .act{grid-column:3;grid-row:1/3;display:flex;gap:8px}
+.res .again{text-decoration:underline;text-underline-offset:3px;padding:12px 8px;font-weight:600;font-size:15px}
+
+/* csomagépítő */
+.sec{padding:clamp(64px,8.500vw,124px) 0}
+.build-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.build .sw{background:#e1e3de;margin:0}
+.build[data-t=mw] .sw::before{background:var(--blue)}
+.build[data-t=mw] .sw button[aria-pressed=true]{color:#fff}
+.bg{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,52px);align-items:start}
+.speeds{display:flex;gap:10px}
+.speeds button{flex:1 1 0;min-width:0;text-align:left;padding:14px 16px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:flex-grow .45s cubic-bezier(.3,1.100,.4,1),background-color .25s,color .25s;overflow:hidden;white-space:nowrap}
+.speeds b{display:block;font-size:clamp(30px,4vw,52px);line-height:1;font-weight:800;font-stretch:72%;letter-spacing:-.03em;transition:font-stretch .45s}
+.speeds span{font-size:15px;color:var(--grey)}
+.speeds button[aria-pressed=true]{flex-grow:1.900;background:var(--ink);color:#fff;box-shadow:none}
+.speeds button[aria-pressed=true] b{font-stretch:125%;color:var(--yellow)}
+.build[data-t=mw] .speeds button[aria-pressed=true] b{color:#6cc6f5}
+.speeds button[aria-pressed=true] span{color:#d8d2cf}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;gap:22px}
+.facts dt{font-size:15px;color:var(--grey)}
+.facts dd{font-size:24px;font-weight:700;font-stretch:104%;line-height:1.250}
+.facts small{display:block;font-size:14px;font-weight:400;color:var(--grey);font-stretch:100%}
+.gauge{height:10px;border-radius:9px;background:#e1e3de;margin-top:26px;position:relative;overflow:hidden}
+.gauge i{position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,1,.4,1);background:color-mix(in srgb,var(--g) 38%,#e1e3de)}
+.gauge i+i{background:var(--g)}
+.build{--g:var(--yellow)}.build[data-t=mw]{--g:var(--blue)}
+.gnote{display:flex;gap:3px 20px;font-size:14.500px;color:var(--grey);margin-top:9px;flex-wrap:wrap}
+.gnote span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--g);margin-right:7px}
+.gnote span+span::before{background:color-mix(in srgb,var(--g) 38%,#e1e3de)}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.add{display:flex;gap:16px;align-items:flex-start;text-align:left;padding:18px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.add[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.add .tg{flex:none;width:46px;height:28px;border-radius:20px;background:#c9ccc6;position:relative;transition:background-color .25s;margin-top:1px}
+.add .tg::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .25s}
+.add[aria-checked=true] .tg{background:var(--ink)}
+.add[aria-checked=true] .tg::after{transform:translateX(18px);background:var(--yellow)}
+.add b{display:block;font-size:18px;line-height:1.350}
+.add small{font-size:15px;line-height:1.450;color:var(--grey);display:block}
+.add:disabled{cursor:not-allowed;background:transparent}
+.add:disabled .tg{opacity:.45}
+.quiz{margin-top:34px;border-top:1px solid var(--line)}
+.quiz summary{cursor:pointer;font-weight:700;padding:18px 34px 18px 0;list-style:none;position:relative;font-size:18px}
+.quiz summary::-webkit-details-marker,.acc summary::-webkit-details-marker{display:none}
+.quiz summary::after,.acc summary::after{content:"";position:absolute;right:4px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(currentColor,currentColor) 50%/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 14px no-repeat;transition:transform .25s}
+.quiz[open] summary::after,.acc details[open] summary::after{transform:rotate(45deg)}
+.quiz .q{display:flex;gap:8px 18px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.quiz .q>span{flex:0 0 190px;font-size:16px}
+.quiz .q>div{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .chip{background:#fff;min-height:44px;box-shadow:inset 0 0 0 1px var(--line)}
+.quiz .chip[aria-pressed=true]{background:var(--ink);box-shadow:none}
+.quiz output{display:block;padding:14px 16px;border-left:4px solid var(--g);background:#fff;font-size:16px;border-radius:0 8px 8px 0}
+/* nyugta */
+.bill{background:#fff;position:sticky;top:92px;padding:26px 26px 30px;box-shadow:0 14px 44px rgba(35,26,27,.12);--z:9px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(var(--z)*2) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(var(--z)*2) 100%}
+.bill h3{font-size:19px;font-stretch:108%}
+.bill ul{margin-top:14px;border-top:2px solid var(--ink)}
+.bill li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.350}
+.bill li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.bill li.off{color:var(--green);font-weight:600}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:16px}
+.sum b{font-size:44px;font-weight:800;font-stretch:108%;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum span{font-size:15px;color:var(--grey)}
+.bill .btn{width:100%;margin-top:18px}
+.once{font-size:14.500px;line-height:1.500;color:var(--grey);margin-top:16px}
+
+/* térkép */
+.cover{overflow:hidden;background:var(--ink);color:#fff}
+.cover .lead{color:#cdc6c3}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.050fr);gap:clamp(28px,5vw,80px);align-items:center}
+.map{position:relative;touch-action:pan-y}
+.map svg{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+.map .ring{fill:none;stroke:#fff;stroke-opacity:.16}
+.map text{fill:#cdc6c3;font-size:12px;font-family:Archivo}
+.map .p{fill:#58b9ec;transition:r .2s}
+.map .p.z{fill:var(--yellow)}
+.map .p.f{fill:var(--ink);stroke:#a59c99;stroke-width:1.800}
+.map .p.sel{stroke:#fff;stroke-width:3}
+.map .lab{font-size:16px;font-weight:700;fill:#fff;paint-order:stroke;stroke:var(--ink);stroke-width:6px;stroke-linejoin:round}
+.leg{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:24px;font-size:15.500px}
+.leg span{display:flex;align-items:center;gap:9px}
+.leg i{width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px var(--b,transparent)}
+.place{margin-top:26px;border-top:1px solid #54494a;padding-top:22px;min-height:168px}
+.place h3{font-size:30px;font-stretch:112%;font-weight:800}
+.place p{color:#e2dcd9;margin:6px 0 16px;max-width:46ch}
+.towns{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
+.towns button{min-height:36px;padding:0 13px;border-radius:99px;background:#3a2f30;font-size:15px;font-weight:500;white-space:nowrap}
+.towns button:hover{background:#54494a}
+.towns button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.towns button.f{background:none;box-shadow:inset 0 0 0 1px #6f6364}
+
+/* tv + telefon */
+.tv{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.tv figure{position:relative}
+.tv figure img{border-radius:6px;width:100%;aspect-ratio:3/2;height:auto;object-fit:cover}
+.tv ul{margin:26px 0 28px;border-top:2px solid var(--ink)}
+.tv li{display:flex;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.tv li b{flex:0 0 72px;font-size:34px;line-height:1;font-weight:800;font-stretch:108%;letter-spacing:-.02em}
+.tel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);gap:clamp(28px,5vw,80px);margin-top:clamp(64px,8vw,116px);align-items:center}
+.calc{background:#fff;border-radius:14px;padding:clamp(20px,2.600vw,36px)}
+.calc label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-top:20px}
+.calc label:first-child{margin-top:0}
+.calc output{font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--v,30%) 100% no-repeat #e1e3de}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#e1e3de}
+input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink)}
+.calc .sum{border-top:2px solid var(--ink);padding-top:18px}
+.calc .sum b{font-size:38px}
+
+/* üzleti */
+.biz{background:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:38px;border-top:2px solid var(--ink)}
+.plans{position:relative}.plan{position:relative;padding:26px 28px 30px;border-left:1px solid var(--line)}
+.plan:first-child{border-left:0;padding-left:0}
+.plan .sp{font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:10px 0 2px}
+.plan .pr{font-size:25px;font-weight:700;margin:20px 0 18px}
+.plan .pr small{font-size:15px;font-weight:400;color:var(--grey)}
+.dots{display:none}
+.bizrow{display:flex;gap:16px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:26px}
+.tgl{display:flex;align-items:center;gap:14px;font-weight:600;min-height:48px;box-shadow:none;padding:0;background:none}
+.bizf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px;padding-top:26px;border-top:1px solid var(--line)}
+.bizf b{display:block;font-size:19px}
+.bizf span{font-size:16px;color:var(--grey)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.250fr);gap:clamp(28px,5vw,80px);margin-top:clamp(64px,8vw,110px);align-items:start}
+.it img{border-radius:6px;margin-top:26px;aspect-ratio:4/3;height:auto;object-fit:cover}
+.acc details{border-bottom:1px solid var(--line)}
+.acc{border-top:2px solid var(--ink)}
+.acc summary{cursor:pointer;list-style:none;position:relative;padding:18px 40px 18px 0;font-size:20px;font-weight:700}
+.acc details div{padding:0 0 22px;max-width:58ch;color:var(--grey)}
+.acc .btn{margin-top:14px;min-height:46px;color:var(--ink)}
+
+/* segítség */
+.helpg{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:40px;align-items:start}
+.fix{background:var(--ink);color:#fff;border-radius:14px;padding:clamp(22px,3vw,40px);min-height:330px;display:flex;flex-direction:column}
+.fix .bar{display:flex;gap:6px;margin-bottom:26px}
+.fix .bar i{height:5px;flex:1;border-radius:9px;background:#54494a;transition:background-color .3s}
+.fix .bar i.on{background:var(--yellow)}
+.fix h3{font-size:clamp(23px,2.400vw,30px);font-stretch:108%}
+.fix p{color:#dcd5d2;margin:12px 0 26px;max-width:48ch}
+.fix .b{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.tools{border-top:2px solid var(--ink)}
+.tools>li{border-bottom:1px solid var(--line);padding:18px 0}
+.tools a.t{display:block;text-decoration:none;font-weight:700;font-size:20px}
+.tools a.t:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px;text-decoration-color:var(--yellow)}
+.tools p{font-size:16px;color:var(--grey)}
+.mail{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mail button{display:inline-flex;align-items:center;gap:9px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:8px;min-height:44px;padding:0 14px;font-size:15px;font-weight:600}
+
+/* ajánlatkérő */
+.contact{background:#fff}
+.ct{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.form{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form>*{min-width:0}
+.form .w{grid-column:1/-1}
+.form label{font-weight:600;font-size:16px;display:block;margin-bottom:6px}
+.form textarea{padding:14px 16px;min-height:104px;resize:vertical;line-height:1.450}
+.form input[aria-invalid=true]{border-color:#c4321c}
+.err{color:#b12a16;font-size:15px;margin-top:5px}
+.pick{background:var(--paper);border-left:4px solid var(--yellow);border-radius:0 8px 8px 0;padding:14px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.pick b{display:block}
+.pick span{font-size:16px;color:var(--grey)}
+.pick button{text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:44px}
+.send{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:15px;color:var(--grey)}
+.shop img{width:100%;border-radius:6px;aspect-ratio:2/1;height:auto;object-fit:cover}
+.open{display:flex;align-items:center;gap:10px;font-weight:700;margin:22px 0 4px;font-size:19px}
+.open i{width:12px;height:12px;border-radius:50%;background:#a59c99}.open.yes i{background:#24a35f}
+.shop dl{margin-top:18px;border-top:2px solid var(--ink)}
+.shop dl div{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--line);min-height:54px;padding:8px 0}
+.shop dt{color:var(--grey);font-size:16px}
+.shop dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.shop dd a{text-decoration:none;display:inline-block;padding:8px 0}.shop dd a:hover{text-decoration:underline}
+
+footer{background:var(--night);color:#cdc6c3;font-size:15.500px;padding:52px 0}
+footer .wrap{display:grid;grid-template-columns:1.300fr 1fr 1fr;gap:32px}
+footer svg{height:38px;width:auto;margin-bottom:18px;display:block}
+footer a{text-decoration:none;display:inline-block;padding:6px 0}footer a:hover{color:#fff;text-decoration:underline}
+footer .demo{grid-column:1/-1;border-top:1px solid #3a2f30;padding-top:20px;font-size:14.500px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;box-shadow:0 0 0 2px rgba(255,255,255,.25);max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
+
+@media (max-width:1080px){
+ .logo span{display:none}
+ .bg{grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+ .adds{grid-template-columns:minmax(0,1fr)}
+ .facts{gap:14px}.facts dd{font-size:20px}
+}
+@media (max-width:860px){
+ body{font-size:16.500px;padding-bottom:84px;background:var(--paper)}
+ html{scroll-padding-top:70px}
+ .top .wrap{height:56px}.top nav{display:none}.logo svg{height:28px}.top .btn{min-height:40px}
+ .hero{min-height:calc(var(--hero-h,640px) - 57px)}
+ .hero .wrap{padding-bottom:96px}
+ .hero .gap{min-height:112px}
+ .hero h1{font-size:min(10vw,60px);font-stretch:96%}
+ .check label{font-size:18px}
+ .check .row .btn{padding:0 18px}
+ .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+ .quick>span{display:none}
+ .quick .chip{min-height:44px;flex:none}
+ .res{grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
+ .res .act{grid-column:1/-1;grid-row:auto;margin-top:12px}
+ .res .act .btn{flex:1;padding:0 12px}
+ .bg,.cg,.tv,.tel,.it,.helpg,.ct{grid-template-columns:minmax(0,1fr)}
+ .build .sw{width:100%}
+ .bill{position:static}
+ .speeds{gap:6px}
+ .speeds button{padding:12px 11px}
+ .speeds span{font-size:13.500px}
+ .quiz .q>span{flex-basis:100%}
+ .towns,.mail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
+ .towns button,.mail button{min-height:44px;flex:none}
+ .place{min-height:186px}
+ .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border:0;margin:26px calc(var(--pad)*-1) 0;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+ .plan,.plan:first-child{flex:0 0 80%;scroll-snap-align:start;border:0;background:var(--paper);border-radius:12px;padding:22px}
+ .dots{display:flex;gap:7px;align-items:center;margin-top:16px;font-size:15px;color:var(--grey)}
+ .dots i{width:8px;height:8px;border-radius:9px;background:#c9ccc6;transition:width .2s,background-color .2s}
+ .dots i.on{width:24px;background:var(--ink)}
+ .dots span{margin-left:auto}
+ .bizf{grid-template-columns:1fr 1fr}
+ .it img{display:none}
+ footer .wrap{grid-template-columns:minmax(0,1fr)}
+ ::-webkit-scrollbar{height:0}
+ .mbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--ink);color:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(20,10,10,.4);padding:6px}
+ .mbar>div{display:none;align-items:center;gap:6px}
+ .mbar[data-m=nav]>.m-nav,.mbar[data-m=sum]>.m-sum,.mbar[data-m=form]>.m-form{display:flex}
+ .mbar a,.mbar button{flex:1 1 auto;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15.500px;border-radius:9px;padding:0 8px}
+ .mbar .y{background:var(--yellow);color:var(--ink)}
+ .m-sum p{flex:1 1 auto;padding-left:12px;line-height:1.200;font-size:13.500px;color:#cdc6c3}
+ .m-sum b{display:block;font-size:20px;color:#fff;font-stretch:108%;white-space:nowrap}
+ .m-form svg{width:42px;height:42px;margin-left:6px;flex:none;transform:rotate(-90deg)}
+ .m-form p{flex:1;font-size:15px;line-height:1.250}
+}
+@media (max-width:520px){
+ .form{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:1fr 1fr}
+ .send .btn{flex:1 1 100%}
+ .sw button{padding:0 16px}
+ .sum b{font-size:40px}
+}
+@media (max-width:350px){.speeds b{font-size:26px}.mbar a,.mbar button{font-size:14.500px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#csomagok">Ugrás a csomagokhoz</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mls" viewBox="0 0 538 205">
+<path fill="var(--l1,#231a1b)" d="M3 19L3 189L46 189L46 66L80 189L119 189L153 60L154 188L196 188L196 19L127 19L101 120L72 19Z"/>
+<path fill="#ffc400" d="M208 19H260V147H332V190H208Z"/>
+<path fill="var(--l1,#231a1b)" d="M445 191C479 184 497 165 499 136C500 104 482 89 428 76C402 70 396 66 400 56C407 41 440 46 444 62C445 66 445 66 469 66C494 66 494 66 493 62C490 42 472 24 456 20C448 15 403 15 386 21C359 30 344 59 355 83C362 98 378 109 404 116C441 125 448 130 448 142C448 164 407 165 397 143L393 134H345C345 153 360 176 375 183C392 191 423 195 445 191Z"/>
+<path fill="#0095de" d="M518 0H536V204H518Z"/></symbol></svg>
+
+<header class="top"><div class="wrap">
+ <a class="logo" href="#fent" aria-label="Mobillan-Sat Kft., az oldal tetejére"><svg viewBox="0 0 538 205" aria-hidden="true"><use href="#mls"/></svg><span>Mobillan-Sat Kft.<br>Zalaegerszeg</span></a>
+ <nav aria-label="Fő menü"><a href="#csomagok">Csomagok</a><a href="#lefedettseg">Lefedettség</a><a href="#tv">TV és telefon</a><a href="#uzleti">Üzletieknek</a><a href="#segitseg">Segítség</a></nav>
+ <a class="btn btn-k" href="tel:+3692312270"><i class="ic i-tel"></i>92/312-270</a>
+</div></header>
+
+<main id="fent">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="hero" data-t="opt">
+ <div class="hero-photo"><img id="mast" src="img/torony-m.webp" srcset="img/torony-m.webp 1100w,img/torony.webp 2200w" sizes="(max-width:860px) 1100px,2200px" width="2200" height="1650" alt="Adótorony őszi erdős dombok fölött"></div>
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <h1 id="h1">Fényen érkezik az internet.</h1>
+  <p class="sub" id="hsub"></p>
+  <div class="sw" role="group" aria-label="Technológia"><button type="button" data-tech="opt" aria-pressed="true">Optika</button><button type="button" data-tech="mw" aria-pressed="false">Mikrohullám</button></div>
+  <div class="gap"></div>
+  <div class="check" id="check">
+   <form id="cform" autocomplete="off">
+    <label for="cin">Hova kérné az internetet?</label>
+    <div class="row"><div class="field"><input id="cin" type="text" placeholder="Település vagy városrész" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><div class="sug" id="sug" role="listbox" hidden></div></div><button class="btn btn-y">Megnézem</button></div>
+    <div class="quick"><span>Például:</span><button type="button" class="chip">Zalaegerszeg</button><button type="button" class="chip">Teskánd</button><button type="button" class="chip">Zalalövő</button><button type="button" class="chip">Bak</button><button type="button" class="chip">Egervár</button></div>
+   </form>
+   <div id="cres" aria-live="polite" hidden></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec build" id="csomagok" data-t="opt"><div class="wrap">
+ <div class="build-head"><div><h2>Állítsa össze a csomagját</h2><p class="lead" style="margin-top:14px">Válasszon sebességet, kapcsolja hozzá, ami kell. Az árat azonnal látja.</p></div>
+ <div class="sw" role="group" aria-label="Technológia"><button type="button" data-tech="opt" aria-pressed="true">Optika</button><button type="button" data-tech="mw" aria-pressed="false">Mikrohullám</button></div></div>
+ <div class="bg"><div>
+  <div class="speeds" id="speeds" role="group" aria-label="Letöltési sebesség"></div>
+  <div class="gauge" aria-hidden="true"><i id="g1"></i><i id="g2"></i></div>
+  <div class="gnote"><span id="gn1"></span><span id="gn2"></span></div>
+  <dl class="facts"><div><dt>Feltöltés</dt><dd id="f1"></dd></div><div><dt>5 GB-os film letöltése</dt><dd id="f2"></dd></div><div><dt>Adatforgalom</dt><dd>korlátlan</dd></div></dl>
+  <div class="adds">
+   <button type="button" class="add press" role="switch" id="atv" aria-checked="false"><i class="tg"></i><span><b>Tévé</b><small id="atvs"></small></span></button>
+   <button type="button" class="add press" role="switch" id="aph" aria-checked="false"><i class="tg"></i><span><b>Telefon</b><small>Egy hívószám, hálózaton belül ingyenes hívással. A mostani készüléke is jó lehet hozzá.</small></span></button>
+  </div>
+  <details class="quiz" id="quiz"><summary>Nem tudja, mennyi kell? Három kérdés, és megmondjuk</summary>
+   <div class="q"><span>Hányan laknak otthon?</span><div data-q="n"><button type="button" class="chip" data-v="1">1–2</button><button type="button" class="chip" data-v="2">3–4</button><button type="button" class="chip" data-v="3">5 vagy több</button></div></div>
+   <div class="q"><span>Mire használják?</span><div data-q="u" data-multi><button type="button" class="chip" data-v="film">Filmnézés</button><button type="button" class="chip" data-v="work">Otthoni munka</button><button type="button" class="chip" data-v="game">Játék</button><button type="button" class="chip" data-v="web">Csak böngészés</button></div></div>
+   <div class="q"><span>Kell tévécsatorna is?</span><div data-q="t"><button type="button" class="chip" data-v="1">Igen</button><button type="button" class="chip" data-v="0">Nem</button></div></div>
+   <output id="qout">Válaszoljon a kérdésekre, és beállítjuk a csomagot.</output>
+  </details>
+ </div>
+ <aside class="bill" id="bill" aria-label="Az összeállított csomag"><h3 id="bname"></h3><ul id="blist"></ul><div class="sum"><span>havonta</span><b id="bsum"></b></div><a class="btn btn-y" href="#ajanlat" id="want">Ezt kérem</a><p class="once" id="bonce"></p></aside>
+ </div>
+</div></section>
+
+<section class="sec cover" id="lefedettseg"><div class="wrap cg">
+ <div><h2>Ahová elérünk</h2><p class="lead" style="margin-top:14px">Koppintson egy pontra vagy egy névre, és megmutatjuk, mi érhető el ott.</p>
+  <div class="leg"><span><i style="--c:var(--yellow)"></i>Optika és mikrohullám</span><span><i style="--c:#58b9ec"></i>Mikrohullám</span><span><i style="--c:transparent;--b:#a59c99"></i>Tervezett</span></div>
+  <div class="place" id="place" aria-live="polite"></div>
+  <div class="towns" id="towns"></div>
+ </div>
+ <div class="map" id="map"></div>
+</div></section>
+
+<section class="sec" id="tv"><div class="wrap">
+ <div class="tv"><figure><img src="img/tv.webp" width="1400" height="933" loading="lazy" alt="Anya és kislánya a kanapén, távirányítóval"></figure>
+  <div><h2>Tévé, ami megvárja Önt</h2><p class="lead" style="margin-top:14px">A beltéri egység rögzíti a műsort, így akkor nézi meg, amikor ráér. A jel optikán érkezik.</p>
+  <ul><li><b>62</b><span>csatorna az alapcsomagban</span></li><li><b>9</b><span>ebből HD minőségben</span></li><li><b>3</b><span>tévén nézheti egyszerre</span></li></ul>
+  <button type="button" class="btn btn-k" id="tvadd">Hozzáadom a csomaghoz</button></div></div>
+ <div class="tel"><div><h2>Vezetékes telefon, alacsony percdíjjal</h2><p class="lead" style="margin-top:14px">Felveszi a kagylót, és tárcsáz, ahogy megszokta. A hívás az interneten megy, ezért olcsó. Akár két hívószámot is kérhet, és a fax is működik.</p></div>
+  <div class="calc"><label for="r1"><span>Vezetékes hívás havonta</span><output id="o1"></output></label><input type="range" id="r1" min="0" max="600" step="10" value="120"><label for="r2"><span>Mobilhívás havonta</span><output id="o2"></output></label><input type="range" id="r2" min="0" max="300" step="5" value="30"><div class="sum"><span>várható telefonszámla</span><b id="o3"></b></div><p class="once">1 000 Ft havidíj, belföldi vezetékes 4,90 Ft, mobil 29,90 Ft percenként. Mobillan-ügyfelet ingyen hív. Bruttó árak.</p></div></div>
+</div></section>
+
+<section class="sec biz" id="uzleti"><div class="wrap">
+ <h2>Internet, amire cég épülhet</h2><p class="lead" style="margin-top:14px">Vállalkozásoknak és intézményeknek, ahol számít a garantált sávszélesség és a rendelkezésre állás.</p>
+ <div class="plans" id="plans"></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><span>Húzza oldalra</span></div>
+ <div class="bizrow"><button type="button" class="add tgl" role="switch" id="b2" aria-checked="false"><i class="tg"></i>Két telefonvonallal kérem</button><a class="btn btn-o" href="#ajanlat" data-req="Bérelt vonali internet">Bérelt vonalra kérek ajánlatot</a></div>
+ <div class="bizf"><div><b>99,5%</b><span>rendelkezésre állás (SLA)</span></div><div><b>Fix IP-cím</b><span>minden csomagban</span></div><div><b>50 e-mail-cím</b><span>a cég saját postafiókjaival</span></div><div><b>Nincs belépési díj</b><span>elkötelezettség vállalásával</span></div></div>
+ <div class="it"><div><h2>Az informatikát is elvisszük</h2><p class="lead" style="margin-top:14px">2004 óta építünk hálózatokat Zalában. Egy hívással intézhet mindent, ami a nethez tartozik.</p><img src="img/optika.webp" width="1200" height="900" loading="lazy" alt="Sárga optikai kábelek csatlakozói"></div>
+ <div class="acc" id="acc"></div></div>
+</div></section>
+
+<section class="sec" id="segitseg"><div class="wrap">
+ <h2>Már ügyfelünk? Segítünk</h2>
+ <div class="helpg"><div class="fix" id="fix" aria-live="polite"></div>
+ <ul class="tools"><li><a class="t" href="https://speedtest.mobillan.hu/" target="_blank" rel="noopener">Sebességmérő</a><p>Nézze meg, mennyit kap éppen most.</p></li><li><a class="t" href="https://webmail.mobillan.hu/" target="_blank" rel="noopener">Webmail</a><p>Mobillanos levelezés böngészőből.</p></li><li><h3 style="font-size:20px">Levelezőprogram beállítása</h3><p>A felhasználónév a teljes e-mail-cím. Koppintásra kimásoljuk:</p><div class="mail"><button type="button" class="press" data-copy="mail.mobillan.hu"><i class="ic i-copy"></i>Bejövő: mail.mobillan.hu</button><button type="button" class="press" data-copy="mail.mobillan.hu"><i class="ic i-copy"></i>Kimenő: mail.mobillan.hu</button></div></li><li><a class="t" href="https://www.mobillan.hu/aszf/" target="_blank" rel="noopener">Szerződési feltételek</a><p>Az érvényes ÁSZF a cég oldalán.</p></li></ul></div>
+</div></section>
+
+<section class="sec contact" id="ajanlat"><div class="wrap ct">
+ <div><h2>Kérjen ajánlatot</h2><p class="lead" style="margin-top:14px">Megnézzük a címét, és visszahívjuk a pontos árral és a bekötés idejével.</p>
+ <form class="form" id="form" novalidate>
+  <div class="w pick" id="pick"></div>
+  <div><label for="fn">Név</label><input id="fn" name="name" autocomplete="name" enterkeyhint="next" required></div>
+  <div><label for="fp">Telefonszám</label><input id="fp" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></div>
+  <div class="w"><label for="fa">Hova kéri? (település, utca, házszám)</label><input id="fa" name="addr" autocomplete="street-address" enterkeyhint="next" required></div>
+  <div class="w"><label for="fm">Megjegyzés, ha van</label><textarea id="fm" name="msg" enterkeyhint="enter"></textarea></div>
+  <div class="w send"><button class="btn btn-y" type="submit">Küldés e-mailben</button><button class="btn btn-o" type="button" id="sms">Küldés SMS-ben</button></div>
+  <p class="w note">A gomb megnyitja a levelező- vagy üzenetküldő programját a kitöltött szöveggel. Önnek csak el kell küldenie.</p>
+ </form></div>
+ <div class="shop"><img src="img/uzlet.webp" width="798" height="398" loading="lazy" alt="A Mobillan üzlete Zalaegerszegen, a Mártírok útján"><p class="open" id="open"><i></i><span></span></p><p class="note">Hétfőtől péntekig 8:00–14:00, szombaton zárva.</p>
+ <dl><div><dt>Üzlet</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=8900+Zalaegerszeg+M%C3%A1rt%C3%ADrok+%C3%BAtja+75" target="_blank" rel="noopener">Zalaegerszeg, Mártírok útja 75.</a></dd></div><div><dt>Telefon</dt><dd><a href="tel:+3692312270">+36 92 312 270</a></dd></div><div><dt>Mobil</dt><dd><a href="tel:+36706135539">+36 70 613 5539</a></dd></div><div><dt>E-mail</dt><dd><a href="mailto:ugyfelszolgalat@mobillan.hu">ugyfelszolgalat@mobillan.hu</a></dd></div></dl></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><svg viewBox="0 0 538 205" style="--l1:#fff" role="img" aria-label="MLS"><use href="#mls"/></svg><p>Mobillan-Sat Informatikai Szolgáltató és Kereskedelmi Kft.<br>Székhely: 8912 Nagypáli, 015/2 hrsz.<br>Adószám: 13384148-2-20<br>Cégjegyzékszám: 20-09-066564</p></div>
+ <div><a href="#csomagok">Csomagok</a><br><a href="#lefedettseg">Lefedettség</a><br><a href="#tv">TV és telefon</a><br><a href="#uzleti">Üzletieknek</a></div>
+ <div><a href="https://www.mobillan.hu/kiskoruak-vedelme/" target="_blank" rel="noopener">Kiskorúak védelme</a><br><a href="https://www.mobillan.hu/aszf/" target="_blank" rel="noopener">ÁSZF</a><br><a href="https://www.facebook.com/Mobillan-Sat-Kft-251623261539389" target="_blank" rel="noopener">Facebook</a></div>
+ <p class="demo">Bemutató terv, nem a cég hivatalos oldala. Az árak a mobillan.hu 2026. decemberi adatai, tájékoztató jellegűek. Illusztrációs fotók: Pexels. Tervezte: AuraCode.</p>
+</div></footer>
+
+<div class="mbar" id="mbar" data-m="nav">
+ <div class="m-nav"><a href="tel:+3692312270"><i class="ic i-tel"></i>Hívás</a><a href="#lefedettseg"><i class="ic i-pin"></i>Térkép</a><a class="y" href="#csomagok">Csomagok</a></div>
+ <div class="m-sum"><p><span id="mname"></span><b id="msum"></b></p><a class="y" style="flex:0 0 46%" href="#ajanlat">Ezt kérem</a></div>
+ <div class="m-form"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" fill="none" stroke="#54494a" stroke-width="5"/><circle id="ring" cx="21" cy="21" r="16" fill="none" stroke="#ffc400" stroke-width="5" stroke-dasharray="100.500" stroke-dashoffset="100.500" style="transition:stroke-dashoffset .3s"/></svg><p id="mleft"></p><button class="y" type="submit" form="form" style="flex:0 0 42%">Küldés</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ft=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,' ')+' Ft';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Kimásolva: '+t)}catch(e){toast(t)}};
+
+/* ---- adatok: mobillan.hu ---- */
+// d/u: max le/fel, gd: garantált letöltés, net: 1 éves hűséggel, flex: hűség nélkül, tv/ph: csomagár
+const P={opt:[{n:'Bronz',d:20,u:5,gd:10,net:3240,flex:6500,tv:6471},{n:'Silver',d:40,u:10,gd:20,net:4943,flex:7800,tv:8398},{n:'Gold',d:80,u:20,gd:40,net:8249,flex:12000,tv:11915}],
+mw:[{n:'Silver',d:12,u:3,gd:2,net:3675,flex:7238,ph:4945},{n:'Gold',d:18,u:5,gd:4,net:4410,flex:7888,ph:5680},{n:'Opál',d:25,u:8,gd:8,net:5670,flex:9003,ph:6940},{n:'Platina',d:40,u:10,gd:10,net:7763,flex:12069,ph:9033}]};
+const TV=3920,TEL=1000;
+// név, típus (z: Zalaegerszeg része, m: mikrohullám, f: tervezett), szélesség, hosszúság
+const T=[['Zalaegerszeg','c',46.839,16.851],['Andráshida','z',46.866,16.794],['Bazita','z',46.802,16.805],['Csács','z'],['Csácsbozsok','z',46.835,16.873],['Ebergény','z',46.829,16.802],['Erzsébethegy','z'],['Nekeresd','z'],['Neszele','z'],['Ságod','z'],['Vorhota','z'],['Zalabesenyő','z'],
+['Teskánd','m',46.856,16.78],['Almásháza','m',46.843,17.048],['Babosdöbréte','m',46.812,16.777],['Bak','m',46.729,16.844],['Bezeréd','m',46.869,17.013],['Bocfölde','m',46.781,16.843],['Böde','m',46.839,16.721],['Csatár','m',46.778,16.864],['Keménfa','m',46.841,16.638],['Kisbucsa','m',46.819,16.941],['Kustánszeg','m',46.785,16.68],['Milejszeg','m',46.793,16.744],['Misefa','m',46.803,16.986],['Nagykapornak','m',46.82,16.995],['Nemesszer','m'],['Németfalu','m',46.816,16.686],['Orbányosfa','m',46.85,16.983],['Pacsa','m',46.72,17.011],['Padár','m',46.85,17.017],['Pálfiszeg','m',46.783,16.733],['Sárhida','m',46.761,16.837],['Szentpéterúr','m',46.767,17.033],['Újhegy','m'],['Vaspör','m',46.918,16.648],['Zalaigrice','m',46.747,17.01],['Zalalövő','m',46.846,16.585],['Zalaszentgyörgy','m',46.867,16.717],['Zalatárnok','m',46.701,16.76],
+['Alsóújlak','f',47.082,16.853],['Egervár','f',46.936,16.854],['Egervölgy','f',47.118,16.909],['Gősfa','f',46.96,16.86],['Győrvár','f',46.983,16.84],['Hegyhátszentpéter','f',46.983,16.815],['Kám','f',47.103,16.876],['Kismákfa','f'],['Olaszfa','f',47.012,16.883],['Oszkó','f',47.033,16.883],['Pácsony','f',47.016,16.855],['Püspökmolnári','f',47.086,16.795],['Rábahídvég','f',47.068,16.744],['Szemenye','f',47.102,16.907],['Vasvár','f',47.051,16.798],['Zsennye','f',47.113,16.817]].map(a=>({n:a[0],k:a[1],lat:a[2],lon:a[3]}));
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const find=q=>{q=plain(q).replace(/^\d{4}\s*/,'').replace(/[,.].*$/,'');return T.find(t=>plain(t.n)===q)};
+const info=t=>!t?null:t.k==='c'?{h:'Zalaegerszeg: optika és mikrohullám',p:'Az optika utcától függ. Adja meg a címét, és megnézzük, melyik jut el Önhöz.',c:'var(--yellow)',tech:'opt',ok:1}:
+ t.k==='z'?{h:t.n+': van internet',p:'Mikrohullámon bekötjük. Megnézzük azt is, hogy az optika eléri-e az utcáját.',c:'var(--yellow)',tech:'mw',ok:1}:
+ t.k==='m'?{h:t.n+': van internet',p:'Mikrohullámú internetet és telefont kérhet, legfeljebb 40 Mbit/s sebességgel.',c:'#58b9ec',tech:'mw',ok:1}:
+ {h:t.n+': tervezzük',p:'Itt még nincs szolgáltatás. Jelezze, hogy érdekli, és szólunk, ha indul.',c:'#c9ccc6',ok:0};
+
+/* ---- állapot ---- */
+const S={t:'opt',i:1,tv:false,ph:false,place:null,req:''};
+let touched=false;
+const cur=()=>P[S.t][S.i];
+function price(){const p=cur(),L=[['Internet, '+p.d+' Mbit/s',p.net]];let sum=p.net;
+ if(S.t==='opt'){if(S.tv){L.push(['Tévé, 62 csatorna',TV]);L.push(['Csomagkedvezmény',p.tv-p.net-TV,1]);sum=p.tv}if(S.ph){L.push(['Telefon, 1 hívószám',TEL]);sum+=TEL}}
+ else if(S.ph){L.push(['Telefon, 1 hívószám',p.ph-p.net]);sum=p.ph}
+ return{L,sum}}
+const label=()=>(S.t==='opt'?'Optika ':'Mikrohullám ')+cur().n;
+const parts=()=>['internet '+cur().d+'/'+cur().u+' Mbit/s',S.tv&&'tévé',S.ph&&'telefon'].filter(Boolean).join(', ');
+let shown=0,raf=0;
+function count(to){cancelAnimationFrame(raf);const a=shown,t0=performance.now();const put=v=>{$('#bsum').textContent=$('#msum').textContent=ft(v)};
+ if(calm||!a){shown=to;put(to);return}
+ const f=t=>{const k=Math.min(1,(t-t0)/380),e=1-(1-k)**3;shown=a+(to-a)*e;put(shown);if(k<1)raf=requestAnimationFrame(f);else{shown=to;put(to)}};raf=requestAnimationFrame(f)}
+function drawSpeeds(){$('#speeds').innerHTML=P[S.t].map((p,i)=>`<button type="button" data-i="${i}"><b>${p.d}</b><span>${p.n}</span></button>`).join('')}
+function render(){const p=cur(),max=P[S.t].at(-1).d;
+ $$('#speeds button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.i));
+ $('#g1').style.transform=`scaleX(${p.d/max})`;$('#g2').style.transform=`scaleX(${p.gd/max})`;
+ $('#gn1').textContent=`Garantált letöltés: ${p.gd} Mbit/s`;$('#gn2').textContent=`Legfeljebb: ${p.d} Mbit/s`;
+ $('#f1').textContent=p.u+' Mbit/s';
+ const m=Math.round(40000/p.d/60);$('#f2').innerHTML=(m>=60?Math.floor(m/60)+' óra '+(m%60?m%60+' perc':''):m+' perc')+'<small>legnagyobb sebességnél</small>';
+ const tv=$('#atv');tv.disabled=S.t==='mw';if(S.t==='mw')S.tv=false;tv.setAttribute('aria-checked',S.tv);$('#aph').setAttribute('aria-checked',S.ph);
+ $('#atvs').textContent=S.t==='mw'?'Mikrohullámon nem érhető el, mert a tévéjel optikán jön.':'62 csatorna, ebből 9 HD. Rögzítős beltéri, akár 3 tévére.';
+ const{L,sum}=price();$('#bname').textContent=label();$('#mname').textContent=label();
+ $('#blist').innerHTML=L.map(l=>`<li${l[2]?' class="off"':''}><span>${l[0]}</span><span>${l[2]?'−'+ft(-l[1]):ft(l[1])}</span></li>`).join('');count(sum);
+ $('#bonce').innerHTML=`Bruttó ár, 1 éves hűséggel. A bekötés egyszeri díja ${ft(18000)}${S.t==='mw'?`, a kiszállás ${ft(7620)}`:''}. Hűség nélkül az internet havi ${ft(p.flex)}, a bekötés ${ft(35000)}.`;
+ $('#pick').innerHTML=S.req?`<div><b>${S.req}</b><span>Egyedi ajánlatot adunk rá</span></div><button type="button" data-clear>Mégsem</button>`:`<div><b>${label()}, ${ft(sum)}/hó</b><span>${parts()}</span></div><a href="#csomagok" style="font-weight:600;padding:10px 0">Módosítom</a>`}
+function tech(t,keep){if(S.t!==t){const d=cur().d;S.t=t;if(!keep)S.i=P[t].reduce((b,p,i)=>Math.abs(p.d-d)<Math.abs(P[t][b].d-d)?i:b,0);drawSpeeds();$('#speeds').offsetWidth}
+ $('#hero').dataset.t=$('#csomagok').dataset.t=t;$$('[data-tech]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tech===t));
+ $('#h1').textContent=t==='opt'?'Fényen érkezik az internet.':'Dombon túlra is elér.';
+ $('#hsub').textContent=t==='opt'?'Optikai internet, tévé és telefon a városban, 80 Mbit/s-ig. Már havi 3 240 Ft-tól.':'Mikrohullámú internet és telefon a környező falvakban, 40 Mbit/s-ig. Már havi 3 675 Ft-tól.';
+ render();fx&&fx.kick()}
+let fx=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tech]');if(b){buzz();tech(b.dataset.tech)}
+ const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);
+ const r=e.target.closest('[data-req]');if(r){S.req=r.dataset.req;render()}
+ if(e.target.closest('[data-clear]')){S.req='';render()}
+ if(!e.target.closest('.field'))hide()});
+$('#speeds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz();touched=true;S.i=+b.dataset.i;S.req='';render()}});
+$('#atv').onclick=()=>{buzz();S.tv=!S.tv;S.req='';render()};$('#aph').onclick=()=>{buzz();S.ph=!S.ph;S.req='';render()};
+$('#want').onclick=()=>{S.req='';render()};
+$('#tvadd').onclick=()=>{S.tv=true;tech('opt');S.tv=true;S.req='';render();$('#csomagok').scrollIntoView()};
+
+/* ---- segítő kérdések ---- */
+const Q={n:0,u:new Set,t:null};
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.parentNode,k=g.dataset.q,v=b.dataset.v;
+ if('multi'in g.dataset){Q.u.has(v)?Q.u.delete(v):Q.u.add(v);b.setAttribute('aria-pressed',Q.u.has(v))}else{Q[k]=+v;[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ if(!Q.n||!Q.u.size||Q.t===null){$('#qout').textContent='Még '+[!Q.n&&'a létszám',!Q.u.size&&'a használat',Q.t===null&&'a tévé'].filter(Boolean).join(' és ')+' hiányzik.';return}
+ const need=Q.n*5+(Q.u.has('film')?Q.n*8:0)+(Q.u.has('work')?10:0)+(Q.u.has('game')?8:0);
+ if(Q.t&&S.t==='mw'&&(!S.place||S.place.k!=='m'))tech('opt');
+ let i=P[S.t].findIndex(p=>p.d>=need);const over=i<0;if(over)i=P[S.t].length-1;S.i=i;S.tv=!!Q.t&&S.t==='opt';S.req='';render();buzz();
+ $('#qout').textContent=`Becslésünk szerint nagyjából ${need} Mbit/s kell. ${over?'A legnagyobb csomagot':'Ezt'} állítottuk be: ${label()}, ${cur().d} Mbit/s.`+(Q.t&&S.t==='mw'?' Tévé itt sajnos nem kérhető.':'')});
+
+/* ---- kereső ---- */
+const cin=$('#cin'),sug=$('#sug');let hi=-1;
+const kind={c:'optika, mikrohullám',z:'Zalaegerszeg',m:'mikrohullám',f:'tervezett'};
+function hide(){sug.hidden=true;cin.setAttribute('aria-expanded','false');hi=-1}
+cin.addEventListener('input',()=>{const q=plain(cin.value);if(!q)return hide();const r=T.filter(t=>plain(t.n).startsWith(q)).concat(T.filter(t=>!plain(t.n).startsWith(q)&&plain(t.n).includes(q))).slice(0,4);
+ if(!r.length)return hide();sug.innerHTML=r.map(t=>`<button type="button" role="option" tabindex="-1" data-n="${t.n}">${t.n}<small>${kind[t.k]}</small></button>`).join('');sug.hidden=false;hi=-1;cin.setAttribute('aria-expanded','true')});
+cin.addEventListener('keydown',e=>{const o=[...sug.children];if(sug.hidden)return;if(e.key==='Escape')return hide();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+o.length)%o.length;o.forEach((b,i)=>b.classList.toggle('hi',i===hi))}if(e.key==='Enter'&&hi>=0){e.preventDefault();check(o[hi].dataset.n)}});
+sug.addEventListener('click',e=>{const b=e.target.closest('button');b&&check(b.dataset.n)});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();if(!cin.value.trim()){cin.focus();toast('Írja be a települést');return}check(cin.value)});
+$('.quick').addEventListener('click',e=>{const b=e.target.closest('.chip');b&&check(b.textContent)});
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function check(q){hide();buzz();cin.blur();const t=find(q),r=info(t)||{h:esc(q.trim())+' nincs a listánkon',p:'Ettől még lehet, hogy elérjük. Kérjen visszahívást, és megnézzük a címét.',c:'#c9ccc6',ok:0};
+ $('#cform').hidden=true;const o=$('#cres');o.hidden=false;
+ o.innerHTML=`<div class="res"><span class="dot" style="--c:${r.c}"><svg viewBox="0 0 22 22" fill="none" stroke="#231a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${r.ok?'M4 12l5 5L18 6':'M11 4v8M11 17.500v.01'}"/></svg></span><strong tabindex="-1">${r.h}</strong><p>${r.p}</p><div class="act"><a class="btn btn-y" href="${r.ok?'#csomagok':'#ajanlat'}">${r.ok?'Csomagot választok':'Visszahívást kérek'}</a><button type="button" class="again">Másik hely</button></div></div>`;
+ if(t)pick(t);else S.place=null;if(r.tech)tech(r.tech);if(!$('#fa').value||S.auto){$('#fa').value=t?t.n+', ':q.trim()+', ';S.auto=1;ring()}
+ if(!r.ok){S.req='Visszahívás: '+esc(t?t.n:q.trim());render()}else{S.req='';render()}
+ o.querySelector('.again').onclick=()=>{o.hidden=true;$('#cform').hidden=false;cin.value='';cin.focus()};fx&&fx.burst()}
+$('#fa').addEventListener('input',()=>S.auto=0);
+
+/* ---- térkép ---- */
+const X=l=>(l-16.55)*761,Y=l=>(47.135-l)*1112,zx=X(16.851),zy=Y(46.839);
+const dots=T.filter(t=>t.lat);
+$('#map').innerHTML=`<svg viewBox="0 0 404 500" role="img" aria-label="Lefedettségi térkép Zalaegerszeg körül"><g>${[10,20,30].map(k=>`<circle class="ring" cx="${zx}" cy="${zy}" r="${k*10}"/>`).join('')}<text x="${zx+86}" y="${zy-62}">10 km</text><text x="${zx+146}" y="${zy-146}">20 km</text></g>${dots.map(t=>`<circle class="p ${t.k==='m'?'':t.k==='c'?'z':t.k}" data-n="${t.n}" cx="${X(t.lon).toFixed(1)}" cy="${Y(t.lat).toFixed(1)}" r="${t.k==='c'?13:t.k==='f'?5:6.5}"/>`).join('')}<text class="lab" id="lab"></text></svg>`;
+const ord=T.filter(t=>t.k==='c').concat(T.filter(t=>t.k!=='c').sort((a,b)=>(a.k==='f')-(b.k==='f')||a.n.localeCompare(b.n,'hu')));
+$('#towns').innerHTML=ord.map(t=>`<button type="button" class="press ${t.k==='f'?'f':''}" data-n="${t.n}">${t.n}</button>`).join('');
+function pick(t){S.place=t;const r=info(t);$$('#towns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===t.n));
+ $$('#map .p').forEach(c=>{const s=c.dataset.n===t.n;c.classList.toggle('sel',s);c.setAttribute('r',(s?3:0)+(c.classList.contains('z')&&c.dataset.n==='Zalaegerszeg'?13:c.classList.contains('f')?5:6.500))});
+ const l=$('#lab');if(t.lat){const x=X(t.lon),rt=x>250;l.textContent=t.n;l.setAttribute('x',x+(rt?-16:18));l.setAttribute('y',Y(t.lat)+(t.k==='c'?-24:5));l.setAttribute('text-anchor',rt?'end':'start');if(t.k==='c'){l.setAttribute('x',x);l.setAttribute('text-anchor','middle')}}else l.textContent='';
+ $('#place').innerHTML=`<h3>${t.n}</h3><p>${r.p}</p><a class="btn btn-y" href="${r.ok?'#csomagok':'#ajanlat'}" ${r.ok?`data-tech="${r.tech}"`:`data-req="Visszahívás: ${t.n}"`}>${r.ok?'Csomagot választok':'Szóljanak, ha indul'}</a>`}
+$('#towns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz();pick(find(b.dataset.n))}});
+// bárhová koppint, a legközelebbi települést választjuk
+$('#map svg').addEventListener('click',e=>{const s=e.currentTarget,m=s.getScreenCTM();const x=(e.clientX-m.e)/m.a,y=(e.clientY-m.f)/m.d;let b,bd=1e9;dots.forEach(t=>{const d=Math.hypot(X(t.lon)-x,Y(t.lat)-y)-(t.k==='c'?8:0);if(d<bd){bd=d;b=t}});if(bd<45){buzz();pick(b)}});
+pick(T[0]);S.place=null;
+
+/* ---- telefon ---- */
+function tel(){const a=+$('#r1').value,b=+$('#r2').value;$('#o1').textContent=a+' perc';$('#o2').textContent=b+' perc';$('#o3').textContent=ft(1000+a*4.9+b*29.9);$('#r1').style.setProperty('--v',a/6+'%');$('#r2').style.setProperty('--v',b/3+'%')}
+$('#r1').oninput=$('#r2').oninput=tel;tel();
+
+/* ---- üzleti ---- */
+const B=[['Bronz',15,3,4,6768,8877],['Silver',25,8,12,10158,12687],['Gold',50,15,25,20329,24117]];
+$('#plans').innerHTML=B.map((b,i)=>`<article class="plan"><h3>${b[0]}</h3><p class="sp" style="font-stretch:${[80,100,125][i]}%">${b[1]}<span class="sr"> Mbit/s</span></p><p>Mbit/s le, ${b[2]} Mbit/s fel<br>garantált letöltés: ${b[3]} Mbit/s</p><p class="pr"><span></span> <small>havonta, ettől</small></p><a class="btn btn-k" href="#ajanlat">Ezt kérem</a></article>`).join('');
+function biz(){const on=$('#b2').getAttribute('aria-checked')==='true';$$('.plan').forEach((p,i)=>{p.querySelector('.pr span').textContent=ft(B[i][on?5:4]);p.querySelector('a').dataset.req='Üzleti '+B[i][0]+(on?', 2 telefonvonallal':' internet')})}
+$('#b2').onclick=e=>{buzz();const b=e.currentTarget;b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');biz()};biz();
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=$$('.plan').indexOf(e.target);$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))}}),{root:$('#plans'),threshold:.7});$$('.plan').forEach(p=>io.observe(p))}
+$('#acc').innerHTML=[['Kamerarendszer','Szemmel tarthatja a telephelyét vagy az üzletét, interneten keresztül bárhonnan.'],['Rendszergazda és hálózatépítés','Átalakítjuk, bővítjük a meglévő hálózatát, vagy megtervezzük és kiépítjük az újat.'],['Tárhely és domain','Regisztráljuk a domain nevét, és helyet adunk a weboldalának.'],['Szerverelhelyezés','Saját szerverét klimatizált helyiségünkben üzemeltetheti.'],['Weboldal és webshop','Elkészítjük a cége oldalát vagy internetes áruházát.']].map((a,i)=>`<details name="it"${i?'':' open'}><summary>${a[0]}</summary><div>${a[1]}<br><a class="btn btn-o" href="#ajanlat" data-req="${a[0]}">Ajánlatot kérek</a></div></details>`).join('');
+$$('#acc details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#acc details').forEach(x=>x!==d&&(x.open=false))}));
+
+/* ---- hibaelhárító ---- */
+const F=[['Nincs internet? Nézzük a kábelt.','Jól be van dugva a hálózati kábel a gépbe és a routerbe? Világít vagy villog mellette a kis lámpa?','Megvolt, még nem jó'],['Indítsa újra az eszközöket.','Húzza ki a routert az áramból, várjon fél percet, majd dugja vissza. Pár perc, mire újra kapcsolódik.','Megvolt, még nem jó'],['Próbálja ki egy másik eszközön.','Ha a telefonján megy a net, de a számítógépén nem, akkor a gép tűzfala vagy vírusirtója foghatja meg.','Sehol sem megy'],['Innen mi jövünk.','Hívjon minket, és mondja el, hogy a kábelt, az újraindítást és a másik eszközt már kipróbálta. Így gyorsabban végzünk.',null]];
+let fs=0;function fix(){const f=F[fs];$('#fix').innerHTML=`<div class="bar" aria-hidden="true">${F.map((_,i)=>`<i class="${i<=fs?'on':''}"></i>`).join('')}</div><h3>${f[0]}</h3><p>${f[1]}</p><div class="b">${f[2]?`<button type="button" class="btn btn-y" data-f="1">${f[2]}</button><button type="button" class="btn btn-o" data-f="ok">Megjavult</button>`:`<a class="btn btn-y" href="tel:+3692312270"><i class="ic i-tel"></i>92/312-270</a><button type="button" class="btn btn-o" data-f="0">Elölről</button>`}</div>`}
+$('#fix').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;buzz();if(b.dataset.f==='ok'){toast('Örülünk! Jó netezést.');fs=0}else fs=b.dataset.f==='0'?0:fs+1;fix()});fix();
+
+/* ---- űrlap ---- */
+const req=['#fn','#fp','#fa'].map($);
+const good=i=>i.id==='fp'?i.value.replace(/\D/g,'').length>=8:i.value.trim().length>2;
+function ring(){const n=req.filter(good).length;$('#ring').style.strokeDashoffset=100.5*(1-n/3);$('#mleft').textContent=n===3?'Minden megvan':'Még '+(3-n)+' mező'}
+function valid(){let first;req.forEach(i=>{const ok=good(i);i.setAttribute('aria-invalid',!ok);let m=i.parentNode.querySelector('.err');if(ok)m&&m.remove();else{first=first||i;if(!m){m=document.createElement('p');m.className='err';m.id=i.id+'e';i.after(m);i.setAttribute('aria-describedby',m.id)}m.textContent={fn:'Írja be a nevét.',fp:'Írja be a telefonszámát, hogy vissza tudjuk hívni.',fa:'Írja be, hova kéri a szolgáltatást.'}[i.id]}});first&&first.focus();return!first}
+const body=()=>{const{sum}=price();return['Jó napot kívánok!','',S.req?'Ajánlatot kérek erre: '+S.req:'Ezt a csomagot kérem: '+label()+' ('+parts()+'), '+ft(sum).replace(/ /g,' ')+'/hó','Név: '+$('#fn').value.trim(),'Telefon: '+$('#fp').value.trim(),'Cím: '+$('#fa').value.trim(),$('#fm').value.trim()&&'Megjegyzés: '+$('#fm').value.trim()].filter(x=>x!=='' ||1).filter(x=>x!==false&&x!==undefined).join('\n').trim()};
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(valid())location.href='mailto:ugyfelszolgalat@mobillan.hu?subject='+encodeURIComponent('Ajánlatkérés: '+(S.req||label()))+'&body='+encodeURIComponent(body())});
+$('#sms').onclick=()=>{if(valid())location.href='sms:+36706135539'+(/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body())};
+$('#form').addEventListener('input',e=>{ring();if(e.target.getAttribute('aria-invalid')==='true'&&good(e.target)){e.target.setAttribute('aria-invalid',false);const m=e.target.parentNode.querySelector('.err');m&&m.remove()}});
+$('#form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){const f=['fn','fp','fa','fm'],i=f.indexOf(e.target.id);if(i>=0){e.preventDefault();$('#'+f[i+1]).focus()}}});
+
+/* ---- nyitvatartás (budapesti idő) ---- */
+{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date).map(x=>[x.type,x.value]));const wd=!['Sat','Sun'].includes(p.weekday),h=+p.hour,on=wd&&h>=8&&h<14;$('#open').classList.toggle('yes',on);$('#open span').textContent=on?'Most nyitva, 14:00-ig':'Most zárva, '+(wd&&h<8?'ma':p.weekday==='Fri'||!wd&&p.weekday==='Sat'||p.weekday==='Sun'&&0?'hétfőn':'holnap')+' 8:00-kor nyitunk'}
+
+/* ---- menü és alsó sáv ---- */
+{const L=$$('.top nav a');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});$$('main>section').forEach(s=>io.observe(s));
+ const vis={};const io2=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);$('#mbar').dataset.m=vis.form?'form':vis.csomagok?'sum':'nav'},{rootMargin:'-40% 0px -35%'});[$('#csomagok'),$('#form')].forEach(s=>io2.observe(s))}
+
+/* ---- hero: optikai szálak / rádióhullámok ---- */
+fx=(()=>{const H=$('#hero'),c=$('#fx'),g=c.getContext('2d'),im=$('#mast');let W,h,dpr,F=[],P2=[],mx=-1,my=-1,tx=0,ty=0,on=true,run=0,mix=0,glow,boost=0,last=0;
+ glow=document.createElement('canvas');glow.width=glow.height=64;{const q=glow.getContext('2d'),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,250,225,1)');r.addColorStop(.16,'rgba(255,214,80,.9)');r.addColorStop(.45,'rgba(255,170,0,.22)');r.addColorStop(1,'rgba(255,160,0,0)');q.fillStyle=r;q.fillRect(0,0,64,64)}
+ const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(77);
+ function size(){W=H.clientWidth;h=H.clientHeight;dpr=Math.min(devicePixelRatio||1,W<700?2:1.5);c.width=W*dpr;c.height=h*dpr;const m=W<860;
+  // szálak egy kötegből, jobbra lentről
+  const ox=m?W*.72:W*.8,oy=h+20,n=m?110:210;F=[];for(let i=0;i<n;i++){const a=-Math.PI/2+(rnd()-.5)*(m?2.1:2.3)-(m?.12:.1),r=(m?Math.min(h*.62,430):Math.min(h*.98,W*.52))*(.45+rnd()*.6);F.push({ox:ox+(rnd()-.5)*26,oy,a,r,b:(rnd()-.5)*.5+Math.cos(a)*.35,p:rnd()*6.28,s:.4+rnd()*.7,z:.5+rnd()*.9,l:rnd(),v:.1+rnd()*.22})}
+  // toronykép: a tányérok a kívánt pontra
+  const ax=.5017,ay=.62,r=1650/2200;tx=m?W*.72:W*.75;ty=m?h*.66:h*.83;const w=Math.max(tx/ax,(W-tx)/(1-ax),ty/ay/r,(h-ty)/(1-ay)/r);im.style.cssText=`inset:auto;width:${w}px;height:${w*r}px;left:${tx-w*ax}px;top:${ty-w*r*ay}px;object-fit:fill`;draw(last||1)}
+ function draw(t){const s=t/1000;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,h);const opt=1-mix;
+  if(opt>.01){g.globalCompositeOperation='lighter';g.lineCap='round';
+   for(const f of F){let a=f.a+Math.sin(s*f.s+f.p)*.022;let ex=f.ox+Math.cos(a)*f.r,ey=f.oy+Math.sin(a)*f.r;
+    if(mx>=0){const dx=mx-ex,dy=my-ey,d=Math.hypot(dx,dy);if(d<230){const k=(1-d/230)**2*.5;f.kx=(f.kx||0)+(dx*k-(f.kx||0))*.08;f.ky=(f.ky||0)+(dy*k-(f.ky||0))*.08}else{f.kx=(f.kx||0)*.93;f.ky=(f.ky||0)*.93}}else{f.kx=(f.kx||0)*.93;f.ky=(f.ky||0)*.93}
+    ex+=f.kx;ey+=f.ky;const cx=f.ox+Math.cos(a-f.b)*f.r*.55,cy=f.oy+Math.sin(a-f.b)*f.r*.62;
+    g.strokeStyle=`rgba(255,186,40,${(.1+.1*f.z)*opt})`;g.lineWidth=f.z*.9;g.beginPath();g.moveTo(f.ox,f.oy);g.quadraticCurveTo(cx,cy,ex,ey);g.stroke();
+    const u=(f.l+s*f.v)%1,k=u*u*(3-2*u),px=(1-k)**2*f.ox+2*(1-k)*k*cx+k*k*ex,py=(1-k)**2*f.oy+2*(1-k)*k*cy+k*k*ey;
+    g.globalAlpha=opt*Math.min(1,.55+boost);const q=(9+6*f.z)*(1+boost);g.drawImage(glow,px-q/2,py-q/2,q,q);
+    const tw=.6+.4*Math.sin(s*1.3*f.s+f.p*3)+(u>.93||u<.05?.7:0)+boost,e=(13+12*f.z)*tw;g.globalAlpha=opt*Math.min(1,.5+.35*tw);g.drawImage(glow,ex-e/2,ey-e/2,e,e);g.globalAlpha=1}
+   g.globalCompositeOperation='source-over'}
+  if(mix>.01){const R=W<860?W*.85:W*.5;for(let i=0;i<5;i++){const u=((s*.16*(1+boost*.6)+i/5)%1),r=18+u*R,al=(1-u)**1.4*.95*mix;g.lineWidth=2.6-u*1.4;g.strokeStyle=`rgba(255,255,255,${al})`;for(const a of[0,Math.PI]){g.beginPath();g.arc(tx,ty,r,a-.62,a+.62);g.stroke()}}}
+ }
+ function loop(t){run=0;const dt=Math.min(50,t-last||16);last=t;const to=S.t==='mw'?1:0;mix+=(to-mix)*(1-Math.exp(-dt/170));if(Math.abs(to-mix)<.004)mix=to;boost*=Math.exp(-dt/420);draw(t);if(on&&!document.hidden)go()}
+ const go=()=>{if(!run&&!calm)run=requestAnimationFrame(loop)};
+ H.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pressure){const r=H.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top}});['pointerleave','pointerup','pointercancel'].forEach(n=>H.addEventListener(n,e=>{if(n==='pointerleave'||e.pointerType!=='mouse')mx=-1}));
+ new IntersectionObserver(e=>{on=e[0].isIntersecting;on&&go()}).observe(H);document.addEventListener('visibilitychange',()=>!document.hidden&&on&&go());
+ new ResizeObserver(()=>{if(H.clientWidth!==W||H.clientHeight!==h)size()}).observe(H);
+ size();go();return{kick(){if(calm){mix=S.t==='mw'?1:0;draw(1)}else go()},burst(){boost=1.2;go()}}})();
+
+drawSpeeds();tech('opt',1);ring();
+})();
+</script>
+</body>
+</html>
