@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belülről Gyógyulj Meg Program | Ácsné Kemény Andrea</title>
+<meta name="description" content="24 alkalmas, személyre szabott online stresszoldó és önismereti folyamat nőknek. Kezdd egy díjmentes, 60 perces konzultációval.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf7f3">
+<meta property="og:title" content="Belülről Gyógyulj Meg Program">
+<meta property="og:description" content="Online stresszoldó és önismereti folyamat nőknek, Ácsné Kemény Andreával.">
+<meta property="og:image" content="https://domcsika123.github.io/auracode_demok/belulrol-gyogyulj-meg-program/img/og.jpg">
+<link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"RH Display";src:url(fonts/red-hat-display-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"RH Display";src:url(fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"RH Text";src:url(fonts/red-hat-text-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"RH Text";src:url(fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{
+  --paper:#faf7f3;--white:#fffdfb;--ink:#221d20;--muted:#655c60;--line:#e2dad3;
+  --coral:#ff7d6e;--coral-deep:#b23a2d;--plum:#6d2a3e;
+  --display:"RH Display",system-ui,sans-serif;--text:"RH Text",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);--gap:clamp(72px,11vw,148px);--bar:0px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--text);-webkit-tap-highlight-color:transparent;padding-bottom:var(--bar)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.028em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+h3{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+section{padding-block:var(--gap) 0}
+.lead{color:var(--muted);max-width:34em;margin-top:20px;font-size:1.125rem}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--ink);color:#fff;padding:12px 16px;z-index:50}
+.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border:0;border-radius:999px;background:var(--coral);color:var(--ink);font-weight:600;text-decoration:none;transition:background-color .2s,transform .12s}
+.btn:active,.pair:active,.topic:active,.bar a:active,.bar button:active{transform:scale(.97)}
+.quiet{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;background:none;border:0;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media(hover:hover){.btn:hover{background:#ff9488}.quiet:hover{color:var(--coral-deep)}}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:20;background:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:-.015em;text-decoration:none;line-height:1.15;min-height:44px;display:flex;align-items:center}
+.top nav{display:none;gap:32px;align-items:center}
+.top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+.top nav a:hover{color:var(--coral-deep)}
+.top nav .btn{min-height:44px;padding:8px 20px}
+.top nav .btn:hover{color:var(--ink)}
+
+/* hero */
+.hero{min-height:calc(var(--hero-h,640px) - 68px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(220px,1fr) auto;padding:0}
+.hero-img{position:relative;overflow:hidden;margin-inline:var(--pad);border-radius:22px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 22%}
+.hero-txt{padding:24px var(--pad) calc(24px + 76px)}
+h1{font-size:clamp(2.35rem,10.6vw,3.2rem)}
+.hero-txt p{margin-top:14px;color:var(--muted);max-width:31em}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.hero-act small{font-size:.94rem;color:var(--muted)}
+
+/* húzható sávok */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:4px var(--pad);margin-inline:calc(var(--pad)*-1);scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 82%;scroll-snap-align:start}
+.under{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:var(--muted);font-size:.94rem}
+.dots{display:flex;gap:7px}
+.dots i{width:7px;height:7px;border-radius:9px;background:#cfc4bc;transition:width .2s,background-color .2s}
+.dots i.on{width:22px;background:var(--coral)}
+
+/* két arc */
+.pairs{margin-top:36px}
+.pair{display:grid;text-align:left;border:0;background:var(--white);border-radius:20px;padding:24px;min-height:216px;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .25s,color .25s,transform .12s;align-content:space-between;gap:24px}
+.pair .faces{display:grid}
+.pair .faces span{grid-area:1/1;font:500 1.5rem/1.2 var(--display);letter-spacing:-.018em;transition:opacity .25s}
+.pair .b{opacity:0}
+.pair .turn{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.94rem}
+.pair[aria-pressed=true]{background:var(--plum);color:#fff;box-shadow:none}
+.pair[aria-pressed=true] .turn{color:#f3d9d6}
+.pair[aria-pressed=true] .a{opacity:0}
+.pair[aria-pressed=true] .b{opacity:1}
+.turn .i{transition:transform .3s}
+.pair[aria-pressed=true] .i{transform:rotate(180deg)}
+
+/* 24 vonal */
+.order{overflow:hidden;margin-top:var(--gap);background:var(--ink);color:#fff;padding-block:clamp(64px,9vw,120px)}
+.order .lead{color:#c9bfc2}
+.lines{display:flex;height:clamp(170px,24vw,300px);margin-top:44px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.lines i{flex:1;display:grid;place-items:center}
+.lines i::before{content:"";width:3px;height:76%;border-radius:3px;background:#857a7e;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .7s cubic-bezier(.2,.8,.2,1),background-color .4s,height .7s cubic-bezier(.2,.8,.2,1)}
+.lines i.ok::before{transform:none;background:var(--coral);height:100%}
+.state{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:22px;min-height:48px}
+.state p{color:#c9bfc2}
+.state b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.order :focus-visible{outline-color:var(--coral)}
+.order .quiet:hover{color:var(--coral)}
+.how{margin-top:52px;gap:26px}
+.how li{padding-top:20px;border-top:1px solid #4d4448}
+.how p{color:#c9bfc2;margin-top:10px}
+
+/* témák */
+.topics{margin-top:30px;border-top:1px solid var(--line)}
+.topic{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 0;min-height:60px;font:500 clamp(1.45rem,3.4vw,2.5rem)/1.15 var(--display);letter-spacing:-.022em;transition:color .2s,padding .25s,transform .12s}
+.topic .i{width:22px;height:22px;stroke-width:1.6;color:var(--coral-deep)}
+@media(hover:hover){.topic:hover{color:var(--coral-deep);padding-left:14px}}
+
+/* Andrea */
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.about img{border-radius:22px;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 30%}
+.about .body p{margin-top:18px;max-width:36em}
+.about .body .sig{font:500 1.5rem/1.25 var(--display);letter-spacing:-.018em;margin-top:30px}
+
+.quote{text-align:center}
+.quote blockquote{font:500 clamp(1.75rem,4.4vw,3.3rem)/1.14 var(--display);letter-spacing:-.026em;max-width:19em;margin:0 auto;text-wrap:balance}
+.quote figcaption{margin-top:22px;color:var(--muted)}
+
+/* kérdések */
+.faq{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:16px 0;cursor:pointer;list-style:none;font:600 1.14rem/1.3 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary .i{transition:transform .25s;width:20px;height:20px}
+details[open] summary .i{transform:rotate(45deg)}
+details p{padding:0 36px 24px 0;color:var(--muted);max-width:40em}
+
+/* jelentkezés */
+.book{margin-top:var(--gap);background:var(--white);border-top:1px solid var(--line);padding-block:clamp(64px,9vw,120px)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.steps{margin-top:32px;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 8px}
+.steps b{font:600 1.25rem/1.25 var(--display);color:var(--coral-deep)}
+.steps p{grid-column:2;color:var(--muted)}
+form{display:grid;gap:20px;align-content:start}
+label,legend{font-weight:600;display:block;margin-bottom:8px;padding:0}
+input:not([type=radio]),textarea{width:100%;min-height:54px;padding:13px 16px;border:1px solid #a89c96;border-radius:14px;background:var(--paper);font-size:1.0625rem}
+textarea{min-height:104px;resize:vertical;display:block}
+input:focus,textarea:focus{outline:3px solid var(--coral);outline-offset:0;border-color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--coral-deep);border-width:2px}
+.err{color:var(--coral-deep);font-size:.94rem;margin-top:6px}
+.err:empty{display:none}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #a89c96;cursor:pointer;transition:background-color .15s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--plum);outline-offset:2px}
+.hint{font-size:.94rem;color:var(--muted)}
+.alt{display:flex;flex-wrap:wrap;gap:2px 26px}
+
+footer{background:var(--white);padding:0 0 40px}
+footer .wrap>div{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:18px}
+footer p{color:var(--muted);font-size:.94rem;max-width:62em}
+footer ul{display:flex;flex-wrap:wrap;gap:0 24px}
+footer ul a{display:inline-flex;min-height:44px;align-items:center;font-size:.97rem;text-underline-offset:4px}
+
+/* alsó sáv (mobil) */
+.bar{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:999px;padding:6px;display:grid}
+.bar>div{grid-area:1/1;display:flex;align-items:center;transition:opacity .2s,visibility .2s}
+.bar a,.bar button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;border-radius:999px;text-decoration:none;font-size:.94rem;font-weight:600;border:0;background:none;color:#fff;white-space:nowrap}
+.bar a.on{background:#443b3f}
+.bar .go{background:var(--coral);color:var(--ink);padding:0 16px}
+.bar .form-mode{opacity:0;visibility:hidden;gap:12px;padding-left:10px}
+.bar.f .nav-mode{opacity:0;visibility:hidden}
+.bar.f .form-mode{opacity:1;visibility:visible}
+.ring{width:32px;height:32px;transform:rotate(-90deg);flex:none}
+.ring circle{fill:none;stroke-width:4;stroke:#51474b}
+.ring circle+circle{stroke:var(--coral);stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset .3s}
+.form-mode span{flex:1;font-size:.94rem}
+.form-mode .go{flex:0 0 auto}
+.toast{position:fixed;z-index:40;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:.97rem;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;visibility:visible}
+@media(max-width:899px){:root{--bar:76px}.form-send{display:none!important}}
+
+@media(max-width:420px){.bar a{padding:0 8px;font-size:.91rem}.bar .go{padding:0 13px}}
+@media(max-width:380px){
+  .bar a{padding:0 7px;font-size:.88rem}.bar .go{padding:0 12px}
+  .hero{grid-template-rows:minmax(150px,1fr) auto}
+  .hero-txt{padding-top:18px}.hero-txt p{margin-top:10px;font-size:1rem;line-height:1.45}.hero-act{margin-top:16px}
+}
+@media(max-width:340px){h1{font-size:1.9rem}.bar a{padding:0 4px;font-size:.84rem}.bar .go{padding:0 10px}.hero-act small{display:none}}
+@media(min-width:700px){
+  .rail>*{flex-basis:44%}
+}
+@media(min-width:900px){
+  .top nav{display:flex}
+  .bar{display:none}
+  .toast{bottom:32px}
+  .hero{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-rows:minmax(0,1fr)}
+  .hero-img{grid-column:2;grid-row:1;margin:0 max(var(--pad),calc((100vw - 1320px)/2 + var(--pad))) 32px 0}
+  .hero-txt{grid-column:1;grid-row:1;align-self:center;padding:32px clamp(32px,4vw,72px) 64px max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)))}
+  h1{font-size:clamp(3.2rem,5.6vw,5.6rem)}
+  .hero-txt p{margin-top:26px;font-size:1.2rem}
+  .hero-act{margin-top:34px}
+  .rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:16px}
+  .pairs{margin-top:52px}
+  .how{gap:40px;margin-top:64px}
+  .under{display:none}
+  .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px}
+  .topics{margin-top:0}
+  .about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:88px;align-items:center}
+  .faq{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:72px}
+  .book .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#tartalom">Belülről Gyógyulj Meg</a>
+  <nav aria-label="Főmenü">
+    <a href="#program">Program</a><a href="#andrea">Andrea</a><a href="#kerdesek">Kérdések</a>
+    <a class="btn" href="#jelentkezes">Díjmentes konzultáció</a>
+  </nav>
+</div></header>
+
+<main id="tartalom">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero">
+  <div class="hero-img"><img src="img/andrea.webp" width="1228" height="924" alt="Ácsné Kemény Andrea, a program megalkotója" fetchpriority="high"></div>
+  <div class="hero-txt">
+    <h1>Tedd rendbe belül, ami kívül feszít.</h1>
+    <p>Online stresszoldó és önismereti folyamat nőknek, személyre szabva, Ácsné Kemény Andreával.</p>
+    <div class="hero-act">
+      <a class="btn" href="#jelentkezes">Konzultációt kérek <svg class="i" aria-hidden="true"><use href="#right"/></svg></a>
+      <small>60 perc, online, díjmentes</small>
+    </div>
+  </div>
+</section>
+
+<section id="ismeros"><div class="wrap">
+  <h2>A stressznek két arca van.</h2>
+  <p class="lead">Van, akit elnémít, mást pörgésben tart. Koppints egy kártyára, és nézd meg a másik oldalát.</p>
+  <div class="rail pairs" data-rail>
+    <button class="pair" aria-pressed="false"><span class="faces"><span class="a">Nem mersz megszólalni.</span><span class="b" aria-hidden="true">Nem tudod abbahagyni a beszédet.</span></span><span class="turn"><svg class="i" aria-hidden="true"><use href="#swap"/></svg>A másik arca</span></button>
+    <button class="pair" aria-pressed="false"><span class="faces"><span class="a">Képtelen vagy dönteni.</span><span class="b" aria-hidden="true">Kapkodva döntesz, csak túl legyél rajta.</span></span><span class="turn"><svg class="i" aria-hidden="true"><use href="#swap"/></svg>A másik arca</span></button>
+    <button class="pair" aria-pressed="false"><span class="faces"><span class="a">Mindenhez alkalmazkodsz.</span><span class="b" aria-hidden="true">Senkitől nem fogadsz el tanácsot.</span></span><span class="turn"><svg class="i" aria-hidden="true"><use href="#swap"/></svg>A másik arca</span></button>
+    <button class="pair" aria-pressed="false"><span class="faces"><span class="a">Mindig a legrosszabbra készülsz.</span><span class="b" aria-hidden="true">Elbagatellizálod, ami tényleg baj.</span></span><span class="turn"><svg class="i" aria-hidden="true"><use href="#swap"/></svg>A másik arca</span></button>
+    <button class="pair" aria-pressed="false"><span class="faces"><span class="a">Visszahúzódsz a világtól.</span><span class="b" aria-hidden="true">Állandóan pörögsz, hogy ne legyen csend.</span></span><span class="turn"><svg class="i" aria-hidden="true"><use href="#swap"/></svg>A másik arca</span></button>
+    <button class="pair" aria-pressed="false"><span class="faces"><span class="a">Feszült vagy, és látszik is.</span><span class="b" aria-hidden="true">Mosolyogsz, hogy ne vegyék észre.</span></span><span class="turn"><svg class="i" aria-hidden="true"><use href="#swap"/></svg>A másik arca</span></button>
+  </div>
+  <div class="under"><span>Húzd oldalra</span><span class="dots" aria-hidden="true"></span></div>
+</div></section>
+
+<section class="order" id="program"><div class="wrap">
+  <h2>24 alkalom, egyetlen összefüggő folyamat.</h2>
+  <p class="lead">Nem külön-külön foglalkoztok a nehézségekkel, hanem azzal, ami összeköti őket. Andrea ezt Belső Rendnek hívja.</p>
+  <div class="lines" id="lines" aria-hidden="true"></div>
+  <div class="state">
+    <p id="state" aria-live="polite">Húzd végig az ujjad a vonalakon.</p>
+    <button class="quiet" id="tidy" type="button">Rendbe teszem mind</button>
+  </div>
+  <ul class="rail how" data-rail>
+    <li><h3>Feltárás</h3><p>Megnézitek, hogyan függnek össze az érzéseid, a reakcióid és az élethelyzeteid.</p></li>
+    <li><h3>Személyre szabás</h3><p>Kineziológiai szemléletű izomteszt segít eldönteni, melyik rejtett stresszel érdemes dolgozni.</p></li>
+    <li><h3>Oldás</h3><p>Az alkalmak egymásra épülnek, fél évre vagy egy évre elosztva. Végig online, bárhonnan.</p></li>
+  </ul>
+  <div class="under" style="color:#c9bfc2"><span>Húzd oldalra</span><span class="dots" aria-hidden="true"></span></div>
+</div></section>
+
+<section id="temak"><div class="wrap split">
+  <div>
+    <h2>Hol érzed most a leginkább?</h2>
+    <p class="lead">Válassz egyet, és a konzultáción onnan indultok.</p>
+  </div>
+  <div class="topics" id="topics"></div>
+</div></section>
+
+<section id="andrea"><div class="wrap about">
+  <img src="img/andrea-mosoly.webp" width="600" height="800" loading="lazy" alt="Andrea mosolyog">
+  <div class="body">
+    <h2>Ő is újraépítette magát.</h2>
+    <p>Ácsné Kemény Andrea közgazdász és tanár. Huszonegy évesen súlyos autóbalesetet szenvedett: kóma, fél év kórház, majd hosszú évek, amíg újra megtanult járni és beszélni.</p>
+    <p>A testi felépülés mellett a lelki egyensúlyát is vissza kellett találnia. Ebből az útból született a saját módszere, amellyel 25 éve kísér nőket, itthon és külföldön.</p>
+    <p class="sig">Csodát nem ígér. Struktúrát és biztonságot igen.</p>
+  </div>
+</div></section>
+
+<section class="quote"><div class="wrap"><figure>
+  <blockquote>„Én, aki korábban utáltam a tükröt, most egyre inkább kezdem szeretni azt, akit látok.”</blockquote>
+  <figcaption>Mária, Németország</figcaption>
+  <a class="quiet" style="margin-top:14px" href="https://valodistresszoldas.hu/tapasztalatok">További visszajelzések</a>
+</figure></div></section>
+
+<section id="kerdesek"><div class="wrap faq">
+  <h2>Amit előtte tudni szeretnél</h2>
+  <div>
+    <details name="gyik"><summary>Ez valami ezoterikus dolog?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Nem. Kineziológiai alapokra épülő, saját fejlesztésű stresszoldó folyamat, felépített lépésekkel.</p></details>
+    <details name="gyik"><summary>Online is ugyanúgy működik?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Igen, a program eleve online formára készült. Andrea dolgozott már ausztráliai, amerikai és németországi résztvevőkkel is.</p></details>
+    <details name="gyik"><summary>Mennyi idő, mire változást érzek?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Ez mindenkinél más. Van, aki már az első egy-két alkalom után könnyebbségről számol be, a mélyebb változáshoz viszont általában fél–egy év kell. Előre meghatározott eredményt a program nem ígér.</p></details>
+    <details name="gyik"><summary>Mennyibe kerül a program?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>A pontos árat a díjmentes konzultáción kapod meg, miután átbeszéltétek a helyzetedet, és kiderült, hogy a program neked való-e.</p></details>
+    <details name="gyik"><summary>Kiváltja az orvosi kezelést?<svg class="i" aria-hidden="true"><use href="#plus"/></svg></summary><p>Nem. Nem egészségügyi szolgáltatás és nem pszichoterápia. Ha testi vagy lelki betegségre gyanakszol, először szakorvoshoz fordulj, a meglévő kezelésedet pedig ne hagyd abba.</p></details>
+  </div>
+</div></section>
+
+<section class="book" id="jelentkezes"><div class="wrap">
+  <div>
+    <h2>Egy óra, ami csak rólad szól.</h2>
+    <ol class="steps">
+      <li><b>1</b><h3>Elmondod, hol tartasz</h3><p>Mi nehéz most, és mit próbáltál eddig.</p></li>
+      <li><b>2</b><h3>Elkészül a stressztérképed</h3><p>Élőben kirajzolódik, honnan érdemes elindulni.</p></li>
+      <li><b>3</b><h3>Eldöntöd, hogyan tovább</h3><p>Nyomás nélkül, a válaszok birtokában.</p></li>
+    </ol>
+  </div>
+  <form id="form" novalidate>
+    <div><label for="nev">Neved</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required aria-describedby="e-nev"><p class="err" id="e-nev"></p></div>
+    <div><label for="email">E-mail-címed</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+    <fieldset><legend>Miről beszélnél?</legend><div class="chips" id="tema"></div></fieldset>
+    <fieldset><legend>Mikor érsz rá?</legend><div class="chips">
+      <label><input type="radio" name="ido" value="délelőtt"><span>Délelőtt</span></label>
+      <label><input type="radio" name="ido" value="délután"><span>Délután</span></label>
+      <label><input type="radio" name="ido" value="este"><span>Este</span></label>
+    </div></fieldset>
+    <div><label for="uzenet">Üzenet, ha szeretnél</label><textarea id="uzenet" name="uzenet" aria-describedby="h-uzenet"></textarea><p class="hint" id="h-uzenet" style="margin-top:8px">Egészségügyi részleteket itt ne írj, azokat szóban beszélitek meg.</p></div>
+    <button class="btn form-send" type="submit">Jelentkezés küldése</button>
+    <p class="hint">A gomb a levelezőprogramodat nyitja meg, kitöltött levéllel.</p>
+    <div class="alt">
+      <a class="quiet" href="https://valodistresszoldas.hu/jelentkezes">Inkább naptárból választok</a>
+      <button class="quiet" type="button" id="copy">E-mail-cím másolása</button>
+    </div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div>
+  <p>A Belülről Gyógyulj Meg Program stresszoldó, önismereti és életvezetést támogató folyamat. Nem egészségügyi szolgáltatás, nem pszichoterápia, és nem helyettesíti az orvosi, pszichiátriai vagy pszichológiai diagnózist és kezelést. Egészségügyi javulást vagy gyógyulást nem garantál.</p>
+  <ul>
+    <li><a href="mailto:szia@valodistresszoldas.hu">szia@valodistresszoldas.hu</a></li>
+    <li><a href="https://valodistresszoldas.hu/impresszum">Impresszum</a></li>
+    <li><a href="https://valodistresszoldas.hu/adatkezeles">Adatkezelés</a></li>
+    <li><a href="https://valodistresszoldas.hu/aszf">ÁSZF</a></li>
+  </ul>
+  <p>Bemutató oldal, készítette az AuraCode.</p>
+</div></div></footer>
+
+<div class="bar" id="bar">
+  <div class="nav-mode"><a href="#program">Program</a><a href="#andrea">Andrea</a><a href="#kerdesek">Kérdések</a><a class="go" href="#jelentkezes">Konzultáció</a></div>
+  <div class="form-mode" inert><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><circle id="ring" cx="18" cy="18" r="14"/></svg><span id="left">Még 4 mező</span><button class="go" type="submit" form="form">Küldés</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const MAIL='szia@valodistresszoldas.hu';
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+
+// témák: lista és űrlap egy forrásból
+const T=['Családi gondok','Munkahelyi stressz','Nyilvános beszéd','Önérvényesítés','Kapcsolatok','Elengedés','Valami más'];
+$('#topics').innerHTML=T.map(t=>`<button class="topic" type="button">${t}<svg class="i" aria-hidden="true"><use href="#right"/></svg></button>`).join('');
+$('#tema').innerHTML=T.map(t=>`<label><input type="radio" name="tema" value="${t}"><span>${t}</span></label>`).join('');
+$$('.topic').forEach((b,i)=>b.onclick=()=>{buzz();$$('[name=tema]')[i].checked=true;fill();$('#form').scrollIntoView();toast(T[i]+' kiválasztva')});
+
+// kártyák
+$$('.pair').forEach(b=>b.onclick=()=>{buzz();const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('.a',b).setAttribute('aria-hidden',on);$('.b',b).setAttribute('aria-hidden',!on)});
+
+// lapozópöttyök
+$$('[data-rail]').forEach(r=>{
+  const d=$('.dots',r.nextElementSibling),k=[...r.children];d.innerHTML=k.map(()=>'<i></i>').join('');d.children[0].className='on';
+  const seen=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.intersectionRatio));let m=0;k.forEach((c,i)=>{if((seen.get(c)||0)>(seen.get(k[m])||0)+.01)m=i});[...d.children].forEach((x,i)=>x.classList.toggle('on',i===m))},{root:r,threshold:[0,.25,.5,.75,.95,1]});
+  k.forEach(c=>io.observe(c));
+});
+
+// 24 vonal: kuszából rendbe
+const L=$('#lines'),R=[-38,22,-12,47,-55,16,31,-27,52,-9,-44,26,-18,39,-61,12,34,-30,20,-48,28,-15,42,-24];
+L.innerHTML=R.map((r,i)=>`<i style="--r:${r}deg;--x:${(i*7)%11-5}px;--y:${(i*13)%29-14}px"></i>`).join('');
+const li=[...L.children];
+const upd=()=>{const n=$$('.ok',L).length;$('#state').innerHTML=n===24?'<b>24 / 24</b> Minden a helyén.':n?`<b>${n} / 24</b> alkalom`:'Húzd végig az ujjad a vonalakon.';$('#tidy').textContent=n===24?'Újrakezdem':'Rendbe teszem mind'};
+const hit=e=>{const b=L.getBoundingClientRect(),i=Math.floor((e.clientX-b.left)/b.width*24),c=li[i];if(c&&!c.classList.contains('ok')){c.classList.add('ok');buzz();upd()}};
+let down=false;
+L.onpointerdown=e=>{down=true;hit(e)};
+L.onpointermove=e=>{if(down||e.pointerType==='mouse')hit(e)};
+addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+$('#tidy').onclick=()=>{const all=$$('.ok',L).length===24;li.forEach((c,i)=>{setTimeout(()=>{c.classList.toggle('ok',!all);if(i===23)upd()},i*22)})};
+
+// űrlap
+const F=$('#form'),okMail=v=>/^\S+@\S+\.\S+$/.test(v.trim());
+const val=n=>(new FormData(F).get(n)||'').trim();
+function fill(){const n=[val('nev'),okMail(val('email')),val('tema'),val('ido')].filter(Boolean).length;$('#ring').style.strokeDashoffset=88-22*n;$('#left').textContent=n===4?'Küldhető':`Még ${4-n} mező`}
+F.addEventListener('input',e=>{fill();const x=e.target;if(x.getAttribute('aria-invalid')){x.removeAttribute('aria-invalid');$('#e-'+x.id).textContent=''}});
+$('#nev').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#email').focus()}};
+$('#email').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();$('#tema').scrollIntoView({block:'center'})}};
+F.onsubmit=e=>{
+  e.preventDefault();
+  const bad=[];const chk=(id,ok,m)=>{$('#e-'+id).textContent=ok?'':m;if(!ok){$('#'+id).setAttribute('aria-invalid','true');bad.push($('#'+id))}};
+  chk('nev',!!val('nev'),'Írd be a neved.');chk('email',okMail(val('email')),'Írj be egy érvényes e-mail-címet, pl. nev@gmail.com.');
+  if(bad.length){bad[0].focus();return}
+  buzz();
+  const body=`Kedves Andrea!\n\nDíjmentes, 60 perces konzultációra szeretnék jelentkezni.\n\nNév: ${val('nev')}\nE-mail: ${val('email')}\nTéma: ${val('tema')||'még nem tudom'}\nMikor érek rá: ${val('ido')||'rugalmas'}${val('uzenet')?'\n\n'+val('uzenet'):''}\n`;
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Konzultáció: '+val('nev'))}&body=${encodeURIComponent(body)}`;
+  toast('Megnyílik a leveled, már csak el kell küldened.');
+};
+$('#copy').onclick=async()=>{buzz();try{await navigator.clipboard.writeText(MAIL);toast('E-mail-cím kimásolva')}catch(e){toast(MAIL)}};
+
+// alsó sáv
+const bar=$('#bar'),nm=$('.nav-mode',bar),fm=$('.form-mode',bar);
+new IntersectionObserver(([e])=>{const f=e.isIntersecting;bar.classList.toggle('f',f);nm.inert=f;fm.inert=!f},{rootMargin:'-45% 0px -45% 0px'}).observe(F);
+const links=$$('a[href^="#"]',nm);
+const so=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(x=>x.hash==='#'+e.target.id);a&&!a.classList.contains('go')&&a.classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -50% 0px'});
+['program','andrea','kerdesek'].forEach(i=>so.observe($('#'+i)));
+</script>
+</body>
+</html>
