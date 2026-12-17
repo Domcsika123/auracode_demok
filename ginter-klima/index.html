@@ -68,7 +68,8 @@ h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.02em}
 .evsz button[aria-pressed=true]{background:#fff;color:var(--grafit)}
 .fok{display:flex;align-items:center}
 .fok button:hover{background:#3a464a}
-.fok input{width:150px}
+.fok button:disabled{opacity:.35;cursor:default;background:none}
+.fok output{min-width:44px;text-align:center;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer;display:block;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--jeg),var(--lang))}
 input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--jeg),var(--lang))}
@@ -190,9 +191,8 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
  .hero h1{font-size:clamp(56px,19vw,84px)}
  .hcim p{margin-top:12px}
  .vez{padding-bottom:100px}
- .kap{width:100%;flex-wrap:wrap;justify-content:space-between}
- .fok{order:3;width:100%}.fok input{flex:1;width:0;min-width:0}
- .evsz{flex:1}.evsz button{flex:1}
+ .kap{width:100%}
+ .evsz{flex:1}.evsz button{flex:1;padding:0 6px}
  .hgomb{display:none}
  .mer,.gy .bel,.aj .bel{grid-template-columns:minmax(0,1fr)}
  .er{margin:0 -6px;border-radius:24px}
@@ -227,7 +227,7 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
  .gyuru circle+circle{stroke:var(--lang);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke-dashoffset .3s}
  .also output{flex:1;font-size:15px;line-height:1.2}
 }
-@media(max-width:359px){.ket{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:44px}.hcim{padding-bottom:12px}.hcim p{font-size:16px;margin-top:8px}.vez{padding-bottom:88px}.also a,.also button{padding:0 6px;font-size:15px}.also #b1 .ik{display:none}}
+@media(max-width:359px){.kap{flex-wrap:wrap}.fok{width:100%;justify-content:space-between}.ket{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:44px}.hcim{padding-bottom:12px}.hcim p{font-size:16px;margin-top:8px}.vez{padding-bottom:88px}.also a,.also button{padding:0 6px;font-size:15px}.also #b1 .ik{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -260,7 +260,7 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
   <div class="kap" role="group" aria-label="Próbáld ki a klímát">
    <button class="be" id="be" aria-pressed="true" aria-label="Klíma bekapcsolva"><svg class="ik" style="width:20px;height:20px"><use href="#ki"/></svg></button>
    <div class="evsz"><button data-e="nyar" aria-pressed="true">Nyár</button><button data-e="tel" aria-pressed="false">Tél</button></div>
-   <div class="fok"><button id="le" aria-label="Egy fokkal hűvösebb"><svg class="ik"><use href="#minusz"/></svg></button><input id="cel" type="range" min="18" max="28" value="23" aria-label="Beállított hőmérséklet"><button id="fel" aria-label="Egy fokkal melegebb"><svg class="ik"><use href="#plusz"/></svg></button></div>
+   <div class="fok"><button id="le" aria-label="Egy fokkal hűvösebb"><svg class="ik"><use href="#minusz"/></svg></button><output id="cel" aria-label="Beállított hőmérséklet">23°</output><button id="fel" aria-label="Egy fokkal melegebb"><svg class="ik"><use href="#plusz"/></svg></button></div>
   </div>
   <div class="hgomb"><a class="gomb" href="#meret">Mekkora klíma kell?</a><a class="gomb ures" href="#ajanlat">Ajánlatot kérek</a></div>
  </div>
@@ -355,11 +355,10 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 const A={tel:false,be:true,cel:23,most:23};
 {const hero=$('.hero'),bent=$('#bent');let anim;
 const cel=()=>A.be?A.cel:(A.tel?12:31);
-const frissit=()=>{hero.classList.toggle('tel',A.tel);$('#kint').textContent=A.tel?'−4':'36';$('#cel').value=A.cel;
+const frissit=()=>{hero.classList.toggle('tel',A.tel);$('#kint').textContent=A.tel?'−4':'36';$('#cel').textContent=A.cel+'°';$('#le').disabled=A.cel<=18;$('#fel').disabled=A.cel>=28;
  $('#be').setAttribute('aria-pressed',A.be);$('#be').setAttribute('aria-label',A.be?'Klíma bekapcsolva':'Klíma kikapcsolva');
  $$('.evsz button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.e==='tel')===A.tel));
  clearInterval(anim);const lep=()=>{const c=cel();if(A.most===c||lassu){A.most=c;clearInterval(anim)}else A.most+=Math.sign(c-A.most);bent.textContent=A.most};lep();anim=setInterval(lep,70)};
-$('#cel').oninput=e=>{A.cel=+e.target.value;A.be=true;frissit()};
 const ny=d=>{A.cel=Math.min(28,Math.max(18,A.cel+d));A.be=true;rezg();frissit()};
 $('#le').onclick=()=>ny(-1);$('#fel').onclick=()=>ny(1);
 $('#be').onclick=()=>{A.be=!A.be;rezg();frissit()};
