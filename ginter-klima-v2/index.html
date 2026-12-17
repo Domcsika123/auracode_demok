@@ -224,7 +224,7 @@ f.forEach((x,i)=>{x.onclick=()=>{rezg();v(i)};x.onkeydown=e=>{const d={ArrowRigh
 const sz=()=>{const m=o(a,5,200),h=o(b,2,6,1);let s='Szia! Klímára szeretnék ajánlatot kérni.';
 if(!m||!h){$('#ki').innerHTML='–';$('#sz').textContent=m?'A belmagasság 2 és 6 méter között lehet.':'A szoba 5 és 200 m² között lehet.'}
 else{const kw=m*80*h/2.7/1000,k=[2.5,3.5,5,7].find(x=>kw<=x);
-$('#ki').innerHTML=k?`${k.toFixed(1).replace('.',',')} <small>kW</small>`:'7 kW <small>felett</small>';
+$('#ki').innerHTML=k?`${k.toFixed(1).replace('.',',')} <small>kW</small>`:'7 <small>kW felett</small>';
 $('#sz').textContent=k?'Átlagos szobára számolva. Tetőtérben vagy sok napnál nagyobb kellhet, ezt a helyszínen nézem meg.':'Ekkora térbe több beltéri egység kell, hogy egyenletes legyen a hőmérséklet.';
 s+=`\nSzoba: ${t(m)} m², belmagasság: ${t(h)} m${k?` (kb. ${t(k)} kW)`:''}`}
 s+='\nNév: \nTelepülés: ';const e=encodeURIComponent(s);
