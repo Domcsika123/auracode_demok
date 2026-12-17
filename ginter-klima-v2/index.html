@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ginter Klíma – klímák forgalmazása és telepítése</title>
+<meta name="description" content="Klímák forgalmazása és telepítése. Írd be a szobád méretét, és megmutatom, mekkora készülék kell.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3dcc6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232238c9'/%3E%3Crect x='5' y='10' width='22' height='10' rx='3' fill='%23fff'/%3E%3Cpath d='M8 17h16' stroke='%232238c9' stroke-width='1.600'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="img/fal-m.webp" media="(max-width:799px)">
+<link rel="preload" as="image" href="img/fal.webp" media="(min-width:800px)">
+<style>
+@font-face{font-family:Fig;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Fig;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+:root{--mely:#101a52;--kek:#2238c9;--halk:#5a6088;--barack:#ffefe2;--papir:#fffaf5;--feher:#fff;--p:clamp(12px,2.1vw,30px);--b:clamp(20px,6.1vw,88px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{font:400 18px/1.55 Fig,system-ui,sans-serif;color:var(--mely);background:var(--papir);-webkit-tap-highlight-color:transparent}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,h3{font-weight:900;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(38px,5.9vw,92px);line-height:1;letter-spacing:-.025em}
+h3{font-size:clamp(28px,2.9vw,44px);line-height:1.02;letter-spacing:-.015em}
+p{color:var(--halk)}
+:focus-visible{outline:2px solid var(--kek);outline-offset:3px}
+.g{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:5px;background:var(--mely);color:#fff;font-weight:700;font-size:16px;transition:background .2s,transform .12s}
+.g:hover{background:var(--kek)}
+.g:active{transform:scale(.97)}
+.g.v{background:transparent;color:var(--mely);box-shadow:inset 0 0 0 1px #101a5240}
+.g.v:hover{background:#fff}
+
+.nav{position:fixed;z-index:10;top:16px;left:var(--p);right:var(--p);display:flex;border-radius:5px;background:var(--feher);font-size:16px;font-weight:700;min-height:60px}
+.nav>a,.nav nav a{display:flex;align-items:center;min-height:44px}
+.nav .l{padding:0 24px;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.nav nav{display:flex;gap:40px;margin:auto}
+.nav nav a:hover{color:var(--kek)}
+.nav .h{background:var(--mely);color:#fff;padding:0 30px;border-radius:0 5px 5px 0}
+.nav .h:hover{background:var(--kek)}
+.nav .m{display:none}
+
+.hero{position:relative;height:var(--hero-h,700px);min-height:540px;overflow:hidden;background:#f3dcc6;isolation:isolate;--f:min(17.2vw,calc(var(--hero-h,700px)*.268))}
+.hero .fal,.hero .fal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .fal{z-index:-1}
+.hero h1{position:absolute;left:0;right:0;top:calc(50% + 4px);transform:translateY(-50%);text-align:center;font-size:var(--f);line-height:.78;letter-spacing:-.035em;mix-blend-mode:multiply}
+.hero h1 span{display:block;width:max-content;margin:auto;padding:.14em .04em .04em;background:linear-gradient(90deg,#8fa2f5,#2238c9 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span+span{background-image:linear-gradient(90deg,#5d74ea,#1728a0 90%);margin-top:.5em}
+.hero .k{position:absolute;left:50%;top:calc(50% + 4px);width:calc(var(--f)*3.3);transform:translate(-48.700%,-50%);pointer-events:none}
+.hero .a{position:absolute;left:var(--b);right:var(--b);bottom:34px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.hero .a p{color:var(--mely);max-width:25ch;line-height:1.35;text-wrap:balance}
+
+.pan{padding:var(--p)}
+.sl{position:relative;list-style:none;padding:0;background:var(--feher);border-radius:8px;height:820px;overflow:hidden}
+.sl li{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.sl li.on{opacity:1;visibility:visible}
+.sl .t{margin:clamp(20px,4vw,58px);background:var(--barack);border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center;padding:40px}
+.sl .t p{max-width:31ch}
+.sl img{height:100%;object-fit:cover}
+.pt{position:absolute;z-index:2;left:0;width:50%;top:120px;display:flex;justify-content:center;gap:24px}
+.pt button{width:44px;height:44px;display:grid;place-items:center}
+.pt button::after{content:"";width:9px;height:9px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--kek)}
+.pt button[aria-current=true]::after{background:var(--kek)}
+.pan{position:relative}
+.pan>.w{position:relative}
+
+.all{position:relative;background:var(--mely);color:#fff;text-align:center;padding:clamp(130px,17vw,270px) var(--b);overflow:hidden}
+.all::before,.all::after{content:"";position:absolute;width:760px;height:760px;border-radius:50%;border:1px solid #ffffff1f}
+.all::before{left:-330px;top:-420px}.all::after{right:-380px;bottom:-470px}
+.all h2 span{display:block}
+
+.hol{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,8fr);gap:clamp(28px,4.8vw,70px);align-items:center;padding:clamp(80px,12.500vw,180px) var(--p) 0 var(--b)}
+.fu button{display:block;width:100%;text-align:left;padding:17px 0;border-top:1px solid #101a5226;font-weight:900;font-size:clamp(22px,2.1vw,32px);line-height:1.1;letter-spacing:-.01em;color:#7c87c4;transition:color .2s}
+.fu button:hover{color:var(--kek)}
+.fu button[aria-selected=true]{color:var(--kek);border-color:var(--kek)}
+.kp{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:8/5.4}
+.kp>div{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.kp>div.on{opacity:1;visibility:visible}
+.kp img{height:100%;object-fit:cover}
+.kp p{position:absolute;right:10px;bottom:10px;width:min(500px,66%);background:var(--papir);border-radius:5px;padding:38px 44px}
+
+.sor{display:grid;gap:clamp(70px,8.300vw,120px);padding:clamp(80px,12.500vw,180px) var(--b)}
+.sor>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:clamp(40px,12.700vw,183px);align-items:center}
+.sor img{border-radius:5px;aspect-ratio:16/9;object-fit:cover}
+.sor h3{margin-bottom:18px}
+.sor p{max-width:44ch}
+
+.mer{position:relative;margin:0 var(--p);border-radius:8px;overflow:hidden;background:#f3dcc6 url(img/fal.webp) 60% 30%/cover;text-align:center;padding:clamp(70px,9vw,130px) 20px clamp(60px,7vw,100px)}
+.mer h2{font-size:clamp(28px,2.9vw,44px)}
+.mer .be{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;margin:34px 0 0}
+.mer .be label{display:flex;align-items:baseline;gap:12px;color:var(--mely)}
+.mer input{width:92px;height:60px;border:0;border-bottom:2px solid var(--mely);border-radius:0;background:none;text-align:center;font-size:clamp(28px,2.9vw,44px);font-weight:900;letter-spacing:-.02em;outline:none}
+.mer input:focus{border-color:var(--kek);color:var(--kek)}
+.mer input[aria-invalid=true]{border-color:#b4231c;color:#b4231c}
+.mer output{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(84px,17.600vw,270px);line-height:1;letter-spacing:-.045em;color:var(--kek);mix-blend-mode:multiply;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mer output small{font-size:.42em;letter-spacing:-.02em;text-transform:none}
+.mer>p{color:var(--mely);max-width:46ch;margin:10px auto 34px;min-height:3.1em}
+.mer .gk{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+footer{margin-top:var(--p);background:var(--mely);color:#fff;padding:clamp(60px,8vw,120px) var(--p) 24px;overflow:hidden}
+footer .f{display:grid;grid-template-columns:1fr auto;gap:40px;padding:0 0 clamp(60px,9vw,130px)}
+footer .f strong{font-weight:900;text-transform:uppercase;font-size:clamp(28px,2.9vw,44px);line-height:1.02;max-width:11ch}
+footer .f div{display:grid;font-weight:700;align-content:start}
+footer .f a,footer .f button{min-height:44px;display:flex;align-items:center;font-weight:700}
+footer .f a:hover,footer .f button:hover{text-decoration:underline;text-underline-offset:5px}
+.nagy{font-weight:900;text-transform:uppercase;font-size:calc((100vw - 2*var(--p))*.1490);line-height:.9;letter-spacing:-.03em;white-space:nowrap;margin-left:-.05em}
+footer small{display:block;font-size:15px;color:#b6bde6;margin-top:22px}
+.toast{position:fixed;z-index:20;left:50%;bottom:24px;transform:translateX(-50%);background:var(--kek);color:#fff;font-weight:700;border-radius:5px;padding:14px 22px;opacity:0;visibility:hidden;transition:.2s;white-space:nowrap}
+.toast.on{opacity:1;visibility:visible}
+
+@media(max-width:1000px){.nav nav{gap:24px}}
+@media(max-width:799px){
+ body{font-size:17px}
+ .nav{top:10px;min-height:54px}.nav .l{padding:0 16px;margin-right:auto}
+ .nav .m{display:block;padding:0 16px;min-width:44px}
+ .nav .h{padding:0 18px}
+ .nav nav{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--feher);border-radius:5px;display:none;padding:10px 16px;gap:0;margin:0}
+ .nav.ny nav{display:block}
+ .nav nav a{min-height:54px;font-weight:900;font-size:22px;text-transform:uppercase}
+ .hero{--f:min(25.200vw,calc(var(--hero-h,700px)*.2))}
+ .hero h1{top:47%}.hero h1 span+span{margin-top:.62em}
+ .hero .k{top:47.500%;width:calc(var(--f)*3.72);transform:translate(-48.700%,-50%)}
+ .hero .a{left:var(--p);right:var(--p);bottom:12px;flex-direction:column;align-items:stretch;text-align:center;gap:16px}
+ .hero .a p{margin:auto;max-width:28ch}
+ .sl{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;background:none;border-radius:0;gap:10px;scrollbar-width:none;margin:0 calc(var(--p)*-1);padding:0 var(--p);scroll-padding:0 var(--p)}
+ .sl::-webkit-scrollbar{display:none}
+ .sl li{position:static;opacity:1;visibility:visible;flex:0 0 88%;display:flex;flex-direction:column;background:var(--feher);border-radius:8px;overflow:hidden;scroll-snap-align:start;padding:10px}
+ .sl .t{margin:0;background:none;gap:18px;padding:34px 12px 30px;justify-content:flex-start;flex:1}
+ .sl img{height:auto;aspect-ratio:4/3;border-radius:5px}
+ .pt{position:static;width:auto;gap:0;margin-top:6px}
+ .all{padding:120px 20px}
+ .all::before,.all::after{width:420px;height:420px}.all::before{left:-200px;top:-220px}.all::after{right:-210px;bottom:-240px}
+ .hol{grid-template-columns:minmax(0,1fr);padding:84px var(--p) 0;gap:22px}
+ .fu{display:flex;gap:18px;justify-content:space-between;padding:0 8px}
+ .fu button{width:auto;min-height:48px;padding:10px 0;border-top:0;border-bottom:2px solid transparent;font-size:clamp(17px,5.200vw,22px);white-space:nowrap}
+ .kp{aspect-ratio:auto;display:grid;overflow:visible}
+ .kp>div{position:static;grid-area:1/1}
+ .kp img{height:auto;aspect-ratio:4/3;border-radius:8px}
+ .kp p{position:relative;right:auto;bottom:auto;width:calc(100% - 28px);margin:-44px 0 0 auto;padding:24px 22px}
+ .sor{padding:76px 20px 84px;gap:64px}
+ .sor>div{grid-template-columns:minmax(0,1fr);gap:24px}.sor>div img{order:-1}
+ .sor>div:nth-child(2) img{width:82%;justify-self:end}.sor>div:nth-child(1) img{width:82%}
+ .mer{background-image:url(img/fal-m.webp);background-position:50% 20%;padding:64px 14px 14px}
+ .mer .be{gap:6px 26px}
+ .mer .gk .g{flex:1 1 100%}
+ footer .f{grid-template-columns:minmax(0,1fr);padding:0 8px 64px}
+}
+@media(max-width:359px){.fu{gap:10px;padding:0 4px}.fu button{font-size:16px}.nav .l{font-size:16px;padding:0 12px}.nav .m{padding:0 10px}.nav .h{padding:0 14px}.mer input{width:78px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="fent">
+<div class="nav" id="nav"><a class="l" href="#fent">Ginter Klíma</a>
+ <button class="m" aria-expanded="false" aria-controls="menu">Menü</button>
+ <nav id="menu" aria-label="Fő menü"><a href="#mit">Mit tud?</a><a href="#hova">Hová kerül?</a><a href="#szereles">Szerelés</a><a href="#meret">Mekkora kell?</a></nav>
+ <a class="h" href="tel:+36000000000">Hívás</a></div>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<header class="hero">
+ <picture class="fal"><source media="(max-width:799px)" srcset="img/fal-m.webp"><img src="img/fal.webp" alt="" width="2000" height="1250" fetchpriority="high"></picture>
+ <h1><span>Ginter</span><span>Klíma</span></h1>
+ <picture><source media="(max-width:799px)" srcset="img/klima-m.webp"><img class="k" src="img/klima.webp" alt="Fehér oldalfali klíma napsütötte falon" width="1700" height="982" fetchpriority="high"></picture>
+ <div class="a"><p>Klímák forgalmazása és telepítése, egy kézben.</p><a class="g" href="#meret">Mekkora kell nekem?</a></div>
+</header>
+
+<main>
+<section class="pan" id="mit" aria-label="Mit tud egy klíma"><div class="w">
+ <ul class="sl" id="sl">
+  <li class="on"><div class="t"><h3>Nyáron<br>hűt</h3><p>Beállítod a hőfokot, és a szoba ott is marad. Az inverteres készülék nem kapcsolgat, hanem finoman szabályoz.</p></div><img src="img/nyar.webp" style="object-position:100% 50%" width="1500" height="1000" loading="lazy" alt="Napsütötte hálószoba, a falon klímával"></li>
+  <li><div class="t"><h3>Télen<br>fűt</h3><p>Ugyanaz a készülék hidegben meleget ad. Átmeneti időben sokszor a fűtést sem kell bekapcsolnod mellette.</p></div><img src="img/tel.webp" style="object-position:24% 50%" width="1500" height="1000" loading="lazy" alt="Meleg színű nappali kanapéval és klímával"></li>
+  <li><div class="t"><h3>Párát is<br>elvisz</h3><p>Hűtés közben szárítja a levegőt. Fülledt éjszakán ez legalább annyit számít, mint a hőfok.</p></div><img src="img/lakas.webp" width="1500" height="1006" loading="lazy" alt="Világos nappali nagy ablakkal és klímával"></li>
+ </ul>
+ <div class="pt" id="pt"><button aria-label="Nyáron hűt" aria-current="true"></button><button aria-label="Télen fűt"></button><button aria-label="Párát is elvisz"></button></div>
+</div></section>
+
+<section class="all"><h2><span>Kiválasztom.</span><span>Felszerelem.</span><span>Beindítom.</span></h2></section>
+
+<section class="hol" id="hova">
+ <div class="fu" role="tablist" aria-label="Hová kerül a klíma"><button role="tab" id="f0" aria-controls="p0" aria-selected="true">Lakásba</button><button role="tab" id="f1" aria-controls="p1" aria-selected="false" tabindex="-1">Családi házba</button><button role="tab" id="f2" aria-controls="p2" aria-selected="false" tabindex="-1">Felújításhoz</button></div>
+ <div class="kp">
+  <div class="on" role="tabpanel" id="p0" aria-labelledby="f0"><img src="img/lakas.webp" width="1500" height="1006" loading="lazy" alt="Lakás nappalija klímával"><p>A kültéri egység a homlokzatra vagy az erkélyre kerül. Társasházban előtte egyeztess a közös képviselővel.</p></div>
+  <div role="tabpanel" id="p1" aria-labelledby="f1"><img src="img/haz.webp" width="1500" height="1000" loading="lazy" alt="Kültéri egység konzolon egy családi ház falán"><p>Több szobát is kiszolgálhat egyetlen kültéri egység. Így kevesebb doboz kerül a ház falára.</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="f2"><img src="img/felujitas.webp" width="1500" height="1035" loading="lazy" alt="Faburkolatú hálószoba, a burkolaton klímával"><p>Szólj még a festés előtt. Ilyenkor a csövek a falba kerülhetnek, és a végén csak a készülék látszik.</p></div>
+ </div>
+</section>
+
+<section class="sor" id="szereles">
+ <div><img src="img/szereles.webp" width="1200" height="800" loading="lazy" alt="Szerelő nyomásmérő órákkal dolgozik"><div><h3>Vákuum nélkül nincs kész</h3><p>A csövekből ki kell szívni a levegőt és a nedvességet, utána jön a tömörségpróba. Ezen múlik, hogy a klíma évek múlva is rendesen hűt-e.</p></div></div>
+ <div><div><h3>Papírral adom át</h3><p>Együtt kipróbáljuk hűtésben és fűtésben, megmutatom a távirányítót, és megkapod a telepítési tanúsítványt.</p></div><img src="img/taviranyito.webp" width="1500" height="1000" loading="lazy" alt="Kéz távirányítóval egy beltéri egység előtt"></div>
+</section>
+
+<section class="mer" id="meret">
+ <h2>Mekkora kell nekem?</h2>
+ <div class="be"><label>A szoba <input id="m2" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="4" value="25"> m²</label><label>Belmagasság <input id="bm" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" value="2,7"> m</label></div>
+ <output id="ki" for="m2 bm"></output>
+ <p id="sz" role="status"></p>
+ <div class="gk"><a class="g" id="sms" href="#">Ajánlatot kérek SMS-ben</a><a class="g v" id="mail" href="#">Inkább e-mailben</a></div>
+</section>
+</main>
+
+<footer><div class="f"><strong>Hűvös nyár, meleg tél.</strong><div><a href="tel:+36000000000">+36 00 000 0000</a><button id="masol">minta@example.com</button><a href="#meret">Ajánlatkérés</a></div></div>
+<div class="nagy" aria-hidden="true">Ginter Klíma</div>
+<small>Bemutató oldal: az elérhetőségek és a fotók minták. Készítette: AuraCode</small></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const TEL='+36000000000',MAIL='minta@example.com';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rezg=()=>navigator.vibrate&&navigator.vibrate(8);
+/* menü */
+{const n=$('#nav'),m=n.querySelector('.m'),z=v=>{n.classList.toggle('ny',v);m.setAttribute('aria-expanded',v);m.textContent=v?'Bezár':'Menü'};
+m.onclick=()=>{rezg();z(!n.classList.contains('ny'))};n.querySelectorAll('nav a').forEach(a=>a.onclick=()=>z(false));addEventListener('keydown',e=>{if(e.key==='Escape')z(false)})}
+/* lapozó */
+{const s=$('#sl'),li=[...s.children],b=[...$('#pt').children],mob=()=>innerWidth<800;
+const jel=i=>{li.forEach((l,j)=>l.classList.toggle('on',i===j));b.forEach((x,j)=>j===i?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))};
+b.forEach((x,i)=>x.onclick=()=>{rezg();if(mob())s.scrollTo({left:li[i].offsetLeft-li[0].offsetLeft,behavior:'smooth'});else jel(i)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&mob())jel(li.indexOf(e.target))}),{root:s,threshold:.7});li.forEach(l=>io.observe(l))}
+/* fülek */
+{const f=$$('.fu button'),p=$$('.kp>div'),v=i=>{f.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1});p.forEach((x,j)=>x.classList.toggle('on',i===j))};
+f.forEach((x,i)=>{x.onclick=()=>{rezg();v(i)};x.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+3)%3;v(n);f[n].focus()}}})}
+/* méret */
+{const a=$('#m2'),b=$('#bm'),t=n=>String(n).replace('.',','),o=(e,mi,ma,cm)=>{let n=parseFloat(e.value.trim().replace(',','.'));if(cm&&n>=100)n/=100;const j=n>=mi&&n<=ma;e.toggleAttribute('aria-invalid',!j);if(!j)e.setAttribute('aria-invalid','true');return j?Math.round(n*100)/100:0};
+const sz=()=>{const m=o(a,5,200),h=o(b,2,6,1);let s='Szia! Klímára szeretnék ajánlatot kérni.';
+if(!m||!h){$('#ki').innerHTML='–';$('#sz').textContent=m?'A belmagasság 2 és 6 méter között lehet.':'A szoba 5 és 200 m² között lehet.'}
+else{const kw=m*80*h/2.7/1000,k=[2.5,3.5,5,7].find(x=>kw<=x);
+$('#ki').innerHTML=k?`${k.toFixed(1).replace('.',',')} <small>kW</small>`:'7 kW <small>felett</small>';
+$('#sz').textContent=k?'Átlagos szobára számolva. Tetőtérben vagy sok napnál nagyobb kellhet, ezt a helyszínen nézem meg.':'Ekkora térbe több beltéri egység kell, hogy egyenletes legyen a hőmérséklet.';
+s+=`\nSzoba: ${t(m)} m², belmagasság: ${t(h)} m${k?` (kb. ${t(k)} kW)`:''}`}
+s+='\nNév: \nTelepülés: ';const e=encodeURIComponent(s);
+$('#sms').href=`sms:${TEL}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${e}`;$('#mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('Klíma ajánlatkérés')}&body=${e}`};
+[a,b].forEach(e=>{e.oninput=sz;e.onfocus=()=>e.select()});a.onkeydown=e=>{if(e.key==='Enter')b.focus()};b.onkeydown=e=>{if(e.key==='Enter')b.blur()};sz()}
+$('#masol').onclick=async()=>{rezg();const t=$('#toast');try{await navigator.clipboard.writeText(MAIL);t.textContent='E-mail-cím másolva'}catch{t.textContent=MAIL}t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+</script>
+</body>
+</html>
