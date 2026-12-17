@@ -29,7 +29,7 @@ h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.02em}
 .ik{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gomb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--lang);color:var(--grafit);transition:transform .12s,background .2s}
 .gomb:hover{background:#ff8138}
-.gomb:active,.cs:active,.kap button:active{transform:scale(.97)}
+.gomb:active,.cs:active{transform:scale(.97)}
 .gomb.ures{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
 .sec{padding:clamp(72px,9vw,136px) var(--pad)}
 .bel{max-width:var(--sor);margin:auto}
@@ -41,8 +41,6 @@ h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.02em}
 .hero{position:relative;min-height:var(--hero-h,640px);background:#14191b;color:#fff;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 .hero picture,.hero picture img,.hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero picture img{object-fit:cover;object-position:50% 40%}
-.hero .meleg{opacity:0;transition:opacity 1.1s}
-.hero.tel .meleg{opacity:1}
 .hero picture,.hero canvas{z-index:-2}
 .hero canvas{z-index:-1;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d1214b8,#0d121430 46%,transparent 62%),linear-gradient(0deg,#0d1214cc,transparent 42%),linear-gradient(180deg,#0d1214a6,transparent 18%)}
@@ -59,17 +57,6 @@ h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.02em}
 .hero h1 .bent{font-weight:700}
 .hcim p{max-width:37ch;margin-top:20px;font-size:clamp(17px,1.4vw,20px);line-height:1.45}
 .vez{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:0 var(--pad) 34px}
-.kap{display:flex;align-items:center;background:var(--grafit);border-radius:20px;padding:8px;gap:8px}
-.kap button{min-width:48px;height:48px;border-radius:13px;display:grid;place-items:center;transition:transform .12s,background .2s}
-.kap .be[aria-pressed=true]{background:var(--lang);color:var(--grafit)}
-.kap .be{background:#3a464a}
-.evsz{display:flex;background:#0d1214;border-radius:13px}
-.evsz button{padding:0 17px;font-weight:600;font-size:16px;color:#c9d2d3}
-.evsz button[aria-pressed=true]{background:#fff;color:var(--grafit)}
-.fok{display:flex;align-items:center}
-.fok button:hover{background:#3a464a}
-.fok button:disabled{opacity:.35;cursor:default;background:none}
-.fok output{min-width:44px;text-align:center;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer;display:block;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--jeg),var(--lang))}
 input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--jeg),var(--lang))}
@@ -83,7 +70,7 @@ input[type=range]:focus-visible::-moz-range-thumb{border-color:var(--lang)}
 .bme input{border:0;background:none;outline:none;flex:1;width:0;min-width:0;height:52px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
 .mez>.bme:has([aria-invalid=true]){box-shadow:inset 0 0 0 2px #b93a00}
 .bmh{color:#a63400;font-size:15px;font-weight:500;margin-top:6px}.bmh:empty{display:none}
-.hgomb{display:flex;gap:12px;margin-left:auto}
+.hgomb{display:flex;gap:12px}
 .hgomb .ures{color:#fff;background:#0d1214b3}
 .hgomb .ures:hover{background:#0d1214}
 .top,.hcim,.vez{padding-left:max(var(--pad),calc((100% - var(--sor))/2));padding-right:max(var(--pad),calc((100% - var(--sor))/2))}
@@ -180,7 +167,6 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
 .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,12px);background:#fff;color:var(--grafit);border-radius:12px;padding:12px 20px;font-weight:600;opacity:0;visibility:hidden;transition:.25s;z-index:20;box-shadow:0 8px 30px #0d121455;width:max-content;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
-@media(max-width:1060px){.hgomb{margin-left:0}}
 @media(max-width:799px){
  .top{padding-top:14px;padding-bottom:14px}
  .top nav a:not(.tel){display:none}
@@ -191,9 +177,7 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
  .hero h1{font-size:clamp(56px,19vw,84px)}
  .hcim p{margin-top:12px}
  .vez{padding-bottom:100px}
- .kap{width:100%}
- .evsz{flex:1}.evsz button{flex:1;padding:0 6px}
- .hgomb{display:none}
+ .hgomb{width:100%}.hgomb .gomb{flex:1;background:#fff}.hgomb .ures{display:none}
  .mer,.gy .bel,.aj .bel{grid-template-columns:minmax(0,1fr)}
  .er{margin:0 -6px;border-radius:24px}
  .er .gomb{width:100%}
@@ -227,7 +211,7 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
  .gyuru circle+circle{stroke:var(--lang);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke-dashoffset .3s}
  .also output{flex:1;font-size:15px;line-height:1.2}
 }
-@media(max-width:359px){.kap{flex-wrap:wrap}.fok{width:100%;justify-content:space-between}.ket{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:44px}.hcim{padding-bottom:12px}.hcim p{font-size:16px;margin-top:8px}.vez{padding-bottom:88px}.also a,.also button{padding:0 6px;font-size:15px}.also #b1 .ik{display:none}}
+@media(max-width:359px){.ket{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:44px}.hcim{padding-bottom:12px}.hcim p{font-size:16px;margin-top:8px}.vez{padding-bottom:88px}.also a,.also button{padding:0 6px;font-size:15px}.also #b1 .ik{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -237,8 +221,6 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
 <symbol id="sms" viewBox="0 0 24 24"><path d="M4 4h16v12H10l-5 4v-4H4z"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></symbol>
 <symbol id="plusz" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-<symbol id="minusz" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
-<symbol id="ki" viewBox="0 0 24 24"><path d="M12 3v8M6.500 6.500a8 8 0 1 0 11 0"/></symbol>
 <symbol id="huz" viewBox="0 0 24 24"><path d="M3 12h18M15 6l6 6-6 6"/></symbol>
 </svg>
 <script>
@@ -246,22 +228,16 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
 </script>
 <header class="hero" id="fent">
  <picture><source media="(max-width:799px)" srcset="img/hero-hideg-m.webp"><img id="kep" src="img/hero-hideg.webp" alt="Sötét falú hálószoba, a falon klíma beltéri egysége" width="1920" height="1289" fetchpriority="high"></picture>
- <picture class="meleg"><source media="(max-width:799px)" srcset="img/hero-meleg-m.webp"><img src="img/hero-meleg.webp" alt="" width="1920" height="1289"></picture>
  <canvas id="lev" aria-hidden="true"></canvas>
  <div class="top">
   <a class="logo" href="#fent"><svg viewBox="0 0 32 28" fill="none" aria-hidden="true"><rect x="1" y="2" width="30" height="12" rx="4" fill="#fff"/><path d="M6 10.500h20" stroke="#1a2124" stroke-width="1.800" stroke-linecap="round"/><path d="M8 18c0 4-3 4-3 8M16 18c0 4-3 4-3 8M24 18c0 4-3 4-3 8" stroke="#ff6b1a" stroke-width="2.600" stroke-linecap="round"/></svg>Ginter Klíma</a>
   <nav aria-label="Fő menü"><a href="#meret">Klímaméretező</a><a href="#tipus">Megoldások</a><a href="#telepites">Telepítés</a><a href="#ajanlat">Ajánlatkérés</a><a class="tel" href="tel:+36000000000" aria-label="Hívás: +36 00 000 0000"><svg class="ik"><use href="#tel"/></svg><span>+36 00 000 0000</span></a></nav>
  </div>
  <div class="hcim">
-  <h1><span>Kint <b id="kint" style="font-weight:inherit">36</b>°</span><span class="bent">Bent <b id="bent" style="font-weight:inherit">23</b>°</span></h1>
+  <h1><span>Kint 36°</span><span class="bent">Bent 23°</span></h1>
   <p>Klímák forgalmazása és telepítése. Segítek kiválasztani a készüléket, felszerelem és beüzemelem.</p>
  </div>
  <div class="vez">
-  <div class="kap" role="group" aria-label="Próbáld ki a klímát">
-   <button class="be" id="be" aria-pressed="true" aria-label="Klíma bekapcsolva"><svg class="ik" style="width:20px;height:20px"><use href="#ki"/></svg></button>
-   <div class="evsz"><button data-e="nyar" aria-pressed="true">Nyár</button><button data-e="tel" aria-pressed="false">Tél</button></div>
-   <div class="fok"><button id="le" aria-label="Egy fokkal hűvösebb"><svg class="ik"><use href="#minusz"/></svg></button><output id="cel" aria-label="Beállított hőmérséklet">23°</output><button id="fel" aria-label="Egy fokkal melegebb"><svg class="ik"><use href="#plusz"/></svg></button></div>
-  </div>
   <div class="hgomb"><a class="gomb" href="#meret">Mekkora klíma kell?</a><a class="gomb ures" href="#ajanlat">Ajánlatot kérek</a></div>
  </div>
 </header>
@@ -351,20 +327,9 @@ const rezg=()=>navigator.vibrate&&navigator.vibrate(8),lassu=matchMedia('(prefer
 const szam=(n,d=1)=>n.toFixed(d).replace('.',',');
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>e.classList.remove('on'),2400)};
 
-/* hero: hőfok és levegő */
-const A={tel:false,be:true,cel:23,most:23};
-{const hero=$('.hero'),bent=$('#bent');let anim;
-const cel=()=>A.be?A.cel:(A.tel?12:31);
-const frissit=()=>{hero.classList.toggle('tel',A.tel);$('#kint').textContent=A.tel?'−4':'36';$('#cel').textContent=A.cel+'°';$('#le').disabled=A.cel<=18;$('#fel').disabled=A.cel>=28;
- $('#be').setAttribute('aria-pressed',A.be);$('#be').setAttribute('aria-label',A.be?'Klíma bekapcsolva':'Klíma kikapcsolva');
- $$('.evsz button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.e==='tel')===A.tel));
- clearInterval(anim);const lep=()=>{const c=cel();if(A.most===c||lassu){A.most=c;clearInterval(anim)}else A.most+=Math.sign(c-A.most);bent.textContent=A.most};lep();anim=setInterval(lep,70)};
-const ny=d=>{A.cel=Math.min(28,Math.max(18,A.cel+d));A.be=true;rezg();frissit()};
-$('#le').onclick=()=>ny(-1);$('#fel').onclick=()=>ny(1);
-$('#be').onclick=()=>{A.be=!A.be;rezg();frissit()};
-$$('.evsz button').forEach(b=>b.onclick=()=>{A.tel=b.dataset.e==='tel';rezg();frissit()});
-
-const c=$('#lev'),x=c.getContext('2d');let W,H,k,ox,oy,mob,vonal=[],ero=1,szin=0,lat=true,raf=0,el=0;
+/* hero: levegő */
+{const hero=$('.hero');
+const c=$('#lev'),x=c.getContext('2d');let W,H,k,ox,oy,mob,vonal=[],lat=true,raf=0,el=0;
 const R=(a,b)=>a+Math.random()*(b-a);
 const uj=()=>({u:Math.random(),v:Math.random(),t:R(-.3,1),s:R(.11,.2),h:R(.16,.34),w:R(.7,1.5),f:R(0,6.3)});
 const meret=()=>{W=hero.clientWidth;H=hero.clientHeight;mob=innerWidth<800;const d=Math.min(devicePixelRatio||1,1.5);c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
@@ -373,19 +338,17 @@ const meret=()=>{W=hero.clientWidth;H=hero.clientHeight;mob=innerWidth<800;const
 /* a kép 0–1 koordinátáiból képernyőpont */
 const P=(px,py)=>[ox+(mob?(px-.16):px)*1.4895*k,oy+py*k];
 const pont=(l,t)=>{const a=1-t,sx=.466+.058*l.u,sy=.279+.02*l.u;
- const m1x=sx-.03,m1y=sy+(A.tel?.16:.09),ex=.06+.62*l.u+.05*(l.v-.5),ey=(A.tel?.82:.66)+.3*l.v;
+ const m1x=sx-.03,m1y=sy+.09,ex=.06+.62*l.u+.05*(l.v-.5),ey=.66+.3*l.v;
  const w=Math.sin(t*5+l.f)*.008*t;return P(a*a*sx+2*a*t*m1x+t*t*ex+w,a*a*sy+2*a*t*m1y+t*t*ey+w)};
-function rajz(dt){x.clearRect(0,0,W,H);ero+=((A.be?1:0)-ero)*Math.min(1,dt*2.2||1);szin+=((A.tel?1:0)-szin)*Math.min(1,dt*2||1);if(ero<.01)return;
- const g=(a,b)=>Math.round(a+(b-a)*szin),col=g(205,255)+','+g(240,150)+','+g(250,70);x.globalCompositeOperation='lighter';x.lineCap='butt';
- for(const l of vonal){l.t+=dt*l.s*(1+Math.abs((A.tel?-4:36)-A.cel)/26);if(l.t-l.h>1)Object.assign(l,uj(),{t:0});
+function rajz(dt){x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';x.lineCap='butt';
+ for(const l of vonal){l.t+=dt*l.s*1.5;if(l.t-l.h>1)Object.assign(l,uj(),{t:0});
   const n=9;let p=pont(l,Math.max(0,Math.min(1,l.t-l.h)));
   for(let i=1;i<=n;i++){const t=Math.max(0,Math.min(1,l.t-l.h+l.h*i/n)),q=pont(l,t);
-   const al=ero*.5*(i/n)*Math.pow(1-t,.9)*Math.min(1,t*14+.25);
-   if(al>.004){x.strokeStyle=`rgba(${col},${al})`;x.lineWidth=l.w*(.7+t*5.500);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}p=q}}}
+   const al=.5*(i/n)*Math.pow(1-t,.9)*Math.min(1,t*14+.25);
+   if(al>.004){x.strokeStyle=`rgba(205,240,250,${al})`;x.lineWidth=l.w*(.7+t*5.500);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}p=q}}}
 const kor=t=>{const dt=Math.min(.05,(t-el)/1000);el=t;rajz(dt);raf=lat?requestAnimationFrame(kor):0};
 let w0=innerWidth;meret();addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;meret()}});
 if(!lassu)new IntersectionObserver(([e])=>{lat=e.isIntersecting;if(lat&&!raf){el=performance.now();raf=requestAnimationFrame(kor)}}).observe(hero);
-else{const f=frissit;$('.kap').addEventListener('click',()=>rajz(0))}
 }
 
 /* méretező */
