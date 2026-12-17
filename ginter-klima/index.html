@@ -74,6 +74,14 @@ input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;ba
 input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--jeg),var(--lang))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:10px;background:#fff;border:3px solid var(--grafit);box-shadow:0 0 0 1px #fff8}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:10px;background:#fff;border:3px solid var(--grafit)}
+input[type=range]:focus,input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{border-color:var(--lang)}
+input[type=range]:focus-visible::-moz-range-thumb{border-color:var(--lang)}
+.mez>.bme{display:flex;align-items:center;justify-content:flex-start;margin:0;gap:10px;background:var(--feher);border-radius:12px;min-height:52px;padding:0 16px;width:150px;max-width:100%;box-shadow:inset 0 0 0 1.5px #8b9799;cursor:text}
+.mez>.bme:focus-within{box-shadow:inset 0 0 0 2px var(--grafit)}
+.bme input{border:0;background:none;outline:none;flex:1;width:0;min-width:0;height:52px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.mez>.bme:has([aria-invalid=true]){box-shadow:inset 0 0 0 2px #b93a00}
+.bmh{color:#a63400;font-size:15px;font-weight:500;margin-top:6px}.bmh:empty{display:none}
 .hgomb{display:flex;gap:12px;margin-left:auto}
 .hgomb .ures{color:#fff;background:#0d1214b3}
 .hgomb .ures:hover{background:#0d1214}
@@ -264,7 +272,7 @@ footer .bel{border-top:1px solid #3a464a;padding-top:26px;display:flex;flex-wrap
  <div class="mer">
   <div>
    <div class="mez"><label for="m2">Alapterület <output id="m2o">25 m²</output></label><input type="range" id="m2" min="8" max="88" value="25"></div>
-   <fieldset class="mez"><legend>Belmagasság</legend><div class="val"><label><input type="radio" name="bm" value="2.7" checked>2,7 m-ig</label><label><input type="radio" name="bm" value="3">3 m</label><label><input type="radio" name="bm" value="3.5">3,5 m</label></div></fieldset>
+   <div class="mez"><label for="bm">Belmagasság</label><label class="bme"><input id="bm" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" value="2,7" aria-describedby="bmh"><span>m</span></label><p class="bmh" id="bmh" role="status"></p></div>
    <fieldset class="mez"><legend>Mennyi nap éri?</legend><div class="val"><label><input type="radio" name="nap" value="65">Árnyékos</label><label><input type="radio" name="nap" value="80" checked>Átlagos</label><label><input type="radio" name="nap" value="100">Tűző nap</label></div></fieldset>
    <fieldset class="mez"><legend>Hol van a szoba?</legend><div class="val"><label><input type="radio" name="hol" value="1" checked>Alsóbb szinten</label><label><input type="radio" name="hol" value="1.15">Tetőtérben</label></div></fieldset>
   </div>
@@ -384,16 +392,23 @@ else{const f=frissit;$('.kap').addEventListener('click',()=>rajz(0))}
 /* méretező */
 let ered='';
 {const al=$('#alap');for(let i=0;i<88;i++)al.append(document.createElement('i'));const t=[...al.children];
-const v=n=>+$(`input[name=${n}]:checked`).value;
-const szam2=()=>{const m=+$('#m2').value,nap=v('nap'),kw=m*nap*(v('bm')/2.7)*v('hol')/1000;$('#m2o').textContent=m+' m²';
+let bm=2.7;const v=n=>+$(`input[name=${n}]:checked`).value;
+const szam2=()=>{const m=+$('#m2').value,nap=v('nap'),kw=m*nap*(bm/2.7)*v('hol')/1000;$('#m2o').textContent=m+' m²';
  const o=Math.min(11,Math.ceil(Math.sqrt(m*11/8))),ho=(nap-55)/45*v('hol');
  t.forEach((e,i)=>{const r=Math.floor(i/11),s=i%11,benn=s<o&&r*o+s<m;if(!benn){e.style.background='';return}
   const p=Math.round(Math.min(1,Math.pow((s+1)/o,1.700)*ho)*100);e.style.background=`color-mix(in srgb,#ff6b1a ${p}%,#bfe3ea)`});
  const mer=[2.5,3.5,5,7].find(k=>kw<=k);$$('#kw span').forEach(e=>e.classList.toggle('on',+e.dataset.k===mer));
  $('#ecim').textContent=mer?`${szam(mer)} kW-os klíma illik hozzá`:'Ide több beltéri egység kell';
  $('#eszov').textContent=`A számított hűtési igény nagyjából ${szam(kw)} kW. ${mer?'Ez irányadó érték, a pontos méretet a helyszín dönti el.':'Ekkora térben egyetlen készülék nem hűt egyenletesen, ezt érdemes a helyszínen megnézni.'}`;
- ered=`${m} m², számított igény ${szam(kw)} kW${mer?', javasolt méret '+szam(mer)+' kW':', több beltéri egység'}`};
-$('#m2').oninput=szam2;$$('#meret input[type=radio]').forEach(r=>r.onchange=()=>{rezg();szam2()});szam2();
+ ered=`${m} m², belmagasság ${String(bm).replace('.',',')} m, számított igény ${szam(kw)} kW${mer?', javasolt méret '+szam(mer)+' kW':', több beltéri egység'}`};
+$('#m2').oninput=szam2;
+/* vesszővel, ponttal és centiben (270) is beírható */
+const bi=$('#bm'),olvas=()=>{let n=parseFloat(bi.value.trim().replace(',','.'));if(n>=100)n/=100;return n>=2&&n<=6?Math.round(n*100)/100:0};
+bi.onfocus=()=>bi.select();
+bi.oninput=()=>{const n=olvas();if(n){bm=n;bi.removeAttribute('aria-invalid');$('#bmh').textContent='';szam2()}};
+bi.onchange=()=>{if(olvas())bi.value=String(bm).replace('.',',');else{bi.setAttribute('aria-invalid','true');$('#bmh').textContent='2 és 6 méter közötti értéket írj be.'}};
+bi.onkeydown=e=>{if(e.key==='Enter')bi.blur()};
+$$('#meret input[type=radio]').forEach(r=>r.onchange=()=>{rezg();szam2()});szam2();
 $('#ekell').onclick=()=>{const f=$('#urlap');f.m2.value=$('#m2').value;f.megj.value='Klímaméretező: '+ered;if(ered.includes('több'))jelol('Klíma több szobába');ugras('Átvittem a szoba adatait')}}
 const jelol=k=>{const r=$$('#kell input').find(i=>i.value===k);if(r)r.checked=true};
 const ugras=t=>{rezg();toll();$('#urlap').scrollIntoView({block:'start'});toast(t)};
