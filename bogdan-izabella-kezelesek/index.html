@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bogdán Izabella | Arc- és testkezelések</title>
+<meta name="description" content="Arckezelés, masszázs és testkezelés Bogdán Izabellánál. Válasszon kezelést az ideje szerint, és kérjen időpontot.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#23201f">
+<meta property="og:title" content="Bogdán Izabella | Arc- és testkezelések">
+<meta property="og:description" content="Törölje le a hetet. Arckezelés, masszázs és testkezelés.">
+<meta property="og:image" content="https://domcsika123.github.io/auracode_demok/bogdan-izabella-kezelesek/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f0a526'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" media="(min-width:761px)">
+<link rel="preload" href="img/hero-m.webp" as="image" media="(max-width:760px)">
+<style>
+@font-face{font-family:Ysabeau;src:url(fonts/ysabeau-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Ysabeau;src:url(fonts/ysabeau-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"Ysabeau Office";src:url(fonts/ysabeau-office-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Ysabeau Office";src:url(fonts/ysabeau-office-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--para:#e9edec;--para2:#d6dddb;--feher:#f8faf9;--grafit:#23201f;--halk:#5a5654;--olaj:#f0a526;--agyag:#d8aaa0;--kav:#6a4836;--g:clamp(20px,5vw,76px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 19px/1.5 "Ysabeau Office",Candara,sans-serif;color:var(--grafit);background:var(--para);overflow-wrap:break-word}
+img,canvas{display:block}
+h1,h2,h3{font-family:Ysabeau,Candara,sans-serif;font-weight:330;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,98px)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olaj);outline-offset:3px}
+.gomb{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:27px;background:var(--olaj);color:var(--grafit);font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.gomb:hover{background:#ffb83f}
+.gomb.masik{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.gomb.masik:hover{background:rgba(35,32,31,.07)}
+button:active,.gomb:active{transform:scale(.97)}
+.ugras{position:absolute;left:-999px}.ugras:focus{left:12px;top:12px;z-index:30;background:#fff;padding:12px}
+
+/* nyito */
+.hero{position:relative;min-height:var(--hero-h,640px);background:var(--kav);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hero picture,.hero picture img,.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-fit:cover;object-position:50% 50%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(40,26,18,.66),rgba(40,26,18,.34) 36%,rgba(40,26,18,0) 58%),linear-gradient(0deg,rgba(40,26,18,.5),rgba(40,26,18,0) 38%),linear-gradient(180deg,rgba(40,26,18,.5),rgba(40,26,18,0) 130px)}
+.hero>header,.hero>.szoveg{position:relative;z-index:2}
+.hero header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px var(--g)}
+.logo{font:400 27px/1 Ysabeau,Candara,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.hero nav{display:flex;gap:32px}
+.hero nav a{text-decoration:none;font-weight:600;padding:10px 0;border-bottom:2px solid transparent}
+.hero nav a:hover{border-color:var(--olaj)}
+.szoveg{padding:0 var(--g) clamp(30px,5vw,64px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.hero h1{font-size:clamp(66px,9.6vw,158px);line-height:.86;font-weight:300;letter-spacing:-.04em;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero p{max-width:25em;font-size:21px;line-height:1.4;margin:26px 0 28px}
+.uveg{flex:none;min-height:48px;padding:0 4px;font-weight:600;display:flex;align-items:center;gap:12px;text-align:left}
+.uveg i{width:34px;height:34px;border-radius:50%;border:1.5px solid #fff;position:relative;flex:none}
+.uveg i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff;transition:transform .3s}
+.uveg[aria-pressed=true] i::after{transform:scale(.35)}
+
+/* ido */
+.ido{padding:clamp(76px,10vw,150px) var(--g)}
+.ido .fej{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.ido .fej p{color:var(--halk);max-width:28em}
+.percek{display:flex;gap:clamp(18px,4.4vw,70px);margin:clamp(34px,5vw,64px) 0 26px;border:0;padding:0}
+.percek label{position:relative;cursor:pointer;color:#98a19f;transition:color .2s}
+.percek input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.percek b{font:300 clamp(58px,9.4vw,148px)/.9 Ysabeau,Candara,sans-serif;font-feature-settings:"lnum";letter-spacing:-.045em;display:block}
+.percek label::after{content:"";display:block;height:6px;border-radius:3px;margin-top:12px;background:transparent}
+.percek label:hover{color:var(--halk)}
+.percek label:has(:checked){color:var(--grafit)}
+.percek label:has(:checked)::after{background:var(--olaj)}
+.percek label:has(:focus-visible){outline:3px solid var(--olaj);outline-offset:4px}
+.sav{display:flex;height:196px;border-radius:98px;overflow:hidden;background:var(--para2);list-style:none;padding:0}
+.sav li{flex:var(--p) 1 0;min-width:0;transition:flex .5s cubic-bezier(.3,.8,.3,1);padding:0 10px 0 22px;display:flex;flex-direction:column;justify-content:center;line-height:1.2;overflow:hidden}
+.sav li:first-child{padding-left:38px}
+.sav strong{font:400 34px/1 Ysabeau,Candara,sans-serif;font-feature-settings:"lnum";margin-bottom:5px}
+.sav .f0{background:#cbd4d2}.sav .f1{background:#f8faf9}.sav .f2{background:var(--agyag)}.sav .f3{background:var(--olaj)}.sav .f4{background:var(--kav);color:#fff}
+.ered{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:28px}
+.ered h3{font-size:clamp(30px,3.2vw,46px);font-weight:380}
+.ered p{color:var(--halk);margin-top:6px}
+.ered .gomb{flex:none}
+
+/* kezelesek */
+.kez{background:var(--grafit);color:#f3f1ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.kez .lista{padding:clamp(76px,9vw,140px) clamp(20px,4vw,64px) clamp(76px,9vw,140px) var(--g)}
+.kez h2{margin-bottom:clamp(30px,4vw,60px)}
+.kepek{position:relative}
+.kepek div{position:sticky;top:0;height:min(var(--hero-h,700px),100%)}
+.kepek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.kepek img.be{opacity:1}
+.sin{display:none}
+.tetel{border-top:1px solid rgba(255,255,255,.2)}
+.tetel:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+.tetel h3{font-size:clamp(31px,3.3vw,50px);font-weight:340}
+.tetel h3 button{width:100%;min-height:92px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px;letter-spacing:inherit;line-height:1.02;padding:14px 0}
+.tetel h3 button::after{content:"";width:18px;height:18px;flex:none;margin-right:4px;background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 18px no-repeat;transition:transform .3s}
+.tetel.nyit h3 button{color:var(--olaj)}
+.tetel.nyit h3 button::after{transform:rotate(45deg)}
+.test{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s;visibility:hidden}
+.nyit .test{grid-template-rows:1fr;visibility:visible}
+.test>div{overflow:hidden}
+.test p{max-width:31em;color:#d9d5d0}
+.test img{display:none}
+.adat{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;padding:24px 4px 34px 0}
+.adat span{font-feature-settings:"lnum";font-weight:700}
+.adat .gomb{margin-left:auto}
+
+/* anyagok */
+.any{padding:clamp(76px,10vw,150px) 0}
+.any h2{padding:0 var(--g);max-width:11em}
+.any .sor{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1.15fr);margin-top:clamp(34px,5vw,70px);align-items:end}
+.any figure{display:flex;flex-direction:column}
+.any figure img{width:100%;object-fit:cover}
+.any figure:nth-child(1) img{height:520px}.any figure:nth-child(2) img{height:640px}.any figure:nth-child(3) img{height:430px}
+.any figcaption{order:-1;padding:0 24px 22px}
+.any figure:first-child figcaption{padding-left:var(--g)}
+.any h3{font-size:38px;font-weight:360;margin-bottom:8px}
+.any figcaption p{color:var(--halk);max-width:24em}
+.lapok{display:none}
+
+/* utalvany */
+.uta{background:var(--agyag);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.tabla{position:relative;min-height:620px;overflow:hidden;background:#3b2b24}
+.tabla img,.tabla canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.uta .be{padding:clamp(64px,7vw,120px) var(--g);align-self:center}
+.uta h2{font-size:clamp(44px,5.2vw,80px)}
+.uta p{margin:22px 0 30px;max-width:27em}
+.uta label{font-weight:700;display:block}
+.uta input{width:100%;border:0;border-bottom:2px solid var(--grafit);background:none;border-radius:0;font:400 38px/1.2 Ysabeau,Candara,sans-serif;padding:8px 0 10px;margin-bottom:30px}
+.uta input::placeholder{color:rgba(35,32,31,.62)}
+.uta .gomb{background:var(--grafit);color:#fff}
+
+/* idopont */
+.idop{padding:clamp(80px,10vw,160px) var(--g) clamp(120px,12vw,180px);background:var(--feher)}
+.mondat{font:330 clamp(32px,4.7vw,70px)/1.42 Ysabeau,Candara,sans-serif;letter-spacing:-.02em;margin-top:clamp(28px,4vw,54px);max-width:17.5em}
+.mondat select,.mondat input{font:inherit;letter-spacing:inherit;line-height:1.2;border:0;border-bottom:3px solid var(--olaj);border-radius:0;background:none;padding:0 4px 2px;max-width:100%;appearance:none;-webkit-appearance:none;color:var(--grafit)}
+.mondat select{cursor:pointer;padding-right:.75em;field-sizing:content;background:linear-gradient(45deg,transparent 50%,var(--grafit) 50%) right 11px top 58%/9px 9px no-repeat,linear-gradient(-45deg,transparent 50%,var(--grafit) 50%) right 3px top 58%/9px 9px no-repeat}
+.mondat input{width:8.2em}
+.mondat :invalid,.mondat input::placeholder{color:#767f7d}
+.mondat option{font-size:18px;color:var(--grafit)}
+.mondat .hiba{border-color:#b3261e;background-color:#fbe9e6}
+.kuld{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.kuld+p{margin-top:24px;color:var(--halk);max-width:34em;font-size:17px}
+.csak-m{display:none}
+
+footer{background:var(--grafit);color:#d9d5d0;padding:56px var(--g) 130px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px 60px;font-size:17px}
+footer .logo{color:#fff;font-size:34px;display:block;margin-bottom:10px}
+footer p{max-width:34em}
+
+/* also sav */
+.also{position:fixed;z-index:10;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;width:min(440px,calc(100% - 24px));margin-left:calc(min(440px,100% - 24px)/-2);display:flex;gap:4px;padding:6px;border-radius:32px;background:var(--grafit);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 12px 30px rgba(35,32,31,.28);transition:transform .3s,visibility .3s}
+.also.el{transform:translateY(110px);visibility:hidden}
+.also a,.also button{flex:1 1 auto;min-height:50px;border-radius:25px;padding:0 12px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:650;font-size:17px;white-space:nowrap}
+.also .fo{background:var(--olaj);color:var(--grafit)}
+.also .kit{display:none;flex:1;align-items:center;gap:10px;padding-left:10px;font-weight:600;font-size:17px;white-space:nowrap}
+.also svg{width:34px;height:34px;transform:rotate(-90deg);flex:none}
+.also circle{fill:none;stroke-width:4;stroke:rgba(255,255,255,.22)}
+.also circle+circle{stroke:var(--olaj);stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset .3s;stroke-linecap:round}
+.also.urlap a{display:none}.also.urlap .kit{display:flex}
+.also #gyors{flex:0 1 150px}
+.also:not(.urlap) #gyors{display:none}
+.toast{position:fixed;z-index:20;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;visibility:hidden;background:#fff;color:var(--grafit);font-weight:650;padding:13px 22px;border-radius:14px;box-shadow:0 10px 34px rgba(35,32,31,.3);width:max-content;max-width:calc(100% - 32px);transition:.25s}
+.toast.be{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1000px){.sav strong{font-size:27px}.sav li{font-size:16px;padding-left:14px}}
+@media(max-width:760px){
+ body{font-size:18px}
+ .hero nav{display:none}
+ .hero header{padding-top:20px}
+ .hero::after{background:linear-gradient(0deg,rgba(40,26,18,.86),rgba(40,26,18,.62) 36%,rgba(40,26,18,0) 60%),linear-gradient(180deg,rgba(40,26,18,.5),rgba(40,26,18,0) 110px)}
+ .hero h1{font-size:clamp(58px,20vw,86px)}
+ .szoveg{display:block;padding-bottom:20px}
+ .hero p{font-size:18px;margin:16px 0 18px}
+ .szoveg .gomb{width:100%}
+ .uveg{margin-top:8px;font-size:17px}
+ .ido .fej{grid-template-columns:minmax(0,1fr)}
+ .percek{justify-content:space-between;gap:6px}
+ .percek b{font-size:clamp(46px,16.5vw,72px)}
+ /* mobilon az ido fuggolegesen telik */
+ .sav{flex-direction:column;height:440px;border-radius:34px}
+ .sav li,.sav li:first-child{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:0 22px;min-height:40px;font-size:18px}
+ .sav strong{margin:0;width:66px;flex:none;font-size:28px}
+ .ered{display:block}.ered .gomb{width:100%;margin-top:20px}
+ .kez{display:block}
+ .kepek{display:none}
+ .kez .lista{padding:76px 0 60px}
+ .kez h2{padding:0 var(--g);margin-bottom:22px}
+ .sin{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:3;background:var(--grafit);padding:12px var(--g);scrollbar-width:none}
+ .sin::-webkit-scrollbar{display:none}
+ .sin button{flex:none;min-height:46px;padding:0 18px;border-radius:23px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);font-weight:600}
+ .sin button[aria-pressed=true]{background:var(--olaj);color:var(--grafit);box-shadow:none}
+ .tetel{margin:0 var(--g);scroll-margin-top:72px}
+ .tetel h3 button{min-height:76px}
+ .test img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px 60px 4px 4px;margin-bottom:18px}
+ .adat .gomb{margin:0;width:100%}
+ .any .sor{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--g);scroll-padding:0 var(--g);scrollbar-width:none;align-items:stretch}
+ .any .sor::-webkit-scrollbar{display:none}
+ .any figure{flex:0 0 80%;scroll-snap-align:start}
+ .any figure img,.any figure:nth-child(n) img{height:330px}
+ .any figcaption,.any figure:first-child figcaption{order:0;padding:18px 8px 0 0}
+ .lapok{display:flex;justify-content:space-between;align-items:center;padding:24px var(--g) 0;color:var(--halk)}
+ .lapok div{display:flex;gap:8px}
+ .lapok i{width:9px;height:9px;border-radius:5px;background:#aab4b1;transition:.25s}
+ .lapok i.be{width:28px;background:var(--grafit)}
+ .uta{grid-template-columns:minmax(0,1fr)}
+ .tabla{min-height:340px}
+ .mondat{font-size:31px;line-height:1.5}
+ .mondat input{width:100%}.jel{display:none}
+ .mondat select{max-width:100%;text-overflow:ellipsis}
+ .kuld .gomb{width:100%}
+ .csak-m{display:inline-flex}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="ugras" href="#idopont">Ugrás az időpontkéréshez</a>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="fooldal">
+  <picture><source media="(max-width:760px)" srcset="img/hero-m.webp"><img id="hkep" src="img/hero.webp" alt="Mosolygó, csukott szemű nő arcmasszázs közben" width="2000" height="1079" draggable="false" fetchpriority="high"></picture>
+  <canvas id="para" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="#fooldal">Bogdán Izabella</a>
+    <nav aria-label="Fő menü"><a href="#ido">Mennyi ideje van?</a><a href="#kezelesek">Kezelések</a><a href="#utalvany">Ajándékutalvány</a><a href="#idopont">Időpont</a></nav>
+  </header>
+  <div class="szoveg">
+    <div>
+      <h1><span>Törölje</span><span>le a hetet.</span></h1>
+      <p>Arckezelés, masszázs és testkezelés Bogdán Izabellánál.</p>
+      <a class="gomb" href="#idopont">Időpontot kérek</a>
+    </div>
+    <button class="uveg" id="uveg" type="button" aria-pressed="false"><i></i><span>Törölje le, vagy koppintson ide</span></button>
+  </div>
+</section>
+
+<main>
+<section class="ido" id="ido">
+  <div class="fej"><h2>Mennyi ideje van?</h2><p>Válasszon percet, és megmutatjuk, mi fér bele. A sáv azt jelzi, mivel telik el az ideje.</p></div>
+  <fieldset class="percek" aria-label="Rendelkezésre álló idő percben">
+    <label><input type="radio" name="perc" value="30" aria-label="30 perc"><b>30</b></label>
+    <label><input type="radio" name="perc" value="60" aria-label="60 perc" checked><b>60</b></label>
+    <label><input type="radio" name="perc" value="90" aria-label="90 perc"><b>90</b></label>
+    <label><input type="radio" name="perc" value="120" aria-label="120 perc"><b>120</b></label>
+  </fieldset>
+  <ol class="sav" id="sav"></ol>
+  <div class="ered" aria-live="polite"><div><h3 id="enev"></h3><p id="eszov"></p></div><button class="gomb" id="ekerem" type="button">Ezt kérem</button></div>
+</section>
+
+<section class="kez" id="kezelesek">
+  <div class="lista">
+    <h2>Kezelések</h2>
+    <div class="sin" role="group" aria-label="Ugrás kezeléshez"></div>
+    <div id="tetelek"></div>
+  </div>
+  <div class="kepek" aria-hidden="true"><div></div></div>
+</section>
+
+<section class="any">
+  <h2>Ami a bőrére kerül</h2>
+  <div class="sor" id="anyagok">
+    <figure><img src="img/agyag.webp" alt="Rózsaszín agyagos arcpakolás közelről" width="1000" height="562" loading="lazy"><figcaption><h3>Agyag</h3><p>Hűvösen kerül fel, és ahogy szárad, finoman húzni kezd. Langyos vízzel jön le.</p></figcaption></figure>
+    <figure><img src="img/krem.webp" alt="Szemcsés testradír és sima krém egymás mellett" width="800" height="1000" loading="lazy"><figcaption><h3>Radír</h3><p>Apró szemcsék krémes alapban. A masszázs előtt lesimítja a száraz részeket.</p></figcaption></figure>
+    <figure><img src="img/uveg.webp" alt="Masszázsolaj borostyánszínű üvegben" width="1000" height="667" loading="lazy"><figcaption><h3>Olaj</h3><p>Tenyérben melegítve, hogy ne érje hidegen a hátát. Illatmentesen is kérheti.</p></figcaption></figure>
+  </div>
+  <div class="lapok" aria-hidden="true"><div><i class="be"></i><i></i><i></i></div>Húzza oldalra</div>
+</section>
+
+<section class="uta" id="utalvany">
+  <div class="tabla" id="tabla"><img src="img/utalv.webp" alt="Hátmasszázs" width="1200" height="800"><canvas aria-hidden="true"></canvas></div>
+  <div class="be">
+    <h2>Írja fel a nevét a párára</h2>
+    <p>Ajándékutalványt is kérhet. Írja be, kinek szánja, és az üvegen rögtön látja, hogyan mutat.</p>
+    <label for="kinek">Kinek ajándékozza?</label>
+    <input id="kinek" maxlength="16" placeholder="Anyának" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <button class="gomb" id="ukerem" type="button">Utalványt kérek</button>
+  </div>
+</section>
+
+<section class="idop" id="idopont">
+  <h2>Kérjen időpontot</h2>
+  <form id="urlap" novalidate>
+    <p class="mondat">Szeretnék időpontot erre:
+      <select id="f-kez" required aria-label="Kezelés"><option value="">válasszon kezelést</option></select><span class="jel">,</span>
+      leginkább <select id="f-nap" required aria-label="Melyik nap"><option value="">melyik nap</option><option>hétköznap</option><option>szombaton</option><option>bármelyik nap</option></select>
+      <select id="f-ora" required aria-label="Napszak"><option value="">mikor</option><option>délelőtt</option><option>kora délután</option><option>munka után</option></select><span class="jel">.</span>
+      A nevem <input id="f-nev" required placeholder="az Ön neve" aria-label="Név" autocomplete="name" autocapitalize="words" enterkeyhint="next"><span class="jel">,</span>
+      a számom <input id="f-tel" required type="tel" inputmode="tel" placeholder="telefonszám" aria-label="Telefonszám" autocomplete="tel" enterkeyhint="done"><span class="jel">.</span>
+    </p>
+    <div class="kuld">
+      <button class="gomb" type="submit">Elküldöm e-mailben</button>
+      <button class="gomb masik csak-m" type="button" id="sms">Elküldöm SMS-ben</button>
+      <button class="gomb masik" type="button" id="masol">Szöveg másolása</button>
+    </div>
+    <p>A gomb megnyitja a levelezőjét a kész üzenettel, csak el kell küldenie. A pontos időpontot Izabella visszaigazolja.</p>
+  </form>
+</section>
+</main>
+
+<footer><div><a class="logo" href="#fooldal">Bogdán Izabella</a>Arckezelés, masszázs, testkezelés</div><p>Bemutató oldal. A kezelések, az időtartamok és az árak minták, a fotók illusztrációk. A cím, a telefonszám és a nyitvatartás élesítéskor kerül ide.</p></footer>
+
+<div class="also el" id="also">
+  <a href="#kezelesek">Kezelések</a><a href="#utalvany">Utalvány</a><a class="fo" href="#idopont">Időpont</a>
+  <div class="kit"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14"/><circle id="gyuru" cx="17" cy="17" r="14"/></svg><span id="kitsz">0 / 5 kitöltve</span></div>
+  <button class="fo" id="gyors" type="button">Küldés</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Élesítéskor ide kerül a valódi elérhetőség */
+const KAPCSOLAT={email:'',telefon:''};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nyugi=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rezeg=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('be');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('be'),3200)};
+const ugrik=e=>e.scrollIntoView({behavior:nyugi?'auto':'smooth',block:'start'});
+
+/* ---- párás üveg ---- */
+const kepet=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+function paraReteg(w,h,d,img){
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.imageSmoothingQuality='high';
+  if(img){const s=Math.max(w/img.width,h/img.height);x.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s)}
+  x.fillStyle=img?'rgba(222,230,231,.3)':'#c3c8c8';x.fillRect(0,0,w,h);
+  const n=Math.min(5200,w*h/(d*d)/190);
+  for(let i=0;i<n;i++){
+    const r=(Math.random()**4*3.6+.6)*d,a=Math.random()*w,b=Math.random()*h;
+    x.beginPath();x.arc(a,b,r,0,7);x.fillStyle='rgba(255,255,255,.13)';x.fill();
+    if(r>1.7*d){x.beginPath();x.arc(a,b,r*.86,.3,2.8);x.strokeStyle='rgba(60,42,32,.26)';x.lineWidth=.7*d;x.stroke();
+      x.beginPath();x.arc(a-r*.3,b-r*.35,r*.24,0,7);x.fillStyle='rgba(255,255,255,.75)';x.fill()}
+  }
+  return c;
+}
+(async()=>{
+  const hero=$('.hero'),cv=$('#para'),x=cv.getContext('2d'),gomb=$('#uveg');
+  let W=0,H=0,d=1,reteg,img,cseppek=[],fut=0,utolso=null,auto=0,gen=0;
+  const R=()=>Math.max(34,Math.min(78,hero.clientWidth*.055))*d;
+  function folt(a,b,r){const g=x.createRadialGradient(a,b,r*.45,a,b,r);g.addColorStop(0,'#000');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+  function huz(a,b,c,e){x.globalCompositeOperation='destination-out';const r=R(),t=Math.hypot(c-a,e-b),n=Math.ceil(t/(r*.22))||1;
+    for(let i=1;i<=n;i++)folt(a+(c-a)*i/n,b+(e-b)*i/n,r);
+    if(!nyugi&&cseppek.length<14&&Math.random()<t/(900*d)){cseppek.push({x:c+(Math.random()-.5)*r,y:e+r*.7,v:(.5+Math.random())*d,r:(2+Math.random()*2.4)*d,l:(90+Math.random()*240)*d});indul()}}
+  function indul(){if(!fut)fut=requestAnimationFrame(lep)}
+  function lep(){fut=0;x.globalCompositeOperation='destination-out';x.fillStyle='#000';
+    cseppek=cseppek.filter(c=>{const s=c.v*(.4+Math.random()*1.5);c.y+=s;c.l-=s;c.x+=(Math.random()-.5)*.5*d;x.beginPath();x.arc(c.x,c.y,c.r,0,7);x.fill();return c.l>0&&c.y<H});
+    if(cseppek.length)indul()}
+  function ujra(){cseppek=[];x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(reteg,0,0)}
+  function bemutat(){
+    const m=innerWidth<=760,id=++gen,ut=m?[[.12,.2],[.8,.25],[.2,.34],[.86,.39],[.24,.47]]:[[.44,.33],[.7,.28],[.42,.47],[.74,.45],[.43,.62],[.72,.62],[.54,.74]];
+    const hossz=ut.length-1,t0=performance.now(),ido=nyugi?1:2300;let e=ut[0];
+    const pont=t=>{const k=Math.min(hossz-1,Math.floor(t)),f=t-k,s=f*f*(3-2*f);return[ut[k][0]+(ut[k+1][0]-ut[k][0])*s,ut[k][1]+(ut[k+1][1]-ut[k][1])*s]};
+    if(nyugi){for(let i=1;i<=60;i++){const p=pont(hossz*i/60);huz(e[0]*W,e[1]*H,p[0]*W,p[1]*H);e=p}return}
+    (function k(t){if(id!==gen)return;const q=Math.min(1,Math.max(0,(t-t0)/ido)),p=pont(hossz*q);huz(e[0]*W,e[1]*H,p[0]*W,p[1]*H);e=p;if(q<1)requestAnimationFrame(k)})(t0);
+  }
+  async function meret(){
+    if(hero.clientWidth===W/d&&reteg)return;
+    d=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(hero.clientWidth*d);H=cv.height=Math.round(hero.clientHeight*d);
+    reteg=paraReteg(W,H,d,img);ujra();
+  }
+  let mob=innerWidth<=760;
+  img=await kepet(mob?'img/hero-m-para.webp':'img/hero-para.webp');
+  await document.fonts.ready;await meret();setTimeout(bemutat,350);
+  let sz=innerWidth;addEventListener('resize',async()=>{if(innerWidth===sz)return;sz=innerWidth;const m=sz<=760;if(m!==mob){mob=m;img=await kepet(m?'img/hero-m-para.webp':'img/hero-para.webp')}reteg=null;gen++;await meret();bemutat();gomb.setAttribute('aria-pressed','false');felirat()});
+  const hely=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*d,(e.clientY-r.top)*d]};
+  hero.addEventListener('pointermove',e=>{
+    if(e.target.closest('a,button')){utolso=null;return}
+    if(e.pointerType!=='mouse'&&!utolso)return;
+    const l=e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e];
+    for(const c of l){const p=hely(c);if(utolso)huz(utolso[0],utolso[1],p[0],p[1]);utolso=p}
+  });
+  hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))utolso=hely(e)});
+  hero.addEventListener('pointerleave',()=>utolso=null);
+  for(const n of['pointerup','pointercancel'])hero.addEventListener(n,e=>{if(e.pointerType!=='mouse')utolso=null});
+  const felirat=()=>{gomb.lastElementChild.textContent=gomb.getAttribute('aria-pressed')==='true'?'Párásítsa be újra':'Törölje le, vagy koppintson ide'};
+  gomb.onclick=()=>{rezeg();const be=gomb.getAttribute('aria-pressed')!=='true';gomb.setAttribute('aria-pressed',be);felirat();gen++;
+    if(be){cseppek=[];x.clearRect(0,0,W,H)}else ujra()};
+})();
+
+/* ---- utalvány: név a párán ---- */
+(async()=>{
+  const t=$('#tabla'),cv=t.querySelector('canvas'),x=cv.getContext('2d'),be=$('#kinek');
+  const img=await kepet('img/utalv-para.webp');
+  try{await Promise.all([document.fonts.load('700 90px Caveat','Anyának'),document.fonts.load('700 90px Caveat','őű')])}catch(e){}
+  let reteg,sz=0;
+  function rajz(){
+    const d=Math.min(devicePixelRatio||1,2);
+    if(sz!==t.clientWidth){sz=t.clientWidth;cv.width=sz*d;cv.height=t.clientHeight*d;reteg=paraReteg(cv.width,cv.height,d,img)}
+    const w=cv.width,h=cv.height,s=be.value.trim()||be.placeholder;
+    x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.drawImage(reteg,0,0);
+    x.globalCompositeOperation='destination-out';x.textAlign='center';x.textBaseline='middle';
+    x.font='700 100px Caveat';let m=Math.min(h*.52,100*w*.8/x.measureText(s).width);
+    x.font=`700 ${m}px Caveat`;x.translate(w/2,h*.48);x.rotate(-.05);x.lineWidth=m*.035;x.lineJoin='round';x.strokeText(s,0,0);x.fillText(s,0,0);
+    const sw=x.measureText(s).width;x.lineCap='round';
+    for(let i=0;i<5;i++){const a=((i*.37+.13)%1-.5)*sw*.9,l=m*(.2+((i*.61)%1)*.5);x.lineWidth=(1.6+i%3)*d;x.beginPath();x.moveTo(a,m*.16);x.lineTo(a+l*.05,m*.16+l);x.stroke()}
+    x.setTransform(1,0,0,1,0,0);
+  }
+  rajz();be.addEventListener('input',rajz);addEventListener('resize',()=>{if(sz!==t.clientWidth)rajz()});
+  be.addEventListener('keydown',e=>{if(e.key==='Enter')be.blur()});
+})();
+
+/* ---- mennyi ideje van ---- */
+const CSOMAG={
+ 30:['Nyak- és vállmasszázs','Ebédszünetbe is belefér, átöltözés nélkül.',[[3,'Leül',0],[22,'Nyak, váll, tarkó',3],[5,'Pihenés',4]]],
+ 60:['Arctisztítás pakolással','Letisztított, megnyugtatott bőr egy óra alatt.',[[5,'Érkezés',0],[13,'Tisztítás',1],[12,'Radír',2],[20,'Arcmasszázs',3],[10,'Pakolás',4]]],
+ 90:['Teljes testmasszázs','Tetőtől talpig, sietség nélkül.',[[6,'Érkezés',0],[36,'Hát és derék',3],[24,'Lábak',2],[14,'Karok, nyak',1],[10,'Pihenés',4]]],
+ 120:['Testradír és masszázs','Két kezelés egymás után, köztük egy zuhannyal.',[[8,'Érkezés',0],[28,'Testradír',2],[14,'Zuhany',1],[56,'Olajos masszázs',3],[14,'Pihenés',4]]]};
+let perc=60;
+function ido(){const c=CSOMAG[perc],l=$('#sav');
+  $('#enev').textContent=c[0];$('#eszov').textContent=c[1];
+  while(l.children.length>c[2].length)l.lastChild.remove();
+  c[2].forEach((f,i)=>{let e=l.children[i];if(!e){e=document.createElement('li');e.style.setProperty('--p',0);l.append(e);e.offsetWidth}
+    e.className='f'+f[2];e.innerHTML=`<strong>${f[0]}<span class="p">′</span></strong>${f[1]}`;e.style.setProperty('--p',Math.max(f[0],perc*.13))})}
+$$('[name=perc]').forEach(r=>r.onchange=()=>{perc=+r.value;rezeg();ido()});ido();
+
+/* ---- kezelések ---- */
+const KEZ=[
+ ['Arctisztítás pakolással','Arctisztítás','arc','Gőzölés és radír után agyagos pakolás kerül az arcra. Akkor jó választás, ha fáradt, fénytelen vagy zsírosodó a bőre.','60 perc','14 900 Ft'],
+ ['Arcmasszázs gua shával','Arcmasszázs','arcm','Lassú, simító mozdulatok sima kővel és kézzel, az állkapocstól a homlokig. Sok képernyőzés után különösen jólesik.','45 perc','11 900 Ft'],
+ ['Teljes testmasszázs','Testmasszázs','test','Hát, derék, láb, kar és nyak. Az erősségét menet közben is állíthatja, elég egy szó.','90 perc','17 900 Ft'],
+ ['Testradír és masszázs','Testradír','olaj','Szemcsés radír, zuhany, majd melegített olajos masszázs. Ünnepek előtt vagy után a leghálásabb kezelés.','120 perc','23 900 Ft']];
+const kt=$('#tetelek'),kk=$('.kepek div'),sin=$('.sin');
+KEZ.forEach((k,i)=>{
+  kt.insertAdjacentHTML('beforeend',`<article class="tetel" id="k${i}"><h3><button type="button" aria-expanded="false" aria-controls="t${i}">${k[0]}</button></h3><div class="test" id="t${i}"><div><img src="img/${k[2]}.webp" alt="" width="1100" height="734" loading="lazy"><p>${k[3]}</p><div class="adat"><span>${k[4]}</span><span>${k[5]}</span><button class="gomb" type="button" data-k="${k[0]}">Ezt kérem</button></div></div></div></article>`);
+  kk.insertAdjacentHTML('beforeend',`<img src="img/${k[2]}.webp" alt="" loading="lazy">`);
+  sin.insertAdjacentHTML('beforeend',`<button type="button" aria-pressed="false">${k[1]}</button>`)});
+function nyit(i){$$('.tetel').forEach((t,j)=>{const b=j===i;t.classList.toggle('nyit',b);t.querySelector('h3 button').setAttribute('aria-expanded',b);sin.children[j].setAttribute('aria-pressed',b)});
+  if(i>=0)[...kk.children].forEach((m,j)=>m.classList.toggle('be',j===i))}
+nyit(0);
+$$('.tetel h3 button').forEach((b,i)=>b.onclick=()=>{rezeg();nyit(b.getAttribute('aria-expanded')==='true'?-1:i)});
+[...sin.children].forEach((b,i)=>b.onclick=()=>{rezeg();nyit(i);sin.scrollTo({left:b.offsetLeft-20,behavior:nyugi?'auto':'smooth'});setTimeout(()=>ugrik($('#k'+i)),nyugi?0:360)});
+
+/* ---- anyagok lapozó ---- */
+{const s=$('#anyagok'),p=$$('.lapok i'),o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)p.forEach((q,j)=>q.classList.toggle('be',s.children[j]===e.target))}),{root:s,threshold:.7});[...s.children].forEach(f=>o.observe(f))}
+
+/* ---- időpontkérés ---- */
+const fk=$('#f-kez'),mezok=['#f-kez','#f-nap','#f-ora','#f-nev','#f-tel'].map(s=>$(s));
+[...new Set([...KEZ.map(k=>k[0]),...Object.values(CSOMAG).map(c=>c[0]),'Ajándékutalvány'])].forEach(n=>fk.add(new Option(n,n)));
+function valaszt(n){if(![...fk.options].some(o=>o.value===n))fk.add(new Option(n,n));fk.value=n;allapot();ugrik($('#idopont'));toast('Kiválasztva: '+n)}
+function allapot(){const n=mezok.filter(m=>m.value.trim()).length;$('#gyuru').style.strokeDashoffset=88-88*n/5;$('#kitsz').textContent=n===5?'Kész, mehet':n+' / 5 kitöltve'}
+mezok.forEach(m=>{for(const e of['input','change'])m.addEventListener(e,()=>{m.classList.remove('hiba');allapot()})});allapot();
+$('#f-nev').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#f-tel').focus()}});
+$('#f-tel').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+kt.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){rezeg();valaszt(b.dataset.k)}});
+$('#ekerem').onclick=()=>{rezeg();valaszt(CSOMAG[perc][0])};
+$('#ukerem').onclick=()=>{rezeg();const n=$('#kinek').value.trim();valaszt(n?`Ajándékutalvány (${n})`:'Ajándékutalvány')};
+function jo(){const h=mezok.filter(m=>!m.value.trim());h.forEach(m=>m.classList.add('hiba'));if(h[0]){h[0].focus();toast('Még hiányzik: '+h[0].getAttribute('aria-label').toLowerCase());return false}return true}
+const uzenet=()=>{const[k,n,o,v,t]=mezok.map(m=>m.value.trim());const e=k.startsWith('Ajándékutalvány')?`Ajándékutalványt szeretnék kérni${k.includes('(')?' '+k.slice(16):''}.\nÁtvenni leginkább`:`Szeretnék időpontot erre: ${k}.\nLeginkább`;return`Kedves Izabella!\n\n${e} ${n}, ${o} lenne jó.\n\n${v}\n${t}`};
+function level(){if(!jo())return;rezeg();location.href=`mailto:${KAPCSOLAT.email}?subject=${encodeURIComponent('Időpontkérés: '+fk.value)}&body=${encodeURIComponent(uzenet())}`;toast('Megnyílik a levelezője a kész üzenettel')}
+$('#urlap').onsubmit=e=>{e.preventDefault();level()};$('#gyors').onclick=level;
+$('#sms').onclick=()=>{if(!jo())return;rezeg();const ios=/iP(hone|ad|od)/.test(navigator.userAgent);location.href=`sms:${KAPCSOLAT.telefon}${ios?'&':'?'}body=${encodeURIComponent(uzenet())}`};
+$('#masol').onclick=async()=>{if(!jo())return;rezeg();try{await navigator.clipboard.writeText(uzenet());toast('Szöveg kimásolva')}catch(e){toast('A másolás nem sikerült, küldje e-mailben')}};
+
+/* ---- alsó sáv ---- */
+{const a=$('#also');let h=true,u=false;const f=()=>{a.classList.toggle('el',h);a.classList.toggle('urlap',u)};
+ new IntersectionObserver(e=>{h=e[0].isIntersecting;f()},{threshold:.25}).observe($('.hero'));
+ new IntersectionObserver(e=>{u=e[0].isIntersecting;f()},{rootMargin:'-45% 0px -45% 0px'}).observe($('#idopont'))}
+</script>
+</body>
+</html>
