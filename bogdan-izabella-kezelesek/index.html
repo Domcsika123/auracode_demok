@@ -349,10 +349,10 @@ function paraReteg(w,h,d,img){
   function ujra(){cseppek=[];x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(reteg,0,0)}
   function bemutat(){
     const m=innerWidth<=760,id=++gen,ut=m?[[.12,.2],[.8,.25],[.2,.34],[.86,.39],[.24,.47]]:[[.44,.33],[.7,.28],[.42,.47],[.74,.45],[.43,.62],[.72,.62],[.54,.74]];
-    const hossz=ut.length-1,t0=performance.now(),ido=nyugi?1:2300;let e=ut[0];
+    const hossz=ut.length-1,t0=performance.now(),ido=nyugi?1:2300;let e=ut[0],qe=0;
     const pont=t=>{const k=Math.min(hossz-1,Math.floor(t)),f=t-k,s=f*f*(3-2*f);return[ut[k][0]+(ut[k+1][0]-ut[k][0])*s,ut[k][1]+(ut[k+1][1]-ut[k][1])*s]};
     if(nyugi){for(let i=1;i<=60;i++){const p=pont(hossz*i/60);huz(e[0]*W,e[1]*H,p[0]*W,p[1]*H);e=p}return}
-    (function k(t){if(id!==gen)return;const q=Math.min(1,Math.max(0,(t-t0)/ido)),p=pont(hossz*q);huz(e[0]*W,e[1]*H,p[0]*W,p[1]*H);e=p;if(q<1)requestAnimationFrame(k)})(t0);
+    (function k(t){if(id!==gen)return;const q=Math.min(1,Math.max(0,(t-t0)/ido));while(qe<q){qe=Math.min(q,qe+.012);const p=pont(hossz*qe);huz(e[0]*W,e[1]*H,p[0]*W,p[1]*H);e=p}if(q<1)requestAnimationFrame(k)})(t0);
   }
   async function meret(){
     if(hero.clientWidth===W/d&&reteg)return;
