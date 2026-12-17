@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabolt Árnyékolás – külső és belső árnyékolás ablakra, ajtóra</title>
+<meta name="description" content="Redőny, napellenző, textilroló, sávroló, reluxa és roletta. Válaszd ki, mit szeretnél, és kérj ajánlatot pár koppintással.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171321'/%3E%3Cpath d='M6 7h20v13H6z' fill='%23ffc62b'/%3E%3Cpath d='M5 20h22v3H5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/parkinsans-latin-wght-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:Park;src:url(fonts/parkinsans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Park;src:url(fonts/parkinsans-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+:root{--ink:#171321;--zold:#62c8b4;--sarga:#ffc62b;--kek:#8fb0ff;--piros:#ff5f6b;--pad:clamp(20px,6.2vw,96px);--oriasi:clamp(54px,10.6vw,160px);--nagy:clamp(38px,4.8vw,72px);--szoveg:clamp(17px,1.4vw,20px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{font:400 var(--szoveg)/1.4 Park,system-ui,sans-serif;color:var(--ink);background:var(--zold);-webkit-tap-highlight-color:transparent;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+h1,h2{font-weight:400;font-size:var(--oriasi);line-height:1;letter-spacing:-.035em;text-align:center}
+h3{font-weight:400;font-size:var(--nagy);line-height:1;letter-spacing:-.03em;text-align:center}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.pill{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 36px;border-radius:30px;background:var(--ink);color:#fff;transition:transform .15s}
+.pill:active{transform:scale(.97)}
+@media(hover:hover){.pill:hover{background:#fff;color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px;padding:0 var(--pad)}
+header a{display:flex;align-items:center;min-height:44px}
+.logo{font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+header nav{display:contents}
+header .pill{min-height:44px;padding:0 24px}
+header .pill:hover{background:var(--zold)}
+@media(max-width:819px){header{height:60px}header nav a:not(.pill){display:none}html{scroll-padding-top:60px}}
+
+@media(max-width:374px){header{gap:8px;padding-inline:16px}header .pill{padding:0 14px;font-size:15px}.logo{font-size:16px}.szinek .opc{gap:8px}#proba .szinek span{width:58px}}
+.hero{background:var(--zold)}
+.hero h1{padding:clamp(28px,3.4vw,52px) 12px 0;position:relative;z-index:1}
+.hero h1 span{display:block}
+.hero picture{display:block;margin-top:calc(var(--oriasi)*-.36)}
+.hero picture img{aspect-ratio:2000/1050;object-fit:cover}
+.hero div{display:flex;align-items:center;justify-content:space-between;gap:24px 60px;padding:clamp(24px,4vw,56px) var(--pad)}
+.hero p{max-width:30em}
+@media(max-width:819px){.hero picture img{aspect-ratio:1000/1049}.hero div{flex-direction:column;align-items:stretch}}
+
+.mezo{padding:clamp(60px,6.5vw,100px) 0}
+#kint{background:var(--sarga)}#bent{background:var(--kek)}
+.sor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(56px,7vw,110px) clamp(24px,7.5vw,120px);padding:clamp(40px,5vw,80px) var(--pad) 0}
+.sor{max-width:calc(1120px + 2*var(--pad));margin-inline:auto}
+.t:first-child{grid-column:1/-1}
+.t h3{position:relative;z-index:1}
+.t figure{position:relative;margin-top:calc(var(--nagy)*-.42)}
+.t img{aspect-ratio:1;object-fit:cover}
+.t:first-child img{aspect-ratio:1600/942}
+.t figure .pill{position:absolute;left:50%;bottom:24px;translate:-50% 0;white-space:nowrap}
+.t p{margin-top:18px;max-width:34em}
+.t:first-child p{margin-inline:auto;text-align:center}
+.pontok{display:none}
+@media(max-width:819px){
+.sor{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;padding-inline:20px;scrollbar-width:none}
+.sor::-webkit-scrollbar{display:none}
+.t{flex:0 0 82%;scroll-snap-align:start}
+.t:first-child img{aspect-ratio:1}
+.t:first-child p{text-align:left}
+.pontok{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.pontok i{width:28px;height:4px;background:var(--ink);opacity:.25;transition:opacity .2s}
+.pontok i.on{opacity:1}
+}
+
+#proba{background:#120e0d;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,96px);padding:clamp(64px,7vw,110px) var(--pad)}
+#proba :focus-visible{outline-color:#fff}
+#proba h2{text-align:left;font-size:clamp(62px,9vw,136px)}
+#proba p{margin:22px 0 34px;max-width:25em}
+.szoba{position:relative;width:100%;max-width:620px;justify-self:end;overflow:hidden;background:#000}
+.szoba img{aspect-ratio:1800/2000;object-fit:cover;transition:filter .2s}
+.vaszon{position:absolute;left:7%;width:81.4%;top:7.5%;height:calc(3% + var(--h,.45)*84%);background:linear-gradient(90deg,#0003,#0000 6% 94%,#0003),linear-gradient(#0007,#0000 9%),repeating-linear-gradient(#ffffff0a 0 1px,#0000 1px 3px),var(--szin,#ffc62b);opacity:.9}
+.sotet .vaszon{opacity:1;filter:brightness(.62)}
+.tok{position:absolute;left:6%;width:83.4%;top:4.6%;height:4.2%;background:linear-gradient(#f4f3f1,#bdbab6)}
+.fogo{position:absolute;left:6.6%;width:82.2%;top:calc(7.5% + 3% + var(--h,.45)*84%);height:60px;margin-top:-30px;touch-action:none;cursor:ns-resize}
+.fogo::before{content:"";position:absolute;inset:24px 0;background:linear-gradient(#fff,#b9b6b2)}
+.fogo::after{content:"";position:absolute;left:50%;top:30px;width:2px;height:26px;background:#fff;box-shadow:-5px 22px 0 -0px #0000;}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,.cimke{display:block;padding:0;margin-bottom:10px}
+.opc{display:flex;flex-wrap:wrap;gap:10px}
+.opc label{position:relative;cursor:pointer}
+.opc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opc span{display:flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid currentColor;border-radius:24px}
+.opc input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+.szinek span{width:64px;height:64px;border-radius:0;padding:0;border:0;background:var(--c);transition:transform .15s}
+.szinek input:checked+span{box-shadow:inset 0 -10px 0 #fff;transform:translateY(6px)}
+#proba .tipus input:checked+span{background:#fff;color:#120e0d;border-color:#fff}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;max-width:420px;height:44px;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat;margin:0 0 30px;display:block;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:28px;background:var(--szin,#ffc62b);border:0}
+input[type=range]::-moz-range-thumb{width:44px;height:28px;background:var(--szin,#ffc62b);border:0;border-radius:0}
+#proba .pill{background:#fff;color:#120e0d;max-width:420px;width:100%}
+@media(hover:hover){#proba .pill:hover{background:var(--szin,#ffc62b)}}
+@media(max-width:819px){#proba{grid-template-columns:minmax(0,1fr);gap:28px}#proba .fej p{margin-bottom:0}#proba .pill{max-width:none}input[type=range]{max-width:none}}
+@media(min-width:820px){#proba{grid-template-rows:auto 1fr}.szoba{grid-column:2;grid-row:1/3}.fej{align-self:end}.vez{align-self:start}#proba p{margin-bottom:0}}
+
+#ajanlat{background:var(--piros);padding:clamp(60px,6.5vw,100px) var(--pad)}
+form{max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,7.5vw,120px);margin-top:clamp(32px,4vw,56px)}
+form fieldset,form .teljes{grid-column:1/-1;margin:0}
+#mit .opc{justify-content:center}#mit legend{text-align:center;width:100%;margin-bottom:16px}
+#mit input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m label{display:block}
+.m input{width:100%;height:56px;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;font-size:max(17px,1em);outline-offset:0}
+.db{display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:2px solid var(--ink)}
+.db button{width:48px;height:48px;display:grid;place-items:center}
+.db svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none}
+form .pill{width:100%}
+.gombok{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,7.5vw,120px)}
+.gombok .masik{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#uzenet{grid-column:1/-1;text-align:center;min-height:1.4em}
+@media(max-width:819px){form,.gombok{grid-template-columns:minmax(0,1fr)}#mit .opc{justify-content:flex-start}#mit legend{text-align:left}form{gap:28px}}
+
+footer{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px;padding:56px var(--pad)}
+footer a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:4px}
+footer p:last-child{align-self:center}
+footer :focus-visible{outline-color:#fff}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#top">Rabolt Árnyékolás</a>
+<nav aria-label="Fő menü"><a href="#kint">Kint</a><a href="#bent">Bent</a><a href="#proba">Próbáld ki</a><a class="pill" href="#ajanlat">Ajánlatkérés</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+<h1><span>Árnyék</span><span>kint és bent</span></h1>
+<picture><source media="(max-width:819px)" srcset="img/hero-m.webp"><img src="img/hero.webp" width="2000" height="1050" alt="Zöld, sárga, kék és piros ablakroló egy napsütötte házfalon" fetchpriority="high"></picture>
+<div><p>Redőny, napellenző, reluxa és roletta ablakra, ajtóra. Válaszd ki, mi tetszik, a többit megbeszéljük.</p><a class="pill" href="#ajanlat">Ajánlatot kérek</a></div>
+</section>
+
+<section class="mezo" id="kint">
+<h2>Kint</h2>
+<div class="sor" tabindex="0" role="group" aria-label="Külső árnyékolók">
+<article class="t"><h3>Redőny</h3><figure><img src="img/redony.webp" width="1600" height="942" loading="lazy" alt="Leengedett fehér redőny zöld házfalon, előtte pad"><button class="pill" data-mit="Redőny">Ezt kérem</button></figure><p>Leengedve sötét van, és a meleg is kint marad. Télen eggyel több réteg az ablak előtt.</p></article>
+<article class="t"><h3>Napellenző</h3><figure><img src="img/napellenzo.webp" width="1000" height="1000" loading="lazy" alt="Kék-fehér csíkos napellenző rózsaszín ház ablaka fölött"><button class="pill" data-mit="Napellenző">Ezt kérem</button></figure><p>Felfogja a tűző napot, de az ablakon közben kilátsz, és szellőztetni is tudsz.</p></article>
+<article class="t"><h3>Textilroló</h3><figure><img src="img/textilrolo.webp" width="1000" height="1000" loading="lazy" alt="Leengedett külső textilroló kék homlokzaton"><button class="pill" data-mit="Textilroló">Ezt kérem</button></figure><p>Feszes, sűrű szövésű vászon az üveg előtt. Nagy üvegfelületre jó választás.</p></article>
+</div><div class="pontok" aria-hidden="true"></div>
+</section>
+
+<section class="mezo" id="bent">
+<h2>Bent</h2>
+<div class="sor" tabindex="0" role="group" aria-label="Belső árnyékolók">
+<article class="t"><h3>Sávroló</h3><figure><img src="img/savrolo.webp" width="1600" height="942" loading="lazy" alt="Türkiz sávroló egy világos étkezőben"><button class="pill" data-mit="Sávroló">Ezt kérem</button></figure><p>Áttetsző és sűrű csíkok váltják egymást. Egy kis húzás, és máris több vagy kevesebb fény jön be.</p></article>
+<article class="t"><h3>Reluxa</h3><figure><img src="img/reluxa.webp" width="900" height="900" loading="lazy" alt="Reluxa az ablakon, előtte piros tulipánok vázában"><button class="pill" data-mit="Reluxa">Ezt kérem</button></figure><p>A lamellák dőlésével te irányítod a fényt. Letörlöd, és kész, ezért konyhába is jó.</p></article>
+<article class="t"><h3>Roletta</h3><figure><img src="img/roletta.webp" width="1000" height="1000" loading="lazy" alt="Félig lehúzott fehér roló, alatta zöld fűszernövények sárga ládában"><button class="pill" data-mit="Roletta">Ezt kérem</button></figure><p>Egyetlen sima vászon, sokféle színben. Nappaliba áttetsző, hálóba sötétítő anyagból.</p></article>
+</div><div class="pontok" aria-hidden="true"></div>
+</section>
+
+<section id="proba">
+<div class="fej"><h2>Húzd le!</h2><p>Nézd meg, milyen egy színes roletta. Fogd meg az alját, és húzd ott, ahol jólesik.</p></div>
+<div class="szoba" id="szoba"><img src="img/ablak.webp" width="1100" height="1222" loading="lazy" alt="Ablak zöld, napsütötte lombokra"><div class="vaszon"></div><div class="tok"></div><div class="fogo" id="fogo"></div></div>
+<div class="vez">
+<label class="cimke" for="le">Mennyire legyen lent?</label><input type="range" id="le" min="0" max="100" value="45">
+<fieldset class="szinek"><legend>Szín</legend><div class="opc" id="szinek"></div></fieldset>
+<fieldset class="tipus"><legend>Anyag</legend><div class="opc"><label><input type="radio" name="anyag" value="áttetsző" checked><span>Áttetsző</span></label><label><input type="radio" name="anyag" value="sötétítő"><span>Sötétítő</span></label></div></fieldset>
+<button class="pill" id="ilyet">Ilyet kérek</button>
+</div>
+</section>
+
+<section id="ajanlat">
+<h2>Kérj árat</h2>
+<form id="f" novalidate>
+<fieldset id="mit"><legend>Mit szeretnél? Többet is választhatsz.</legend><div class="opc"></div></fieldset>
+<div class="m"><span class="cimke" id="dbc" style="margin:0">Hány ablakra vagy ajtóra?</span><div class="db" role="group" aria-labelledby="dbc"><button type="button" id="kev" aria-label="Kevesebb"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button><output id="db">1</output><button type="button" id="tob" aria-label="Több"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></button></div></div>
+<div class="m"><label for="hely">Település</label><input id="hely" autocomplete="address-level2" enterkeyhint="next"></div>
+<div class="m"><label for="nev">Neved</label><input id="nev" autocomplete="name" enterkeyhint="next"></div>
+<div class="m"><label for="tel">Telefonszámod</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"></div>
+<div class="gombok teljes"><button class="pill">Elküldöm e-mailben</button><button type="button" class="pill masik" id="sms">Elküldöm SMS-ben</button></div>
+<p id="uzenet" role="status"></p>
+</form>
+</section>
+</main>
+<footer><p>Rabolt Árnyékolás<br><a href="tel:+36000000000" id="hivas">+36 00 000 0000</a></p><p>Bemutató oldal. A képek illusztrációk.</p></footer>
+<script>
+{
+// Élesítéskor ezt a két sort kell átírni a valódi elérhetőségre
+const EMAIL='',TEL='+36000000000';
+const $=i=>document.getElementById(i),root=document.documentElement;
+const rezeg=()=>navigator.vibrate?.(8);
+
+// ajánlatkérő: választható termékek
+const TERMEK=[...document.querySelectorAll('[data-mit]')].map(b=>b.dataset.mit);
+$('mit').querySelector('.opc').innerHTML=TERMEK.map(t=>`<label><input type="checkbox" value="${t}"><span>${t}</span></label>`).join('');
+let minta='';
+const kert=t=>{const i=document.querySelector(`#mit input[value="${t}"]`);i.checked=true;rezeg();$('ajanlat').scrollIntoView()};
+document.querySelectorAll('[data-mit]').forEach(b=>b.addEventListener('click',()=>kert(b.dataset.mit)));
+let db=1;const lep=d=>{db=Math.min(60,Math.max(1,db+d));$('db').textContent=db;rezeg()};
+$('kev').addEventListener('click',()=>lep(-1));$('tob').addEventListener('click',()=>lep(1));
+const szoveg=()=>{
+ const m=[...document.querySelectorAll('#mit input:checked')].map(i=>i.value);
+ return ['Szia! Árnyékolásra kérek ajánlatot.','','Mit: '+(m.join(', ')||'még nem tudom'),minta&&m.includes('Roletta')?'Roletta: '+minta:'','Hány darab: '+db,'Település: '+$('hely').value.trim(),'Név: '+$('nev').value.trim(),'Telefon: '+$('tel').value.trim()].filter((s,i)=>s||i===1).join('\n')};
+const jo=()=>{for(const [i,s] of [['hely','a települést'],['nev','a neved'],['tel','a telefonszámod']])if(!$(i).value.trim()){$('uzenet').textContent=`Még ${s} írd be, kérlek.`;$(i).focus();return false}return true};
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!jo())return;$('uzenet').textContent='Megnyitjuk a leveleződet a kitöltött üzenettel. Ott kell elküldened.';location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Árnyékolás ajánlatkérés – '+$('hely').value.trim())}&body=${encodeURIComponent(szoveg())}`});
+$('sms').addEventListener('click',()=>{if(!jo())return;$('uzenet').textContent='Megnyitjuk az üzeneteidet a kitöltött SMS-sel. Ott kell elküldened.';location.href=`sms:${TEL}${/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(szoveg())}`});
+const mezok=['hely','nev','tel'];
+mezok.forEach((i,n)=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&n<2){e.preventDefault();$(mezok[n+1]).focus()}}));
+
+// roletta próba
+const SZIN=[['zöld','#12a08a'],['sárga','#ffc62b'],['kék','#3d74f0'],['piros','#f0354b']];
+$('szinek').innerHTML=SZIN.map(([n,c],i)=>`<label><input type="radio" name="szin" value="${n}" aria-label="${n}"${i===1?' checked':''}><span style="--c:${c}"></span></label>`).join('');
+const proba=$('proba'),szoba=$('szoba'),kep=szoba.querySelector('img');
+const rajz=()=>{
+ const h=$('le').value/100,s=document.querySelector('[name=anyag]:checked').value==='sötétítő',c=SZIN.find(x=>x[0]===document.querySelector('[name=szin]:checked').value);
+ proba.style.setProperty('--h',h);proba.style.setProperty('--szin',c[1]);szoba.classList.toggle('sotet',s);
+ kep.style.filter=`brightness(${(1.25-h*(s?.75:.3)).toFixed(2)})`;
+ minta=`${c[0]}, ${s?'sötétítő':'áttetsző'} anyag`};
+proba.addEventListener('input',rajz);rajz();
+let fog=null;const fogo=$('fogo');
+fogo.addEventListener('pointerdown',e=>{fog=[e.clientY,+$('le').value];fogo.setPointerCapture(e.pointerId);e.preventDefault()});
+fogo.addEventListener('pointermove',e=>{if(!fog)return;$('le').value=fog[1]+(e.clientY-fog[0])/(szoba.clientHeight*.84)*100;rajz()});
+for(const t of ['pointerup','pointercancel'])fogo.addEventListener(t,()=>{if(fog)rezeg();fog=null});
+$('ilyet').addEventListener('click',()=>kert('Roletta'));
+
+// lapozópöttyök a húzható sávokhoz
+document.querySelectorAll('.sor').forEach(s=>{
+ const p=s.nextElementSibling,k=[...s.children];p.innerHTML='<i></i>'.repeat(k.length);p.firstChild.className='on';
+ const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)[...p.children].forEach((d,i)=>d.className=i===k.indexOf(e.target)?'on':'')}),{root:s,threshold:.7});k.forEach(x=>o.observe(x))});
+}
+</script>
+</body>
+</html>
