@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Roof – tetőfedés és bádogozás egész Romániában</title>
+<meta name="description" content="Fémcserép és állófáncos lemeztetők, javítás, ácsmunka, ereszcsatorna és toronyburkolás egész Romániában. Ingyenes árajánlat telefonon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3f7ea8">
+<link rel="preload" href="fonts/petrona-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Petrona;src:url(fonts/petrona-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Petrona;src:url(fonts/petrona-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{--ink:#182128;--zinc:#e8ecee;--ox:#491a18;--rose:#f5e6e1;--roof:#2a3036;--red:#b3261e;
+--xl:clamp(42px,5.4vw,80px);--l:clamp(32px,3.2vw,46px);--m:24px;--b:17px;--s:15px;--pad:clamp(20px,3vw,44px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 var(--b)/1.5 Schibsted,system-ui,sans-serif;color:var(--ink);background:var(--zinc);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:Petrona,Georgia,serif;font-weight:600;text-wrap:balance}
+h1{font-size:var(--xl);line-height:1.04;letter-spacing:-.015em}
+h2{font-size:var(--l);line-height:1.1;letter-spacing:-.01em;text-align:center}
+h3{font-size:var(--m);line-height:1.2}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#951c15}.btn:active,.tile:active img{transform:scale(.985)}
+.line{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.line:hover{text-decoration-thickness:2px}
+
+/* nyitó */
+.hero{position:relative;min-height:var(--hero-h,640px);background:#3f7ea8;color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+header{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad);font-size:var(--s);font-weight:600}
+.logo{font:700 var(--m)/1 Petrona,Georgia,serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
+nav{display:flex;gap:40px}nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.right{justify-self:end;display:flex;align-items:center;gap:28px}
+.right a{text-decoration:none;white-space:nowrap}
+.lang{display:flex;align-items:center}
+.lang button{min-width:40px;min-height:44px;font-weight:600;opacity:.8}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hero-t{position:relative;z-index:1;text-align:center;padding:clamp(28px,5.2vw,84px) 20px 0;display:grid;justify-items:center;gap:26px}
+.hero-t h1{max-width:13em}
+
+/* saját munkák */
+.works{background:var(--ox);color:var(--rose);padding:clamp(72px,9vw,136px) 0}
+.works h2{padding:0 20px}
+.strip{list-style:none;padding:0 var(--pad);margin:clamp(36px,5vw,72px) auto 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;max-width:1500px}
+.strip img{aspect-ratio:23/25;object-fit:cover}
+.strip p{font-size:var(--s);line-height:1.4;margin-top:14px;text-wrap:pretty}
+.dots{display:none}
+
+/* szolgáltatások */
+.serv{padding:clamp(80px,10vw,152px) var(--pad)}
+.lead{max-width:34em;margin:22px auto 0;text-align:center;text-wrap:pretty}
+.tiles{max-width:1060px;margin:clamp(44px,6vw,88px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 20px}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;width:100%;text-align:center;overflow:hidden}
+.tile img{aspect-ratio:3/4;object-fit:cover}
+.tile h3{margin:20px 0 6px}.tile p{max-width:19em;margin:0 auto;font-size:var(--s);line-height:1.45;text-wrap:pretty}
+.tile .line{font-size:var(--s)}
+
+/* tetőszín */
+.colour{position:relative;min-height:clamp(600px,62vw,940px);background:#8a979c;overflow:hidden;color:var(--ink)}
+.colour>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 100%;opacity:0;transition:opacity .5s}
+.colour>img.on{opacity:1}
+.pick{position:relative;z-index:1;text-align:center;padding:clamp(64px,8vw,120px) 20px 0}
+.pick h2{color:#0f181e}
+.names{border:0;padding:0;margin-top:clamp(20px,2.4vw,36px);display:flex;justify-content:center;gap:12px}
+.names button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 12px;background:#fff;font-weight:600;border:2px solid transparent}
+.names button i{width:32px;height:32px;background:var(--c)}
+.names button[aria-pressed=true]{border-color:var(--ink)}
+.pick .line{margin-top:14px;color:#0f181e}
+
+/* árajánlat */
+.quote{background:var(--roof);color:#fff;transition:background .5s;padding:clamp(80px,9vw,136px) var(--pad) 0}
+.q{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(48px,8vw,120px)}
+.q h2{text-align:left}
+.tel{display:inline-block;font:600 clamp(32px,3.2vw,46px)/1.1 Petrona,Georgia,serif;margin:32px 0 10px;text-decoration:none;white-space:nowrap}
+.tel:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.q p{max-width:27em;text-wrap:pretty}.q h2+p{margin-top:20px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+label{display:grid;gap:4px;font-size:var(--s);font-weight:600}.w{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:48px;border:0;border-bottom:1px solid rgba(255,255,255,.65);background:none;border-radius:0;padding:8px 0;font-size:var(--b);font-weight:400;appearance:none}
+select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='m2 5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right center}
+option{color:#182128;background:#fff}textarea{min-height:92px;resize:vertical}::placeholder{color:#fff;opacity:.72}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom:2px solid #fff}
+.send{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.send button.line{color:#fff}
+.quote .btn{background:#fff;color:var(--ink)}.quote .btn:hover{background:var(--zinc)}
+.err{font-weight:600;min-height:1.5em}
+footer{max-width:1060px;margin:clamp(72px,9vw,128px) auto 0;padding:26px 0 34px;border-top:1px solid rgba(255,255,255,.35);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:var(--s)}
+footer .line{font-weight:400;text-decoration:none}footer .line:hover{text-decoration:underline}
+footer small{font-size:var(--s);width:100%;opacity:.85;margin-top:10px}
+
+@media(max-width:1080px){nav{display:none}header{grid-template-columns:1fr auto}}
+@media(max-width:900px){
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scroll-padding-left:var(--pad);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip li{flex:0 0 min(66%,260px);scroll-snap-align:start}
+.dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:26px;font-size:var(--s)}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--rose);opacity:.35}.dots i.on{opacity:1}
+.dots span{margin-left:10px}
+.q{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+header{padding:8px var(--pad)}.right{gap:12px}.num{display:none}
+.hero-t{padding-top:36px}.hero picture img{object-position:50% 50%}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px}
+.tile h3{font-size:20px;margin-top:14px}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.names button{flex-direction:column;padding:8px 4px 10px;gap:8px}.names button i{width:100%;height:34px}
+.colour{min-height:700px}
+footer{flex-direction:column;gap:0}
+form{grid-template-columns:minmax(0,1fr)}.send .btn{width:100%}
+}
+@media(max-width:350px){:root{--xl:35px;--s:14px;--pad:16px}.hero-t{padding-top:20px;gap:20px}}
+@media(min-width:641px){.call{display:none}}
+@media(hover:hover) and (min-width:901px){#sms{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',Math.min(innerHeight,1100)+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="top">
+  <picture><source media="(max-width:700px)" srcset="img/hero-m.webp"><img src="img/hero.webp" width="2400" height="1584" alt="Fehér ház oromzata kék ég előtt" data-ro-alt="Frontonul unei case albe pe cer albastru" fetchpriority="high"></picture>
+  <header>
+    <a class="logo" href="#top">Royal Roof</a>
+    <nav aria-label="Menü" data-ro-aria-label="Meniu"><a href="#munkak" data-ro="Lucrări">Munkáink</a><a href="#szolgaltatasok" data-ro="Servicii">Szolgáltatások</a><a href="#szin" data-ro="Culoarea acoperișului">Tetőszín</a><a href="#ajanlat" data-ro="Ofertă">Árajánlat</a></nav>
+    <div class="right"><a class="num" href="tel:+40755263956">+40 755 263 956</a><a class="call line" href="tel:+40755263956" data-ro="Sună">Hívás</a>
+      <div class="lang" role="group" aria-label="Nyelv / Limbă"><button type="button" data-l="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" data-l="ro" lang="ro" aria-label="Română" aria-pressed="false">RO</button></div></div>
+  </header>
+  <div class="hero-t">
+    <h1 data-ro="Acoperișuri făcute să reziste, în toată România">Tartósnak épített tetők, egész Romániában</h1>
+    <a class="btn" href="#ajanlat" data-ro="Cer ofertă gratuită">Ingyenes árajánlatot kérek</a>
+  </div>
+</section>
+
+<main>
+<section class="works" id="munkak">
+  <h2 data-ro="Acoperișuri pe care le-am făcut noi">Tetők, amelyeken mi dolgoztunk</h2>
+  <ul class="strip" tabindex="0" aria-label="Saját munkáink" data-ro-aria-label="Lucrările noastre">
+    <li><img loading="lazy" src="img/munka-5.webp" width="460" height="500" alt="Ház antracit cseréptetővel és hegyes toronnyal" data-ro-alt="Casă cu acoperiș antracit și turlă ascuțită"><p data-ro="Țiglă metalică, finisaje și turlă decorativă">Fémcserép tető díszes toronnyal</p></li>
+    <li><img loading="lazy" src="img/munka-6.webp" width="460" height="500" alt="Torony lemezburkolása létrával" data-ro-alt="Turlă placată cu tablă, cu scară"><p data-ro="Turlă placată și finisată cu tablă">Torony burkolása és befejezése lemezzel</p></li>
+    <li><img loading="lazy" src="img/munka-2.webp" width="460" height="500" alt="Antracit tetejű ház erdős domboldalban" data-ro-alt="Casă cu acoperiș antracit lângă pădure"><p data-ro="Învelitoare din țiglă metalică antracit">Antracit fémcserép fedés</p></li>
+    <li><img loading="lazy" src="img/munka-3.webp" width="460" height="500" alt="Barna fémcserép tető felülről" data-ro-alt="Acoperiș maro din țiglă metalică, văzut de sus"><p data-ro="Învelitoare din țiglă metalică maro">Barna fémcserép fedés</p></li>
+    <li><img loading="lazy" src="img/munka-4.webp" width="460" height="500" alt="Állófáncos lemeztető tetőablakkal" data-ro-alt="Acoperiș din tablă fălțuită cu fereastră"><p data-ro="Învelitoare din tablă fălțuită">Állófáncos lemezfedés</p></li>
+    <li><img loading="lazy" src="img/munka-1.webp" width="460" height="500" alt="Léc és ellenléc a tetőn" data-ro-alt="Șipci și contrașipci pe acoperiș"><p data-ro="Montajul șipcilor și contrașipcilor">Lécek és ellenlécek felrakása</p></li>
+  </ul>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><span data-ro="Trage în lateral">Húzd oldalra</span></div>
+</section>
+
+<section class="serv" id="szolgaltatasok">
+  <h2 data-ro="De la șarpantă până la ultima piesă de tablă">A tetőszerkezettől az utolsó lemezig</h2>
+  <p class="lead" data-ro="Alege lucrarea de care ai nevoie și o trecem în cererea de ofertă. Venim oriunde în România.">Válaszd ki, mire van szükséged, és beírjuk az ajánlatkérőbe. Románia bármely pontjára elmegyünk.</p>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section class="colour" id="szin">
+  <img loading="lazy" src="img/szin-antracit.webp" data-c="antracit" class="on" width="2200" height="1454" alt="Tető antracit színben" data-ro-alt="Acoperiș antracit">
+  <img loading="lazy" src="img/szin-barna.webp" data-c="barna" width="2200" height="1454" alt="" aria-hidden="true">
+  <img loading="lazy" src="img/szin-piros.webp" data-c="piros" width="2200" height="1454" alt="" aria-hidden="true">
+  <div class="pick">
+    <h2 data-ro="Ce culoare să aibă acoperișul tău?">Milyen színű legyen a tetőd?</h2>
+    <div class="names" role="group" aria-label="Tetőszín" data-ro-aria-label="Culoarea acoperișului">
+      <button type="button" data-c="antracit" style="--c:#3b4046" aria-pressed="true"><i></i><span data-ro="Antracit">Antracit</span></button>
+      <button type="button" data-c="barna" style="--c:#55352f" aria-pressed="false"><i></i><span data-ro="Maro">Barna</span></button>
+      <button type="button" data-c="piros" style="--c:#b8401f" aria-pressed="false"><i></i><span data-ro="Roșu">Piros</span></button>
+    </div>
+    <a class="line" href="#ajanlat" id="colourGo"></a>
+  </div>
+</section>
+
+<section class="quote" id="ajanlat">
+  <div class="q">
+    <div>
+      <h2 data-ro="Spune-ne ce problemă are acoperișul tău">Mondd el, mi a baj a tetőddel</h2>
+      <p data-ro="Oferta este gratuită și fără obligații. Cel mai simplu este la telefon.">Az árajánlat ingyenes, és nem kötelez semmire. Telefonon a legegyszerűbb.</p>
+      <a class="tel" href="tel:+40755263956">+40 755 263 956</a>
+      <p data-ro="Zilnic între 17:00 și 20:00, programul poate varia. Dacă nu răspundem, te sunăm noi înapoi.">Naponta 17:00 és 20:00 között, az időpont változhat. Ha nem vesszük fel, visszahívunk.</p>
+    </div>
+    <form novalidate>
+      <label><span data-ro="Nume">Név</span><input name="n" autocomplete="name" enterkeyhint="next"></label>
+      <label><span data-ro="Telefon">Telefonszám</span><input name="t" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+      <label><span data-ro="Localitate">Település</span><input name="h" autocomplete="address-level2" enterkeyhint="next"></label>
+      <label><span data-ro="Culoare">Tetőszín</span><select name="c"></select></label>
+      <label class="w"><span data-ro="Lucrare">Munka</span><select name="m"></select></label>
+      <label class="w"><span data-ro="Descriere">Leírás</span><textarea name="d" rows="3" placeholder="Például beázik a kémény mellett" data-ro-placeholder="De exemplu: plouă în casă lângă coș"></textarea></label>
+      <div class="w send"><button class="btn" data-ro="Trimit prin e-mail">Küldés e-mailben</button><button type="button" class="line" id="sms" data-ro="Trimit prin SMS">Küldés SMS-ben</button></div>
+      <p class="w err" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <footer>
+    <a class="line" href="#top">Royal Roof</a>
+    <a class="line" href="mailto:royalroof2026@gmail.com">royalroof2026@gmail.com</a>
+    <a class="line" href="#munkak" data-ro="Lucrări">Munkáink</a>
+    <a class="line" href="#szolgaltatasok" data-ro="Servicii">Szolgáltatások</a>
+    <span class="line">Facebook: royal roof</span><span class="line">TikTok: royal roof official</span>
+    <small data-ro="Fotografiile din secțiunea „Acoperișuri pe care le-am făcut noi” sunt lucrările firmei. Celelalte imagini sunt ilustrative.">A „Tetők, amelyeken mi dolgoztunk” rész fotói a cég saját munkái, a többi kép illusztráció.</small>
+  </footer>
+</section>
+</main>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const S=[
+ ['femcserep','Fémcserép','Țiglă metalică','Új tető léccel, ellenléccel és fóliával, antracit, barna vagy más színben.','Acoperiș nou cu șipci, contrașipci și folie, în antracit, maro sau alte culori.'],
+ ['allofanc','Állófáncos lemez','Tablă fălțuită','Jól záró lemezfedés, bonyolult formájú tetőre is.','Învelitoare etanșă, potrivită și pentru forme complicate.'],
+ ['torony','Torony és bádogozás','Turle și tinichigerie','Tornyok, kémények, tetőablakok és szegélyek méretre készült lemezzel.','Turle, coșuri, lucarne și glafuri din tablă făcută la măsură.'],
+ ['acs','Ácsmunka','Dulgherie și șarpante','Új tetőszerkezet kezelt fából, vagy a régi részleges cseréje.','Șarpantă din lemn tratat, refăcută parțial sau complet.'],
+ ['javitas','Javítás, beázás','Reparații și infiltrații','Megkeressük, hol folyik be a víz, és cseréljük a sérült részt.','Găsim locul pe unde intră apa și înlocuim partea deteriorată.'],
+ ['eresz','Ereszcsatorna','Jgheaburi și burlane','Jó lejtéssel felszerelve, hogy a homlokzat száraz maradjon.','Montate cu pantă corectă, ca fațada să rămână uscată.']];
+const C={antracit:['Antracit','Antracit','#2a3036'],barna:['Barna','Maro','#4a2d28'],piros:['Piros','Roșu','#8a2c17']};
+const T={hu:{title:document.title,desc:$('meta[name=description]').content,want:'Ezt kérem',any:'Még nem tudom',go:c=>c+' tetőre kérek árat',need:'Adj meg egy telefonszámot, hogy vissza tudjunk hívni.',sent:'Megnyitottuk a leveleződet, onnan tudod elküldeni.',sj:'Ajánlatkérés tetőre',f:['Név','Telefon','Település','Tetőszín','Munka','Leírás']},
+ro:{title:'Royal Roof – acoperișuri și tinichigerie în toată România',desc:'Țiglă metalică și tablă fălțuită, reparații, dulgherie, jgheaburi și turle în toată România. Ofertă gratuită la telefon.',want:'Vreau asta',any:'Nu știu încă',go:c=>'Cer preț pentru acoperiș '+c.toLowerCase(),need:'Lasă un număr de telefon ca să te putem suna înapoi.',sent:'Am deschis aplicația de e-mail, de acolo poți trimite cererea.',sj:'Cerere de ofertă pentru acoperiș',f:['Nume','Telefon','Localitate','Culoare','Lucrare','Descriere']}};
+const f=$('form'),err=$('.err');let L='hu',colour='antracit';
+$('#tiles').innerHTML=S.map((s,i)=>`<button type="button" class="tile" data-i="${i}"><img loading="lazy" src="img/${s[0]}.webp" width="720" height="960" alt=""><h3></h3><p></p><span class="line"></span></button>`).join('');
+const AT=['alt','aria-label','placeholder'];
+$$('[data-ro]').forEach(e=>e.dataset.hu=e.textContent);
+AT.forEach(a=>$$(`[data-ro-${a}]`).forEach(e=>e.setAttribute('data-hu-'+a,e.getAttribute(a))));
+const k=()=>L==='hu'?0:1;
+function goText(){$('#colourGo').textContent=T[L].go(C[colour][k()])}
+function lang(l,save){L=l;const t=T[l];document.documentElement.lang=l;document.title=t.title;$('meta[name=description]').content=t.desc;
+ $$('[data-ro]').forEach(e=>e.textContent=e.dataset[l]);
+ AT.forEach(a=>$$(`[data-ro-${a}]`).forEach(e=>e.setAttribute(a,e.getAttribute(`data-${l}-${a}`))));
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $$('.tile').forEach((e,i)=>{$('h3',e).textContent=S[i][1+k()];$('p',e).textContent=S[i][3+k()];$('.line',e).textContent=t.want});
+ const m=f.m.value,c=f.c.value;
+ f.m.innerHTML=`<option value="">${t.any}</option>`+S.map((s,i)=>`<option value="${i}">${s[1+k()]}</option>`).join('');f.m.value=m;
+ f.c.innerHTML=`<option value="">${t.any}</option>`+Object.keys(C).map(x=>`<option value="${x}">${C[x][k()]}</option>`).join('');f.c.value=c;
+ err.textContent='';goText();
+ if(save){try{localStorage.setItem('rr-lang',l)}catch(e){}const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u)}}
+let start=new URLSearchParams(location.search).get('lang');
+if(!T[start])try{start=localStorage.getItem('rr-lang')}catch(e){}
+if(!T[start])start=/^ro/i.test(navigator.language)?'ro':'hu';
+lang(start);
+$$('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l,1));
+function setColour(c){colour=c;f.c.value=c;$$('.colour>img').forEach(i=>i.classList.toggle('on',i.dataset.c===c));
+ $$('.names button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));document.documentElement.style.setProperty('--roof',C[c][2]);goText()}
+$$('.names button').forEach(b=>b.onclick=()=>{navigator.vibrate?.(8);setColour(b.dataset.c)});
+$('#colourGo').onclick=()=>{f.c.value=colour};
+f.c.onchange=()=>{if(f.c.value)setColour(f.c.value)};
+$$('.tile').forEach(e=>e.onclick=()=>{f.m.value=e.dataset.i;navigator.vibrate?.(8);$('#ajanlat').scrollIntoView()});
+function body(){const v=[f.n.value,f.t.value,f.h.value,f.c.value&&C[f.c.value][k()],f.m.value!==''&&S[f.m.value][1+k()],f.d.value];return T[L].f.map((x,i)=>v[i]?x+': '+v[i]:'').filter(Boolean).join('\n')}
+f.onsubmit=e=>{e.preventDefault();if(f.t.value.replace(/\D/g,'').length<6){err.textContent=T[L].need;f.t.focus();return}
+ location.href=`mailto:royalroof2026@gmail.com?subject=${encodeURIComponent(T[L].sj)}&body=${encodeURIComponent(body())}`;err.textContent=T[L].sent};
+$('#sms').onclick=()=>{location.href='sms:+40755263956'+(/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(T[L].sj+'\n'+body())};
+$$('input',f).forEach((e,i,a)=>e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();(a[i+1]||f.m).focus()}});
+const strip=$('.strip'),li=$$('li',strip),dots=$$('.dots i'),vis=new Set;
+const io=new IntersectionObserver(es=>{es.forEach(x=>vis[x.isIntersecting?'add':'delete'](li.indexOf(x.target)));if(vis.size){const n=vis.has(5)?5:Math.min(...vis);dots.forEach((d,i)=>d.classList.toggle('on',i===n))}},{root:strip,threshold:.9});li.forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
