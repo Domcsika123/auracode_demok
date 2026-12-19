@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vezendi Betonkerítés – gyártás, telepítés, kivitelezés</title>
+<meta name="description" content="Betonkerítés gyártás, telepítés és kivitelezés egy kézből. Tömör, áttört és díszmintás elemek, oszlopok, lábazat. Kérjen ajánlatot: +36 20 610 2126.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1d1b;
+  --oxid:#a13d1c;
+  --line:#c9c9c4;
+  --foot:#dcdcd8;
+  --m:40px;
+  --g:10px;
+  --hdr:84px;
+  --sans:"Geist",Helvetica,Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hdr)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--sans);font-weight:400;color:var(--ink);background:#fff;font-size:13px;line-height:1.1;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:14px;line-height:1.5;text-transform:uppercase;letter-spacing:-.01em}
+.cap{font-family:var(--mono);font-size:10px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+.light{font-weight:300}
+.ico{width:14px;height:14px;flex:none;display:inline-block}
+
+/* fejléc */
+.hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr);background:#fff;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m)}
+.logo{display:flex;flex-direction:column;gap:3px}
+.logo b{font-weight:500;font-size:32px;line-height:.9;letter-spacing:-.045em}
+.logo span{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.02em}
+.hdr-r{display:flex;align-items:center;gap:28px}
+.hdr-r .mono:hover{color:var(--oxid)}
+.burger{width:44px;height:44px;display:grid;place-items:center;margin-right:-12px}
+.burger i{display:block;width:18px;height:1px;background:var(--ink);box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink)}
+.menu{position:fixed;inset:var(--hdr) 0 auto 0;background:#fff;z-index:39;padding:20px var(--m) 40px;display:none;border-top:1px solid var(--line)}
+.menu.open{display:block}
+.menu nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.menu nav a{font-weight:300;font-size:48px;line-height:1;letter-spacing:-.03em;padding:8px 0;border-bottom:1px solid var(--line)}
+.menu nav a:hover{color:var(--oxid)}
+.menu .cap{margin-top:24px;display:block}
+
+main{padding-top:var(--hdr)}
+
+/* hero */
+.hero{position:relative;height:calc(var(--hero-h,780px) - var(--hdr));min-height:420px;overflow:hidden;background:#d8d8d2}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero .cap{position:absolute;left:var(--m);bottom:20px;color:#fff}
+
+/* elemtípusok */
+.types{padding:var(--m) var(--m) 0}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.tile{position:relative;display:block;aspect-ratio:225/323;overflow:hidden;background:#ddd;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover img{transform:scale(1.03)}
+.tile b{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font-weight:400;font-size:32px;line-height:1;text-transform:uppercase;letter-spacing:-.03em;text-shadow:0 1px 18px rgba(0,0,0,.25)}
+.dots{display:none}
+.hint{display:none}
+
+/* szolgáltatás-sáv */
+.svc{padding:48px 0 0}
+.svc-head{display:flex;justify-content:space-between;align-items:center;padding:0 var(--m) 14px}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center}
+.arrows button:hover{border-color:var(--ink)}
+.arrows button:active{transform:translateY(1px)}
+.rail{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m);scroll-padding:0 var(--m);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.panel{flex:0 0 calc(70% - var(--g));scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr);gap:var(--g);min-height:320px}
+.panel img{width:100%;height:100%;object-fit:cover}
+.panel-t{display:flex;flex-direction:column;justify-content:space-between;color:var(--oxid);padding-right:24px}
+.panel-t h3{font-weight:300;font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.panel-t p{font-weight:300;font-size:32px;line-height:1.1;letter-spacing:-.02em;margin-top:22px}
+.panel-t .mono{margin-top:22px;display:flex;align-items:center;gap:8px}
+.panel-t .mono:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* egy mező felépítése */
+.build{padding:88px var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.build-l{grid-column:1/5;display:flex;flex-direction:column;justify-content:flex-start;border-top:1px solid var(--ink);padding-top:8px}
+.build-l h2{font-weight:300;font-size:48px;line-height:1;letter-spacing:-.035em;margin-top:28px}
+.build-l p{font-size:13px;line-height:1.25;max-width:330px;margin-top:22px}
+.legend{list-style:none;margin-top:28px}
+.legend li{display:flex;gap:14px;border-top:1px solid var(--line);padding:9px 0}
+.legend li:last-child{border-bottom:1px solid var(--line)}
+.legend li span:first-child{color:var(--oxid);width:22px}
+.build-r{grid-column:6/13;border-top:1px solid var(--ink);padding-top:8px}
+.build-r svg{display:block;width:100%;height:auto;margin-top:24px}
+.toggle{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.toggle button{min-height:44px;padding:0 14px;border:1px solid var(--line)}
+.toggle button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.toggle .cap{margin-right:auto}
+
+/* miért beton */
+.why{padding:88px var(--m) 0}
+.why>.mono{border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:var(--g)}
+.why-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g);row-gap:var(--g)}
+.mod{display:grid;grid-template-columns:157px minmax(0,1fr);gap:var(--g);padding-bottom:var(--g);border-bottom:1px solid var(--ink)}
+.mod img{width:157px;height:225px;object-fit:cover}
+.mod div{display:flex;flex-direction:column;justify-content:space-between}
+.mod h3{font-weight:400;font-size:32px;line-height:1.05;text-transform:uppercase;letter-spacing:-.03em}
+.mod p{font-size:13px;line-height:1.18;max-width:300px}
+
+/* ajánlatkérés */
+.contact{padding:88px var(--m) 96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.lbl{border-bottom:1px solid currentColor;padding-bottom:6px}
+.c-l{color:var(--oxid)}
+.c-l h2,.c-r h2{font-weight:300;font-size:48px;line-height:1;letter-spacing:-.035em;margin-top:18px}
+.c-l>p{font-size:13px;line-height:1.25;margin-top:18px;max-width:360px}
+form{margin-top:30px;color:var(--ink)}
+.f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g)}
+label{display:block;border-bottom:1px solid var(--line);padding:10px 0 6px}
+label .cap{display:block;color:#6b6b66}
+input,select,textarea{display:block;width:100%;border:0;background:none;font:300 20px/1.3 var(--sans);color:var(--ink);padding:6px 0 2px;outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;min-height:64px}
+label:focus-within{border-color:var(--oxid)}
+.send{margin-top:22px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--oxid);color:#fff}
+.send:hover{background:#86321a}
+.send:active{transform:translateY(1px)}
+.f-note{margin-top:12px;color:#6b6b66}
+.c-r .big{display:block;font-weight:300;font-size:48px;line-height:1;letter-spacing:-.035em;margin-top:18px}
+.c-r .big:hover{color:var(--oxid)}
+.c-r .mail{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px}
+.chan{display:flex;gap:6px;margin-top:24px;flex-wrap:wrap}
+.chan a,.chan button{min-height:44px;padding:0 14px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px}
+.chan a:hover,.chan button:hover{border-color:var(--ink)}
+.chan a:active,.chan button:active{transform:translateY(1px)}
+.acc{margin-top:44px}
+.acc details{border-top:1px solid var(--ink)}
+.acc details:last-child{border-bottom:1px solid var(--ink)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .pl{width:12px;height:12px;position:relative}
+.acc summary .pl::before,.acc summary .pl::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:currentColor}
+.acc summary .pl::after{transform:rotate(90deg)}
+.acc details[open] summary .pl::after{display:none}
+.acc details p{font-size:13px;line-height:1.25;padding:0 0 14px;max-width:440px}
+
+/* lábléc */
+footer{background:var(--foot);padding:40px var(--m) 28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+footer .logo{grid-column:1/3}
+.fcol{grid-column:span 3}
+.fcol .mono{margin-bottom:16px}
+.fcol a,.fcol span{display:block;overflow-wrap:anywhere}
+.fcol a:hover{color:var(--oxid)}
+.fbot{grid-column:1/-1;margin-top:56px;display:flex;justify-content:space-between;gap:20px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .panel{flex-basis:calc(86% - var(--g))}
+  .build-l{grid-column:1/-1}
+  .build-r{grid-column:1/-1;margin-top:40px}
+  .mod{grid-template-columns:120px minmax(0,1fr)}
+  .mod img{width:120px;height:180px}
+  .mod h3{font-size:24px}
+}
+@media (max-width:760px){
+  :root{--m:16px;--g:8px;--hdr:64px}
+  .logo b{font-size:26px}
+  .hdr-r{gap:14px}
+  .hdr-r .mono{font-size:12px}
+  .menu nav{grid-template-columns:minmax(0,1fr)}
+  .menu nav a{font-size:36px}
+  .hero{height:auto;min-height:0;aspect-ratio:375/440}
+  .hero img{object-position:58% 60%}
+  .hero .cap{bottom:14px}
+  .types{padding:var(--m) 0 0}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m);scroll-padding:0 var(--m);scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 72%;scroll-snap-align:start}
+  .tile b{font-size:28px}
+  .dots{display:flex;gap:6px;justify-content:center;padding:14px 0 0}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}
+  .dots i.on{background:var(--ink)}
+  .hint{display:flex;justify-content:center;align-items:center;gap:6px;padding-top:8px;color:#6b6b66}
+  .svc{padding-top:44px}
+  .arrows{display:none}
+  .panel{flex:0 0 86%;grid-template-columns:minmax(0,1fr);min-height:0}
+  .panel img{aspect-ratio:4/3;height:auto}
+  .panel-t{padding-right:0}
+  .panel-t h3,.panel-t p{font-size:24px}
+  .panel-t p{margin-top:12px}
+  .build{padding-top:64px}
+  .build-l h2,.c-l h2,.c-r h2,.c-r .big{font-size:36px}
+  .toggle{flex-wrap:wrap}
+  .toggle .cap{width:100%;margin-bottom:4px}
+  .toggle button{flex:1 1 auto}
+  .why{padding-top:64px}
+  .why-g{grid-template-columns:minmax(0,1fr)}
+  .mod{grid-template-columns:110px minmax(0,1fr)}
+  .mod img{width:110px;height:150px}
+  .mod h3{font-size:22px}
+  .mod p{font-size:12px}
+  .contact{grid-template-columns:minmax(0,1fr);padding-top:64px;row-gap:56px}
+  .f-row{grid-template-columns:minmax(0,1fr)}
+  .send{width:100%;justify-content:center}
+  footer{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+  footer .logo{grid-column:1/-1}
+  .fcol{grid-column:span 1}
+  .fcol.kap{grid-column:1/-1}
+  .fbot{flex-direction:column;margin-top:24px}
+}
+@media (max-width:360px){
+  .hdr-r .mono{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a href="#top" class="logo" aria-label="Vezendi Betonkerítés – vissza a tetejére"><b>Vezendi</b><span>betonkerítés</span></a>
+  <div class="hdr-r">
+    <a href="#ajanlat" class="mono">Ajánlatkérés</a>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <nav>
+    <a href="#elemek">Elemek</a>
+    <a href="#munka">Munka</a>
+    <a href="#felepites">Felépítés</a>
+    <a href="#ajanlat">Ajánlat</a>
+  </nav>
+  <a class="cap" href="tel:+36206102126">+36 20 610 2126 · bezenga.0218@gmail.com</a>
+</div>
+
+<main id="top">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+  <section class="hero">
+    <img src="img/hero.jpg" width="2000" height="1333" alt="Betonfallal körbezárt, rendezett kert modern ház mellett" fetchpriority="high">
+    <p class="cap">Betonkerítés — gyártás, telepítés, kivitelezés</p>
+  </section>
+
+  <section class="types" id="elemek" aria-label="Kerítéselemek">
+    <div class="strip" id="strip">
+      <button class="tile" data-type="Tömör elem"><img src="img/tomor.jpg" width="900" height="1050" alt="Sima szürke betonfelület sövénnyel" loading="lazy"><b>Tömör</b></button>
+      <button class="tile" data-type="Áttört elem"><img src="img/attort.jpg" width="980" height="928" alt="Áttört betonidomokból rakott falrész" loading="lazy"><b>Áttört</b></button>
+      <button class="tile" data-type="Díszmintás elem"><img src="img/diszmintas.jpg" width="900" height="934" alt="Díszmintás betonelemek közelről" loading="lazy"><b>Díszmintás</b></button>
+      <button class="tile" data-type="Oszlop és lábazat"><img src="img/oszlop.jpg" width="800" height="933" alt="Betonoszlopok éles árnyékkal" loading="lazy"><b>Oszlop,<br>lábazat</b></button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="hint cap"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M10 4l4 4-4 4"/></svg>Húzza oldalra</p>
+  </section>
+
+  <section class="svc" id="munka" aria-label="Amit csinálunk">
+    <div class="svc-head">
+      <p class="mono">Egy kézből</p>
+      <div class="arrows">
+        <button id="prev" aria-label="Előző"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 8H2M6 4 2 8l4 4"/></svg></button>
+        <button id="next" aria-label="Következő"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M10 4l4 4-4 4"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail">
+      <article class="panel">
+        <img src="img/gyartas.jpg" width="1000" height="666" alt="Betonelemek kézi öntése" loading="lazy" style="object-position:40% 50%">
+        <div class="panel-t">
+          <div>
+            <h3>Gyártás</h3>
+            <p>A kerítéselemeket magunk öntjük. Így a méret, a minta és a mennyiség is hozzánk igazodik, nem egy raktárkészlethez.</p>
+          </div>
+          <a class="mono" href="#ajanlat" data-pre="Gyártás (csak elemek)">Csak elemeket kérek <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M10 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
+      <article class="panel">
+        <img src="img/telepites.jpg" width="1000" height="667" alt="Hosszú, egyenes telekhatár kerítéssel" loading="lazy" style="object-position:70% 50%">
+        <div class="panel-t">
+          <div>
+            <h3>Telepítés</h3>
+            <p>Kitűzzük a nyomvonalat, beállítjuk az oszlopokat, és mezőnként rakjuk a paneleket, amíg a vonal egyenes nem lesz.</p>
+          </div>
+          <a class="mono" href="#ajanlat" data-pre="Telepítés">Telepítést kérek <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M10 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
+      <article class="panel">
+        <img src="img/kivitelezes.jpg" width="1000" height="1250" alt="Betonház bejárata kerttel" loading="lazy" style="object-position:50% 40%">
+        <div class="panel-t">
+          <div>
+            <h3>Kivitelezés</h3>
+            <p>Felméréstől a bontásig, alapozástól az utolsó fedlapig. Egy ember felel érte, aki a telken is ott van.</p>
+          </div>
+          <a class="mono" href="#ajanlat" data-pre="Teljes kivitelezés">Teljes munkát kérek <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M10 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="dots" id="dots2" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </section>
+
+  <section class="build" id="felepites">
+    <div class="build-l">
+      <p class="mono">Egy mező felépítése</p>
+      <div>
+        <h2>Két oszlop, közte becsúsztatott panelek.</h2>
+        <p>A betonkerítés mezőkből áll. Az oszlopok betonalapba kerülnek, a panelek a hornyukba csúsznak, így később egy-egy elem külön is cserélhető.</p>
+        <ol class="legend mono">
+          <li><span>01</span><span>Pontalap</span></li>
+          <li><span>02</span><span>Hornyos oszlop</span></li>
+          <li><span>03</span><span>Lábazati panel</span></li>
+          <li><span>04</span><span>Kerítéspanelek</span></li>
+          <li><span>05</span><span>Oszlopsapka</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="build-r">
+      <div class="toggle" role="group" aria-label="Kerítés magassága">
+        <span class="cap">Magasság (példa)</span>
+        <button type="button" data-h="3" aria-pressed="false">kb. 1,5 m</button>
+        <button type="button" data-h="4" aria-pressed="true">kb. 2,0 m</button>
+        <button type="button" data-h="5" aria-pressed="false">kb. 2,5 m</button>
+      </div>
+      <svg id="elev" viewBox="0 0 700 446" role="img" aria-label="Egy kerítésmező nézetrajza méretvonalakkal"></svg>
+      <p class="cap" style="margin-top:10px;color:#6b6b66">A méretek tájékoztató jellegűek, a végleges kiosztás felméréskor dől el.</p>
+    </div>
+  </section>
+
+  <section class="why" aria-label="Miért beton">
+    <p class="mono">Miért beton</p>
+    <div class="why-g">
+      <div class="mod"><img src="img/tartos.jpg" width="600" height="859" alt="Növény betonfal előtt" loading="lazy"><div><h3>Nem kell<br>festeni</h3><p>Nem rozsdásodik, nem korhad, nem kell évente lefesteni. Egy átmosás, és újra olyan, mint az első nyáron.</p></div></div>
+      <div class="mod"><img src="img/zsalu.jpg" width="600" height="900" alt="Betonöntő formák meleg fényben" loading="lazy"><div><h3>Egyedi<br>minta</h3><p>Tömör, áttört vagy díszmintás. A mintákat egy kerítésen belül is keverhetjük, például áttört felső sorral.</p></div></div>
+      <div class="mod"><img src="img/gyors.jpg" width="600" height="400" alt="Rácsos kerítés fákkal napsütésben" loading="lazy" style="object-position:30% 50%"><div><h3>Nem lát<br>be senki</h3><p>A tömör panel elzárja a kilátást az utcáról, és az utca zajából is sokat elnyel.</p></div></div>
+      <div class="mod"><img src="img/egyedi.jpg" width="600" height="400" alt="Kert felülnézetből betonfallal" loading="lazy" style="object-position:60% 50%"><div><h3>Lejtőn<br>is megy</h3><p>Lépcsőzetes mezőkkel a lejtős telken is egyenes, rendezett vonalat kap a kerítés.</p></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="ajanlat">
+    <div class="c-l">
+      <p class="mono lbl">Ajánlatkérés</p>
+      <h2>Írja meg, milyen hosszú a telekhatár.</h2>
+      <p>A hosszból, a magasságból és az elemtípusból már tudunk irányárat mondani. A pontos ár a helyszíni felmérés után születik.</p>
+      <form id="form" novalidate>
+        <div class="f-row">
+          <label><span class="cap">Név</span><input name="nev" autocomplete="name" enterkeyhint="next" required></label>
+          <label><span class="cap">Telefon</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></label>
+        </div>
+        <div class="f-row">
+          <label><span class="cap">Település</span><input name="hely" autocomplete="address-level2" enterkeyhint="next"></label>
+          <label><span class="cap">Hossz (folyóméter)</span><input name="hossz" inputmode="decimal" enterkeyhint="next" placeholder="pl. 40"></label>
+        </div>
+        <div class="f-row">
+          <label><span class="cap">Elemtípus</span>
+            <select name="tipus" id="tipus">
+              <option>Még nem tudom</option>
+              <option>Tömör elem</option>
+              <option>Áttört elem</option>
+              <option>Díszmintás elem</option>
+              <option>Oszlop és lábazat</option>
+            </select>
+          </label>
+          <label><span class="cap">Munka</span>
+            <select name="munka" id="munka-sel">
+              <option>Teljes kivitelezés</option>
+              <option>Telepítés</option>
+              <option>Gyártás (csak elemek)</option>
+            </select>
+          </label>
+        </div>
+        <label><span class="cap">Megjegyzés</span><textarea name="megj" enterkeyhint="done" placeholder="Magasság, lejtés, régi kerítés bontása…"></textarea></label>
+        <button class="send mono" type="submit">Ajánlatot kérek <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M10 4l4 4-4 4"/></svg></button>
+        <p class="f-note cap">A küldés megnyitja a levelezőjét a kitöltött üzenettel.</p>
+      </form>
+    </div>
+    <div class="c-r">
+      <p class="mono lbl">Elérhetőség</p>
+      <h2>Vezendi Gábor</h2>
+      <a class="big" href="tel:+36206102126">+36 20 610 2126</a>
+      <a class="mail" href="mailto:bezenga.0218@gmail.com">bezenga.0218@gmail.com</a>
+      <div class="chan mono">
+        <a href="tel:+36206102126"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4.5 1.5h-2l-1 1.5c0 6 5 11 11 11l1.5-1v-2l-3-1-1.5 1.5c-2-1-3.5-2.5-4.5-4.5L6.5 6l-1-3z"/></svg>Hívás</a>
+        <a href="#" id="sms"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 2.5h13v9h-8l-3.5 3v-3h-1.5z"/></svg>SMS</a>
+        <button type="button" id="copy"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>E-mail másolása</button>
+      </div>
+      <div class="acc mono">
+        <details><summary>Mennyibe kerül?<span class="pl"></span></summary><p>Az ár a hossztól, a magasságtól, az elemtípustól és a terepviszonyoktól függ. Hossz és magasság alapján telefonon is adunk irányárat.</p></details>
+        <details><summary>Mennyi ideig tart?<span class="pl"></span></summary><p>Az oszlopok alapjának meg kell kötnie, mielőtt a panelek a helyükre kerülnek. A pontos ütemezést a felméréskor beszéljük meg.</p></details>
+        <details><summary>A régi kerítést elbontják?<span class="pl"></span></summary><p>Igen, kérésre a régi kerítés bontását is vállaljuk. Írja bele a megjegyzésbe, hogy számolhassunk vele.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo"><b>Vezendi</b><span>betonkerítés</span></div>
+  <div class="fcol mono"><p>Menü</p><a href="#elemek">Elemek</a><a href="#munka">Munka</a><a href="#felepites">Felépítés</a><a href="#ajanlat">Ajánlatkérés</a></div>
+  <div class="fcol mono kap"><p>Kapcsolat</p><a href="tel:+36206102126">+36 20 610 2126</a><a href="mailto:bezenga.0218@gmail.com" style="text-transform:none">bezenga.0218@gmail.com</a></div>
+  <div class="fcol mono"><p>Munka</p><span>Gyártás</span><span>Telepítés</span><span>Kivitelezés</span></div>
+  <div class="fbot cap"><span>© 2026 Vezendi Betonkerítés</span><span>Bemutató oldal · a fotók illusztrációk</span></div>
+</footer>
+
+<div class="toast mono" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+/* menü */
+const b=$('#burger'),m=$('#menu');
+b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+
+/* lapozópöttyök */
+function dots(root,items,dotsEl){
+  const ds=[...dotsEl.children];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=items.indexOf(e.target);ds.forEach((d,j)=>d.classList.toggle('on',i===j))}}),{root,threshold:[.6]});
+  items.forEach(it=>io.observe(it));
+}
+dots($('#strip'),$$('#strip .tile'),$('#dots'));
+dots($('#rail'),$$('#rail .panel'),$('#dots2'));
+
+/* sín nyilak */
+const rail=$('#rail');
+const step=()=>rail.querySelector('.panel').offsetWidth+10;
+$('#prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
+$('#next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
+
+/* elemtípus és munka előtöltése */
+const go=()=>$('#ajanlat').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$$('.tile').forEach(t=>t.addEventListener('click',()=>{$('#tipus').value=t.dataset.type;buzz();go();toast(t.dataset.type+' kiválasztva')}));
+$$('[data-pre]').forEach(a=>a.addEventListener('click',()=>{$('#munka-sel').value=a.dataset.pre;buzz()}));
+
+/* nézetrajz */
+const svg=$('#elev'),NS='http://www.w3.org/2000/svg';
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+let FS=11;addEventListener('resize',()=>{const p=document.querySelector('.toggle [aria-pressed=true]');draw(p?+p.dataset.h:4)});
+function txt(x,y,s,anchor,col){const t=el('text',{x,y,'font-family':'Geist Mono, monospace','font-size':FS,'text-anchor':anchor||'middle',fill:col||'#1d1d1b'});t.textContent=s;return t}
+function draw(n){
+  svg.textContent='';
+  FS=Math.max(11,Math.round(10*700/(svg.clientWidth||700)));
+  const ground=356,ph=52,base=ground-n*ph-10;
+  const x0=110,x1=510,pw=22;
+  el('line',{x1:20,y1:ground,x2:680,y2:ground,stroke:'#1d1d1b','stroke-width':1});
+  for(let i=0;i<14;i++)el('line',{x1:30+i*44,y1:ground+12,x2:44+i*44,y2:ground,stroke:'#c9c9c4','stroke-width':1});
+  [x0,x1].forEach(x=>{
+    el('rect',{x:x-pw/2-14,y:ground,width:pw+28,height:44,fill:'#efefec',stroke:'#1d1d1b','stroke-width':1});
+    el('rect',{x:x-pw/2,y:base,width:pw,height:ground-base+30,fill:'#e4e4e0',stroke:'#1d1d1b','stroke-width':1});
+    el('path',{d:`M${x-pw/2-4} ${base} L${x} ${base-10} L${x+pw/2+4} ${base} Z`,fill:'#1d1d1b'});
+  });
+  for(let i=0;i<n;i++){
+    const y=ground-(i+1)*ph+ (i===0?0:0);
+    el('rect',{x:x0+pw/2,y:y,width:x1-x0-pw,height:ph,fill:i===0?'#deddd8':'#f4f4f1',stroke:'#1d1d1b','stroke-width':1});
+    if(i>0)for(let k=0;k<7;k++)el('rect',{x:x0+pw/2+18+k*52,y:y+14,width:34,height:ph-28,fill:'none',stroke:'#c9c9c4','stroke-width':1});
+  }
+  // méretvonalak
+  const dy=ground+66;
+  el('line',{x1:x0,y1:dy,x2:x1,y2:dy,stroke:'#a13d1c','stroke-width':1});
+  [x0,x1].forEach(x=>el('line',{x1:x,y1:dy-6,x2:x,y2:dy+6,stroke:'#a13d1c','stroke-width':1}));
+  const lbl=txt((x0+x1)/2,dy-6,'kb. 200 cm oszloptávolság','middle','#a13d1c');
+  const dx=x1+50,top=ground-n*ph;
+  el('line',{x1:dx,y1:top,x2:dx,y2:ground,stroke:'#a13d1c','stroke-width':1});
+  [top,ground].forEach(y=>el('line',{x1:dx-6,y1:y,x2:dx+6,y2:y,stroke:'#a13d1c','stroke-width':1}));
+  txt(dx+10,(top+ground)/2+4,`${n} × 50 cm`,'start','#a13d1c');
+  // jelölők
+  const tag=(x,y,s,lx)=>{el('line',{x1:x,y1:y,x2:lx,y2:y,stroke:'#1d1d1b','stroke-width':1});el('circle',{cx:x,cy:y,r:2.5,fill:'#1d1d1b'});txt(lx-6,y+4,s,'end')};
+  tag(x0-pw/2-14,ground+24,'01',70);
+  tag(x0-pw/2,(base+ground)/2-20,'02',70);
+  tag(x0+pw/2+30,ground-ph/2,'03',70);
+  txt(70-6,ground-ph*1.5+4,'04','end');el('line',{x1:70,y1:ground-ph*1.5,x2:x0+pw/2+30,y2:ground-ph*1.5,stroke:'#1d1d1b','stroke-width':1});el('circle',{cx:x0+pw/2+30,cy:ground-ph*1.5,r:2.5,fill:'#1d1d1b'});
+  tag(x0,base-4,'05',70);
+}
+draw(4);
+$$('.toggle button').forEach(bt=>bt.addEventListener('click',()=>{$$('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===bt));draw(+bt.dataset.h);buzz()}));
+
+/* csatornák */
+const body='Jó napot! Betonkerítés ügyében keresem. Hossz: __ m, település: __';
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+$('#sms').href='sms:+36206102126'+(ios?'&':'?')+'body='+encodeURIComponent(body);
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('bezenga.0218@gmail.com');toast('E-mail-cím másolva')}catch(e){toast('bezenga.0218@gmail.com')}buzz()});
+
+/* űrlap: Enter -> következő mező, küldés mailto-val */
+const f=$('#form'),fields=[...f.querySelectorAll('input,select,textarea')];
+fields.forEach((x,i)=>x.addEventListener('keydown',e=>{if(e.key==='Enter'&&x.tagName==='INPUT'){e.preventDefault();(fields[i+1]||x).focus()}}));
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  if(!d.nev||!d.tel){toast('Kérjük, adja meg a nevét és a telefonszámát');(d.nev?f.tel:f.nev).focus();return}
+  const lines=[`Név: ${d.nev}`,`Telefon: ${d.tel}`,`Település: ${d.hely||'-'}`,`Hossz: ${d.hossz||'-'} m`,`Elemtípus: ${d.tipus}`,`Munka: ${d.munka}`,'',d.megj||''];
+  location.href='mailto:bezenga.0218@gmail.com?subject='+encodeURIComponent('Ajánlatkérés – betonkerítés'+(d.hely?' – '+d.hely:''))+'&body='+encodeURIComponent(lines.join('\n'));
+  buzz();
+});
+})();
+</script>
+</body>
+</html>
