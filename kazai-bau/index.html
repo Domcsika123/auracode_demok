@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav{display:flex;gap:36px}
 .nav a{font-size:16px;color:var(--ink-2);transition:color .2s}
 .nav a:hover,.nav a.on{color:var(--ink)}
-.head-call{display:flex;align-items:center;justify-content:center;gap:8px;border-left:1px solid var(--line);font-size:13px;font-weight:500;background:var(--clay);color:#fff;transition:background .2s}
+.head-call{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0 6px;letter-spacing:0;border-left:1px solid var(--line);font-size:13px;font-weight:500;background:var(--clay);color:#fff;transition:background .2s}
 .head-call:hover{background:var(--clay-d)}
 
 /* link-CTA in the reference's manner: text | arrow */
@@ -163,6 +163,8 @@ form{display:grid;gap:26px}
   :root{--pad:40px;--rail:96px}
   .t1{font-size:56px}
   .nav{gap:24px}
+  .head-call .txt{display:none}
+  .head-call .ic{width:18px;height:18px}
   .card{grid-template-columns:minmax(0,1fr)}
   .card-txt{padding:32px 0 48px}
   .lay-grid,.c-grid,.intro-grid{grid-template-columns:minmax(0,1fr)}
