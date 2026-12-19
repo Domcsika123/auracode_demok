@@ -58,14 +58,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .in{padding-left:var(--pad);padding-right:40px}
 .rail{position:relative}
 
-/* hero */
-.hero{padding-top:110px}
-.hero h1{max-width:12ch}
-.hero-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:44px;align-items:start;max-width:980px}
-.hero-sub p{max-width:440px}
-.hero-img{margin-top:84px;position:relative}
-.hero-img img{width:100%;aspect-ratio:21/9;object-fit:cover}
-.hero-cap{position:absolute;left:24px;bottom:20px;color:#fff;font-size:13px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* hero: split, fills first screen (height measured once in px by JS) */
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:calc(var(--hero-h,860px) - var(--head));padding-right:0}
+.hero-txt{display:flex;flex-direction:column;justify-content:space-between;padding:72px 56px 0 0}
+.hero h1{max-width:9ch}
+.hero-sub{margin-top:40px}
+.hero-sub .t3{max-width:460px}
+.hero-sub p.muted{max-width:440px;margin-top:20px}
+.hero-sub .go{margin-top:32px}
+.hero-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.hero-svc a{padding:16px 12px 22px 0;font-size:16px;line-height:1.35;transition:color .2s}
+.hero-svc a+a{padding-left:16px;border-left:1px solid var(--line)}
+.hero-svc a span{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:4px}
+.hero-svc a:hover{color:var(--clay)}
+.hero-img{position:relative;margin:0;border-left:1px solid var(--line)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vert{position:absolute;left:50%;top:170px;transform:translateX(-50%) rotate(90deg);transform-origin:center;white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink-2)}
 .rail-line{position:absolute;left:50%;top:260px;width:1px;height:80px;background:var(--ink)}
 
@@ -158,6 +165,7 @@ form{display:grid;gap:26px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:12px 18px;z-index:50;transition:all .25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+@media (min-width:1400px){.hero .t1{font-size:96px;line-height:1.02}.hero-txt{padding-top:96px}.hero-sub .t3{font-size:24px}}
 /* tablet */
 @media (max-width:1100px){
   :root{--pad:40px;--rail:96px}
@@ -169,6 +177,8 @@ form{display:grid;gap:26px}
   .card-txt{padding:32px 0 48px}
   .lay-grid,.c-grid,.intro-grid{grid-template-columns:minmax(0,1fr)}
   .lay-txt{position:static}
+  .hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero-txt{padding-right:36px}
 }
 /* mobile */
 @media (max-width:760px){
@@ -186,10 +196,14 @@ form{display:grid;gap:26px}
   .head-call{padding:0 18px;min-width:56px}
   .head-call .txt{display:none}
   .head-call .ic{width:16px;height:16px}
-  .hero{padding-top:52px}
-  .hero-sub{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
-  .hero-img{margin-top:44px;margin-left:-20px;margin-right:-20px}
-  .hero-img img{aspect-ratio:4/5}
+  .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-right:20px}
+  .hero-txt{padding:48px 0 0}
+  .hero-sub{margin-top:24px}
+  .hero-svc{margin-top:40px}
+  .hero-svc a{font-size:14px;padding-right:6px}
+  .hero-svc a+a{padding-left:10px}
+  .hero-img{margin:0 -20px;border-left:0}
+  .hero-img img{position:static;aspect-ratio:5/4;height:auto}
   .go{font-size:20px}
   .intro{padding:90px 0}
   .intro-grid{gap:20px}
@@ -251,14 +265,24 @@ form{display:grid;gap:26px}
 </header>
 
 <main id="top">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',Math.max(640,Math.min(innerHeight,1000))+'px')};set();addEventListener('resize',set)}
+</script>
 <section class="row hero" aria-labelledby="h1">
   <div class="in">
-    <h1 id="h1" class="t1">a földtől a&nbsp;kész térkőig</h1>
-    <div class="hero-sub">
-      <p class="t3">Gépi földmunka, lakossági kertépítés és térkövezés, egy kézből.</p>
+    <div class="hero-txt">
+      <h1 id="h1" class="t1">a földtől a&nbsp;kész térkőig</h1>
       <div>
-        <p class="muted">Kiássuk, elterítjük, tömörítjük, aztán le is rakjuk. Nem kell három céget összehangolnia: Kazai László csapata a gödörtől az utolsó szegélykőig végigviszi a munkát.</p>
-        <a class="go" href="#ajanlat" style="margin-top:28px">Ajánlatot kérek <span class="bar"><svg class="ic"><use href="#arr"/></svg></span></a>
+        <div class="hero-sub">
+          <p class="t3">Gépi földmunka, lakossági kertépítés és térkövezés, egy kézből.</p>
+          <p class="muted">Kiássuk, elterítjük, tömörítjük, aztán le is rakjuk. Nem kell három céget összehangolnia: Kazai László csapata a gödörtől az utolsó szegélykőig végigviszi a munkát.</p>
+          <a class="go" href="#ajanlat">Ajánlatot kérek <span class="bar"><svg class="ic"><use href="#arr"/></svg></span></a>
+        </div>
+        <nav class="hero-svc" aria-label="Munkák">
+          <a href="#munkak"><span>01</span>gépi földmunka</a>
+          <a href="#munkak"><span>02</span>térkövezés</a>
+          <a href="#munkak"><span>03</span>kertépítés</a>
+        </nav>
       </div>
     </div>
     <figure class="hero-img">
