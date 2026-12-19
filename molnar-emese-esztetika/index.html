@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molnár Emese – esztétikai arc- és testkezelések, tű nélkül</title>
+<meta name="description" content="Non-invazív arc- és testkezelések Molnár Emesénél: bőrfeszesítés, mélytisztítás, testformálás tű, szike és lábadozás nélkül.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/is.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";src:url(fonts/is.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Instrument Sans";src:url(fonts/is-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--ink:#2e1538;--ink2:#6a5871;--line:#e6dfe9;--tint:#f6f3f7;--bg:#fff;--pad:40px;--max:1360px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.d1{font-size:64px;line-height:1.08;font-weight:400;letter-spacing:-.012em}
+.d2{font-size:40px;line-height:1.1;font-weight:400;letter-spacing:-.01em}
+.t3{font-size:22px;line-height:1.25;font-weight:400;letter-spacing:-.005em}
+.muted{color:var(--ink2)}
+.ico{width:14px;height:14px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;background:var(--ink);color:#fff;border:0;border-radius:2px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s}
+.btn:hover{background:#4a2657}
+.btn:active,.tbtn:active,.chan:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost:hover{background:var(--tint)}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid currentColor;padding:0;transition:transform .1s}
+
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.logo span{color:var(--ink2)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.l{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:14px 0}
+.nav a.l:hover{opacity:.6}
+
+/* hero */
+.hero{padding:96px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:end}
+.hero .label{margin-bottom:24px}
+.hero p{max-width:420px;margin-bottom:28px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:0 var(--pad);max-width:calc(var(--max) + 0px);margin:0 auto}
+.strip a{position:relative;display:block;height:560px;overflow:hidden;background:#222}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.strip a:hover img{transform:scale(1.03)}
+.strip a::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(20,8,26,.55));pointer-events:none}
+.strip .cap{position:absolute;left:28px;right:28px;bottom:26px;z-index:1;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.strip .cap b{font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.strip .cap i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;background:rgba(255,255,255,.16);border-radius:2px}
+
+/* kezelések */
+.sec{padding:128px 0}
+.treat-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:48px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;cursor:pointer;min-height:48px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.panel{display:none}
+.panel.on{display:block}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 90px 120px;gap:32px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.row .label{color:var(--ink2)}
+.row .tbtn{justify-self:end}
+.note{margin-top:28px;font-size:12px;color:var(--ink2)}
+
+/* módszer */
+.method{position:relative;padding-top:24px}
+.method .stage{position:relative}
+.method .img{height:760px;overflow:hidden}
+.method .img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.mhead{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 48px}
+.mhead .label{margin-bottom:16px;color:var(--ink2)}
+.cards{position:absolute;inset:0;pointer-events:none}
+.card{position:absolute;width:340px;background:rgba(255,255,255,.94);padding:28px 28px 32px;pointer-events:auto}
+.card .label{margin-bottom:20px;color:var(--ink2)}
+.card h3{margin-bottom:12px}
+.card p{font-size:16px;color:var(--ink2)}
+.card:nth-child(1){left:56px;bottom:56px}
+.card:nth-child(2){left:calc(50% - 170px);bottom:180px}
+.card:nth-child(3){right:56px;bottom:300px}
+.dots,.swipe{display:none}
+
+/* non-invazív */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.split .label{margin-bottom:20px}
+.split .d2{margin-bottom:24px}
+.split > div > p{max-width:460px}
+.stats{margin-top:48px;border-top:1px solid var(--line)}
+.stat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.stat b{font-size:64px;line-height:1;font-weight:300;letter-spacing:-.02em}
+.stat span{color:var(--ink2)}
+.split figure{height:720px;overflow:hidden}
+.split figure img{width:100%;height:100%;object-fit:cover}
+
+/* rólam */
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}
+.about .d2{max-width:820px;margin-bottom:28px}
+.about p.muted{max-width:560px}
+
+/* időpont */
+.book{background:var(--tint)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:80px}
+.book .label{margin-bottom:20px}
+.book .d2{margin-bottom:20px}
+.chans{margin-top:40px;border-top:1px solid var(--line)}
+.chan{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:64px;padding:12px 0;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;transition:transform .1s}
+.chan small{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.chan span{font-size:18px}
+.chan:hover span{opacity:.65}
+form{background:#fff;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;border:0;border-bottom:1px solid #cfc4d3;background:transparent;padding:10px 0;font-size:16px;border-radius:0;outline:none;-webkit-appearance:none;appearance:none}
+.f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%232e1538' stroke-width='1.4'/%3E%3C/svg%3E") right 2px center no-repeat;padding-right:22px}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-bottom-color:var(--ink)}
+.f.flash select{animation:fl 1.2s}
+@keyframes fl{0%,40%{background-color:#efe6f2}100%{background-color:transparent}}
+.send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}
+.send small{font-size:12px;color:var(--ink2);max-width:300px}
+
+.ft{background:var(--ink);color:#fff;padding:56px 0 40px}
+.ft .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.ft .logo span{color:#c9b8cf}
+.ft p{font-size:12px;color:#c9b8cf}
+.ft p.logo{font-size:22px;color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:14px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;border-radius:2px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .d1{font-size:52px}
+  .card{width:300px}
+  .card:nth-child(2){bottom:200px}
+  .card:nth-child(3){bottom:340px}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 80px 110px;gap:20px}
+}
+@media (max-width:860px){
+  :root{--pad:20px}
+  html{scroll-padding-top:60px}
+  .d1{font-size:40px;line-height:1.1}
+  .d2{font-size:30px}
+  .t3{font-size:20px}
+  .hd .wrap{height:60px}
+  .logo{font-size:19px}
+  .nav a.l{display:none}
+  .nav .btn{padding:0 16px}
+  .hero{padding:48px 0 32px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero .label{margin-bottom:16px}
+  .hero p{margin-bottom:24px}
+  .strip{grid-template-columns:minmax(0,1fr);padding:0}
+  .strip a{height:168px}
+  .strip a:nth-child(1) img{object-position:50% 72%}
+  .strip a:nth-child(2) img{object-position:50% 35%}
+  .strip a:nth-child(3) img{object-position:50% 38%}
+  .strip a::after{height:100%;background:linear-gradient(90deg,rgba(20,8,26,.5),rgba(20,8,26,.05))}
+  .strip .cap{left:20px;right:20px;bottom:auto;top:50%;transform:translateY(-50%)}
+  .sec{padding:80px 0}
+  .treat-head{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:28px}
+  .tabs{position:sticky;top:60px;z-index:5;background:#fff;gap:24px}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:24px 0}
+  .row .t3{grid-column:1/-1}
+  .row p{grid-column:1/-1}
+  .row .label{align-self:center}
+  .method .img{height:auto;aspect-ratio:4/3}
+  .mhead{padding-bottom:28px}
+  .method .img img{object-position:50% 30%}
+  .cards{position:static;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);margin-top:-56px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cards::-webkit-scrollbar{display:none}
+  .card{position:static!important;flex:0 0 84%;scroll-snap-align:center;background:#fff;box-shadow:0 0 0 1px var(--line);padding:24px}
+  .mfoot{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad) 0}
+  .dots{display:flex;gap:8px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
+  .dots i.on{background:var(--ink);width:18px;border-radius:3px}
+  .swipe{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+  .split{grid-template-columns:minmax(0,1fr);gap:40px}
+  .split figure{height:auto;aspect-ratio:4/5;order:-1;margin:0 calc(var(--pad)*-1)}
+  .stats{margin-top:32px}
+  .stat{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:18px 0}
+  .stat b{font-size:40px}
+  .about .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
+  .book .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .chans{margin-top:28px}
+  form{grid-template-columns:minmax(0,1fr);padding:24px 20px;margin:0 calc(var(--pad)*-1)}
+  .send .btn{width:100%;justify-content:center}
+}
+@media (max-width:360px){
+  .d1{font-size:34px}
+  .logo span{display:none}
+}
+@media (hover:none){.strip a:hover img{transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="down" viewBox="0 0 14 14"><path d="M7 2v10M3 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="swipe" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</svg>
+
+<header class="hd">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Molnár Emese – főoldal">Molnár Emese <span>esztétika</span></a>
+    <nav class="nav" aria-label="Fő menü">
+      <a class="l" href="#kezelesek">Kezelések</a>
+      <a class="l" href="#modszer">Módszer</a>
+      <a class="l" href="#rolam">Rólam</a>
+      <a class="btn" href="#idopont">Időpont</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="label">Non-invazív arc- és testkezelések</p>
+        <h1 class="d1">Látható eredmény,<br>tű és szike nélkül.</h1>
+      </div>
+      <div>
+        <p class="muted">Bőrfeszesítés, mélytisztítás és testformálás olyan módszerekkel, amelyek után nincs lábadozás. Kezelés után mehetsz vissza dolgozni.</p>
+        <div class="acts">
+          <a class="btn" href="#idopont">Időpontot kérek <svg class="ico"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <a href="#kezelesek" data-tab="arc"><img src="img/arc.webp" srcset="img/arc-m.webp 560w, img/arc.webp 900w" sizes="(max-width:860px) 100vw, 33vw" width="900" height="1350" alt="Arckezelés közben két kéz pihen a vendég homlokán"><span class="cap"><b>Arc</b><i><svg class="ico"><use href="#arr"/></svg></i></span></a>
+    <a href="#kezelesek" data-tab="test"><img src="img/test.webp" srcset="img/test-m.webp 560w, img/test.webp 900w" sizes="(max-width:860px) 100vw, 33vw" width="900" height="1125" alt="Közeli kép a nyak és a kulcscsont bőréről" loading="lazy"><span class="cap"><b>Test</b><i><svg class="ico"><use href="#arr"/></svg></i></span></a>
+    <a href="#kezelesek" data-tab="bor"><img src="img/bor.webp" srcset="img/bor-m.webp 560w, img/bor.webp 900w" sizes="(max-width:860px) 100vw, 33vw" width="900" height="1388" alt="Nyugodt női arc világos háttér előtt" loading="lazy"><span class="cap"><b>Bőrmegújítás</b><i><svg class="ico"><use href="#arr"/></svg></i></span></a>
+  </div>
+
+  <section class="sec" id="kezelesek">
+    <div class="wrap">
+      <div class="treat-head">
+        <h2 class="d2">Kezelések</h2>
+        <p class="muted">Minden kezelés előtt átnézzük a bőröd állapotát. Ha nem tudod, melyik kell, válaszd a tanácsadást az időpontkérésnél.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Kezeléstípusok">
+        <button class="tab" role="tab" id="t-arc" aria-controls="p-arc" aria-selected="true">Arc</button>
+        <button class="tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false">Test</button>
+        <button class="tab" role="tab" id="t-bor" aria-controls="p-bor" aria-selected="false">Bőrmegújítás</button>
+      </div>
+
+      <div class="panel on" id="p-arc" role="tabpanel" aria-labelledby="t-arc">
+        <div class="row"><h3 class="t3">Mélytisztító arckezelés</h3><p class="muted">Ultrahangos tisztítás, enzimes hámlasztás és maszk. Tiszta, friss bőr már az első alkalom után.</p><span class="label">60 perc</span><button class="tbtn" data-want="Mélytisztító arckezelés">Ezt kérem</button></div>
+        <div class="row"><h3 class="t3">Rádiófrekvenciás arcfeszesítés</h3><p class="muted">Melegítő RF-energia serkenti a kollagéntermelést, így a bőr feszesebb, az arcél határozottabb lesz.</p><span class="label">45 perc</span><button class="tbtn" data-want="Rádiófrekvenciás arcfeszesítés">Ezt kérem</button></div>
+        <div class="row"><h3 class="t3">Arcmasszázs nyirokdrenázzsal</h3><p class="muted">Kézi technika a reggeli puffadtság és az állkapocs feszültsége ellen.</p><span class="label">40 perc</span><button class="tbtn" data-want="Arcmasszázs nyirokdrenázzsal">Ezt kérem</button></div>
+      </div>
+      <div class="panel" id="p-test" role="tabpanel" aria-labelledby="t-test">
+        <div class="row"><h3 class="t3">Ultrahangos kavitáció</h3><p class="muted">Makacs zsírpárnák célzott kezelése hason, csípőn és combon, fájdalom nélkül.</p><span class="label">45 perc</span><button class="tbtn" data-want="Ultrahangos kavitáció">Ezt kérem</button></div>
+        <div class="row"><h3 class="t3">Vákuumos testkezelés</h3><p class="muted">Javítja a keringést és a nyirokáramlást, simítja a narancsbőrt.</p><span class="label">40 perc</span><button class="tbtn" data-want="Vákuumos testkezelés">Ezt kérem</button></div>
+        <div class="row"><h3 class="t3">Test-RF bőrfeszesítés</h3><p class="muted">Lazább bőrre karon, hason vagy combon, például fogyás vagy szülés után.</p><span class="label">45 perc</span><button class="tbtn" data-want="Test-RF bőrfeszesítés">Ezt kérem</button></div>
+      </div>
+      <div class="panel" id="p-bor" role="tabpanel" aria-labelledby="t-bor">
+        <div class="row"><h3 class="t3">LED-fényterápia</h3><p class="muted">Pattanásos, érzékeny vagy fáradt bőrre. Fájdalommentes, más kezelésekkel is kombinálható.</p><span class="label">30 perc</span><button class="tbtn" data-want="LED-fényterápia">Ezt kérem</button></div>
+        <div class="row"><h3 class="t3">Gyengéd savas hámlasztás</h3><p class="muted">Pigmentfoltokra, tágult pórusokra és egyenetlen bőrfelszínre, a bőrödhöz igazított erősséggel.</p><span class="label">40 perc</span><button class="tbtn" data-want="Gyengéd savas hámlasztás">Ezt kérem</button></div>
+        <div class="row"><h3 class="t3">Tű nélküli hidratáló booster</h3><p class="muted">Hatóanyag-bevitel tű nélkül, a száraz, fénytelen bőr gyors felfrissítésére.</p><span class="label">50 perc</span><button class="tbtn" data-want="Tű nélküli hidratáló booster">Ezt kérem</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="modszer">
+    <div class="mhead">
+      <p class="label">A módszer</p>
+      <h2 class="d2">Három lépés, kapkodás nélkül.</h2>
+    </div>
+    <div class="stage"><div class="img"><img src="img/modszer.webp" width="1600" height="1067" alt="Arcmaszk felvitele ecsettel kezelés közben" loading="lazy"></div>
+    <div class="cards" id="cards">
+      <article class="card"><p class="label">01</p><h3 class="t3">Bőrdiagnosztika</h3><p>Az első alkalommal megnézzük a bőröd típusát és állapotát, és megbeszéljük, mit szeretnél elérni.</p></article>
+      <article class="card"><p class="label">02</p><h3 class="t3">Személyre szabott terv</h3><p>Kezeléseket és ritmust javaslok, reális várható eredménnyel. Nincs bérlet, amire rá kell bólintani.</p></article>
+      <article class="card"><p class="label">03</p><h3 class="t3">Kezelés és otthoni ápolás</h3><p>A kezelések között egyszerű otthoni rutin tartja meg az eredményt.</p></article>
+    </div></div>
+    <div class="mfoot"><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><span class="swipe">Húzd oldalra <svg class="ico"><use href="#swipe"/></svg></span></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <p class="label">Miért non-invazív</p>
+        <h2 class="d2">Te maradsz, csak kipihentebb kiadásban.</h2>
+        <p class="muted">A non-invazív kezelések a bőr saját megújulását segítik. Az eredmény fokozatosan jön, ezért természetes marad: senki nem fogja kérdezni, mit csináltattál, csak azt, hogy miért nézel ki ilyen jól.</p>
+        <div class="stats">
+          <div class="stat"><b>0</b><span>tű, szike és injekció</span></div>
+          <div class="stat"><b>0</b><span>nap lábadozás, kezelés után mehetsz tovább</span></div>
+          <div class="stat"><b>1</b><span>óra egy átlagos kezelés</span></div>
+        </div>
+      </div>
+      <figure><img src="img/noninvaziv.webp" srcset="img/noninvaziv-m.webp 560w, img/noninvaziv.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" width="1100" height="1650" alt="Felemelt állú női portré, sima nyak- és arcbőr" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec about" id="rolam">
+    <div class="wrap">
+      <p class="label">Rólam</p>
+      <div>
+        <h2 class="d2">Molnár Emese vagyok. Abban hiszek, hogy a jó kezelés nyomát a tükörben látod, nem az arcodon.</h2>
+        <p class="muted">Non-invazív arc- és testkezelésekkel foglalkozom. Egyszerre egy vendéggel dolgozom, nyugodt tempóban, és csak olyat javaslok, amitől tényleg látható változást várhatsz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec book" id="idopont">
+    <div class="wrap">
+      <div>
+        <p class="label">Időpont</p>
+        <h2 class="d2">Kérj időpontot vagy tanácsot.</h2>
+        <p class="muted">Írd meg, mi érdekel, és visszahívlak egy szabad időponttal. Ha még nem tudod, melyik kezelés kell, egy rövid konzultációval kezdünk.</p>
+        <div class="chans">
+          <a class="chan" href="tel:+36308735631"><span><small>Hívás</small>+36 30 873 5631</span><svg class="ico"><use href="#arr"/></svg></a>
+          <a class="chan" id="sms" href="sms:+36308735631"><span><small>SMS</small>Előre megírt üzenet</span><svg class="ico"><use href="#arr"/></svg></a>
+          <button class="chan" id="copy" type="button"><span><small>E-mail</small>mesemolnar@icloud.com</span><svg class="ico"><use href="#arr"/></svg></button>
+        </div>
+      </div>
+      <form id="f" novalidate>
+        <div class="f"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+        <div class="f"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></div>
+        <div class="f full" id="kwrap"><label for="kez">Kezelés</label>
+          <select id="kez" name="kez">
+            <option>Még nem tudom, tanácsot kérek</option>
+            <optgroup label="Arc"><option>Mélytisztító arckezelés</option><option>Rádiófrekvenciás arcfeszesítés</option><option>Arcmasszázs nyirokdrenázzsal</option></optgroup>
+            <optgroup label="Test"><option>Ultrahangos kavitáció</option><option>Vákuumos testkezelés</option><option>Test-RF bőrfeszesítés</option></optgroup>
+            <optgroup label="Bőrmegújítás"><option>LED-fényterápia</option><option>Gyengéd savas hámlasztás</option><option>Tű nélküli hidratáló booster</option></optgroup>
+          </select>
+        </div>
+        <div class="f full"><label for="mikor">Mikor jó?</label>
+          <select id="mikor" name="mikor"><option>Bármikor</option><option>Hétköznap délelőtt</option><option>Hétköznap délután</option><option>Hétköznap este</option><option>Szombat</option></select>
+        </div>
+        <div class="f full"><label for="uz">Üzenet (nem kötelező)</label><textarea id="uz" name="uz" enterkeyhint="send" placeholder="Pl. érzékeny bőröm van, vagy esküvő előtt szeretnék felfrissülni"></textarea></div>
+        <div class="send"><small>A küldés megnyitja a levelezőt az előre kitöltött üzenettel.</small><button class="btn" type="submit">Küldés <svg class="ico"><use href="#arr"/></svg></button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div><p class="logo">Molnár Emese <span>esztétika</span></p><p style="margin-top:8px">Non-invazív arc- és testkezelések</p></div>
+    <p>+36 30 873 5631 · mesemolnar@icloud.com</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+// fülek
+const tabs=$$('.tab');
+const show=id=>{tabs.forEach(t=>{const on=t.id==='t-'+id;t.setAttribute('aria-selected',on);$('#'+t.getAttribute('aria-controls')).classList.toggle('on',on)})};
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.id.slice(2));buzz()}));
+$$('.strip a').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
+
+// Ezt kérem -> űrlap
+$$('[data-want]').forEach(b=>b.addEventListener('click',()=>{
+  $('#kez').value=b.dataset.want;buzz();
+  $('#idopont').scrollIntoView({behavior:'smooth'});
+  const w=$('#kwrap');w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');
+  setTimeout(()=>$('#nev').focus({preventScroll:true}),700);
+}));
+
+// mobil kártyasáv pöttyök
+const cards=$('#cards'),dots=$$('#dots i');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=[...cards.children].indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}}),{root:cards,threshold:[.6]});
+  [...cards.children].forEach(c=>io.observe(c));
+}
+
+// SMS előtöltés
+const body=encodeURIComponent('Szia Emese! Időpontot szeretnék kérni egy kezelésre. ');
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+$('#sms').href='sms:+36308735631'+(ios?'&':'?')+'body='+body;
+
+// e-mail másolás
+$('#copy').addEventListener('click',async()=>{
+  const m='mesemolnar@icloud.com';
+  try{await navigator.clipboard.writeText(m);toast('E-mail-cím kimásolva');}catch(e){location.href='mailto:'+m}
+  buzz();
+});
+
+// Enter -> következő mező
+const order=['nev','tel','kez','mikor','uz'];
+order.slice(0,2).forEach((id,i)=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#'+order[i+1]).focus()}}));
+
+// küldés mailto-val
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#nev'),t=$('#tel');
+  if(!n.value.trim()){n.focus();toast('Add meg a neved');return}
+  if(t.value.replace(/\D/g,'').length<8){t.focus();toast('Adj meg egy telefonszámot');return}
+  const k=$('#kez').value,subj='Időpontkérés: '+k;
+  const txt=`Név: ${n.value}\nTelefon: ${t.value}\nKezelés: ${k}\nMikor jó: ${$('#mikor').value}\n\n${$('#uz').value}`;
+  location.href='mailto:mesemolnar@icloud.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(txt);
+  buzz();toast('Megnyílik a levelező');
+});
+})();
+</script>
+</body>
+</html>
