@@ -4,336 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>papír Bolt · papír- és írószerbolt</title>
-<meta name="claude:search" content="Minimalista bemutatkozó oldal egy papír- és írószerboltnak. A látogató szűrheti a polcot kategóriák szerint, félreteheti a termékeket, és e-mailben vagy SMS-ben elküldheti a listát. Világos alap, szétszórt termékfotók archívumszerű címkékkel, nagy serif logó.">
+<meta name="claude:search" content="Letisztult bemutatkozó oldal egy papír- és írószerboltnak. A látogató kategóriák szerint böngészi a polcot, félreteszi a termékeket, és e-mailben vagy SMS-ben elküldi a listát. Meleg fehér alap, vékony vonalas rács, füzetregiszter-szerű menü, sötétzöld kiemelés.">
 <meta name="description" content="papír Bolt – füzetek, tollak, borítékok, irodaszer és rajzeszközök. Válasszon a polcról, mi félretesszük.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f4f5f3;
-  --ink:#121212;
-  --mute:rgba(18,18,18,.42);
-  --line:rgba(18,18,18,.14);
-  --blue:#2433d6;
-  --mono:"DM Mono",ui-monospace,monospace;
-  --serif:"Instrument Serif",Georgia,serif;
-  --sans:"Geist",system-ui,sans-serif;
-  /* 5 méret */
-  --f-xs:10px; --f-s:12px; --f-m:16px; --f-l:clamp(26px,3.2vw,40px); --f-xl:clamp(64px,11.5vw,176px);
+  --bg:#fcfbf8; --tile:#f1efea; --ink:#171717; --soft:rgba(23,23,23,.62); --line:#171717; --hair:rgba(23,23,23,.16);
+  --green:#2e4a33; --green-d:#223826;
+  --f1:12px; --f2:14px; --f3:16px; --f4:22px; --f5:clamp(24px,2.6vw,32px);
+  --wrap:1120px; --gut:36px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
-body{font:400 var(--f-m)/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{font:400 var(--f3)/1.6 "Albert Sans",system-ui,sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%;height:auto}
-.mono{font-family:var(--mono);font-size:var(--f-xs);letter-spacing:.02em;text-transform:uppercase}
-.mute{color:var(--mute)}
-.ico{width:12px;height:12px;flex:none}
+.wrap{max-width:calc(var(--wrap) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+.caps{font-size:var(--f1);text-transform:uppercase;letter-spacing:.12em;font-weight:500}
+.ico{width:16px;height:16px;flex:none}
+.dots{border:0;border-top:1px dotted var(--line);opacity:.55}
 
-/* felső sor */
-.top{display:flex;justify-content:space-between;gap:16px;padding:12px 10px 0}
-.top a{text-decoration:none}
-.top a:hover{color:var(--ink)}
+.note{background:var(--green);color:#fff;font-size:13px;text-align:center;padding:11px 16px}
+.note a{display:inline-flex;align-items:center;gap:8px}
+.note a:hover{text-decoration:underline;text-underline-offset:3px}
+.note .ico{width:12px;height:12px}
 
-/* vezérlősor (ragadós) */
-.bar{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;align-items:center;gap:22px;padding:10px;margin:0 -10px;border-bottom:1px solid transparent}
-.rail{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.rail::-webkit-scrollbar{display:none}
-.chip{font-family:var(--mono);font-size:var(--f-xs);text-transform:uppercase;letter-spacing:.02em;padding:6px 8px;white-space:nowrap;color:var(--mute);min-height:32px}
-.chip[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.chip:hover{color:var(--ink)}
-.bar .sep{width:1px;height:14px;background:var(--line);flex:none}
-.bar .count{margin-left:auto;white-space:nowrap}
-.bar .count b{font-weight:500;color:var(--blue)}
-.bar .count a{color:var(--blue)}
+header .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 0 18px}
+.logo{font-size:var(--f4);letter-spacing:.2em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.logo span{display:inline-block;width:22px;height:1px;background:currentColor;vertical-align:middle;margin:0 .5em 0 .3em}
+.hl{display:flex;align-items:center;gap:10px;font-size:var(--f2)}
+.hr{justify-self:end;display:flex;align-items:center;gap:10px;font-size:var(--f2)}
+.hl a,.hr a{display:inline-flex;align-items:center;gap:9px;min-height:44px}
+.hl a:hover,.hr a:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* polc */
-.shelf{position:relative;padding:0 10px 120px}
-.mark-wrap{position:sticky;top:50%;height:0;z-index:15;margin-top:calc(var(--hero-h,760px) / 2 - 90px);margin-bottom:calc(90px - var(--hero-h,760px) / 2);pointer-events:none;mix-blend-mode:difference;color:#fff}
-.mark-row{display:flex;align-items:center;justify-content:space-between;transform:translateY(-50%)}
-.mark{font:400 var(--f-xl)/.9 var(--serif);letter-spacing:-.02em;white-space:nowrap}
-.mark i{font-style:italic}
-.edge{pointer-events:auto;font:400 var(--f-l)/1 var(--serif);text-decoration:none;padding:8px 4px}
-.edge:hover{font-style:italic}
+.tabs{position:sticky;top:0;z-index:30;background:var(--bg)}
+.tabs .in{display:flex;justify-content:center;border-top:1px solid var(--line);border-bottom:2px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tab{font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em;padding:0 22px;min-height:44px;white-space:nowrap;border-left:1px solid var(--line);flex:none}
+.tab:first-child{border-left:0}
+.tab:hover{background:var(--tile)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:3.2%;row-gap:38px}
-.item{display:flex;flex-direction:column;justify-content:flex-end;min-height:300px}
-.item[hidden]{display:none}
-.item .dim{margin-bottom:6px}
-.item figure{width:var(--w,90%)}
-.item figure img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;background:#e7e8e5}
-.item .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:10px}
-.item .name{font-family:var(--mono);font-size:var(--f-xs);text-transform:uppercase;letter-spacing:.02em;color:var(--mute)}
-.item .name span{color:var(--ink)}
-.pick{font-family:var(--mono);font-size:var(--f-xs);text-transform:uppercase;letter-spacing:.02em;color:var(--mute);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:4px 0 4px 6px;margin:-4px 0}
-.pick:hover{color:var(--ink)}
-.pick[aria-pressed="true"]{color:var(--blue)}
-.item.on figure img{outline:1px solid var(--blue);outline-offset:4px}
+.hero{padding-top:30px}
+.hero figure img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%}
+.intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px;align-items:end;padding:26px 0 34px}
+.intro h1{font-size:var(--f5);font-weight:400;line-height:1.2;letter-spacing:-.01em;max-width:24ch}
+.intro p{font-size:var(--f2);color:var(--soft);max-width:34ch;justify-self:end}
 
-/* lista nézet */
-.grid.is-list{grid-template-columns:minmax(0,1fr);row-gap:0}
-.grid.is-list .item{min-height:0;flex-direction:row;align-items:center;gap:20px;padding:10px 0;border-top:1px solid var(--line)}
-.grid.is-list .item .dim{order:3;margin:0;width:180px}
-.grid.is-list .item figure{order:1;width:64px;flex:none}
-.grid.is-list .item .meta{order:2;flex:1;margin:0}
-.grid.is-list .item.on figure img{outline-offset:2px}
+.shelf{padding-block:34px 70px}
+.shead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.shead h2{font-size:var(--f4);font-weight:400}
+.shead span{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+.p[hidden]{display:none}
+.p .ph{background:var(--tile);aspect-ratio:1/1;overflow:hidden;position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover}
+.p .ph .sel{position:absolute;left:10px;top:10px;background:var(--green);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;display:none;align-items:center;gap:6px}
+.p.on .ph .sel{display:inline-flex}
+.p .ph .sel .ico{width:11px;height:11px}
+.p h3{font-size:var(--f3);font-weight:500;margin-top:12px;line-height:1.35}
+.p .fm{font-size:var(--f2);color:var(--soft)}
+.pick{margin-top:8px;font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em;font-weight:500;border-bottom:1px solid var(--line);padding:6px 0 3px;min-height:32px;transition:transform .12s}
+.pick:hover{color:var(--green);border-color:var(--green)}
+.pick:active{transform:scale(.97)}
+.p.on .pick{color:var(--green);border-color:var(--green)}
 
-/* szöveges szekciók */
-.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;padding:0 10px;border-top:1px solid var(--line)}
-.sec > .mono{padding-top:14px}
-.about p.lead{font:400 var(--f-l)/1.15 var(--serif);max-width:22ch;padding:12px 0 0;letter-spacing:-.005em}
-.about p.lead i{font-style:italic}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:72px 0 120px;max-width:640px}
-.facts p{font-size:var(--f-m)}
-.facts .mono{display:block;margin-bottom:6px}
-.facts a{text-decoration:none;border-bottom:1px solid var(--line)}
-.facts a:hover{border-color:var(--ink)}
+.trio{padding-block:0 64px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--tile);display:block}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .lab{position:absolute;left:28px;top:30px;font-size:var(--f2);letter-spacing:.12em;text-transform:uppercase;font-weight:500;background:var(--bg);padding:4px 8px}
+.card .sub{position:absolute;left:28px;right:28px;bottom:26px;font-size:var(--f2);background:var(--bg);padding:6px 10px;justify-self:start;width:max-content;max-width:calc(100% - 56px)}
+.card.call{background:var(--green);color:#fff;display:flex;flex-direction:column;padding:30px 28px 26px}
+.card.call .lab{position:static;background:none;padding:0;margin-bottom:auto}
+.card.call strong{font-size:var(--f5);font-weight:400;letter-spacing:-.01em;line-height:1.1}
+.card.call .sub{position:static;background:none;padding:0;margin-top:auto;opacity:.8}
+.card:hover .lab{text-decoration:underline;text-underline-offset:4px}
+.swipe{display:none}
 
-.reserve{padding-bottom:110px}
-.reserve h2{font:400 var(--f-l)/1.15 var(--serif);letter-spacing:-.005em;padding-top:12px;max-width:20ch}
-.reserve h2 i{font-style:italic}
-.rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:56px;max-width:1000px}
-.chosen{list-style:none;border-top:1px solid var(--line)}
-.chosen li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--f-m)}
-.chosen li .mono{align-self:center}
-.chosen li button{font-family:var(--mono);font-size:var(--f-xs);text-transform:uppercase;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:32px}
-.chosen li button:hover{color:var(--ink)}
-.chosen .empty{color:var(--mute);font-size:var(--f-m)}
-form label{display:block;margin-bottom:22px}
-form label .mono{display:block;margin-bottom:4px}
-input,textarea{width:100%;font:400 var(--f-m)/1.4 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;border-radius:0;outline:none;-webkit-appearance:none}
-textarea{resize:vertical;min-height:70px}
-input:focus,textarea:focus{border-color:var(--ink)}
-.actions{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:6px}
-.send{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-family:var(--mono);font-size:var(--f-s);text-transform:uppercase;letter-spacing:.03em;padding:0 18px;min-height:46px;text-decoration:none;transition:transform .12s}
-.send:hover{background:#1a27b3}
-.send:active,.link:active{transform:scale(.97)}
-.link{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:var(--f-s);text-transform:uppercase;letter-spacing:.03em;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-.note{margin-top:18px}
+.reserve{border-top:2px solid var(--line);padding:40px 0 90px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.reserve h2{font-size:var(--f5);font-weight:400;line-height:1.2;letter-spacing:-.01em}
+.reserve .lead{color:var(--soft);margin:12px 0 30px;max-width:40ch}
+.list{list-style:none;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:var(--f3)}
+.list li small{color:var(--soft);font-size:var(--f2);margin-left:6px}
+.list li button{font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em;color:var(--soft);min-height:36px}
+.list li button:hover{color:var(--ink)}
+.list .empty{color:var(--soft)}
+.sheet{border:1px solid var(--line);padding:26px 28px 30px}
+.sheet label{display:block}
+.sheet label span{display:block;font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em;color:var(--soft);padding-top:14px}
+.sheet input,.sheet textarea{width:100%;font:400 var(--f3)/32px "Albert Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:0;height:36px;outline:none;-webkit-appearance:none}
+.sheet textarea{height:auto;min-height:96px;resize:vertical;border-bottom:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--hair) 31px,var(--hair) 32px);background-attachment:local}
+.sheet input:focus{border-color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px}
+.send{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;font-size:var(--f1);text-transform:uppercase;letter-spacing:.12em;font-weight:500;padding:0 20px;min-height:48px;transition:background .2s,transform .12s}
+.send:hover{background:var(--green-d)}
+.send:active,.alt:active{transform:scale(.97)}
+.alt{display:inline-flex;align-items:center;gap:8px;font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em;font-weight:500;min-height:44px;border-bottom:1px solid var(--line)}
+.alt:hover{color:var(--green);border-color:var(--green)}
+.hint{font-size:13px;color:var(--soft);margin-top:14px}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:14px 10px 18px;border-top:1px solid var(--line)}
+footer{border-top:2px solid var(--line)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:30px 0 40px}
+.fcols h4{font-size:var(--f2);font-weight:500;margin-bottom:12px}
+.fcols p,.fcols a,.fcols button{display:block;overflow-wrap:anywhere;font-size:var(--f2);color:var(--soft);line-height:1.9;text-align:left}
+.fcols a:hover,.fcols button:hover{color:var(--ink)}
+.copy{border-top:1px solid var(--hair);text-align:center;font-size:var(--f1);color:var(--soft);padding:16px 0 22px;line-height:1.9}
 
-/* mobil alsó sáv */
-.mbar{display:none}
-.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-12px);background:var(--ink);color:#fff;font-family:var(--mono);font-size:var(--f-s);text-transform:uppercase;padding:10px 14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;padding:0 6px 0 16px;min-height:56px;transform:translateY(140%);transition:transform .25s}
+.mbar.show{transform:none}
+.mbar span{min-width:0;font-size:var(--f2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar a{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-size:var(--f1);text-transform:uppercase;letter-spacing:.1em;font-weight:500;padding:0 14px;min-height:44px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);background:var(--ink);color:#fff;font-size:13px;padding:10px 14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:860px){
+@media (max-width:960px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .rbody{grid-template-columns:minmax(0,1fr);gap:40px}
+  .rgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .tabs .in{justify-content:flex-start}
 }
 @media (max-width:640px){
-  .top .tagline{display:none}
-  .top{padding:10px 12px 0}
-  .bar{padding:6px 12px;gap:10px;margin:0 -12px}
-  .bar .sep,.bar .view{display:none}
-  .bar .count{display:none}
-  .chip{min-height:44px;padding:0 10px}
-  .shelf{padding:0 12px 60px}
-  .mark-wrap{display:none}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:28px}
-  .item{min-height:210px}
-  .item .meta{flex-direction:column;gap:4px}
-  .pick{padding:12px 0;margin:-8px 0 -12px}
-  .sec{grid-template-columns:minmax(0,1fr);gap:0;padding:0 12px}
-  .facts{grid-template-columns:minmax(0,1fr);padding:44px 0 72px;gap:22px}
-  .rbody{margin-top:36px}
-  footer{padding:14px 12px 96px}
-  .mbar{display:block}
-  .mbar .mword{position:fixed;left:12px;bottom:14px;z-index:40;font:400 38px/.9 var(--serif);color:#fff;mix-blend-mode:difference;text-decoration:none;white-space:nowrap}
-  .mbar .mword i{font-style:italic}
-  .mbtn{position:fixed;right:12px;bottom:12px;z-index:41;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:var(--f-s);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;transition:background .2s,transform .12s}
-  .mbtn:active{transform:scale(.96)}
-  .mbtn.has{background:var(--blue)}
+  :root{--gut:16px}
+  .note{font-size:12px;padding:10px 12px}
+  header .row{grid-template-columns:auto 1fr auto;padding:12px 0 10px;gap:8px}
+  .hl .num,.hr .txt{display:none}
+  .logo{justify-self:center;font-size:18px;letter-spacing:.16em}
+  .logo span{width:14px}
+  .tabs .in{margin:0 calc(var(--gut)*-1)}
+  .tab{padding:0 16px}
+  .hero{padding-top:16px}
+  .hero figure{margin:0 calc(var(--gut)*-1)}
+  .hero figure img{aspect-ratio:4/3}
+  .intro{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0 26px}
+  .intro p{justify-self:start}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .p h3{font-size:15px}
+  .pick{min-height:44px;padding:12px 0 4px}
+  .cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 82%;scroll-snap-align:center}
+  .card .lab{left:18px;top:18px}
+  .card .sub{left:18px;bottom:18px;max-width:calc(100% - 36px)}
+  .swipe{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:var(--f1);color:var(--soft);text-transform:uppercase;letter-spacing:.1em}
+  .pips{display:flex;gap:6px}
+  .pips i{width:18px;height:2px;background:var(--hair)}
+  .pips i.on{background:var(--ink)}
+  .sheet{padding:20px 18px 24px}
+  .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+  .fcols>div:first-child,.fcols>div:last-child{grid-column:1/-1}
+  .mbar{display:flex}
+  footer{padding-bottom:70px}
 }
-@media (max-width:359px){
-  .mbar .mword{font-size:32px}
-  .mbtn{padding:0 11px}
-}
-@media (hover:none){.edge:hover{font-style:normal}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="top mono">
-  <span class="tagline">papír- és írószerbolt · füzet, toll, iroda, levél, rajz</span>
-  <span class="mute"><a href="tel:+36306814118">+36 30 681 4118</a> &nbsp;·&nbsp; <a href="mailto:merlerenata976@gmail.com">merlerenata976@gmail.com</a></span>
-</div>
+<div class="note"><a href="#felretevo">Papír- és írószerbolt · Válasszon a polcról, mi félretesszük
+  <svg class="ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a></div>
 
-
-
-<script>
-{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
-</script>
-<main class="shelf" id="polc">
-<nav class="bar" aria-label="Polc szűrése">
-  <div class="rail" role="group" aria-label="Kategória">
-    <button class="chip" data-f="all" aria-pressed="true">Mind</button>
-    <button class="chip" data-f="fuzet" aria-pressed="false">Füzet</button>
-    <button class="chip" data-f="iroszer" aria-pressed="false">Írószer</button>
-    <button class="chip" data-f="iroda" aria-pressed="false">Iroda</button>
-    <button class="chip" data-f="rajz" aria-pressed="false">Rajz</button>
-    <button class="chip" data-f="level" aria-pressed="false">Levél</button>
+<header class="wrap">
+  <div class="row">
+    <div class="hl"><a href="tel:+36306814118" aria-label="Hívás">
+      <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3.2 1.8h2.6l1.2 3.1-1.6 1.1a8.4 8.4 0 0 0 4.6 4.6l1.1-1.6 3.1 1.2v2.6c0 .7-.6 1.3-1.3 1.3A12.2 12.2 0 0 1 1.9 3.1c0-.7.6-1.3 1.3-1.3Z"/></svg><span class="num">+36 30 681 4118</span></a></div>
+    <a class="logo" href="#">Papír<span></span>Bolt</a>
+    <div class="hr"><a href="#felretevo"><span><span class="txt">Félretevés </span>(<b id="cnt">0</b>)</span>
+      <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="1.5" width="10" height="13"/><path d="M5.5 5h5M5.5 7.5h5M5.5 10h3"/></svg></a></div>
   </div>
-  <span class="sep"></span>
-  <div class="rail view" role="group" aria-label="Nézet">
-    <button class="chip" data-v="grid" aria-pressed="true">Polc</button>
-    <button class="chip" data-v="list" aria-pressed="false">Lista</button>
-  </div>
-  <span class="count mono"><span id="shown">16</span> tétel &nbsp;·&nbsp; félretéve: <b id="cnt">0</b> &nbsp;<a href="#felretevo">küldés</a></span>
+</header>
+
+<nav class="tabs" aria-label="Kategóriák">
+  <div class="wrap"><div class="in" role="group">
+    <button class="tab" data-f="all" aria-pressed="true">Minden</button>
+    <button class="tab" data-f="fuzet" aria-pressed="false">Füzetek</button>
+    <button class="tab" data-f="iroszer" aria-pressed="false">Írószer</button>
+    <button class="tab" data-f="iroda" aria-pressed="false">Iroda</button>
+    <button class="tab" data-f="rajz" aria-pressed="false">Rajz</button>
+    <button class="tab" data-f="level" aria-pressed="false">Levél, képeslap</button>
+  </div></div>
 </nav>
-  <div class="mark-wrap">
-    <div class="mark-row">
-      <a class="edge" href="#bolt">bolt</a>
-      <h1 class="mark">papír <i>bolt</i></h1>
-      <a class="edge" href="#felretevo">félretevés</a>
-    </div>
-  </div>
 
+<main>
+<section class="hero wrap">
+  <figure><img src="img/hero.jpg" width="2000" height="1333" alt="Vonalzó, tollszár, bőr tolltartó, füzetek és olló felülnézetből" fetchpriority="high"></figure>
+  <div class="intro">
+    <h1>Füzetek, tollak, borítékok és minden apróság, ami egy íróasztalra kell.</h1>
+    <p>Kicsi bolt, megválogatott polcokkal. Jelölje meg, amit kér, mi félretesszük, Ön csak átveszi.</p>
+  </div>
+  <hr class="dots">
+</section>
+
+<section class="shelf wrap" id="polc">
+  <div class="shead"><h2 id="stitle">A polcról</h2><span class="caps"><b id="shown">16</b> termék</span></div>
   <div class="grid" id="grid"></div>
+</section>
+
+<section class="trio wrap">
+  <hr class="dots" style="margin-bottom:34px">
+  <div class="cards" id="cards">
+    <a class="card" href="tel:+36306814118">
+      <img src="img/bolt.jpg" width="1000" height="667" alt="Képeslapok és papíráru fapolcokon" loading="lazy">
+      <span class="lab">A bolt</span>
+      <span class="sub">Címért, nyitvatartásért hívjon</span>
+    </a>
+    <a class="card" href="#felretevo">
+      <img src="img/p04.jpg" width="900" height="1350" alt="Kraft boríték üres kártyával" loading="lazy">
+      <span class="lab">Félretevés</span>
+      <span class="sub">Listát küld, mi összekészítjük</span>
+    </a>
+    <a class="card call" href="tel:+36306814118">
+      <span class="lab">Hívjon</span>
+      <strong>+36 30<br>681 4118</strong>
+      <span class="sub">Kérdés, beszerzés, nagyobb tétel</span>
+    </a>
+  </div>
+  <div class="swipe" aria-hidden="true"><span>Húzza oldalra</span><span class="pips" id="pips"><i class="on"></i><i></i><i></i></span></div>
+</section>
+
+<section class="reserve" id="felretevo">
+  <div class="wrap rgrid">
+    <div>
+      <h2>Félretevés</h2>
+      <p class="lead">A polcon a „Félreteszem” gombbal gyűjtse össze, amit szeretne. Küldje el a listát, és szólunk, ha átveheti.</p>
+      <p class="caps" style="margin-bottom:10px">Az Ön listája · <span id="cnt2">0</span></p>
+      <ul class="list" id="list"></ul>
+    </div>
+    <form class="sheet" id="form" novalidate>
+      <span class="caps">Átvevő</span>
+      <label><span>Név</span><input id="nev" autocomplete="name" enterkeyhint="next"></label>
+      <label><span>Telefon</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+      <label><span>Megjegyzés</span><textarea id="msg" rows="3" enterkeyhint="done" placeholder="Pl. 3 db a pontozott füzetből, pénteken jönnék"></textarea></label>
+      <div class="act">
+        <a class="send" id="sendMail" href="#">Küldés e-mailben
+          <svg class="ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" style="width:12px;height:12px"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a>
+        <a class="alt" id="sendSms" href="#">SMS</a>
+        <a class="alt" href="tel:+36306814118">Hívás</a>
+      </div>
+      <p class="hint">A gomb megnyitja a levelezőjét, a lista már benne lesz.</p>
+    </form>
+  </div>
+</section>
 </main>
 
-<section class="sec about" id="bolt">
-  <span class="mono mute">[A bolt]</span>
-  <div>
-    <p class="lead">Füzetek, tollak, borítékok és minden apróság, ami egy <i>íróasztalra</i> kell. Kevés, de jól megválogatott darab.</p>
-    <div class="facts">
-      <p><span class="mono mute">[Telefon]</span><a href="tel:+36306814118">+36 30 681 4118</a></p>
-      <p><span class="mono mute">[E-mail]</span><a href="mailto:merlerenata976@gmail.com">merlerenata976@gmail.com</a></p>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Papír Bolt</h4><p>Papír- és írószerbolt. Füzet, toll, irodaszer, rajzeszköz, boríték.</p></div>
+      <div><h4>Polc</h4><button data-f="fuzet">Füzetek</button><button data-f="iroszer">Írószer</button><button data-f="iroda">Iroda</button><button data-f="rajz">Rajz</button><button data-f="level">Levél, képeslap</button></div>
+      <div><h4>Félretevés</h4><a href="#polc">1. Válasszon a polcról</a><a href="#felretevo">2. Küldje el a listát</a><p>3. Átveszi a boltban</p></div>
+      <div><h4>Kapcsolat</h4><a href="tel:+36306814118">+36 30 681 4118</a><a href="mailto:merlerenata976@gmail.com">merlerenata976@gmail.com</a><button id="copyMail">E-mail-cím másolása</button></div>
     </div>
   </div>
-</section>
-
-<section class="sec reserve" id="felretevo">
-  <span class="mono mute">[Félretevés]</span>
-  <div>
-    <h2>Válasszon a polcról, <i>mi félretesszük.</i></h2>
-    <div class="rbody">
-      <div>
-        <p class="mono mute" style="margin-bottom:8px">[Az Ön listája · <span id="cnt2">0</span>]</p>
-        <ul class="chosen" id="chosen"></ul>
-      </div>
-      <form id="form" novalidate>
-        <label><span class="mono mute">Név</span><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></label>
-        <label><span class="mono mute">Telefon</span><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
-        <label><span class="mono mute">Megjegyzés</span><textarea id="msg" name="msg" rows="2" enterkeyhint="done" placeholder="Pl. 3 db a pontozott füzetből, pénteken jönnék"></textarea></label>
-        <div class="actions">
-          <a class="send" id="sendMail" href="#">Küldés e-mailben
-            <svg class="ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
-          <a class="link" id="sendSms" href="#">SMS</a>
-          <a class="link" href="tel:+36306814118">Hívás</a>
-          <button type="button" class="link" id="copyMail">E-mail másolása</button>
-        </div>
-        <p class="mono mute note">A gomb megnyitja a levelezőt kitöltött levéllel.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer class="mono mute">
-  <span>© 2026 papír Bolt</span>
-  <span>Illusztratív fotók: Pexels</span>
-  <span>Demó oldal</span>
+  <div class="copy">© 2026 papír Bolt · Illusztratív fotók: Pexels</div>
 </footer>
 
-<div class="mbar" aria-label="Gyors műveletek">
-  <a class="mword" href="#polc">papír <i>bolt</i></a>
-  <a class="mbtn" id="mbtn" href="#felretevo"><span id="mlabel">Félretevés</span>
-    <svg class="ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
-</div>
+<div class="mbar" id="mbar"><span id="mtxt">0 tétel félretéve</span><a href="#felretevo">Lista
+  <svg class="ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" style="width:12px;height:12px"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+{
 const ITEMS=[
- ['Légipostás boríték','C6 · 10 db','level',900,600,'92%'],
- ['Fekete zsebnotesz','A6 · 96 lap','fuzet',900,1200,'62%'],
- ['Menta jegyzetfüzet','A5 · pontozott','fuzet',900,600,'100%'],
- ['Kraft boríték + kártya','C6 · újrahasznosított','level',900,1350,'58%'],
- ['Iratcsipesz, réz toll','19 mm · arany','iroda',900,600,'86%'],
- ['Réz gemkapocs','28 mm · 100 db','iroda',900,675,'74%'],
- ['Színes ceruza','12 szín','rajz',900,600,'100%'],
- ['Grafitceruza','HB · 2B · 4B','iroszer',900,1200,'66%'],
- ['Vázlatfüzet','A4 · 120 g/m²','rajz',900,1350,'60%'],
- ['Lyukasztó','2 lyuk · 10 lap','iroda',900,1350,'54%'],
- ['Fehér asztali készlet','7 darab','iroda',900,600,'96%'],
- ['Színes csipesz','vegyes · 24 db','iroda',900,675,'80%'],
- ['Pasztell boríték','DL · 5 szín','level',900,601,'88%'],
- ['Spirálfüzet','A5 · vonalas','fuzet',900,600,'100%'],
- ['Rózsaszín füzet','B5 · sima','fuzet',900,600,'78%'],
- ['Körzőkészlet','iskolai · 6 db','rajz',900,1350,'56%']
+ ['Légipostás boríték','C6 · 10 db','level'],
+ ['Fekete zsebnotesz','A6 · 96 lap','fuzet'],
+ ['Menta jegyzetfüzet','A5 · pontozott','fuzet'],
+ ['Kraft boríték és kártya','C6 · újrahasznosított','level'],
+ ['Iratcsipesz és toll','19 mm · arany','iroda'],
+ ['Réz gemkapocs','28 mm · 100 db','iroda'],
+ ['Színes ceruza','12 szín','rajz'],
+ ['Grafitceruza','HB · 2B · 4B','iroszer'],
+ ['Vázlatfüzet','A4 · 120 g/m²','rajz'],
+ ['Lyukasztó','2 lyuk · 10 lap','iroda'],
+ ['Fehér asztali készlet','7 darab','iroda'],
+ ['Színes csipesz','vegyes · 24 db','iroda'],
+ ['Pasztell boríték','DL · 5 szín','level'],
+ ['Spirálfüzet','A5 · vonalas','fuzet'],
+ ['Rózsaszín füzet','B5 · sima','fuzet'],
+ ['Körzőkészlet','iskolai · 6 db','rajz']
 ];
-const grid=document.getElementById('grid');
-const picked=new Set();
-grid.innerHTML=ITEMS.map((it,i)=>{const n=String(i+1).padStart(3,'0');const pn=String(i+1).padStart(2,'0');
-return `<article class="item" data-c="${it[2]}" data-i="${i}">
-  <span class="mono mute dim">[${it[1]}]</span>
-  <figure style="--w:${it[5]};--ar:${it[3]}/${it[4]}"><img src="img/p${pn}.jpg" width="${it[3]}" height="${it[4]}" alt="${it[0]}" loading="${i<10?'eager':'lazy'}" decoding="async"></figure>
-  <div class="meta"><span class="name">[${n}] <span>${it[0]}</span></span><button class="pick" aria-pressed="false" data-i="${i}">Félreteszem</button></div>
-</article>`}).join('');
+const NAMES={all:'A polcról',fuzet:'Füzetek',iroszer:'Írószer',iroda:'Iroda',rajz:'Rajz',level:'Levél, képeslap'};
+const CHECK='<svg class="ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6.5 4.8 9 10 3"/></svg>';
+const $=s=>document.querySelector(s), grid=$('#grid'), picked=new Set();
+let inForm=false;
+grid.innerHTML=ITEMS.map((it,i)=>`<article class="p" data-c="${it[2]}" data-i="${i}">
+  <div class="ph"><img src="img/p${String(i+1).padStart(2,'0')}.jpg" width="900" height="900" alt="${it[0]}" decoding="async"><span class="sel">${CHECK}Félretéve</span></div>
+  <h3>${it[0]}</h3><p class="fm">${it[1]}</p>
+  <button class="pick" data-i="${i}" aria-pressed="false">Félreteszem</button></article>`).join('');
 
-const $=s=>document.querySelector(s);
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1800)};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1700)};
 
-/* szűrő + nézet */
+function filter(f){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.f===f));
+  let n=0;grid.querySelectorAll('.p').forEach(p=>{const s=f==='all'||p.dataset.c===f;p.hidden=!s;if(s)n++});
+  $('#shown').textContent=n;$('#stitle').textContent=NAMES[f];
+}
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const f=b.dataset.f;let n=0;
-  grid.querySelectorAll('.item').forEach(el=>{const show=f==='all'||el.dataset.c===f;el.hidden=!show;if(show)n++});
-  $('#shown').textContent=n;
-  const top=$('#polc').getBoundingClientRect().top+scrollY-$('.bar').offsetHeight;
-  if(scrollY>top)scrollTo({top,behavior:'smooth'});
-}));
-document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  grid.classList.toggle('is-list',b.dataset.v==='list');
+  filter(b.dataset.f);
+  const y=$('#polc').getBoundingClientRect().top+scrollY-$('.tabs').offsetHeight-8;
+  if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:'smooth'});
 }));
 
-/* félretevés */
 function render(){
-  const ul=$('#chosen');const arr=[...picked];
-  ul.innerHTML=arr.length?arr.map(i=>`<li><span>${ITEMS[i][0]} <span class="mono mute">[${ITEMS[i][1]}]</span></span><button type="button" data-rm="${i}">Törlés</button></li>`).join('')
-   :'<li class="empty">Még üres. A polcon a „Félreteszem” gombbal adhat hozzá.</li>';
-  $('#cnt').textContent=arr.length;$('#cnt2').textContent=arr.length;
-  grid.querySelectorAll('.item').forEach(el=>{const on=picked.has(+el.dataset.i);el.classList.toggle('on',on);const b=el.querySelector('.pick');b.setAttribute('aria-pressed',on);b.textContent=on?'Félretéve':'Félreteszem'});
-  mbar();
+  const a=[...picked];
+  $('#list').innerHTML=a.length?a.map(i=>`<li><span>${ITEMS[i][0]}<small>${ITEMS[i][1]}</small></span><button type="button" data-rm="${i}">Törlés</button></li>`).join('')
+    :'<li class="empty">Még üres a lista.</li>';
+  $('#cnt').textContent=a.length;$('#cnt2').textContent=a.length;
+  grid.querySelectorAll('.p').forEach(p=>{const on=picked.has(+p.dataset.i);p.classList.toggle('on',on);const b=p.querySelector('.pick');b.setAttribute('aria-pressed',on);b.textContent=on?'Kiveszem':'Félreteszem'});
+  $('#mtxt').textContent=a.length+' tétel félretéve';
+  $('#mbar').classList.toggle('show',a.length>0&&!inForm);
 }
 grid.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const i=+b.dataset.i;
-  if(picked.has(i)){picked.delete(i)}else{picked.add(i);toast('Félretéve: '+ITEMS[i][0])}buzz();render()});
-$('#chosen').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;picked.delete(+b.dataset.rm);render()});
+  if(picked.has(i))picked.delete(i);else{picked.add(i);toast('Félretéve: '+ITEMS[i][0])}buzz();render()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){picked.delete(+b.dataset.rm);render()}});
 
-function bodyText(){
-  const lines=[...picked].map(i=>'- '+ITEMS[i][0]+' ('+ITEMS[i][1]+')');
-  const nev=$('#nev').value.trim(),tel=$('#tel').value.trim(),msg=$('#msg').value.trim();
-  return 'Kedves papír Bolt!\n\nKérem, tegyék félre nekem:\n'+(lines.join('\n')||'- (még nem választottam)')+(msg?'\n\nMegjegyzés: '+msg:'')+'\n\n'+(nev||'')+(tel?'\n'+tel:'');
-}
+const text=()=>{const l=[...picked].map(i=>'- '+ITEMS[i][0]+' ('+ITEMS[i][1]+')');const n=$('#nev').value.trim(),t=$('#tel').value.trim(),m=$('#msg').value.trim();
+  return 'Kedves papír Bolt!\n\nKérem, tegyék félre nekem:\n'+(l.join('\n')||'- (a megjegyzésben írom)')+(m?'\n\nMegjegyzés: '+m:'')+'\n\n'+n+(t?'\n'+t:'')};
 $('#sendMail').addEventListener('click',e=>{e.preventDefault();
-  if(!picked.size&&!$('#msg').value.trim()){toast('Válasszon a polcról vagy írjon megjegyzést');return}
-  location.href='mailto:merlerenata976@gmail.com?subject='+encodeURIComponent('Félretevés – papír Bolt')+'&body='+encodeURIComponent(bodyText())});
+  if(!picked.size&&!$('#msg').value.trim()){toast('Válasszon a polcról, vagy írjon megjegyzést');return}
+  location.href='mailto:merlerenata976@gmail.com?subject='+encodeURIComponent('Félretevés – papír Bolt')+'&body='+encodeURIComponent(text())});
 $('#sendSms').addEventListener('click',e=>{e.preventDefault();
-  const sep=/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?';
-  location.href='sms:+36306814118'+sep+'body='+encodeURIComponent(bodyText())});
-$('#copyMail').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText('merlerenata976@gmail.com');toast('E-mail-cím kimásolva')}catch(e){toast('merlerenata976@gmail.com')}buzz()});
+  location.href='sms:+36306814118'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(text())});
+$('#copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('merlerenata976@gmail.com');toast('E-mail-cím kimásolva')}catch(e){toast('merlerenata976@gmail.com')}buzz()});
+$('#nev').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#tel').focus()}});
+$('#tel').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#msg').focus()}});
 
-/* Enter: következő mező */
-['#nev','#tel'].forEach((s,k,a)=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(k===0?'#tel':'#msg').focus()}}));
+const formObs=new IntersectionObserver(es=>{inForm=es[0].isIntersecting;render()},{threshold:.1});
+formObs.observe($('#felretevo'));
 
-/* átalakuló alsó sáv (mobil) */
-let inForm=false;
-function mbar(){
-  const b=$('#mbtn'),l=$('#mlabel'),n=picked.size;
-  b.classList.toggle('has',n>0);
-  if(inForm){l.textContent=n?'Küldés · '+n:'Küldés';b.setAttribute('href','#')}
-  else{l.textContent=n?n+' félretéve':'Félretevés';b.setAttribute('href','#felretevo')}
-}
-$('#mbtn').addEventListener('click',e=>{if(inForm){e.preventDefault();$('#sendMail').click()}buzz()});
-new IntersectionObserver(es=>{es.forEach(en=>{inForm=en.isIntersecting;mbar()})},{threshold:.25}).observe($('#form'));
+const cards=$('#cards'),pips=[...document.querySelectorAll('#pips i')];
+const cardObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const k=[...cards.children].indexOf(en.target);pips.forEach((p,j)=>p.classList.toggle('on',j===k))}})},{root:cards,threshold:.6});
+[...cards.children].forEach(c=>cardObs.observe(c));
 
 render();
+}
 </script>
 </body>
 </html>
