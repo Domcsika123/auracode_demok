@@ -158,23 +158,26 @@ footer{background:var(--sand);padding:56px var(--pad) 40px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ===== tablet ===== */
+@media (max-width:1240px){
+  .bar{grid-template-columns:auto 1fr auto;height:64px;gap:8px}
+  .nav{display:none}
+  .menu-btn{display:flex;margin-left:-10px}
+  .brand{font-size:30px;justify-self:center}
+  section[id]{scroll-margin-top:64px}
+  .drawer{display:block;position:fixed;inset:64px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--pad) 24px;z-index:19;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
+  .drawer.open{opacity:1;visibility:visible;transform:none}
+  .drawer a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:var(--f3);font-weight:300}
+  .drawer .btn{margin-top:20px;font-family:var(--sans);font-size:var(--f4);font-weight:500;border:0;justify-content:center}
+}
 @media (max-width:1000px){
-  .nav{gap:26px}
   .tools .tel span:not(.ico){display:none}
   .prods{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
 }
 /* ===== mobil ===== */
 @media (max-width:760px){
-  .bar{grid-template-columns:auto 1fr auto;height:64px;gap:8px}
-  .nav{display:none}
-  .menu-btn{display:flex;margin-left:-10px}
-  .brand{font-size:26px;justify-self:center}
+  .brand{font-size:26px}
   .tools .tel{width:44px;height:44px;justify-content:center;margin-right:-10px}
   .tools .tel .ico{width:22px;height:22px}
-  .drawer{display:block;position:fixed;inset:64px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--pad) 24px;z-index:19;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
-  .drawer.open{opacity:1;visibility:visible;transform:none}
-  .drawer a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:var(--f3);font-weight:300}
-  .drawer .btn{margin-top:20px;font-family:var(--sans);font-size:var(--f4);font-weight:500;border:0;justify-content:center}
 
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-copy{padding:44px var(--pad) 40px}
