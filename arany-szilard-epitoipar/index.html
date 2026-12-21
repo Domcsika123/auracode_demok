@@ -13,7 +13,7 @@
   --bg:#f3f4f1;--ink:#111;--line:#111;--white:#fff;
   --blue:#4361ee;--yellow:#ffd23f;--coral:#ff7f66;--pink:#ff9fd6;--mint:#7fdcb4;
   --r:10px;
-  --f1:clamp(52px,8.4vw,112px); /* főcím */
+  --f1:clamp(52px,7vw,104px); /* főcím */
   --f2:clamp(34px,4.4vw,56px);  /* szekciócím */
   --f3:clamp(26px,2.6vw,34px);  /* kártyacím */
   --f4:18px;                    /* törzsszöveg */
@@ -64,7 +64,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .chip:hover span,.chip:focus-visible span{opacity:1}
 .chip--tile{width:150px;height:150px;border-radius:12px;background:
   linear-gradient(var(--white),var(--white)) 50% 0/6px 100% no-repeat,
-  linear-gradient(var(--white),var(--white)) 0 50%/100% 6px no-repeat,var(--blue);top:12%;left:7%;transform:rotate(-14deg)}
+  linear-gradient(var(--white),var(--white)) 0 50%/100% 6px no-repeat,var(--blue);top:9%;left:5%;transform:rotate(-14deg)}
 .chip--paint{width:120px;height:190px;border-radius:12px;background:linear-gradient(var(--yellow) 0 62%,var(--white) 62%);top:9%;right:8%;transform:rotate(11deg)}
 .chip--paint::after{content:"Napsárga";position:absolute;left:12px;bottom:12px;font-size:13px;font-weight:700;line-height:1.1}
 .chip--paint::before{content:"RAL 1018";position:absolute;left:12px;bottom:30px;font-size:11px}
@@ -148,6 +148,13 @@ legend{font-size:var(--f5);font-weight:500;margin-bottom:10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-size:16px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+@media (max-width:1320px){
+  .chip--tile{width:120px;height:120px;top:7%;left:4%}
+  .chip--paint{width:96px;height:152px;top:6%;right:4%}
+  .chip--brick{width:170px;height:78px;bottom:8%;left:3%}
+  .chip--board{width:140px;height:106px;bottom:8%;right:3%}
+  .hero-in{max-width:900px}
+}
 /* Tablet */
 @media (max-width:1080px){
   .nav{display:none}
@@ -173,6 +180,7 @@ legend{font-size:var(--f5);font-weight:500;margin-bottom:10px}
   .top-cta{margin-left:auto;padding:0 18px;gap:8px}
   .hero{min-height:0;display:block;text-align:left}
   .hero-in{padding:28px 18px 48px}
+  .br{display:none}
   .chips-m{display:flex;gap:clamp(8px,3vw,16px);padding:28px 18px 0;align-items:flex-end}
   .chip{position:relative;inset:auto;flex:none;box-shadow:4px 5px 0 var(--ink)}
   .chip span{display:none}
@@ -254,7 +262,7 @@ legend{font-size:var(--f5);font-weight:500;margin-bottom:10px}
     <a href="#hoszigeteles" class="chip chip--board" aria-label="Hőszigetelés"><span>hőszigetelés</span></a>
   </div>
   <div class="hero-in">
-    <h1>Csempe, festék, tégla. <em>Egy kézből.</em></h1>
+    <h1>Csempe, festék, tégla. <br class="br"><em>Egy kézből.</em></h1>
     <p>Arany Szilárd vagyok. Burkolok, festek, falazok és hőszigetelek, így egy felújításhoz nem kell három mestert összehangolnia.</p>
     <div class="hero-btns">
       <a class="btn btn--ink" href="#ajanlat">Ajánlatot kérek <svg class="ico"><use href="#i-arrow"/></svg></a>
