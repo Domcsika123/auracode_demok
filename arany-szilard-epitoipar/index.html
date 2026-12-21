@@ -58,23 +58,17 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hero p{max-width:720px;margin:28px auto 0;font-size:clamp(18px,1.7vw,22px);line-height:1.45}
 .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 
-/* Anyagminták (a hero ötlete) */
-.chip{position:absolute;z-index:1;display:block;border:1.5px solid var(--line);box-shadow:7px 8px 0 var(--ink);transition:transform .2s;-webkit-tap-highlight-color:transparent}
-.chip span{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-size:var(--f5);font-weight:500;white-space:nowrap;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:2px 10px;opacity:0;transition:opacity .2s}
+/* Kerek fotók a főcím körül (a hero ötlete) */
+.chip{position:absolute;z-index:1;display:block;width:var(--d,170px);height:var(--d,170px);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.chip::before{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:50%;background:var(--c);transform:translate(10px,10px)}
+.chip img{position:relative;width:100%;height:100%;border-radius:50%;border:1px solid var(--line);object-fit:cover}
+.chip span{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font-size:var(--f5);font-weight:500;white-space:nowrap;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:2px 10px;opacity:0;transition:opacity .2s}
 .chip:hover span,.chip:focus-visible span{opacity:1}
-.chip--tile{width:150px;height:150px;border-radius:12px;background:
-  linear-gradient(var(--white),var(--white)) 50% 0/6px 100% no-repeat,
-  linear-gradient(var(--white),var(--white)) 0 50%/100% 6px no-repeat,var(--blue);top:9%;left:5%;transform:rotate(-14deg)}
-.chip--paint{width:120px;height:190px;border-radius:12px;background:linear-gradient(var(--yellow) 0 62%,var(--white) 62%);top:9%;right:8%;transform:rotate(11deg)}
-.chip--paint::after{content:"Napsárga";position:absolute;left:12px;bottom:12px;font-size:13px;font-weight:700;line-height:1.1}
-.chip--paint::before{content:"RAL 1018";position:absolute;left:12px;bottom:30px;font-size:11px}
-.chip--brick{width:210px;height:96px;border-radius:8px;background:
-  linear-gradient(var(--line),var(--line)) 50% 0/1.5px 50% no-repeat,
-  linear-gradient(var(--line),var(--line)) 25% 100%/1.5px 50% no-repeat,
-  linear-gradient(var(--line),var(--line)) 75% 100%/1.5px 50% no-repeat,
-  linear-gradient(var(--line),var(--line)) 0 50%/100% 1.5px no-repeat,var(--coral);bottom:13%;left:5%;transform:rotate(9deg)}
-.chip--board{width:170px;height:130px;border-radius:8px;background:radial-gradient(circle,rgba(0,0,0,.22) 1.2px,transparent 1.6px) 0 0/12px 12px,var(--pink);bottom:12%;right:6%;transform:rotate(-10deg)}
-.chip:hover{transform:rotate(0) translate(-3px,-3px)}
+.chip:hover{transform:translate(-3px,-3px)}
+.chip--a{--d:180px;top:10%;left:6%}
+.chip--b{--d:140px;top:12%;right:8%}
+.chip--c{--d:130px;bottom:12%;left:9%}
+.chip--d{--d:190px;bottom:9%;right:5%}
 
 /* Szekciók */
 .sec{padding:120px 0}
@@ -149,10 +143,7 @@ legend{font-size:var(--f5);font-weight:500;margin-bottom:10px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:1320px){
-  .chip--tile{width:120px;height:120px;top:7%;left:4%}
-  .chip--paint{width:96px;height:152px;top:6%;right:4%}
-  .chip--brick{width:170px;height:78px;bottom:8%;left:3%}
-  .chip--board{width:140px;height:106px;bottom:8%;right:3%}
+  .chip--a{--d:140px;left:3%}.chip--b{--d:110px;right:4%}.chip--c{--d:104px;left:4%}.chip--d{--d:150px;right:3%}
   .hero-in{max-width:900px}
 }
 /* Tablet */
@@ -162,10 +153,7 @@ legend{font-size:var(--f5);font-weight:500;margin-bottom:10px}
   .card{grid-template-columns:minmax(0,1fr)}
   .disc{order:-1;width:150px;height:150px}
   .disc img{width:150px;height:150px}
-  .chip--tile{width:110px;height:110px;left:3%}
-  .chip--paint{width:90px;height:140px;right:3%}
-  .chip--brick{width:150px;height:70px;left:2%}
-  .chip--board{width:120px;height:92px;right:2%}
+  .chip--a{--d:110px}.chip--b{--d:90px}.chip--c{--d:86px}.chip--d{--d:118px}
 }
 /* Mobil */
 @media (max-width:760px){
@@ -181,14 +169,11 @@ legend{font-size:var(--f5);font-weight:500;margin-bottom:10px}
   .hero{min-height:0;display:block;text-align:left}
   .hero-in{padding:28px 18px 48px}
   .br{display:none}
-  .chips-m{display:flex;gap:clamp(8px,3vw,16px);padding:28px 18px 0;align-items:flex-end}
-  .chip{position:relative;inset:auto;flex:none;box-shadow:4px 5px 0 var(--ink)}
+  .chips-m{display:flex;gap:clamp(8px,3vw,14px);padding:28px 18px 0;align-items:flex-start}
+  .chip{position:relative;inset:auto;flex:none;--d:clamp(58px,19vw,76px)}
+  .chip::before{transform:translate(5px,5px)}
   .chip span{display:none}
-  .chip--tile{width:62px;height:62px;border-radius:8px;transform:rotate(-12deg)}
-  .chip--paint{width:52px;height:82px;transform:rotate(8deg)}
-  .chip--paint::after,.chip--paint::before{display:none}
-  .chip--brick{width:clamp(76px,24vw,96px);height:46px;transform:rotate(6deg)}
-  .chip--board{width:clamp(56px,17vw,70px);height:54px;transform:rotate(-9deg)}
+  .chip--b,.chip--d{margin-top:18px}
   .hero p{margin-left:0}
   .hero-btns{justify-content:flex-start;flex-direction:column}
   .hero-btns .btn{width:100%}
@@ -256,10 +241,10 @@ legend{font-size:var(--f5);font-weight:500;margin-bottom:10px}
 </script>
 <section class="hero">
   <div class="chips-m" aria-label="Szakmák">
-    <a href="#burkolas" class="chip chip--tile" aria-label="Burkolás"><span>burkolás</span></a>
-    <a href="#festes" class="chip chip--paint" aria-label="Festés"><span>festés</span></a>
-    <a href="#komuves" class="chip chip--brick" aria-label="Kőművesmunka"><span>kőművesmunka</span></a>
-    <a href="#hoszigeteles" class="chip chip--board" aria-label="Hőszigetelés"><span>hőszigetelés</span></a>
+    <a href="#burkolas" class="chip chip--a" style="--c:var(--blue)"><img src="img/burkolas.jpg" width="800" height="800" alt="Burkolás"><span>burkolás</span></a>
+    <a href="#festes" class="chip chip--b" style="--c:var(--yellow)"><img src="img/festes.jpg" width="800" height="800" alt="Festés"><span>festés</span></a>
+    <a href="#komuves" class="chip chip--c" style="--c:var(--coral)"><img src="img/komuves.jpg" width="800" height="800" alt="Kőművesmunka"><span>kőművesmunka</span></a>
+    <a href="#hoszigeteles" class="chip chip--d" style="--c:var(--pink)"><img src="img/hoszigeteles.jpg" width="800" height="800" alt="Hőszigetelés"><span>hőszigetelés</span></a>
   </div>
   <div class="hero-in">
     <h1>Csempe, festék, tégla. <br class="br"><em>Egy kézből.</em></h1>
