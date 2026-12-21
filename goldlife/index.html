@@ -3,361 +3,569 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goldlife – kipróbált digitális termékek, őszinte ajánlással</title>
-<meta name="description" content="A Goldlife digitális termékeket – online kurzusokat, e-könyveket, sablonokat és eszközöket – válogat, kipróbál és ajánl. Őszintén, átlátható partnerlinkekkel.">
+<title>Goldlife – a tudás az új arany</title>
+<meta name="description" content="Kipróbált online kurzusok, e-könyvek, sablonok és szoftverek egy helyen. A Goldlife csak azt ajánlja, ami átment a saját próbáján.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --page:#f3efe6;--ink:#14120e;
-  --bg:#0c0b09;--panel:#13120f;--panel2:#181713;--line:#26241e;--line2:#34312a;
-  --t1:#f5f2ea;--t2:#b9b3a5;--t3:#7d776a;--t4:#57524a;
-  --gold:#e2b857;--gold-ink:#1a1407;
-  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --bg:#f2f1ec;--ink:#000;--white:#fff;--mute:#5d5b55;
+  --gold:#f6c33b;--gold-d:#c98d12;--green:#0f5b49;--coral:#ff7559;--lilac:#c7b5ff;--sky:#a9d8f2;
+  --f:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --line:1px solid #000;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--page);color:var(--t1);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.i{width:14px;height:14px;flex:none;display:inline-block;vertical-align:middle}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.i{width:16px;height:16px;flex:none;display:inline-block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
 
-/* felső sáv a kereten kívül */
-.strip{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1440px;margin:0 auto;padding:14px 34px;color:var(--ink);font-size:13px}
-.strip b{font-weight:600}
-.strip span{color:#7a7363}
-.strip a{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+/* fejléc */
+.nav{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:var(--line);height:80px;display:flex;align-items:stretch}
+.logo{display:flex;align-items:center;gap:10px;padding:0 32px;font-size:30px;font-weight:700;letter-spacing:-.04em}
+.logo svg{width:34px;height:34px}
+.nav ul{display:flex;align-items:center;gap:6px;list-style:none;margin-left:24px;font-size:17px}
+.nav ul a{display:block;padding:10px 16px;border-radius:999px}
+.nav ul a:hover{background:var(--bg)}
+.nav ul a.on{background:#000;color:#fff}
+.nav-r{margin-left:auto;display:flex;align-items:stretch}
+.nav-r .tel{display:flex;align-items:center;padding:0 28px;border-left:var(--line);font-size:17px}
+.nav-r .cta{display:flex;align-items:center;padding:0 32px;background:#000;color:#fff;font-size:17px}
+.nav-r .cta:hover{background:var(--green)}
+.burger{display:none;width:64px;align-items:center;justify-content:center;border-left:var(--line)}
+.sheet{display:none}
 
-/* sötét keret */
-.frame{max-width:1440px;margin:0 auto 10px;background:var(--bg);border-radius:14px;overflow:hidden}
-.wrap{max-width:1100px;margin:0 auto;padding:0 34px}
-
-/* navigáció */
-.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1372px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.01em}
-.logo svg{width:22px;height:22px}
-.nav ul{display:flex;gap:28px;list-style:none;font-size:13px;color:var(--t2)}
-.nav ul a:hover,.nav ul a.on{color:var(--t1)}
-.nav-r{display:flex;align-items:center;gap:18px;font-size:13px}
-.nav-r .tel{color:var(--t2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;transition:transform .12s,background .15s}
-.btn:active{transform:scale(.97)}
-.btn-gold{background:var(--gold);color:var(--gold-ink)}
-.btn-gold:hover{background:#ecc56a}
-.btn-line{border:1px solid var(--line2);color:var(--t1)}
-.btn-line:hover{background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 32px;background:#000;color:#fff;border-radius:4px;font-size:18px;font-weight:500;transition:transform .1s,background .15s}
+.btn:hover{background:var(--green)}
+.btn:active{transform:translate(1px,1px)}
 
 /* hero */
-.hero{padding:118px 0 72px}
-.hero h1{font-size:56px;line-height:1.02;font-weight:600;letter-spacing:-.025em;max-width:1000px}
-.hero h1 em{font-style:normal;color:var(--t3)}
-.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:36px}
-.hero p{max-width:420px;color:var(--t2);font-size:15px}
-.hero .acts{display:flex;gap:10px;flex:none}
+.hero{position:relative;overflow-x:clip;padding:150px 0 170px;text-align:center}
+.hero h1{position:relative;z-index:2;font-size:104px;line-height:.98;font-weight:400;letter-spacing:-.035em}
+.hero p{position:relative;z-index:2;font-size:22px;line-height:1.45;max-width:640px;margin:28px auto 0}
+.hero-act{position:relative;z-index:2;display:flex;gap:16px;justify-content:center;margin-top:40px}
+.search{display:flex;align-items:center;height:56px;width:420px;background:var(--white);border:var(--line);border-radius:4px;padding:0 6px 0 22px}
+.search input{flex:1 1 auto;min-width:0;border:0;outline:0;background:none;font-size:18px}
+.search input::placeholder{color:#8a877f}
+.search button{width:44px;height:44px;border:var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none}
+.search button:hover{background:var(--gold)}
+.hero small{position:relative;z-index:2;display:block;margin-top:22px;font-size:15px;color:var(--mute)}
+.coin{position:absolute;z-index:1;animation:bob 7s ease-in-out infinite}
+.coin svg{display:block;width:100%;height:auto}
+@keyframes bob{50%{translate:0 -14px}}
+.c1{width:230px;left:3%;top:70px;rotate:-28deg}
+.c2{width:150px;right:8%;top:56px;rotate:16deg;animation-delay:-2s}
+.c3{width:300px;left:-70px;bottom:-40px;rotate:12deg;animation-delay:-4s}
+.c4{width:250px;right:-40px;bottom:120px;rotate:62deg;animation-delay:-1s}
+.c5{width:200px;right:24%;bottom:-110px;rotate:-38deg;animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){.coin,.track-row{animation:none!important}}
 
-/* termékablak – az oldal egyetlen nagy ötlete */
-.app{margin:0 auto;max-width:1240px;padding:0 34px 0}
-.win{border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden;display:grid;grid-template-columns:210px minmax(0,1fr) 330px;min-height:520px;box-shadow:0 0 0 6px #0f0e0c}
-.side{border-right:1px solid var(--line);padding:16px 10px;font-size:13px}
-.ws{display:flex;align-items:center;gap:8px;padding:6px 8px 16px;font-weight:600}
-.ws i{width:18px;height:18px;border-radius:5px;background:var(--gold);display:block}
-.side h4{font:500 11px/1 var(--mono);color:var(--t4);text-transform:uppercase;letter-spacing:.04em;padding:14px 8px 8px}
-.side button{display:flex;width:100%;align-items:center;gap:9px;padding:7px 8px;border-radius:6px;color:var(--t2);text-align:left;min-height:32px}
-.side button:hover{background:var(--panel2);color:var(--t1)}
-.side button.on{background:#1f1d18;color:var(--t1)}
-.side button small{margin-left:auto;font:400 11px var(--mono);color:var(--t4)}
-.list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
-.list-h{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:46px;border-bottom:1px solid var(--line);font-size:13px}
-.list-h span{color:var(--t3);font:400 11px var(--mono)}
-.row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 18px;height:46px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;width:100%}
-.row:hover{background:var(--panel2)}
-.row.on{background:#1c1a16}
-.row .id{font:400 11px var(--mono);color:var(--t4)}
-.row .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t1)}
-.row .st{display:flex;align-items:center;gap:6px;color:var(--t3);font-size:12px}
-.row[hidden]{display:none}
-.mx{display:none;grid-column:2/-1;color:var(--t2);font-size:13px;line-height:1.55;padding:0 0 14px;white-space:normal}
-.det{padding:22px 22px;font-size:13px;display:flex;flex-direction:column}
-.det .k{font:400 11px var(--mono);color:var(--t4)}
-.det h3{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:6px 0 14px}
-.det p{color:var(--t2);line-height:1.6}
-.props{margin-top:18px;border-top:1px solid var(--line)}
-.props div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-.props dt{color:var(--t3)}
-.props dd{color:var(--t1)}
-.note{margin-top:auto;padding-top:18px;color:var(--t3);font-size:12px;line-height:1.5}
-.note b{color:var(--t2);font-weight:500}
+/* kínálat: kártyák */
+.bento{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:0 0 24px}
+.card{background:var(--white);border:var(--line);border-radius:24px;padding:40px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card h2{font-size:48px;line-height:1;font-weight:400;letter-spacing:-.03em}
+.card p{font-size:18px;line-height:1.5;max-width:380px;margin-top:18px}
+.b1{grid-column:span 7;min-height:500px}
+.b2{grid-column:span 5;min-height:500px}
+.b3{grid-column:span 5;min-height:440px}
+.b4{grid-column:span 7;min-height:440px}
+.mock{margin-top:auto;padding-top:36px}
 
-/* szekciók */
-.sec{padding:150px 0 0}
-.sec h2{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:760px}
-.sec h2 em{font-style:normal;color:var(--t3)}
-.lab{font:400 12px var(--mono);color:var(--t4);text-transform:uppercase;letter-spacing:.03em;margin-bottom:22px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-top:64px}
-.cell{padding:40px 34px 44px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-.cell+.cell{padding-left:34px;border-left:1px solid var(--line)}
-.cell:nth-child(3){padding-left:0;border-left:0}
-.cell p{font-size:18px;line-height:1.55;color:var(--t3);max-width:400px}
-.cell p b{color:var(--t1);font-weight:500}
-.num{font:400 12px var(--mono);color:var(--t4);padding-top:6px}
+/* kurzus makett */
+.player{border:var(--line);border-radius:14px;background:var(--white);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.player .scr{border-radius:13px 0 0 13px;background:var(--green);aspect-ratio:16/10;position:relative;display:flex;align-items:center;justify-content:center;border-right:var(--line)}
+.player .play{width:64px;height:64px;border-radius:50%;background:var(--gold);border:var(--line);display:flex;align-items:center;justify-content:center}
+.player .bar{position:absolute;left:16px;right:16px;bottom:14px;height:6px;border-radius:3px;background:#ffffff40}
+.player .bar i{display:block;width:38%;height:100%;border-radius:3px;background:var(--gold)}
+.lessons{list-style:none;font-size:14px}
+.lessons li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:var(--line)}
+.lessons li:last-child{border-bottom:0}
+.lessons b{font-weight:500}
+.lessons span{margin-left:auto;color:var(--mute);font-size:13px}
+.lessons .ok{width:18px;height:18px;border-radius:50%;border:var(--line);flex:none;display:flex;align-items:center;justify-content:center;background:var(--gold)}
+.lessons .no{width:18px;height:18px;border-radius:50%;border:var(--line);flex:none}
+.tag{position:absolute;z-index:3;right:-14px;top:-22px;background:var(--gold);border:var(--line);border-radius:10px;padding:10px 16px 10px 30px;font-weight:700;font-size:16px;rotate:9deg}
+.tag::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:var(--line);background:var(--white)}
 
-/* lépések: egy sor, vonallal */
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.flow div{padding:26px 22px 30px;border-right:1px solid var(--line);background:var(--panel)}
-.flow div:last-child{border-right:0}
-.flow .k{font:400 11px var(--mono);color:var(--gold)}
-.flow h3{font-size:15px;font-weight:500;margin:22px 0 6px}
-.flow p{font-size:13px;color:var(--t3);line-height:1.55}
+/* e-könyv makett */
+.books{position:relative;height:250px}
+.book{position:absolute;bottom:0;width:150px;height:210px;border:var(--line);border-radius:6px 12px 12px 6px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;line-height:1.02;letter-spacing:-.02em}
+.book small{font-size:11px;font-weight:500;letter-spacing:0}
+.book.k1{left:8%;background:var(--coral);font-size:22px;rotate:-8deg}
+.book.k2{left:32%;background:var(--lilac);font-size:24px;bottom:22px;z-index:2}
+.book.k3{left:56%;background:var(--green);color:#fff;font-size:22px;rotate:7deg}
 
-/* záró */
-.end{padding:170px 0 120px;text-align:center}
-.end h2{font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.025em;max-width:640px;margin:0 auto}
-.end p{color:var(--t2);max-width:440px;margin:18px auto 0}
-.sub{display:flex;gap:8px;max-width:420px;margin:34px auto 0}
-.sub input{flex:1 1 auto;min-width:0;height:44px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--t1);padding:0 18px;font:inherit;font-size:14px;outline:none}
+/* sablon makett */
+.tpl{border:var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+.tpl-h{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:var(--line);font-weight:500}
+.tpl-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tpl-g div{border-right:var(--line);border-bottom:var(--line);height:50px;padding:6px 8px;font-size:11px;color:var(--mute)}
+.tpl-g div:nth-child(5n){border-right:0}
+.tpl-g div:nth-last-child(-n+5){border-bottom:0}
+.tpl-g mark{display:block;margin-top:4px;border:var(--line);border-radius:4px;padding:1px 5px;font-size:11px;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m1{background:var(--gold)}.m2{background:var(--sky)}.m3{background:var(--coral)}
+
+/* szoftver makett */
+.soft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.app{border:var(--line);border-radius:14px;padding:18px}
+.app h4{font-size:14px;font-weight:500;margin-bottom:12px;display:flex;justify-content:space-between}
+.timer{font-size:44px;line-height:1;font-weight:500;letter-spacing:-.03em}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:var(--line);font-size:14px}
+.sw i{width:38px;height:22px;border-radius:11px;border:var(--line);position:relative;background:var(--white)}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;border:var(--line);background:var(--white)}
+.sw i.on{background:var(--gold)}
+.sw i.on::after{left:18px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:86px;margin-top:14px}
+.chart span{flex:1;border:var(--line);border-radius:4px 4px 0 0;background:var(--sky)}
+.chart span.h{background:var(--gold)}
+
+/* versenypálya */
+.track-sec{padding:120px 0 0;text-align:center}
+.track{position:relative;background:var(--gold);border:var(--line);border-radius:999px;height:340px;margin:0 32px}
+.track::before{content:"";position:absolute;inset:36px;border:var(--line);border-radius:999px}
+.st{position:absolute;display:flex;align-items:center;gap:10px;background:var(--gold);padding:0 14px;font-size:22px;font-weight:500;transform:translateY(-50%)}
+.st svg{width:18px;height:18px}
+.st.t1{top:36px;left:20%}.st.t2{top:36px;left:58%}
+.st.t3{top:calc(100% - 36px);left:58%}.st.t4{top:calc(100% - 36px);left:20%}
+.track .mid{position:absolute;left:50%;top:50%;width:170px;translate:-50% -50%;rotate:-12deg}
+.track-sec h2{font-size:56px;line-height:1.08;font-weight:400;letter-spacing:-.03em;max-width:880px;margin:64px auto 0}
+.track-sec p{font-size:18px;max-width:520px;margin:20px auto 32px}
+
+/* témák */
+.topics{padding:150px 0 40px;text-align:center;overflow:hidden}
+.topics h2{font-size:72px;line-height:1;font-weight:400;letter-spacing:-.035em}
+.topics>p{font-size:20px;margin-top:16px}
+.rows{margin-top:56px;display:flex;flex-direction:column;gap:14px}
+.track-row{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
+.track-row.rev{animation-direction:reverse;animation-duration:70s}
+.rows:hover .track-row{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.pill{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 8px;background:var(--white);border:var(--line);border-radius:999px;font-size:19px;white-space:nowrap}
+.pill:hover{background:var(--gold)}
+.pill i{width:36px;height:36px;border-radius:50%;border:var(--line);display:flex;align-items:center;justify-content:center;font-style:normal}
+.pill i svg{width:18px;height:18px}
+
+/* katalógus */
+.cat{padding-top:110px}
+.cat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.cat-h h2{font-size:56px;line-height:1;font-weight:400;letter-spacing:-.03em}
+.cat-h .search{width:380px}
+.chips{display:flex;gap:8px;margin:32px 0 28px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;padding:0 18px;border:var(--line);border-radius:999px;background:var(--white);font-size:16px}
+.chip.on{background:#000;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.prod{background:var(--white);border:var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod[hidden]{display:none}
+.cover{aspect-ratio:4/3;border-bottom:var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover small{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.cover b{font-size:30px;line-height:.98;font-weight:700;letter-spacing:-.03em;max-width:78%}
+.cover small,.cover b{position:relative;z-index:1}
+.cover .disc{position:absolute;right:-34px;top:-34px;width:100px;height:100px;border-radius:50%;border:var(--line);background:var(--gold)}
+.cover.dk{color:#fff}
+.prod .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-size:18px;line-height:1.25;font-weight:500}
+.prod .meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;font-size:14px}
+.ok-t{display:inline-flex;align-items:center;gap:6px}
+.ok-t.wip{color:var(--mute)}
+.more{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:var(--line);border-radius:4px;font-size:14px}
+.more:hover{background:var(--gold)}
+.prod .desc{font-size:15px;line-height:1.5;color:#2b2a27}
+.empty{display:none;padding:48px 0;text-align:center;font-size:20px}
+.empty button{text-decoration:underline}
+
+/* 0 Ft */
+.zero{padding:150px 0 140px;text-align:center}
+.zero h2{font-size:230px;line-height:.86;font-weight:500;letter-spacing:-.06em}
+.zero p{font-size:24px;line-height:1.35;max-width:560px;margin:34px auto 0}
+.zero small{display:block;font-size:15px;color:var(--mute);max-width:480px;margin:18px auto 0}
+
+/* lábléc */
+footer{background:#000;color:#fff}
+.ft{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:88px;padding-bottom:56px}
+.ft h2{font-size:48px;line-height:1.12;font-weight:400;letter-spacing:-.025em;max-width:520px}
+.sub{display:flex;margin-top:36px;max-width:460px;height:56px}
+.sub input{flex:1 1 auto;min-width:0;background:#000;border:1px solid #fff;border-right:0;padding:0 18px;font-size:17px;color:#fff;outline:0;border-radius:4px 0 0 4px}
 .sub input:focus{border-color:var(--gold)}
-.sub .btn{min-height:44px;padding:0 20px}
-.contact{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
-.contact .btn{min-height:40px}
+.sub button{width:64px;background:var(--gold);color:#000;border:1px solid var(--gold);border-radius:0 4px 4px 0;display:flex;align-items:center;justify-content:center}
+.ft ul{list-style:none;font-size:16px}
+.ft li{margin-bottom:12px}
+.ft li a:hover{color:var(--gold)}
+.ft h3{font-size:14px;font-weight:500;color:#9a978f;margin-bottom:18px}
+.ct a,.ct button{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:14px;text-align:left}
+.ct a:hover,.ct button:hover{color:var(--gold)}
+.fb{display:flex;justify-content:space-between;gap:24px;border-top:1px solid #333;padding-top:24px;padding-bottom:32px;font-size:14px;color:#9a978f}
+.fb .logo{padding:0;font-size:20px;color:#fff}
+.fb .logo svg{width:24px;height:24px}
 
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px;padding-top:56px;padding-bottom:64px;max-width:1100px}
-footer h3{font-size:13px;font-weight:500;margin-bottom:12px}
-footer li{list-style:none;font-size:13px;color:var(--t3);margin-bottom:8px}
-footer li a:hover{color:var(--t1)}
-footer .fine{font-size:12px;color:var(--t4);max-width:260px;margin-top:14px;line-height:1.5}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--t1);color:var(--ink);font-size:13px;font-weight:500;padding:10px 16px;border-radius:999px;transition:.2s;pointer-events:none;z-index:50}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.dots{display:none}
-.swipe{display:none}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 16px;opacity:0;background:#000;color:#fff;border:1px solid var(--gold);font-size:15px;padding:12px 18px;border-radius:999px;transition:.2s;pointer-events:none;z-index:60}
+.toast.show{opacity:1;translate:-50% 0}
+.dots,.swipe{display:none}
 
 /* tablet */
-@media (max-width:1080px){
-  .win{grid-template-columns:190px minmax(0,1fr)}
-  .det{display:none}
-  .row{height:auto;min-height:46px}
-  .row.on{padding-top:14px}
-  .row.on .mx{display:block;padding-top:6px}
-  .row.on .tt{white-space:normal}
+@media (max-width:1100px){
   .nav ul{display:none}
+  .hero h1{font-size:84px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .b1,.b2,.b3,.b4{grid-column:span 6}
+  .st{font-size:18px}.st.t1,.st.t4{left:12%}.st.t2,.st.t3{left:56%}
+  .zero h2{font-size:180px}
 }
 /* mobil */
-@media (max-width:720px){
-  .strip{padding:12px 16px;font-size:12px}
-  .strip span{display:none}
-  .frame{border-radius:12px;margin:0 6px 6px}
-  .wrap{padding:0 18px}
-  .nav .wrap{height:58px}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .nav{height:60px}
+  .logo{padding:0 16px;font-size:24px}
+  .logo svg{width:28px;height:28px}
   .nav-r .tel{display:none}
-  .hero{padding:64px 0 44px}
-  .hero h1{font-size:36px;line-height:1.06}
-  .hero-row{flex-direction:column;align-items:flex-start;gap:26px;margin-top:22px}
-  .hero .acts{width:100%;flex-direction:column}
-  .hero .acts .btn{min-height:48px}
-  .app{padding:0 10px}
-  .win{grid-template-columns:minmax(0,1fr);min-height:0}
-  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 0 0}
-  .side h4,.side .ws{display:none}
-  .cats{display:flex;overflow-x:auto;gap:4px;padding:0 10px 10px;scrollbar-width:none}
-  .cats::-webkit-scrollbar{display:none}
-  .side button{width:auto;flex:none;min-height:40px;padding:0 12px;border:1px solid var(--line)}
-  .side button.on{border-color:var(--line2)}
-  .list-h{padding:0 14px}
-  .row{grid-template-columns:48px minmax(0,1fr) auto;padding:0 14px;min-height:52px}
-  .row .st span{display:none}
-  .sec{padding:96px 0 0}
-  .sec h2{font-size:26px}
-  .grid2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-top:0;margin:40px -18px 0;padding:0 18px;scrollbar-width:none}
-  .grid2::-webkit-scrollbar{display:none}
-  .cell,.cell+.cell,.cell:nth-child(3){flex:0 0 84%;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:24px 20px 28px;background:var(--panel);flex-direction:column-reverse;gap:28px;min-height:220px}
-  .cell p{font-size:17px}
-  .dots{display:flex;gap:6px;margin-top:16px;align-items:center}
-  .dots i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s,background .2s}
-  .dots i.on{width:18px;background:var(--t2)}
-  .swipe{display:block;margin-left:auto;font:400 11px var(--mono);color:var(--t4)}
-  .flow{grid-template-columns:minmax(0,1fr);margin-top:40px}
-  .flow div{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:8px;padding:20px 18px}
-  .flow div:last-child{border-bottom:0}
-  .flow .k{grid-row:span 2;padding-top:3px}
-  .flow h3{margin:0 0 4px}
-  .end{padding:110px 0 80px}
-  .end h2{font-size:32px}
+  .nav-r .cta{padding:0 16px;font-size:15px}
+  .burger{display:flex}
+  .sheet{position:fixed;inset:60px 0 0 0;z-index:39;background:var(--white);padding:16px;flex-direction:column;gap:4px}
+  .sheet.open{display:flex}
+  .sheet a{display:flex;align-items:center;justify-content:space-between;min-height:64px;font-size:30px;letter-spacing:-.02em;border-bottom:var(--line)}
+  .sheet .btn{margin-top:20px;font-size:18px;border-bottom:0;min-height:56px;justify-content:center}
+  .hero{padding:70px 0 120px}
+  .hero h1{font-size:56px;line-height:1}
+  .hero p{font-size:18px;margin-top:20px}
+  .hero-act{flex-direction:column;gap:12px;margin-top:30px}
+  .hero-act .btn{width:100%}
+  .search,.cat-h .search{width:100%}
+  .c1{width:120px;left:-36px;top:20px}
+  .c2{width:96px;right:-30px;top:14px}
+  .c3{width:150px;left:-50px;bottom:-60px}
+  .c4{display:none}
+  .c5{width:120px;right:14%;bottom:-74px}
+  .bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .bento::-webkit-scrollbar{display:none}
+  .card{flex:0 0 88%;scroll-snap-align:center;padding:26px 22px;min-height:520px}
+  .card h2{font-size:36px}
+  .card p{font-size:16px;margin-top:12px}
+  .player{grid-template-columns:minmax(0,1fr)}
+  .player .scr{border-right:0;border-bottom:var(--line);border-radius:13px 13px 0 0}
+  .lessons li:nth-child(n+3){display:none}
+  .tag{right:-6px;top:-18px;font-size:14px}
+  .books{height:220px}
+  .book{width:118px;height:168px;padding:12px 10px}
+  .book.k1{font-size:18px;left:2%}.book.k2{font-size:19px;left:30%}.book.k3{font-size:18px;left:58%}
+  .tpl-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tpl-g div:nth-child(n+10){display:none}
+  .tpl-g div:nth-child(5n){border-right:var(--line)}
+  .tpl-g div:nth-child(3n){border-right:0}
+  .tpl-g div:nth-child(n+7){border-bottom:0}
+  .soft{grid-template-columns:minmax(0,1fr)}
+  .soft .app:last-child{display:none}
+  .dots{display:flex;align-items:center;gap:6px;margin-top:16px}
+  .dots i{width:8px;height:8px;border-radius:4px;border:var(--line);background:var(--white);transition:width .2s}
+  .dots i.on{width:22px;background:#000}
+  .swipe{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:14px;color:var(--mute)}
+  .track-sec{padding:90px 0 0}
+  .track{height:auto;margin:0 16px;border-radius:40px;padding:34px 26px}
+  .track::before{inset:14px;border-radius:30px}
+  .track .mid{display:none}
+  .st{position:relative;top:auto!important;left:auto!important;transform:none;display:flex;padding:14px 4px;font-size:20px;background:none;justify-content:flex-start}
+  .st+.st{border-top:var(--line)}
+  .st.t3,.st.t4{flex-direction:row-reverse;justify-content:flex-end}
+  .st svg{rotate:0deg!important}
+  .trk{display:flex;flex-direction:column}
+  .track-sec h2{font-size:34px;margin-top:44px}
+  .track-sec p{font-size:16px}
+  .topics{padding:100px 0 20px}
+  .topics h2{font-size:44px}
+  .topics>p{font-size:17px;padding:0 16px}
+  .pill{height:46px;font-size:17px}
+  .pill i{width:32px;height:32px}
+  .cat{padding-top:80px}
+  .cat-h h2{font-size:40px}
+  .chips{position:sticky;top:60px;z-index:5;background:var(--bg);margin:20px -16px 16px;padding:10px 16px;border-bottom:var(--line)}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .prod{flex-direction:row}
+  .cover{flex:0 0 38%;aspect-ratio:auto;min-height:170px;border-bottom:0;border-right:var(--line);padding:12px}
+  .cover b{font-size:17px;max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+  .cover small{font-size:10px}
+  .cover .disc{display:none}
+  .prod .bd{padding:12px 14px;min-width:0}
+  .prod .desc{font-size:14px}
+  .prod .meta{font-size:13px;gap:8px;flex-wrap:wrap}
+  .more{height:44px}
+  .zero{padding:100px 0 90px}
+  .zero h2{font-size:132px}
+  .zero p{font-size:19px}
+  .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 20px;padding-top:56px}
+  .ft>div:first-child{grid-column:1/-1}
+  .ft h2{font-size:34px}
+  .sub{height:56px}
+  .ct a,.ct button{font-size:16px;word-break:break-all}
+  .fb{flex-direction:column;gap:12px}
 }
 @media (max-width:359px){
-  .hero h1{font-size:32px}
-  .sec h2{font-size:24px}
-  .sub{flex-direction:column}
-  .sub .btn{min-height:48px}
-  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:40px}
-  footer .brand{grid-column:1/-1}
+  .hero h1{font-size:46px}
+  .zero h2{font-size:110px}
+  .nav-r .cta{padding:0 12px;font-size:14px}
+  .logo{font-size:21px;padding:0 12px}
 }
 </style>
 </head>
 <body>
 
-<div class="strip">
-  <p><b>Goldlife</b> <span>Digitális termékek, amelyeket előbb mi próbálunk ki.</span></p>
-  <a href="#ertesites">Új ajánlások e-mailben <svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="coin" viewBox="0 0 200 170">
+      <path d="M18 78 A82 58 0 0 0 182 78 L182 98 A82 58 0 0 1 18 98 Z" fill="#c98d12" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="78" rx="82" ry="58" fill="#f6c33b" stroke="#000" stroke-width="3"/>
+      <ellipse cx="100" cy="78" rx="64" ry="44" fill="none" stroke="#000" stroke-width="2"/>
+      <path transform="translate(100 78) scale(1 .7)" d="M0-38C5-8 8-5 38 0C8 5 5 8 0 38C-5 8-8 5-38 0C-8-5-5-8 0-38Z" fill="#000"/>
+    </symbol>
+    <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chev" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="srch" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="chk" viewBox="0 0 16 16"><path d="M4 8.3l2.6 2.5L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
 
-<div class="frame">
 <header class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Goldlife – vissza a tetejére">
-      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="#e2b857" stroke-width="1.5"/><path d="M12 5.5v13M5.5 12h13" stroke="#e2b857" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" fill="#e2b857"/></svg>
-      Goldlife
-    </a>
-    <ul>
-      <li><a href="#konyvtar">Könyvtár</a></li>
-      <li><a href="#hogyan">Hogyan válogatunk</a></li>
-      <li><a href="#ertesites">Kapcsolat</a></li>
-    </ul>
-    <div class="nav-r">
-      <a class="tel" href="tel:+36205960861">+36 20 596 0861</a>
-      <a class="btn btn-gold" href="#ertesites">Feliratkozom</a>
-    </div>
+  <a class="logo" href="#top" aria-label="Goldlife – vissza a tetejére"><svg><use href="#coin"/></svg>goldlife</a>
+  <ul>
+    <li><a href="#kinalat">Kínálat</a></li>
+    <li><a href="#hogyan">Hogyan válogatunk</a></li>
+    <li><a href="#ajanlasok">Ajánlások</a></li>
+    <li><a href="#hirlevel">Hírlevél</a></li>
+  </ul>
+  <div class="nav-r">
+    <a class="tel" href="tel:+36205960861">+36 20 596 0861</a>
+    <a class="cta" href="#ajanlasok">Böngészés</a>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" stroke="#000" stroke-width="1.6"/></svg></button>
   </div>
 </header>
+<nav class="sheet" id="sheet" aria-label="Mobil menü">
+  <a href="#kinalat">Kínálat <svg class="i"><use href="#arr"/></svg></a>
+  <a href="#hogyan">Hogyan válogatunk <svg class="i"><use href="#arr"/></svg></a>
+  <a href="#ajanlasok">Ajánlások <svg class="i"><use href="#arr"/></svg></a>
+  <a href="#hirlevel">Hírlevél <svg class="i"><use href="#arr"/></svg></a>
+  <a class="btn" href="tel:+36205960861">Hívás: +36 20 596 0861</a>
+</nav>
 
 <main id="top">
 <section class="hero">
+  <div class="coin c1"><svg viewBox="0 0 200 170"><use href="#coin"/></svg></div>
+  <div class="coin c2"><svg viewBox="0 0 200 170"><use href="#coin"/></svg></div>
+  <div class="coin c3"><svg viewBox="0 0 200 170"><use href="#coin"/></svg></div>
+  <div class="coin c4"><svg viewBox="0 0 200 170"><use href="#coin"/></svg></div>
+  <div class="coin c5"><svg viewBox="0 0 200 170"><use href="#coin"/></svg></div>
   <div class="wrap">
-    <h1>Digitális termékek, amik megérik az árukat. <em>Kipróbálva, őszintén ajánlva.</em></h1>
-    <div class="hero-row">
-      <p>Online kurzusok, e-könyvek, sablonok és szoftverek – mi végigcsináljuk, átolvassuk, használjuk, és csak azt ajánljuk, amit egy barátnak is szívesen mutatnánk.</p>
-      <div class="acts">
-        <a class="btn btn-gold" href="#konyvtar">Böngészem a könyvtárat</a>
-        <a class="btn btn-line" href="#hogyan">Hogyan válogatunk?</a>
+    <h1>A tudás<br>az új arany</h1>
+    <p>Online kurzusok, e-könyvek, sablonok és szoftverek. Mi előbb kipróbáljuk, te már csak a jót kapod.</p>
+    <div class="hero-act">
+      <a class="btn" href="#ajanlasok">Mutasd az ajánlásokat</a>
+      <form class="search" id="hs" role="search">
+        <input id="hq" type="search" placeholder="Mit tanulnál ma?" aria-label="Keresés az ajánlások között" enterkeyhint="search" autocomplete="off">
+        <button type="submit" aria-label="Keresés"><svg class="i"><use href="#srch"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="kinalat" aria-label="Kínálat">
+  <div class="bento" id="bento">
+    <article class="card b1">
+      <h2>Online kurzusok</h2>
+      <p>Videós tanfolyamok, amiket mi is végignéztünk. Csak az kerül be, amiből tényleg meg lehet tanulni valamit.</p>
+      <div class="mock">
+        <div class="player" style="position:relative">
+          <span class="tag">Kipróbálva</span>
+          <div class="scr"><div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M7 4l11 7-11 7z" fill="#000"/></svg></div><div class="bar"><i></i></div></div>
+          <ul class="lessons">
+            <li><i class="ok"><svg class="i" style="width:12px;height:12px"><use href="#chk"/></svg></i><b>Az ötlettől a tervig</b><span>12:40</span></li>
+            <li><i class="ok"><svg class="i" style="width:12px;height:12px"><use href="#chk"/></svg></i><b>Az első termék</b><span>18:05</span></li>
+            <li><i class="no"></i><b>Értékesítés</b><span>21:30</span></li>
+            <li><i class="no"></i><b>Automatizálás</b><span>15:12</span></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="app" id="konyvtar" aria-label="Goldlife könyvtár">
-  <div class="win">
-    <nav class="side" aria-label="Kategóriák">
-      <div class="ws"><i></i>Goldlife könyvtár</div>
-      <h4>Kategóriák</h4>
-      <div class="cats">
-        <button class="on" data-c="all">Minden <small>12</small></button>
-        <button data-c="kurzus">Online kurzusok <small>4</small></button>
-        <button data-c="ebook">E-könyvek <small>3</small></button>
-        <button data-c="sablon">Sablonok <small>3</small></button>
-        <button data-c="eszkoz">Szoftverek <small>2</small></button>
+    </article>
+    <article class="card b2">
+      <h2>E-könyvek</h2>
+      <p>Rövid, tömör olvasmányok egy-egy témáról, amik egy este alatt is hasznot hoznak.</p>
+      <div class="mock">
+        <div class="books">
+          <div class="book k1"><small>E-könyv</small>Írj eladó szöveget</div>
+          <div class="book k2"><small>E-könyv</small>A produktív hét</div>
+          <div class="book k3"><small>E-könyv</small>Hírlevél kezdőknek</div>
+        </div>
       </div>
-    </nav>
-    <div class="list">
-      <div class="list-h"><b id="lt">Minden ajánlás</b><span id="lc">12 tétel</span></div>
-      <div id="rows"></div>
+    </article>
+    <article class="card b3">
+      <h2>Sablonok</h2>
+      <p>Kész naptárak, táblázatok és tervezősablonok, amikkel órákat spórolsz.</p>
+      <div class="mock">
+        <div class="tpl">
+          <div class="tpl-h"><span>Tartalomnaptár</span><span>December</span></div>
+          <div class="tpl-g">
+            <div>H 14<mark class="m1">Poszt</mark></div><div>K 15</div><div>Sz 16<mark class="m2">Hírlevél</mark></div><div>Cs 17</div><div>P 18<mark class="m3">Videó</mark></div>
+            <div>H 21</div><div>K 22<mark class="m1">Poszt</mark></div><div>Sz 23</div><div>Cs 24</div><div>P 25</div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="card b4">
+      <h2>Szoftverek</h2>
+      <p>Alkalmazások, amiket napi szinten használunk – a munkához, a tanuláshoz, a pénzügyekhez.</p>
+      <div class="mock">
+        <div class="soft">
+          <div class="app"><h4><span>Időkövető</span><span>Ma</span></h4><div class="timer">2:47:12</div>
+            <div class="sw" style="margin-top:14px"><span>Emlékeztető</span><i class="on"></i></div>
+            <div class="sw"><span>Heti kimutatás</span><i class="on"></i></div></div>
+          <div class="app"><h4><span>Heti fókusz</span><span>óra</span></h4>
+            <div class="chart"><span style="height:40%"></span><span style="height:65%"></span><span class="h" style="height:90%"></span><span style="height:55%"></span><span style="height:72%"></span><span style="height:30%"></span><span style="height:20%"></span></div></div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><span class="swipe">Húzd oldalra <svg class="i"><use href="#arr"/></svg></span></div>
+</section>
+
+<section class="track-sec" id="hogyan">
+  <div class="track">
+    <div class="trk">
+      <span class="st t1">Felfedezzük <svg><use href="#chev"/></svg></span>
+      <span class="st t2">Kipróbáljuk <svg><use href="#chev"/></svg></span>
+      <span class="st t3"><svg style="rotate:180deg"><use href="#chev"/></svg> Értékeljük</span>
+      <span class="st t4"><svg style="rotate:180deg"><use href="#chev"/></svg> Ajánljuk</span>
     </div>
-    <aside class="det" aria-live="polite">
-      <span class="k" id="dk"></span>
-      <h3 id="dt"></h3>
-      <p id="dp"></p>
-      <dl class="props">
-        <div><dt>Kategória</dt><dd id="dc"></dd></div>
-        <div><dt>Kinek szól</dt><dd id="dw"></dd></div>
-        <div><dt>Állapot</dt><dd id="ds"></dd></div>
-      </dl>
-      <p class="note"><b>Átláthatóan:</b> ha a linkünkön keresztül vásárolsz, kis jutalékot kapunk. Neked ez semmivel nem kerül többe.</p>
-    </aside>
+    <div class="mid"><svg viewBox="0 0 200 170"><use href="#coin"/></svg></div>
+  </div>
+  <div class="wrap">
+    <h2>Nem mindent ajánlunk, amit lehet. Csak azt, ami átment a saját próbánkon.</h2>
+    <p>Megvesszük, végigcsináljuk, leírjuk az erősségeit és a gyengéit is. Ami nem éri meg az árát, az nem kerül be.</p>
+    <a class="btn" href="#ajanlasok">Lássuk, mi ment át</a>
   </div>
 </section>
 
-<section class="sec" id="hogyan">
-  <div class="wrap">
-    <p class="lab">Hogyan válogatunk</p>
-    <h2>Nem mindent ajánlunk, amit lehet. <em>Csak azt, ami átment a saját szűrőnkön.</em></h2>
-    <div class="grid2" id="rail">
-      <div class="cell"><p><b>Végigcsináljuk.</b> A kurzust végignézzük, a könyvet elolvassuk, a sablont egy valódi feladaton használjuk.</p><span class="num">01</span></div>
-      <div class="cell"><p><b>Leírjuk a gyengéit is.</b> Minden ajánlásnál ott van, kinek nem való, és mi hiányzott belőle.</p><span class="num">02</span></div>
-      <div class="cell"><p><b>Ár-érték alapján döntünk.</b> Egy drága termék csak akkor kerül be, ha tényleg többet ad, mint egy olcsóbb.</p><span class="num">03</span></div>
-      <div class="cell"><p><b>Nyíltan jelöljük a partnerlinket.</b> Tudod, hogy jutalékot kapunk – így a döntés a tiéd marad.</p><span class="num">04</span></div>
-    </div>
-    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><span class="swipe">Húzd oldalra</span></div>
-  </div>
+<section class="topics" aria-label="Témák">
+  <h2>Minden, ami előre visz</h2>
+  <p>Válassz egy témát, és megmutatjuk, mit ajánlunk hozzá.</p>
+  <div class="rows" id="rows"></div>
 </section>
 
-<section class="end" id="ertesites">
-  <div class="wrap">
-    <h2>Az új ajánlások elsőként hozzád érkeznek.</h2>
-    <p>Havonta egy rövid levél a legjobb új digitális termékekről. Nincs spam, bármikor leiratkozhatsz.</p>
-    <form class="sub" id="sub">
-      <input type="email" id="em" required placeholder="te@email.hu" inputmode="email" autocomplete="email" enterkeyhint="send" aria-label="E-mail-cím">
-      <button class="btn btn-gold" type="submit">Feliratkozom</button>
+<section class="cat wrap" id="ajanlasok">
+  <div class="cat-h">
+    <h2>Friss ajánlások</h2>
+    <form class="search" id="cs" role="search">
+      <input id="cq" type="search" placeholder="Keresés: kurzus, Notion, pénzügy…" aria-label="Keresés" enterkeyhint="search" autocomplete="off">
+      <button type="submit" aria-label="Keresés"><svg class="i"><use href="#srch"/></svg></button>
     </form>
-    <div class="contact">
-      <a class="btn btn-line" href="tel:+36205960861"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.2 2.5h2.6l1.2 3-1.6 1a8 8 0 0 0 4.1 4.1l1-1.6 3 1.2v2.6a1 1 0 0 1-1.1 1A11.5 11.5 0 0 1 2.2 3.6a1 1 0 0 1 1-1.1z"/></svg>+36 20 596 0861</a>
-      <button class="btn btn-line" id="copy" type="button"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1 1 0 0 0 10 2.5H3.5a1 1 0 0 0-1 1V10a1 1 0 0 0 1 1H5"/></svg>janos.b1550@gmail.com</button>
-    </div>
+  </div>
+  <div class="chips" id="chips" role="tablist">
+    <button class="chip on" data-c="all">Mind</button>
+    <button class="chip" data-c="kurzus">Online kurzusok</button>
+    <button class="chip" data-c="ebook">E-könyvek</button>
+    <button class="chip" data-c="sablon">Sablonok</button>
+    <button class="chip" data-c="eszkoz">Szoftverek</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Erre még nincs ajánlásunk. <button type="button" id="reset">Mutasd mindet</button></p>
+</section>
+
+<section class="zero">
+  <div class="wrap">
+    <h2>0&nbsp;Ft</h2>
+    <p>Ennyivel fizetsz többet, ha a mi ajánlásunkon keresztül vásárolsz.</p>
+    <small>A linkjeink egy része partnerlink: ha rajtuk keresztül vásárolsz, kis jutalékot kapunk az eladótól. Ebből tartjuk fenn az oldalt – és ezért éri meg nekünk is őszintének lenni.</small>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="brand">
-      <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="#e2b857" stroke-width="1.5"/><path d="M12 5.5v13M5.5 12h13" stroke="#e2b857" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" fill="#e2b857"/></svg>Goldlife</a>
-      <p class="fine">Az oldalon szereplő linkek egy része partnerlink. Ha ezeken keresztül vásárolsz, jutalékot kapunk, az ár neked nem változik.</p>
+<footer id="hirlevel">
+  <div class="wrap ft">
+    <div>
+      <h2>Iratkozz fel, és havonta elküldjük a legjobb új ajánlásokat.</h2>
+      <form class="sub" id="sub">
+        <input type="email" id="em" required placeholder="E-mail-címed" inputmode="email" autocomplete="email" enterkeyhint="send" aria-label="E-mail-cím">
+        <button type="submit" aria-label="Feliratkozás"><svg class="i" style="width:20px;height:20px"><use href="#arr"/></svg></button>
+      </form>
     </div>
-    <div><h3>Könyvtár</h3><ul><li><a href="#konyvtar">Online kurzusok</a></li><li><a href="#konyvtar">E-könyvek</a></li><li><a href="#konyvtar">Sablonok</a></li><li><a href="#konyvtar">Szoftverek</a></li></ul></div>
-    <div><h3>Goldlife</h3><ul><li><a href="#hogyan">Hogyan válogatunk</a></li><li><a href="#ertesites">Hírlevél</a></li></ul></div>
-    <div><h3>Kapcsolat</h3><ul><li><a href="tel:+36205960861">+36 20 596 0861</a></li><li><a href="mailto:janos.b1550@gmail.com">E-mail</a></li><li>© 2026 Goldlife</li></ul></div>
+    <div>
+      <h3>Oldal</h3>
+      <ul><li><a href="#kinalat">Kínálat</a></li><li><a href="#hogyan">Hogyan válogatunk</a></li><li><a href="#ajanlasok">Ajánlások</a></li><li><a href="#hirlevel">Hírlevél</a></li></ul>
+    </div>
+    <div class="ct">
+      <h3>Kapcsolat</h3>
+      <a href="tel:+36205960861"><svg class="i"><use href="#arr"/></svg>+36 20 596 0861</a>
+      <button type="button" id="copy"><svg class="i"><use href="#arr"/></svg>janos.b1550@gmail.com</button>
+    </div>
+  </div>
+  <div class="wrap fb">
+    <span class="logo"><svg><use href="#coin"/></svg>goldlife</span>
+    <span>© 2026 Goldlife · Az oldal egyes linkjei partnerlinkek.</span>
   </div>
 </footer>
-</div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
+const $=id=>document.getElementById(id);
 const D=[
- ["GL-112","kurzus","Online vállalkozás az alapoktól","Kezdőknek, akik szeretnének egy működő online bevételi forrást felépíteni.","Lépésről lépésre visz végig az ötlettől az első eladásig. Gyakorlati feladatok minden modul végén – nem csak elmélet.","Kipróbálva"],
- ["GL-109","kurzus","Közösségimédia-marketing a gyakorlatban","Kis vállalkozásoknak és egyéni márkáknak.","Rövid, jól szerkesztett videók, konkrét posztolási tervvel. A hirdetéskezelős rész lehetne bővebb.","Kipróbálva"],
- ["GL-104","kurzus","Videóvágás telefonon, kezdőknek","Tartalomgyártóknak, akiknek nincs idejük asztali programokra.","Egy hétvége alatt végigvihető, és utána tényleg gyorsabban dolgozol.","Kipróbálva"],
- ["GL-101","kurzus","Személyes pénzügyek rendbetétele","Mindenkinek, aki átlátható havi költségvetést szeretne.","Egyszerű keretrendszer, letölthető táblázattal. Befektetési tanácsot nem ad – és nem is ígér.","Értékelés alatt"],
- ["GL-110","ebook","A produktív hét – e-könyv","Szabadúszóknak és otthonról dolgozóknak.","Rövid, egy este alatt elolvasható, azonnal használható heti tervezési módszer.","Kipróbálva"],
- ["GL-106","ebook","Írj eladó termékleírást","Webshop-tulajdonosoknak.","Sok példával, előtte–utána szövegekkel. A második fele kicsit ismétli az elsőt.","Kipróbálva"],
- ["GL-102","ebook","E-mail-marketing kezdőknek","Akik most indítják az első hírlevelüket.","Érthető, magyar nyelvű alapozó, sablon e-mailekkel a végén.","Kipróbálva"],
- ["GL-111","sablon","Tartalomnaptár-sablon (Notion)","Tartalomgyártóknak és kis csapatoknak.","Egy hónap tartalmát láthatóvá teszi egyetlen nézetben. Notion-fiók kell hozzá.","Kipróbálva"],
- ["GL-107","sablon","Canva-sabloncsomag közösségi médiához","Akik egységes, igényes posztokat szeretnének tervező nélkül.","Jól variálható, modern stílusú csomag. A színeket érdemes a saját márkádhoz igazítani.","Kipróbálva"],
- ["GL-103","sablon","Havi költségvetés-táblázat","Háztartásoknak és egyéni vállalkozóknak.","Google Táblázatban és Excelben is működik, automatikus összesítéssel.","Értékelés alatt"],
- ["GL-108","eszkoz","Jelszókezelő alkalmazás","Mindenkinek, aki sok fiókot használ.","Gyors, több eszközön szinkronizál, a családi csomag kifejezetten jó ár-értékű.","Kipróbálva"],
- ["GL-105","eszkoz","Online időkövető","Szabadúszóknak, akik óradíjban számláznak.","Egy kattintással indul, a heti kimutatás pont annyit mutat, amennyi kell.","Kipróbálva"]
+ ["kurzus","Online vállalkozás az alapoktól","Lépésről lépésre visz végig az ötlettől az első eladásig, gyakorlati feladatokkal minden modul végén.",1,"#0f5b49",1],
+ ["kurzus","Közösségimédia-marketing a gyakorlatban","Rövid, jól szerkesztett videók konkrét posztolási tervvel. A hirdetéskezelős rész lehetne bővebb.",1,"#ff7559",0],
+ ["kurzus","Videóvágás telefonon","Egy hétvége alatt végigvihető, és utána tényleg gyorsabban dolgozol.",1,"#c7b5ff",0],
+ ["kurzus","Személyes pénzügyek rendben","Egyszerű keretrendszer letölthető táblázattal. Befektetési tanácsot nem ad – és nem is ígér.",0,"#a9d8f2",0],
+ ["ebook","A produktív hét","Egy este alatt elolvasható, azonnal használható heti tervezési módszer.",1,"#c7b5ff",0],
+ ["ebook","Írj eladó termékleírást","Sok példa, előtte–utána szövegekkel. A második fele kicsit ismétli az elsőt.",1,"#ff7559",0],
+ ["ebook","E-mail-marketing kezdőknek","Érthető, magyar nyelvű alapozó, sablon e-mailekkel a végén.",1,"#0f5b49",1],
+ ["sablon","Tartalomnaptár Notionben","Egy hónap tartalmát egyetlen nézetben látod. Notion-fiók kell hozzá.",1,"#f6c33b",0],
+ ["sablon","Canva-csomag közösségi médiához","Jól variálható, modern sablonok – a színeket érdemes a saját márkádhoz igazítani.",1,"#a9d8f2",0],
+ ["sablon","Havi költségvetés-táblázat","Google Táblázatban és Excelben is működik, automatikus összesítéssel.",0,"#ff7559",0],
+ ["eszkoz","Jelszókezelő alkalmazás","Gyors, minden eszközön szinkronizál, a családi csomag kifejezetten jó ár-értékű.",1,"#000000",1],
+ ["eszkoz","Online időkövető","Egy kattintással indul, a heti kimutatás pont annyit mutat, amennyi kell.",1,"#f6c33b",0]
 ];
 const CN={kurzus:"Online kurzus",ebook:"E-könyv",sablon:"Sablon",eszkoz:"Szoftver"};
-const LT={all:"Minden ajánlás",kurzus:"Online kurzusok",ebook:"E-könyvek",sablon:"Sablonok",eszkoz:"Szoftverek"};
-const ok='<svg class="i" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#e2b857" stroke-width="1.4"/><path d="M5.3 8.2l1.8 1.7 3.6-3.7" stroke="#e2b857" stroke-width="1.4"/></svg>';
-const wip='<svg class="i" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#7d776a" stroke-width="1.4"/><path d="M8 2a6 6 0 0 1 0 12z" fill="#7d776a"/></svg>';
-const rows=document.getElementById('rows');
-rows.innerHTML=D.map((d,i)=>`<button class="row" data-i="${i}" data-c="${d[1]}"><span class="id">${d[0]}</span><span class="tt">${d[2]}</span><span class="st">${d[5]==="Kipróbálva"?ok:wip}<span>${d[5]}</span></span><span class="mx">${d[4]}</span></button>`).join('');
-const $=id=>document.getElementById(id);
-function show(i){const d=D[i];document.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));$('dk').textContent=d[0];$('dt').textContent=d[2];$('dp').textContent=d[4];$('dc').textContent=CN[d[1]];$('dw').textContent=d[3].replace(/\.$/,'').split(',')[0];$('ds').textContent=d[5]}
-rows.addEventListener('click',e=>{const r=e.target.closest('.row');if(r){show(+r.dataset.i);navigator.vibrate&&navigator.vibrate(8)}});
-document.querySelectorAll('.cats button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.cats button').forEach(x=>x.classList.toggle('on',x===b));
-  const c=b.dataset.c;let n=0,first=-1;
-  document.querySelectorAll('.row').forEach(r=>{const v=c==='all'||r.dataset.c===c;r.hidden=!v;if(v){n++;if(first<0)first=+r.dataset.i}});
-  $('lt').textContent=LT[c];$('lc').textContent=n+' tétel';show(first);
-}));
-show(0);
+const chk='<svg class="i"><use href="#chk"/></svg>';
+$('grid').innerHTML=D.map((d,i)=>`<article class="prod" data-c="${d[0]}" data-s="${(d[1]+' '+d[2]+' '+CN[d[0]]).toLowerCase()}">
+ <div class="cover${d[5]?' dk':''}" style="background:${d[4]}"><small>${CN[d[0]]}</small><b>${d[1]}</b>${d[4]==='#f6c33b'?'':'<span class="disc"></span>'}</div>
+ <div class="bd"><p class="desc">${d[2]}</p>
+ <div class="meta"><span class="ok-t${d[3]?'':' wip'}">${d[3]?chk+' Kipróbálva':'Értékelés alatt'}</span><button class="more" type="button">Megnézem <svg class="i" style="width:14px;height:14px"><use href="#arr"/></svg></button></div></div></article>`).join('');
 
-/* húzható sáv pöttyei */
-const rail=$('rail'),dots=[...document.querySelectorAll('#dots i')],cells=[...rail.children];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const k=cells.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===k))}}),{root:rail,threshold:[.6]});
-cells.forEach(c=>io.observe(c));
+let cat='all',q='';
+function apply(){let n=0;document.querySelectorAll('.prod').forEach(p=>{const v=(cat==='all'||p.dataset.c===cat)&&(!q||p.dataset.s.includes(q));p.hidden=!v;if(v)n++});$('empty').style.display=n?'none':'block'}
+function setCat(c){cat=c;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));apply()}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){setCat(b.dataset.c);buzz()}});
+$('cq').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();apply()});
+$('cs').addEventListener('submit',e=>{e.preventDefault();$('cq').blur()});
+$('hs').addEventListener('submit',e=>{e.preventDefault();const v=$('hq').value.trim();$('cq').value=v;q=v.toLowerCase();setCat('all');$('ajanlasok').scrollIntoView({behavior:'smooth'})});
+$('reset').addEventListener('click',()=>{$('cq').value='';q='';setCat('all')});
+$('grid').addEventListener('click',e=>{if(e.target.closest('.more')){toast('Ide kerül a termék partnerlinkje');buzz()}});
+
+/* témák sorai */
+const T=[["Vállalkozás","kurzus","#f6c33b"],["Marketing","kurzus","#ff7559"],["Notion","sablon","#c7b5ff"],["Produktivitás","ebook","#a9d8f2"],["Pénzügyek","kurzus","#f6c33b"],["Videó","kurzus","#ff7559"],["Írás","ebook","#c7b5ff"],["Hírlevél","ebook","#a9d8f2"],["Canva","sablon","#f6c33b"],["Időbeosztás","eszkoz","#ff7559"],["Biztonság","eszkoz","#c7b5ff"],["Táblázatok","sablon","#a9d8f2"]];
+const ic='<svg viewBox="0 0 16 16"><path d="M8 1.5C8.7 6 10 7.3 14.5 8 10 8.7 8.7 10 8 14.5 7.3 10 6 8.7 1.5 8 6 7.3 7.3 6 8 1.5z" fill="#000"/></svg>';
+const row=(arr,rev)=>{const h=arr.map(t=>`<button class="pill" data-q="${t[0]}" data-c="${t[1]}"><i style="background:${t[2]}">${ic}</i>${t[0]}</button>`).join('');return `<div class="track-row${rev?' rev':''}">${h}${h}</div>`};
+$('rows').innerHTML=row(T.slice(0,6),0)+row(T.slice(6),1)+row([...T.slice(3,9)].reverse(),0);
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;
+  const map={"Notion":"notion","Canva":"canva","Pénzügyek":"pénzügy","Hírlevél":"e-mail","Videó":"videó","Táblázatok":"táblázat","Biztonság":"jelszó","Időbeosztás":"idő","Írás":"szöveg","Marketing":"marketing","Vállalkozás":"vállalkozás","Produktivitás":"produktív"};
+  const v=map[b.dataset.q]||'';$('cq').value=v;q=v;setCat('all');$('ajanlasok').scrollIntoView({behavior:'smooth'});buzz()});
+
+/* kártyasáv pöttyei */
+const bento=$('bento'),cards=[...bento.children],dots=[...document.querySelectorAll('#dots i')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=cards.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===k))}}),{root:bento,threshold:.6});
+cards.forEach(c=>io.observe(c));
 
 /* aktív menüpont */
 const links=[...document.querySelectorAll('.nav ul a')];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['konyvtar','hogyan','ertesites'].forEach(id=>so.observe($(id)));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['kinalat','hogyan','ajanlasok','hirlevel'].forEach(id=>so.observe($(id)));
 
-/* toast, másolás, feliratkozás (e-mail visszaeséssel) */
+/* mobil menü */
+const sheet=$('sheet'),burger=$('burger');
+burger.addEventListener('click',()=>{const o=sheet.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+sheet.addEventListener('click',e=>{if(e.target.closest('a')){sheet.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+/* visszajelzések */
+function buzz(){navigator.vibrate&&navigator.vibrate(8)}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)}
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('janos.b1550@gmail.com');toast('E-mail-cím kimásolva')}catch(e){location.href='mailto:janos.b1550@gmail.com'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('janos.b1550@gmail.com');toast('E-mail-cím kimásolva');buzz()}catch(e){location.href='mailto:janos.b1550@gmail.com'}});
 $('sub').addEventListener('submit',e=>{e.preventDefault();const v=$('em').value.trim();
   location.href='mailto:janos.b1550@gmail.com?subject='+encodeURIComponent('Feliratkozás a Goldlife hírlevélre')+'&body='+encodeURIComponent('Szeretnék feliratkozni a Goldlife hírlevélre ezzel a címmel: '+v);
   toast('Megnyitjuk a levelezőt a feliratkozáshoz')});
