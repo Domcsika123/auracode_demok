@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldlife – kipróbált digitális termékek, őszinte ajánlással</title>
+<meta name="description" content="A Goldlife digitális termékeket – online kurzusokat, e-könyveket, sablonokat és eszközöket – válogat, kipróbál és ajánl. Őszintén, átlátható partnerlinkekkel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#f3efe6;--ink:#14120e;
+  --bg:#0c0b09;--panel:#13120f;--panel2:#181713;--line:#26241e;--line2:#34312a;
+  --t1:#f5f2ea;--t2:#b9b3a5;--t3:#7d776a;--t4:#57524a;
+  --gold:#e2b857;--gold-ink:#1a1407;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--t1);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.i{width:14px;height:14px;flex:none;display:inline-block;vertical-align:middle}
+
+/* felső sáv a kereten kívül */
+.strip{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1440px;margin:0 auto;padding:14px 34px;color:var(--ink);font-size:13px}
+.strip b{font-weight:600}
+.strip span{color:#7a7363}
+.strip a{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+
+/* sötét keret */
+.frame{max-width:1440px;margin:0 auto 10px;background:var(--bg);border-radius:14px;overflow:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:0 34px}
+
+/* navigáció */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1372px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.logo svg{width:22px;height:22px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:13px;color:var(--t2)}
+.nav ul a:hover,.nav ul a.on{color:var(--t1)}
+.nav-r{display:flex;align-items:center;gap:18px;font-size:13px}
+.nav-r .tel{color:var(--t2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--gold-ink)}
+.btn-gold:hover{background:#ecc56a}
+.btn-line{border:1px solid var(--line2);color:var(--t1)}
+.btn-line:hover{background:var(--panel2)}
+
+/* hero */
+.hero{padding:118px 0 72px}
+.hero h1{font-size:56px;line-height:1.02;font-weight:600;letter-spacing:-.025em;max-width:1000px}
+.hero h1 em{font-style:normal;color:var(--t3)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:36px}
+.hero p{max-width:420px;color:var(--t2);font-size:15px}
+.hero .acts{display:flex;gap:10px;flex:none}
+
+/* termékablak – az oldal egyetlen nagy ötlete */
+.app{margin:0 auto;max-width:1240px;padding:0 34px 0}
+.win{border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden;display:grid;grid-template-columns:210px minmax(0,1fr) 330px;min-height:520px;box-shadow:0 0 0 6px #0f0e0c}
+.side{border-right:1px solid var(--line);padding:16px 10px;font-size:13px}
+.ws{display:flex;align-items:center;gap:8px;padding:6px 8px 16px;font-weight:600}
+.ws i{width:18px;height:18px;border-radius:5px;background:var(--gold);display:block}
+.side h4{font:500 11px/1 var(--mono);color:var(--t4);text-transform:uppercase;letter-spacing:.04em;padding:14px 8px 8px}
+.side button{display:flex;width:100%;align-items:center;gap:9px;padding:7px 8px;border-radius:6px;color:var(--t2);text-align:left;min-height:32px}
+.side button:hover{background:var(--panel2);color:var(--t1)}
+.side button.on{background:#1f1d18;color:var(--t1)}
+.side button small{margin-left:auto;font:400 11px var(--mono);color:var(--t4)}
+.list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.list-h{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:46px;border-bottom:1px solid var(--line);font-size:13px}
+.list-h span{color:var(--t3);font:400 11px var(--mono)}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 18px;height:46px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;width:100%}
+.row:hover{background:var(--panel2)}
+.row.on{background:#1c1a16}
+.row .id{font:400 11px var(--mono);color:var(--t4)}
+.row .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t1)}
+.row .st{display:flex;align-items:center;gap:6px;color:var(--t3);font-size:12px}
+.row[hidden]{display:none}
+.mx{display:none;grid-column:2/-1;color:var(--t2);font-size:13px;line-height:1.55;padding:0 0 14px;white-space:normal}
+.det{padding:22px 22px;font-size:13px;display:flex;flex-direction:column}
+.det .k{font:400 11px var(--mono);color:var(--t4)}
+.det h3{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:6px 0 14px}
+.det p{color:var(--t2);line-height:1.6}
+.props{margin-top:18px;border-top:1px solid var(--line)}
+.props div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.props dt{color:var(--t3)}
+.props dd{color:var(--t1)}
+.note{margin-top:auto;padding-top:18px;color:var(--t3);font-size:12px;line-height:1.5}
+.note b{color:var(--t2);font-weight:500}
+
+/* szekciók */
+.sec{padding:150px 0 0}
+.sec h2{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:760px}
+.sec h2 em{font-style:normal;color:var(--t3)}
+.lab{font:400 12px var(--mono);color:var(--t4);text-transform:uppercase;letter-spacing:.03em;margin-bottom:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-top:64px}
+.cell{padding:40px 34px 44px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.cell+.cell{padding-left:34px;border-left:1px solid var(--line)}
+.cell:nth-child(3){padding-left:0;border-left:0}
+.cell p{font-size:18px;line-height:1.55;color:var(--t3);max-width:400px}
+.cell p b{color:var(--t1);font-weight:500}
+.num{font:400 12px var(--mono);color:var(--t4);padding-top:6px}
+
+/* lépések: egy sor, vonallal */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.flow div{padding:26px 22px 30px;border-right:1px solid var(--line);background:var(--panel)}
+.flow div:last-child{border-right:0}
+.flow .k{font:400 11px var(--mono);color:var(--gold)}
+.flow h3{font-size:15px;font-weight:500;margin:22px 0 6px}
+.flow p{font-size:13px;color:var(--t3);line-height:1.55}
+
+/* záró */
+.end{padding:170px 0 120px;text-align:center}
+.end h2{font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.025em;max-width:640px;margin:0 auto}
+.end p{color:var(--t2);max-width:440px;margin:18px auto 0}
+.sub{display:flex;gap:8px;max-width:420px;margin:34px auto 0}
+.sub input{flex:1 1 auto;min-width:0;height:44px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--t1);padding:0 18px;font:inherit;font-size:14px;outline:none}
+.sub input:focus{border-color:var(--gold)}
+.sub .btn{min-height:44px;padding:0 20px}
+.contact{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.contact .btn{min-height:40px}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px;padding-top:56px;padding-bottom:64px;max-width:1100px}
+footer h3{font-size:13px;font-weight:500;margin-bottom:12px}
+footer li{list-style:none;font-size:13px;color:var(--t3);margin-bottom:8px}
+footer li a:hover{color:var(--t1)}
+footer .fine{font-size:12px;color:var(--t4);max-width:260px;margin-top:14px;line-height:1.5}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--t1);color:var(--ink);font-size:13px;font-weight:500;padding:10px 16px;border-radius:999px;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dots{display:none}
+.swipe{display:none}
+
+/* tablet */
+@media (max-width:1080px){
+  .win{grid-template-columns:190px minmax(0,1fr)}
+  .det{display:none}
+  .row{height:auto;min-height:46px}
+  .row.on{padding-top:14px}
+  .row.on .mx{display:block;padding-top:6px}
+  .row.on .tt{white-space:normal}
+  .nav ul{display:none}
+}
+/* mobil */
+@media (max-width:720px){
+  .strip{padding:12px 16px;font-size:12px}
+  .strip span{display:none}
+  .frame{border-radius:12px;margin:0 6px 6px}
+  .wrap{padding:0 18px}
+  .nav .wrap{height:58px}
+  .nav-r .tel{display:none}
+  .hero{padding:64px 0 44px}
+  .hero h1{font-size:36px;line-height:1.06}
+  .hero-row{flex-direction:column;align-items:flex-start;gap:26px;margin-top:22px}
+  .hero .acts{width:100%;flex-direction:column}
+  .hero .acts .btn{min-height:48px}
+  .app{padding:0 10px}
+  .win{grid-template-columns:minmax(0,1fr);min-height:0}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:10px 0 0}
+  .side h4,.side .ws{display:none}
+  .cats{display:flex;overflow-x:auto;gap:4px;padding:0 10px 10px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .side button{width:auto;flex:none;min-height:40px;padding:0 12px;border:1px solid var(--line)}
+  .side button.on{border-color:var(--line2)}
+  .list-h{padding:0 14px}
+  .row{grid-template-columns:48px minmax(0,1fr) auto;padding:0 14px;min-height:52px}
+  .row .st span{display:none}
+  .sec{padding:96px 0 0}
+  .sec h2{font-size:26px}
+  .grid2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-top:0;margin:40px -18px 0;padding:0 18px;scrollbar-width:none}
+  .grid2::-webkit-scrollbar{display:none}
+  .cell,.cell+.cell,.cell:nth-child(3){flex:0 0 84%;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:24px 20px 28px;background:var(--panel);flex-direction:column-reverse;gap:28px;min-height:220px}
+  .cell p{font-size:17px}
+  .dots{display:flex;gap:6px;margin-top:16px;align-items:center}
+  .dots i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s,background .2s}
+  .dots i.on{width:18px;background:var(--t2)}
+  .swipe{display:block;margin-left:auto;font:400 11px var(--mono);color:var(--t4)}
+  .flow{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .flow div{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:8px;padding:20px 18px}
+  .flow div:last-child{border-bottom:0}
+  .flow .k{grid-row:span 2;padding-top:3px}
+  .flow h3{margin:0 0 4px}
+  .end{padding:110px 0 80px}
+  .end h2{font-size:32px}
+}
+@media (max-width:359px){
+  .hero h1{font-size:32px}
+  .sec h2{font-size:24px}
+  .sub{flex-direction:column}
+  .sub .btn{min-height:48px}
+  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:40px}
+  footer .brand{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <p><b>Goldlife</b> <span>Digitális termékek, amelyeket előbb mi próbálunk ki.</span></p>
+  <a href="#ertesites">Új ajánlások e-mailben <svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</div>
+
+<div class="frame">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Goldlife – vissza a tetejére">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="#e2b857" stroke-width="1.5"/><path d="M12 5.5v13M5.5 12h13" stroke="#e2b857" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" fill="#e2b857"/></svg>
+      Goldlife
+    </a>
+    <ul>
+      <li><a href="#konyvtar">Könyvtár</a></li>
+      <li><a href="#hogyan">Hogyan válogatunk</a></li>
+      <li><a href="#ertesites">Kapcsolat</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="tel" href="tel:+36205960861">+36 20 596 0861</a>
+      <a class="btn btn-gold" href="#ertesites">Feliratkozom</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Digitális termékek, amik megérik az árukat. <em>Kipróbálva, őszintén ajánlva.</em></h1>
+    <div class="hero-row">
+      <p>Online kurzusok, e-könyvek, sablonok és szoftverek – mi végigcsináljuk, átolvassuk, használjuk, és csak azt ajánljuk, amit egy barátnak is szívesen mutatnánk.</p>
+      <div class="acts">
+        <a class="btn btn-gold" href="#konyvtar">Böngészem a könyvtárat</a>
+        <a class="btn btn-line" href="#hogyan">Hogyan válogatunk?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="konyvtar" aria-label="Goldlife könyvtár">
+  <div class="win">
+    <nav class="side" aria-label="Kategóriák">
+      <div class="ws"><i></i>Goldlife könyvtár</div>
+      <h4>Kategóriák</h4>
+      <div class="cats">
+        <button class="on" data-c="all">Minden <small>12</small></button>
+        <button data-c="kurzus">Online kurzusok <small>4</small></button>
+        <button data-c="ebook">E-könyvek <small>3</small></button>
+        <button data-c="sablon">Sablonok <small>3</small></button>
+        <button data-c="eszkoz">Szoftverek <small>2</small></button>
+      </div>
+    </nav>
+    <div class="list">
+      <div class="list-h"><b id="lt">Minden ajánlás</b><span id="lc">12 tétel</span></div>
+      <div id="rows"></div>
+    </div>
+    <aside class="det" aria-live="polite">
+      <span class="k" id="dk"></span>
+      <h3 id="dt"></h3>
+      <p id="dp"></p>
+      <dl class="props">
+        <div><dt>Kategória</dt><dd id="dc"></dd></div>
+        <div><dt>Kinek szól</dt><dd id="dw"></dd></div>
+        <div><dt>Állapot</dt><dd id="ds"></dd></div>
+      </dl>
+      <p class="note"><b>Átláthatóan:</b> ha a linkünkön keresztül vásárolsz, kis jutalékot kapunk. Neked ez semmivel nem kerül többe.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="hogyan">
+  <div class="wrap">
+    <p class="lab">Hogyan válogatunk</p>
+    <h2>Nem mindent ajánlunk, amit lehet. <em>Csak azt, ami átment a saját szűrőnkön.</em></h2>
+    <div class="grid2" id="rail">
+      <div class="cell"><p><b>Végigcsináljuk.</b> A kurzust végignézzük, a könyvet elolvassuk, a sablont egy valódi feladaton használjuk.</p><span class="num">01</span></div>
+      <div class="cell"><p><b>Leírjuk a gyengéit is.</b> Minden ajánlásnál ott van, kinek nem való, és mi hiányzott belőle.</p><span class="num">02</span></div>
+      <div class="cell"><p><b>Ár-érték alapján döntünk.</b> Egy drága termék csak akkor kerül be, ha tényleg többet ad, mint egy olcsóbb.</p><span class="num">03</span></div>
+      <div class="cell"><p><b>Nyíltan jelöljük a partnerlinket.</b> Tudod, hogy jutalékot kapunk – így a döntés a tiéd marad.</p><span class="num">04</span></div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><span class="swipe">Húzd oldalra</span></div>
+  </div>
+</section>
+
+<section class="end" id="ertesites">
+  <div class="wrap">
+    <h2>Az új ajánlások elsőként hozzád érkeznek.</h2>
+    <p>Havonta egy rövid levél a legjobb új digitális termékekről. Nincs spam, bármikor leiratkozhatsz.</p>
+    <form class="sub" id="sub">
+      <input type="email" id="em" required placeholder="te@email.hu" inputmode="email" autocomplete="email" enterkeyhint="send" aria-label="E-mail-cím">
+      <button class="btn btn-gold" type="submit">Feliratkozom</button>
+    </form>
+    <div class="contact">
+      <a class="btn btn-line" href="tel:+36205960861"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.2 2.5h2.6l1.2 3-1.6 1a8 8 0 0 0 4.1 4.1l1-1.6 3 1.2v2.6a1 1 0 0 1-1.1 1A11.5 11.5 0 0 1 2.2 3.6a1 1 0 0 1 1-1.1z"/></svg>+36 20 596 0861</a>
+      <button class="btn btn-line" id="copy" type="button"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1 1 0 0 0 10 2.5H3.5a1 1 0 0 0-1 1V10a1 1 0 0 0 1 1H5"/></svg>janos.b1550@gmail.com</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="#e2b857" stroke-width="1.5"/><path d="M12 5.5v13M5.5 12h13" stroke="#e2b857" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" fill="#e2b857"/></svg>Goldlife</a>
+      <p class="fine">Az oldalon szereplő linkek egy része partnerlink. Ha ezeken keresztül vásárolsz, jutalékot kapunk, az ár neked nem változik.</p>
+    </div>
+    <div><h3>Könyvtár</h3><ul><li><a href="#konyvtar">Online kurzusok</a></li><li><a href="#konyvtar">E-könyvek</a></li><li><a href="#konyvtar">Sablonok</a></li><li><a href="#konyvtar">Szoftverek</a></li></ul></div>
+    <div><h3>Goldlife</h3><ul><li><a href="#hogyan">Hogyan válogatunk</a></li><li><a href="#ertesites">Hírlevél</a></li></ul></div>
+    <div><h3>Kapcsolat</h3><ul><li><a href="tel:+36205960861">+36 20 596 0861</a></li><li><a href="mailto:janos.b1550@gmail.com">E-mail</a></li><li>© 2026 Goldlife</li></ul></div>
+  </div>
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const D=[
+ ["GL-112","kurzus","Online vállalkozás az alapoktól","Kezdőknek, akik szeretnének egy működő online bevételi forrást felépíteni.","Lépésről lépésre visz végig az ötlettől az első eladásig. Gyakorlati feladatok minden modul végén – nem csak elmélet.","Kipróbálva"],
+ ["GL-109","kurzus","Közösségimédia-marketing a gyakorlatban","Kis vállalkozásoknak és egyéni márkáknak.","Rövid, jól szerkesztett videók, konkrét posztolási tervvel. A hirdetéskezelős rész lehetne bővebb.","Kipróbálva"],
+ ["GL-104","kurzus","Videóvágás telefonon, kezdőknek","Tartalomgyártóknak, akiknek nincs idejük asztali programokra.","Egy hétvége alatt végigvihető, és utána tényleg gyorsabban dolgozol.","Kipróbálva"],
+ ["GL-101","kurzus","Személyes pénzügyek rendbetétele","Mindenkinek, aki átlátható havi költségvetést szeretne.","Egyszerű keretrendszer, letölthető táblázattal. Befektetési tanácsot nem ad – és nem is ígér.","Értékelés alatt"],
+ ["GL-110","ebook","A produktív hét – e-könyv","Szabadúszóknak és otthonról dolgozóknak.","Rövid, egy este alatt elolvasható, azonnal használható heti tervezési módszer.","Kipróbálva"],
+ ["GL-106","ebook","Írj eladó termékleírást","Webshop-tulajdonosoknak.","Sok példával, előtte–utána szövegekkel. A második fele kicsit ismétli az elsőt.","Kipróbálva"],
+ ["GL-102","ebook","E-mail-marketing kezdőknek","Akik most indítják az első hírlevelüket.","Érthető, magyar nyelvű alapozó, sablon e-mailekkel a végén.","Kipróbálva"],
+ ["GL-111","sablon","Tartalomnaptár-sablon (Notion)","Tartalomgyártóknak és kis csapatoknak.","Egy hónap tartalmát láthatóvá teszi egyetlen nézetben. Notion-fiók kell hozzá.","Kipróbálva"],
+ ["GL-107","sablon","Canva-sabloncsomag közösségi médiához","Akik egységes, igényes posztokat szeretnének tervező nélkül.","Jól variálható, modern stílusú csomag. A színeket érdemes a saját márkádhoz igazítani.","Kipróbálva"],
+ ["GL-103","sablon","Havi költségvetés-táblázat","Háztartásoknak és egyéni vállalkozóknak.","Google Táblázatban és Excelben is működik, automatikus összesítéssel.","Értékelés alatt"],
+ ["GL-108","eszkoz","Jelszókezelő alkalmazás","Mindenkinek, aki sok fiókot használ.","Gyors, több eszközön szinkronizál, a családi csomag kifejezetten jó ár-értékű.","Kipróbálva"],
+ ["GL-105","eszkoz","Online időkövető","Szabadúszóknak, akik óradíjban számláznak.","Egy kattintással indul, a heti kimutatás pont annyit mutat, amennyi kell.","Kipróbálva"]
+];
+const CN={kurzus:"Online kurzus",ebook:"E-könyv",sablon:"Sablon",eszkoz:"Szoftver"};
+const LT={all:"Minden ajánlás",kurzus:"Online kurzusok",ebook:"E-könyvek",sablon:"Sablonok",eszkoz:"Szoftverek"};
+const ok='<svg class="i" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#e2b857" stroke-width="1.4"/><path d="M5.3 8.2l1.8 1.7 3.6-3.7" stroke="#e2b857" stroke-width="1.4"/></svg>';
+const wip='<svg class="i" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#7d776a" stroke-width="1.4"/><path d="M8 2a6 6 0 0 1 0 12z" fill="#7d776a"/></svg>';
+const rows=document.getElementById('rows');
+rows.innerHTML=D.map((d,i)=>`<button class="row" data-i="${i}" data-c="${d[1]}"><span class="id">${d[0]}</span><span class="tt">${d[2]}</span><span class="st">${d[5]==="Kipróbálva"?ok:wip}<span>${d[5]}</span></span><span class="mx">${d[4]}</span></button>`).join('');
+const $=id=>document.getElementById(id);
+function show(i){const d=D[i];document.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));$('dk').textContent=d[0];$('dt').textContent=d[2];$('dp').textContent=d[4];$('dc').textContent=CN[d[1]];$('dw').textContent=d[3].replace(/\.$/,'').split(',')[0];$('ds').textContent=d[5]}
+rows.addEventListener('click',e=>{const r=e.target.closest('.row');if(r){show(+r.dataset.i);navigator.vibrate&&navigator.vibrate(8)}});
+document.querySelectorAll('.cats button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.cats button').forEach(x=>x.classList.toggle('on',x===b));
+  const c=b.dataset.c;let n=0,first=-1;
+  document.querySelectorAll('.row').forEach(r=>{const v=c==='all'||r.dataset.c===c;r.hidden=!v;if(v){n++;if(first<0)first=+r.dataset.i}});
+  $('lt').textContent=LT[c];$('lc').textContent=n+' tétel';show(first);
+}));
+show(0);
+
+/* húzható sáv pöttyei */
+const rail=$('rail'),dots=[...document.querySelectorAll('#dots i')],cells=[...rail.children];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const k=cells.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===k))}}),{root:rail,threshold:[.6]});
+cells.forEach(c=>io.observe(c));
+
+/* aktív menüpont */
+const links=[...document.querySelectorAll('.nav ul a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['konyvtar','hogyan','ertesites'].forEach(id=>so.observe($(id)));
+
+/* toast, másolás, feliratkozás (e-mail visszaeséssel) */
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('janos.b1550@gmail.com');toast('E-mail-cím kimásolva')}catch(e){location.href='mailto:janos.b1550@gmail.com'}});
+$('sub').addEventListener('submit',e=>{e.preventDefault();const v=$('em').value.trim();
+  location.href='mailto:janos.b1550@gmail.com?subject='+encodeURIComponent('Feliratkozás a Goldlife hírlevélre')+'&body='+encodeURIComponent('Szeretnék feliratkozni a Goldlife hírlevélre ezzel a címmel: '+v);
+  toast('Megnyitjuk a levelezőt a feliratkozáshoz')});
+</script>
+</body>
+</html>
