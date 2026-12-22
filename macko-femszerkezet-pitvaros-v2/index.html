@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tollbólvasba – Maczkó Fémszerkezet, Pitvaros</title>
 <meta name="description" content="Kapu, kerítés, korlát, lépcső, előtető, autóbeálló, fémbútor és acélszerkezet egyedi méretre, rajz vagy ötlet alapján. Maczkó István, Pitvaros.">
-<meta name="theme-color" content="#0d4032">
+<meta name="theme-color" content="#a9c0cb">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
-:root{--moss:#0d4032;--pink:#f2b4c0;--bg:#edefee;--ink:#10231c;--mut:#56655f;--line:#c9cfcc;--m:36px;--gap:4px;--rail:56px;--s:14px;--b:17px;--l:clamp(27px,2.5vw,36px)}
+:root{--moss:#14523f;--steel:#2a3135;--sage:#c8d3cd;--bg:#edefee;--ink:#10231c;--mut:#56655f;--line:#c9cfcc;--m:36px;--gap:4px;--rail:56px;--s:14px;--b:17px;--l:clamp(27px,2.5vw,36px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--b)/1.45 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -24,30 +24,30 @@ h2,.h{font-weight:400;font-size:var(--l);line-height:1.14;letter-spacing:-.015em
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 18px;border:1px solid currentColor;background:none;font-size:var(--s);text-decoration:none;transition:background .15s,color .15s}
 .btn:active{transform:translateY(1px)}
-.fill{background:var(--moss);color:var(--pink);border-color:var(--moss)}
-@media(hover:hover){.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.hero .btn:hover{background:var(--pink);color:var(--moss);border-color:var(--pink)}}
+.fill{background:var(--moss);color:#fff;border-color:var(--moss)}
+@media(hover:hover){.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
 
-.top{position:absolute;z-index:3;left:0;right:0;top:20px;padding:0 var(--m);display:flex;align-items:flex-start;color:#fff}
-.logo{width:112px;height:112px;background:var(--pink);color:var(--moss);padding:14px 12px 11px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.top{position:absolute;z-index:3;left:0;right:0;top:20px;padding:0 var(--m);display:flex;align-items:flex-start}
+.logo{width:112px;height:112px;background:var(--moss);color:#fff;padding:14px 12px 11px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
 .logo svg:first-child{width:56px}.logo svg:last-child{width:100%}
 .top nav{display:flex;gap:44px;margin-left:48px}
 .top nav a,.tel{font-size:var(--s);text-decoration:none;display:flex;align-items:center;min-height:48px}
 .tel{margin-left:auto}
-.top a:not(.logo):hover{color:var(--pink)}
+.top a:not(.logo):hover{text-decoration:underline;text-underline-offset:5px}
 
-.hero{position:relative;min-height:var(--hero-h,720px);background:var(--moss);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero{position:relative;min-height:var(--hero-h,720px);background:#c3d1d6;overflow:hidden}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
-.hero img{object-fit:cover;object-position:50% 45%}
-.lead{position:relative;width:100%;padding:0 var(--m) 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.lead p{max-width:25em;line-height:1.35}
-.lead .btn{color:var(--pink)}
+.hero img{object-fit:cover;object-position:50% 100%}
+.lead{position:relative;padding:176px var(--m) 0}
+.lead h1{font-weight:500;font-size:clamp(54px,7.4vw,124px);line-height:.92;letter-spacing:-.045em}
+.lead p{max-width:22em;margin:26px 0 24px;line-height:1.4}
 
 .rail{position:sticky;top:0;z-index:5;background:var(--bg);padding:28px var(--m) 14px;margin-bottom:0;overflow-x:auto;scrollbar-width:none;display:flex}
 .rail::-webkit-scrollbar{display:none}
 .rail button{flex:none;height:var(--rail);padding:0 20px;display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-left-width:0;white-space:nowrap}
 .rail button:first-child{border-left-width:1px}
 .rail img{width:42px;height:36px;mix-blend-mode:multiply}
-.rail button[aria-pressed=true]{background:var(--moss);color:var(--pink);border-color:var(--moss)}
+.rail button[aria-pressed=true]{background:var(--moss);color:#fff;border-color:var(--moss)}
 .rail button[aria-pressed=true] img{display:none}
 .rail button:focus-visible,.tile:focus-visible,.ban:focus-visible{outline-offset:-4px}
 
@@ -57,12 +57,12 @@ h2,.h{font-weight:400;font-size:var(--l);line-height:1.14;letter-spacing:-.015em
 .tile img{width:100%;height:100%;object-fit:cover;transform:translateY(-3%) scale(1.07)}
 .tile span{position:absolute;left:14px;bottom:11px;font-size:var(--s);line-height:1.2}
 .tile{transition:background .2s}
-@media(hover:hover){.tile:hover{background:var(--pink)}}
-.tile:active{background:var(--pink)}
+@media(hover:hover){.tile:hover{background:#dfe7e3}}
+.tile:active{background:#dfe7e3}
 .ban{grid-column:span 2;aspect-ratio:auto;height:100%}
-.b-kapu{background:var(--moss);color:var(--pink)}.b-kert{background:var(--pink);color:var(--moss)}
-.ban .big{position:absolute;left:-9%;top:-62%;width:175%;color:#195443}
-.b-kert .big{left:-62%;top:-34%;color:#e9a2b1}
+.b-kapu{background:var(--steel);color:#fff}.b-kert{background:var(--sage);color:var(--moss)}
+.ban .big{position:absolute;left:-9%;top:-62%;width:175%;color:#363f44}
+.b-kert .big{left:-62%;top:-34%;color:#bac8c0}
 .ban .fg{position:absolute;inset:0;display:grid;place-items:center}.ban .fg svg{width:38%}
 .ban .out{position:absolute;right:20px;bottom:20px;border:1px solid;min-height:40px;padding:0 14px;display:flex;align-items:center;gap:10px;font-size:var(--s)}
 [hidden]{display:none!important}
@@ -77,7 +77,7 @@ h2,.h{font-weight:400;font-size:var(--l);line-height:1.14;letter-spacing:-.015em
 .card .hd{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
 .sq{width:46px;height:46px;flex:none;border:1px solid;background:none;display:grid;place-items:center;padding:0}
 @media(hover:hover){.sq:hover{background:currentColor}.sq:hover svg{filter:invert(1)}}
-.c1{grid-column:5/12;grid-row:1;align-self:start;background:var(--moss);color:var(--pink)}
+.c1{grid-column:5/12;grid-row:1;align-self:start;background:var(--moss);color:#fff}
 .c1 img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .c2{grid-column:2/8;grid-row:1;margin-top:400px;background:#dde1df;position:relative;align-self:start}
 .c2 img{aspect-ratio:1/1.05;object-fit:cover;object-position:50% 30%;width:100%}
@@ -95,7 +95,7 @@ legend,.f>span{font-size:var(--s);color:var(--mut);padding:0;margin-bottom:10px;
 .pick label{margin:0 -1px -1px 0;position:relative;cursor:pointer}
 .pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .pick span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid var(--line);font-size:var(--s);background:#fff}
-.pick input:checked+span{background:var(--moss);border-color:var(--moss);color:var(--pink)}
+.pick input:checked+span{background:var(--moss);border-color:var(--moss);color:#fff}
 .pick input:focus-visible+span{outline:2px solid var(--ink);outline-offset:-4px}
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .f>span{margin-bottom:6px}
@@ -112,8 +112,8 @@ legend,.f>span{font-size:var(--s);color:var(--mut);padding:0;margin-bottom:10px;
 .read a{display:flex;justify-content:space-between;gap:20px;padding:20px 0;text-decoration:none;line-height:1.3;min-height:92px}
 .read a svg{margin-top:4px}.read a:hover{text-decoration:underline;text-underline-offset:4px}
 
-.pipe{overflow:hidden;color:var(--moss)}.pipe svg{width:100%;min-width:900px;height:auto}
-footer{background:var(--moss);color:var(--pink);padding:56px var(--m) 32px}
+.pipe{overflow:hidden;color:var(--steel)}.pipe svg{width:100%;min-width:900px;height:auto}
+footer{background:var(--steel);color:#fff;padding:56px var(--m) 32px}
 .ft{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 0;font-size:var(--s);line-height:1.7}
 .ft>*{grid-column:span 3}.ft .w{width:190px}
 .ft a{text-decoration:none;display:inline-block}.ft a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -136,8 +136,7 @@ dialog::backdrop{background:rgba(6,30,23,.72)}
 :root{--m:14px;--rail:50px;--b:16px}
 .top{top:14px}.logo{width:88px;height:88px;padding:11px 9px 9px}.logo svg:first-child{width:44px}
 .top nav{display:none}.tel{border:1px solid;padding:0 16px;min-height:44px;gap:10px}
-.lead{flex-direction:column;align-items:stretch;gap:16px;padding-bottom:18px}.lead .btn{min-height:50px;background:var(--pink);color:var(--moss);border-color:var(--pink)}
-.hero img{object-position:50% 0}
+.lead{padding-top:122px;min-height:var(--hero-h,640px);display:flex;flex-direction:column;padding-bottom:16px}.lead h1{font-size:clamp(50px,16.4vw,78px)}.lead p{margin:14px 0 0;max-width:15em}.lead .btn{min-height:52px;margin-top:auto}
 .rail{padding-top:14px;padding-bottom:10px}.rail button{padding:0 16px;gap:10px;font-size:15px}.rail img{width:36px;height:31px}
 .tile span{left:10px;bottom:9px}
 .ban .out{right:12px;bottom:12px;padding:0 12px}.ban .fg svg{width:44%}
@@ -159,7 +158,8 @@ dialog{width:100%;margin:auto 0 0;max-height:92%}
 .dg img{aspect-ratio:1.55;object-fit:cover}
 .ban .fg{bottom:26px}
 }
-@media(max-width:350px){.tel span{display:none}}
+@media(min-width:1001px) and (max-height:760px){.lead{padding-top:142px}.lead h1{font-size:62px}.lead p{margin:14px 0}}
+@media(max-width:350px){.lead p{max-width:12.5em;font-size:15px}.tel span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -175,13 +175,13 @@ dialog{width:100%;margin:auto 0 0;max-height:92%}
 <main>
 <section class="hero">
   <picture>
-    <source media="(max-width:700px)" srcset="img/hero-m.webp" width="1080" height="2200">
-    <img src="img/hero.webp" width="2400" height="1400" alt="A Tollból vasba felirat hajlított, rózsaszínre festett acélcsőből, hosszú árnyékkal" fetchpriority="high">
+    <source media="(max-width:700px)" srcset="img/hero-m.webp" width="1080" height="2050">
+    <img src="img/hero.webp" width="2400" height="1400" alt="Fehér ház antracit acéllépcsővel, korláttal, pergolával, előtetővel és tolókapuval, látványterv" fetchpriority="high">
   </picture>
-  <h1 class="vh">Tollból vasba. Maczkó Fémszerkezet, Pitvaros</h1>
   <div class="lead">
-    <p>Lerajzolja, vagy csak elmondja. Kapu, korlát, beálló vagy bútor lesz belőle, vasból, az Ön méretére.</p>
-    <a class="btn" href="#ajanlat">Ajánlatot kérek <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <h1>Tollból<br>vasba.</h1>
+    <p>Lerajzolja, vagy csak elmondja. Megcsinálom acélból, az Ön házára mérve.</p>
+    <a class="btn fill" href="#ajanlat">Ajánlatot kérek <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
   </div>
 </section>
 
