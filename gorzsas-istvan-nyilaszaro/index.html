@@ -1,255 +1,220 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gorzsás István – nyílászáró és árnyékolástechnika</title>
-<meta name="description" content="Ablak, ajtó, redőny, zsaluzia, reluxa, napellenző és szúnyogháló. Gorzsás István e.v., +36 70 954 2728.">
-<meta name="theme-color" content="#1530c4">
-<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Gorzsás István – nyílászárók és árnyékolástechnika</title>
+<meta name="description" content="Ablakok, ajtók, redőnyök, zsaluziák és napellenzők. Gorzsás István e.v., 06 70 954 2728.">
+<meta name="theme-color" content="#150d08">
+<link rel="preload" href="fonts/as.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Homlokzat: kék alapon domborművű táblák, minden tábla úgy nyílik, ahogy a termék. */
-@font-face{font-family:HG;src:url(fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
-@font-face{font-family:HG;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-:root{--k:#1530c4;--t:#dfe2ea;--i:#0c1450;--g:4px;--xl:clamp(40px,8vw,118px);--l:clamp(24px,2.1vw,30px);--m:20px;--s:16px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--k);color:#fff;font:300 var(--s)/1.4 HG,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:300;list-style:none}
+@font-face{font-family:AS;src:url(fonts/as-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:AS;src:url(fonts/as.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201F,U+2026}
+@font-face{font-family:MC;src:url(fonts/marcellus.woff2) format("woff2");font-display:swap}
+:root{--ej:#150d08;--feny:#f7e3d2;--halk:#c3a48e;--eg:#efcdb3;--barna:#2b170c;--m:clamp(18px,9.5vw,152px);--nagy:clamp(31px,4.3vw,60px);--koz:clamp(18px,1.5vw,22px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--ej);color:var(--feny);font:300 16px/1.6 AS,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit;color:inherit;border-radius:0}
-button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
-img{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 8px var(--k)}
-.caps{text-transform:uppercase;font-size:var(--m);line-height:1.16;letter-spacing:-.005em}
-.tab{background:var(--t);color:var(--i);border-radius:6px;box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 #f4f5fa,inset 0 -1px 0 #b9bfd0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--k);color:#fff;border-radius:4px;font-weight:400;transition:transform .12s}
-.btn:active{transform:scale(.97)}
-.btn.o{background:none;color:var(--i);box-shadow:inset 0 0 0 1px var(--i)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+h1,h2{font-weight:240;font-size:var(--nagy);line-height:1.1;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance}
+h2+p,.hero p{font-size:var(--koz);line-height:1.5}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border:1px solid currentColor;border-radius:46px;font-size:14px;letter-spacing:.03em;transition:background .25s,color .25s}
+.pill:active{transform:scale(.97)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.1}
+
+/* hero */
+.hero{position:relative;min-height:var(--hero-h,640px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:#1d1009}
+.hero picture,.hero video{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img,.hero video{height:100%;object-fit:cover;object-position:50% 60%}
+.hero video{opacity:0;transition:opacity .8s}.hero video.megy{opacity:1}
+.hero:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#150d0800,#150d08e0 88%)}
+.hero>header,.hero>div{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:44px;padding:0 28px;height:76px;font-size:14px}
+.nev{font:400 22px/1 MC,serif;letter-spacing:.01em;margin-right:auto}
+header nav{display:flex;gap:36px;text-transform:uppercase;letter-spacing:.05em}
+header a{padding:12px 0}
+.cim{grid-row:3;padding:0 var(--m) 56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}
+.cim h1{grid-column:1/-1}
+.cim>div{display:flex;justify-content:space-between;align-items:center;gap:40px;padding-right:20px;grid-column:1/-1}
+.hero>.allj{position:absolute;z-index:2;right:16px;bottom:57px;width:44px;height:44px;display:grid;place-items:center}
+.allj .p,.all .allj .s{display:none}.all .allj .p{display:block}
+
+/* tömbök */
+.beljebb{padding:clamp(72px,8.4vw,130px) var(--m) 0}
+.beljebb h2{margin-top:34px}
+.beljebb p{max-width:36em;margin-top:14px;color:var(--halk)}
+.sav{padding-top:clamp(84px,10vw,150px)}
+.fej{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 40px;padding:0 var(--m);margin-bottom:38px}
+.fej p{color:var(--halk);max-width:34em}
+.fej h2,.fej p{grid-column:1}
+.nyil{grid-column:2;grid-row:1/3;display:flex;gap:6px}
+.nyil button{width:56px;height:64px;display:grid;place-items:center;transition:opacity .2s}
+.nyil button:disabled{opacity:.22}
+.sor{display:flex;gap:3px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;list-style:none;overscroll-behavior-x:contain}
+.sor::-webkit-scrollbar{display:none}
+.sor li{flex:0 0 42.6vw;scroll-snap-align:start;display:flex;flex-direction:column}
+.sor img{aspect-ratio:613/670;object-fit:cover}
+.sor h3{font-weight:300;font-size:var(--koz);text-transform:uppercase;letter-spacing:.03em;margin:22px 28px 4px}
+.sor p{margin:0 28px 14px;color:var(--halk);max-width:31em}
+.ker{margin:auto auto 0 28px;min-height:44px;padding:0;border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;font-size:14px;letter-spacing:.03em}
+.ker[aria-pressed=true]{color:#ffa45c}
+.lap{display:none}
+.telj{margin-top:clamp(84px,10vw,150px);position:relative}
+.telj img{aspect-ratio:2000/1040;object-fit:cover}
+.ketto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.ketto img{aspect-ratio:1;object-fit:cover}
+.ketto h2{margin:30px 28px 10px}
+.ketto p{margin:0 28px;color:var(--halk);max-width:29em}
+
+/* kérés: nappal */
+.keres{margin-top:clamp(84px,10vw,150px);background:var(--eg);color:var(--barna);padding:clamp(72px,8.4vw,130px) var(--m) 60px}
+.keres .be{max-width:32em;margin-top:14px}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:44px}
+fieldset{grid-column:1/-1;border:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:2px 30px}
+legend{padding:0;margin-bottom:6px;font-size:14px}
+fieldset button{padding:0;min-height:48px;font-size:var(--koz);opacity:.72;border-bottom:1px solid transparent;transition:opacity .2s}
+fieldset button[aria-pressed=true]{opacity:1;font-weight:400;border-color:currentColor}
+label{display:block;font-size:14px}
+label input{width:100%;height:50px;font-size:18px;border-bottom:1px solid #2b170c80;outline:0;padding:0}
+label input:focus{border-bottom:2px solid var(--barna)}
+.szeles{grid-column:1/-1}
+.gomb{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
+.keres .pill{background:var(--barna);color:var(--eg);border-color:var(--barna)}
+.link{min-height:44px;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;display:inline-flex;align-items:center}
+.uz{flex-basis:100%;min-height:1.6em;font-size:14px}
+footer{margin-top:80px;display:flex;flex-wrap:wrap;gap:8px 44px;align-items:center}
+footer .nev{color:var(--barna)}
+footer a,footer button{min-height:44px;display:inline-flex;align-items:center;padding:0}
+.apro{flex-basis:100%;font-size:14px;opacity:.75}
+.also{display:none}
+
+@media(hover:hover){.pill:hover{background:var(--feny);color:var(--ej)}.keres .pill:hover{background:#000;color:var(--eg)}header a:hover,.link:hover{opacity:.7}}
+@media(max-width:860px){
+ header{padding:0 18px;height:68px}header nav{display:none}.nev{font-size:21px}
+ .hero{grid-template-rows:auto auto 1fr}
+ .cim{display:contents}
+ .cim h1{grid-row:2;position:relative;z-index:1;padding:8px 18px 0}
+ .cim>div{display:block;grid-row:3;align-self:end;position:relative;z-index:1;padding:0 64px 26px 18px}
+ .cim .pill{margin-top:18px}
+ .hero>.allj{right:8px;bottom:27px}
+ .hero:after{inset:60% 0 0}
+ .beljebb{padding-left:0;padding-right:0}.beljebb h2,.beljebb p{margin-left:18px;margin-right:18px}
+ .fej{padding:0 18px;grid-template-columns:minmax(0,1fr);margin-bottom:26px}.nyil{display:none}
+ .sor{scroll-padding-left:18px;padding:0 18px}
+ .sor li{flex-basis:80vw}
+ .sor h3{margin:18px 0 4px}.sor p{margin:0 14px 8px 0}.ker{margin-left:0}
+ .lap{display:flex;margin:16px 18px 0}
+ .lap i{flex:1;height:1px;background:#f7e3d240;transition:background .3s}.lap i.itt{background:var(--feny);box-shadow:0 1px 0 var(--feny)}
+ .telj img{aspect-ratio:3/4}
+ .ketto{grid-template-columns:minmax(0,1fr)}.ketto h2{margin:24px 18px 8px}.ketto p{margin:0 18px 44px}
+ .ketto img{aspect-ratio:5/4}
+ .keres{margin-top:40px;padding-left:18px;padding-right:18px}
+ form{grid-template-columns:minmax(0,1fr);gap:26px}
+ fieldset{gap:0 24px}
+ .gomb .pill{width:100%;min-height:54px;font-size:16px}
+ .also{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 18px calc(8px + env(safe-area-inset-bottom));background:var(--eg);color:var(--barna);font-size:16px;visibility:hidden;transform:translateY(100%);transition:transform .3s,visibility .3s}
+ .also.van{visibility:visible;transform:none}
+ .also span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .also a{flex:none;min-height:46px;display:inline-flex;align-items:center;font-weight:500;text-decoration:underline;text-underline-offset:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="fent">
+ <picture><source media="(max-width:860px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="Nagy üvegfal zsaluziával: a lemezek között csíkokban esik be a naplemente" width="1600" height="900" fetchpriority="high"></picture>
+ <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+ <header>
+  <a class="nev" href="#fent">Gorzsás István</a>
+  <nav><a href="#nyilaszarok">Nyílászárók</a><a href="#arnyekolok">Árnyékolók</a><a href="#keres">Ajánlatkérés</a></nav>
+  <a href="tel:+36709542728">06 70 954 2728</a>
+ </header>
+ <div class="cim">
+  <h1>Ön dönti el, mennyi fény jön be</h1>
+  <div><p>Nyílászárók és árnyékolástechnika Gorzsás Istvántól.</p><a class="pill" href="#keres">Ajánlatot kérek</a></div>
+ </div>
+ <button class="allj" type="button" aria-label="Mozgókép megállítása"><svg class="s" width="18" height="18" viewBox="0 0 18 18"><path d="M6 3v12M12 3v12"/></svg><svg class="p" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z"/></svg></button>
+</section>
 
-<style>
-header{display:grid;grid-template-columns:1.1fr repeat(3,1fr) auto;gap:24px;padding:22px 32px 76px 64px;align-items:start}
-.logo{font-size:var(--l);line-height:1;letter-spacing:-.02em}
-.nav{display:flex;gap:12px}
-.nav svg{width:64px;height:78px;flex:none;fill:none;stroke:#fff;stroke-width:1}
-.nav b{font-weight:300;font-size:var(--l);line-height:1;letter-spacing:-.02em;display:block;margin-bottom:9px}
-.nav li a{display:block;line-height:1.2;font-size:var(--s)}
-.nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.hivo{font-size:var(--l);line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.hivo span{display:block;font-size:var(--s);letter-spacing:0;margin-top:9px}
-@media(max-width:1180px){header{grid-template-columns:1.2fr repeat(3,1fr);padding:22px 24px 48px}.hivo{display:none}}
-@media(max-width:860px){header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 26px}.nav{display:none}.hivo{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;box-shadow:inset 0 0 0 1px #fff;font-size:17px;letter-spacing:0}.hivo span,.hivo i{display:none}.logo{font-size:23px}}
-</style>
-<header id="fent">
-  <a class="logo" href="#fent">gorzsás<br>istván</a>
-  <nav class="nav" aria-label="Kínálat"><svg viewBox="0 0 64 78" aria-hidden="true"><path d="M4.500 6.500h55v65h-55zM9.500 11.500h20v55h-20zM34.500 11.500h20v55h-20zM30.500 40v10M1 74.500h62"/></svg><div><a href="#ablak"><b>nyílás</b></a><ul><li><a href="#ablak">ablak</a></li><li><a href="#bejarati">bejárati ajtó</a></li><li><a href="#tolo">teraszajtó</a></li></ul></div></nav>
-  <nav class="nav" aria-label="Árnyékolás"><svg viewBox="0 0 64 78" aria-hidden="true"><path d="M4.500 4.500h55v13h-55zM8.500 17.500v54M55.500 17.500v54M8.500 23.500h47M8.500 29.500h47M8.500 35.500h47M8.500 41.500h47M8.500 47.500h47M8.500 50.500h47M3 72.500h58"/></svg><div><a href="#redony"><b>árnyék</b></a><ul><li><a href="#redony">redőny</a></li><li><a href="#zsaluzia">zsaluzia</a></li><li><a href="#napellenzo">napellenző</a></li></ul></div></nav>
-  <nav class="nav" aria-label="Ajánlat"><svg viewBox="0 0 64 78" aria-hidden="true"><path d="M8.500 4.500h48v52h-48zM8.500 68.500h48M8.500 63v11M56.500 63v11M14 64.500l-5 4 5 4M51 64.500l5 4-5 4"/></svg><div><a href="#keres"><b>ajánlat</b></a><ul><li><a href="#meres">mit mérjen le</a></li><li><a href="#keres">kérés küldése</a></li><li><a href="#hol">kívül vagy belül</a></li></ul></div></nav>
-  <a class="hivo" href="tel:+36709542728" aria-label="Hívás: +36 70 954 2728">06 70 954 2728<span>hívás most</span></a>
-</header>
-
-<style>
-main{padding:0 var(--g)}
-.fej{padding:46px 24px 48px;text-align:center}
-.fej h1{font-size:var(--l);line-height:1.12;letter-spacing:-.02em;text-transform:none;margin-bottom:14px}
-.nw{white-space:nowrap}#napellenzo .belul img{object-position:50% 0}
-.fej p{max-width:760px;margin:auto;text-wrap:balance}
-.fej button{text-transform:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:6px 0;margin:-6px 0;font-weight:400}
-.fej button:hover,.fej button[aria-pressed=true]{background:var(--k);color:#fff;text-decoration:none;border-radius:3px}
-@media(max-width:860px){.fej{padding:28px 18px 30px}.fej .caps{font-size:17px;line-height:1.75}.fej button{padding:2px 0;margin:0}.fej h1{margin-bottom:10px}}
-
-.fal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);padding-top:var(--g)}
-.p{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--t);color:var(--i);perspective:1100px;isolation:isolate}
-.p .belul{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden;transition:visibility 0s .7s}
-.p .belul img{flex:1 1 0;height:0;object-fit:cover}
-.p .szov{background:var(--t);padding:14px 16px 16px}
-.p .szov h3{font-size:var(--m);line-height:1.15;margin-bottom:4px}
-.p .szov p{line-height:1.32;margin-bottom:12px}
-.p .szov div{display:flex;gap:8px}
-.p .lap{position:absolute;inset:0;width:100%;z-index:1;border-radius:6px;overflow:hidden;background:var(--t);transition:transform .75s cubic-bezier(.6,.02,.2,1),visibility 0s;backface-visibility:hidden}
-.p .lap img{width:100%;height:100%;object-fit:cover}
-.p .lap::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 #f4f5fa,inset 0 -1px 0 #b4bacd;pointer-events:none}
-.p .lap span{position:absolute;left:16px;top:12px;font-size:var(--m);line-height:1.15;color:var(--i)}
-.p .lap:active img{filter:brightness(.97)}
-.p.ny .belul{visibility:visible;transition-delay:0s}
-.p.ny .lap{visibility:hidden;transition:transform .75s cubic-bezier(.6,.02,.2,1),visibility 0s .75s}
-.p.ny.fel .lap{transform:translateY(-101%)}
-.p.ny.szarny .lap{transform:rotateY(-96deg)}
-.p .lap{transform-origin:0 50%}
-.p.ny.tol .lap{transform:translateX(-101%)}
-.p .csuk{position:absolute;right:8px;top:8px;width:44px;height:44px;background:var(--t);border-radius:4px;display:grid;place-items:center;z-index:1}
-.csuk svg{width:16px;height:16px;stroke:var(--i);fill:none;stroke-width:1.4}
-.p .nev{display:none}
-[data-kell="1"]{background:var(--i)!important}
-#sor{display:none}
-.keres{order:95;grid-column:3/5;grid-row:3/5;padding:28px;display:flex;flex-direction:column}
-.keres h2{font-size:var(--l);line-height:1.08;letter-spacing:-.02em;margin-bottom:10px}
-.keres ul{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;min-height:44px;align-items:center}
-.keres li button{min-height:44px;padding:0 14px;background:var(--k);color:#fff;border-radius:4px;font-weight:400;display:flex;align-items:center;gap:10px}
-.keres li svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.6}
-.keres form{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;grid-template-rows:auto auto 1fr auto}
-.keres label{display:flex;flex-direction:column;gap:2px;line-height:1.3}
-.keres .t{grid-column:1/-1}
-.keres input,.keres textarea{width:100%;min-height:46px;padding:10px 12px;background:#f4f5f9;border:1px solid #a9b0c6;border-radius:4px;font-size:16px;color:var(--i)}
-.keres textarea{flex:1;min-height:84px;resize:none}
-.keres input:focus,.keres textarea:focus{outline:2px solid var(--k);outline-offset:0;box-shadow:none}
-.kuld{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.kuld .btn{flex:1 1 190px}
-#uz{flex-basis:100%;min-height:22px}
-@media(min-width:861px) and (max-width:1180px){.fal{grid-template-columns:repeat(3,minmax(0,1fr))}.keres{grid-column:1/-1;grid-row:auto}}
-@media(max-width:860px){
- .fal{grid-template-columns:repeat(2,minmax(0,1fr))}
- .p .szov{display:none}
- .p .nev{display:block;position:absolute;left:0;bottom:0;background:var(--t);padding:8px 12px;border-radius:0 6px 0 0;font-size:17px;line-height:1.15}
- .p .lap span{font-size:17px;left:12px;top:10px}
- #sor.van{display:block;grid-column:1/-1;padding:16px 16px 18px}
- #sor h3{font-size:var(--l);line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
- #sor p{margin-bottom:14px}
- #sor div{display:flex;gap:8px}#sor .btn{flex:1}
- .keres{grid-column:1/-1;grid-row:auto;padding:24px 16px 20px;order:9999}
- .keres form{grid-template-rows:none}
-}
-@media(max-width:440px){.keres form{grid-template-columns:minmax(0,1fr)}}
-</style>
 <main>
-  <section class="fej tab">
-    <h1>Nyílászáró és árnyékolástechnika</h1>
-    <p class="caps">Zavarja <span class="nw"><button type="button" data-b="nap">a tűző nap</button>,</span> <span class="nw"><button type="button" data-b="huzat">a huzat</button>,</span> <span class="nw"><button type="button" data-b="lat">a belátás</button></span> vagy <span class="nw"><button type="button" data-b="szu">a szúnyog</button>?</span> Koppintson rá, és kinyílik, ami segít.</p>
-  </section>
+<section class="beljebb">
+ <picture><source media="(max-width:860px)" srcset="img/szoba-m.webp" width="900" height="1080"><img src="img/szoba.webp" alt="Üvegfalú sarok két fotellel, lemenő nap fényében" width="2000" height="1125" loading="lazy"></picture>
+ <h2>Ablak és árnyék együtt</h2>
+ <p>Az új ablaknál még könnyű helyet hagyni a redőnynek vagy a zsaluziának. Ezért érdemes a kettőt egyszerre megtervezni, akkor is, ha az árnyékoló csak később kerül fel.</p>
+</section>
 
-  <section class="fal" id="fal" aria-label="Kínálat">
-    <!-- a táblákat a script teszi be -->
-    <section class="keres tab" id="keres" aria-labelledby="kc">
-      <h2 id="kc">Kérjen árajánlatot</h2>
-      <ul id="lista" aria-live="polite"></ul>
-      <form id="urlap" novalidate>
-        <label for="f-nev">Név<input id="f-nev" name="name" autocomplete="name" enterkeyhint="next"></label>
-        <label for="f-hely">Település<input id="f-hely" name="city" autocomplete="address-level2" enterkeyhint="next"></label>
-        <label class="t" for="f-tel">Telefonszám<input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
-        <label class="t" for="f-meg">Méretek, darabszám, egyéb<textarea id="f-meg" name="note" placeholder="pl. 2 ablak, 150 × 140 cm, az egyik az utcára néz"></textarea></label>
-        <div class="kuld"><button class="btn" type="submit" data-m="sms">Küldés SMS-ben</button><button class="btn o" type="submit" data-m="mail">Küldés e-mailben</button><span id="uz" role="status"></span></div>
-      </form>
-    </section>
-    <div id="sor" class="tab" aria-live="polite"></div>
-  </section>
+<section class="sav" id="nyilaszarok"><div class="fej"><h2>Nyílászárók</h2><p>Ami elválasztja a kintet a benttől, és ami összenyitja.</p></div></section>
+<section class="telj"><picture><source media="(max-width:860px)" srcset="img/este-m.webp" width="900" height="1200"><img src="img/este.webp" alt="Emberek sziluettje egy osztott üvegfal előtt, naplementében" width="2000" height="1040" loading="lazy"></picture></section>
+<section class="sav" id="arnyekolok"><div class="fej"><h2>Árnyékolók</h2><p>Nyáron a hőt, este a kíváncsi tekinteteket tartják kint.</p></div></section>
 
-<style>
-.szel{padding:112px 24px 40px 60px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);align-items:end}
-.szel h2{grid-column:1/3;font-size:clamp(34px,4.6vw,66px);line-height:1;letter-spacing:-.035em;font-weight:200}
-.szel p{grid-column:3/5;max-width:520px;font-size:var(--m);line-height:1.3;padding-left:16px}
-.mer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-.mer figure{position:relative;overflow:hidden;background:#dfe2ea}
-.mer img{aspect-ratio:1;object-fit:cover}
-.mer figcaption{padding:4px 20px 24px;line-height:1.35}
-.mer b{display:block;font-weight:300;font-size:var(--l);line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
-@media(max-width:860px){.szel{display:block;padding:76px 16px 26px}.szel p{padding:14px 0 0}
- .mer{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--g)*-1);padding:0 var(--g);scrollbar-width:none}.mer::-webkit-scrollbar{display:none}
- .mer figure{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:var(--g)}.mer figcaption{padding:2px 16px 20px}}
-</style>
-  <section id="meres">
-    <div class="szel"><h2>Két méret, egy fotó.</h2><p>Ennyi elég az első egyeztetéshez. A végleges méretet a helyszíni felmérés adja, addig a mérőszalag és a telefon is megteszi.</p></div>
-    <div class="mer" tabindex="0" aria-label="Mit mérjen le">
-      <figure class="tab"><img src="img/r-meret-w.webp" width="760" height="760" loading="lazy" alt="Ablak, alatta a szélességet jelölő mérővonal"><figcaption><b>szélesség</b>A falnyílást mérje, ne a régi keretet. Fent, középen és lent, a legkisebb szám számít.</figcaption></figure>
-      <figure class="tab"><img src="img/r-meret-h.webp" width="760" height="760" loading="lazy" alt="Ablak, mellette a magasságot jelölő mérővonal"><figcaption><b>magasság</b>Bal és jobb oldalon is, a párkánytól a nyílás tetejéig. Itt is a kisebbet írja fel.</figcaption></figure>
-      <figure class="tab"><img src="img/r-foto.webp" width="760" height="760" loading="lazy" alt="Telefon, a kijelzőjén egy ablak"><figcaption><b>fotó</b>Szemből, kívülről és belülről. Látszódjon körülötte a fal, abból derül ki, mi hova fér.</figcaption></figure>
-    </div>
-  </section>
-
-<style>
-.ket{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
-.ket article{overflow:hidden;display:flex;flex-direction:column}
-.ket img{aspect-ratio:7/5;object-fit:cover}
-.ket div{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
-.ket h3{font-size:clamp(34px,4.6vw,66px);line-height:1;letter-spacing:-.035em;font-weight:200;margin-bottom:12px}
-.ket p{font-size:var(--m);line-height:1.3;max-width:520px}
-.ket ul{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:auto;padding-top:14px}
-.ket button{min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-@media(max-width:860px){.ket{grid-template-columns:minmax(0,1fr)}.ket div{padding:18px 16px 14px}}
-</style>
-  <section id="hol">
-    <div class="szel"><h2>Kívülre vagy belülre?</h2><p>Ez az első döntés. Más a dolguk, és sokszor együtt a legjobbak.</p></div>
-    <div class="ket">
-      <article class="tab"><img src="img/kint.webp" width="1400" height="1000" loading="lazy" alt="Lila házfal fehér, leengedett redőnnyel"><div><h3>kívülre</h3><p>A meleget még az üveg előtt állítja meg. Nyáron ettől marad hűvösebb a szoba.</p><ul><li><button type="button" data-n="redony">redőny</button></li><li><button type="button" data-n="zsaluzia">zsaluzia</button></li><li><button type="button" data-n="roletta">textilroló</button></li><li><button type="button" data-n="napellenzo">napellenző</button></li></ul></div></article>
-      <article class="tab"><img src="img/bent.webp" width="1400" height="1000" loading="lazy" alt="Napfény csíkjai egy szobában, reluxán át"><div><h3>belülre</h3><p>A fényt és a belátást szabályozza. Egyszerűbb felszerelni, és a szoba színeihez igazítható.</p><ul><li><button type="button" data-n="reluxa">reluxa</button></li><li><button type="button" data-n="savrolo">sávroló</button></li></ul></div></article>
-    </div>
-  </section>
-
-<style>
-.vege{margin-top:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);overflow:hidden;align-items:center}
-.vege img{aspect-ratio:1;object-fit:cover;height:100%}
-.vege div{padding:24px 32px}
-.vege a.nagy{display:block;font-size:var(--xl);font-weight:200;line-height:1;letter-spacing:-.045em;white-space:nowrap}
-.vege a:hover{color:var(--k)}
-.vege p{font-size:var(--m);line-height:1.3;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
-.vege p a,.vege p button{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-footer{padding:150px 32px 32px 60px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
-.sav{display:none}
-@media(max-width:860px){.vege{grid-template-columns:minmax(0,1fr);margin-top:80px}.vege img{aspect-ratio:3/2}.vege div{padding:14px 16px 20px}.vege a.nagy{font-size:clamp(34px,12.4vw,90px)}
- footer{padding:84px 16px 96px;flex-direction:column}
- .sav.van{display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;min-height:56px;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 16px;background:var(--i);color:#fff;border-radius:6px}
- .sav a{min-height:44px;display:flex;align-items:center;padding:0 18px;background:#fff;color:var(--i);border-radius:4px;font-weight:400}}
-</style>
-  <section class="vege tab" id="kapcsolat">
-    <img src="img/r-tel.webp" width="760" height="760" loading="lazy" alt="Kilincs és zár domborművön">
-    <div><a class="nagy" href="tel:+36709542728">06 70 954 2728</a><p><span>Gorzsás István e.v.</span><a href="mailto:e36gyemant@gmail.com">e36gyemant@gmail.com</a><button type="button" id="masol">cím másolása</button></p></div>
-  </section>
+<section class="telj ketto">
+ <div><img src="img/kivul.webp" alt="Csíkos napellenzők egy napsütötte homlokzaton" width="1200" height="1200" loading="lazy"><h2>Kívülre</h2><p>A nap még az üveg előtt megáll, ezért a szoba kevésbé melegszik fel. Ilyen a redőny, a zsaluzia és a napellenző.</p></div>
+ <div><img src="img/belul.webp" alt="Függönyön átszűrődő lemenő nap" width="1200" height="1200" loading="lazy"><h2>Belülre</h2><p>A fényt és a belátást szabályozza, és a homlokzathoz sem kell hozzányúlni. Ilyen a reluxa.</p></div>
+</section>
 </main>
-<footer><span>Gorzsás István e.v., nyílászáró és árnyékolástechnika</span><span>A fotók illusztrációk. Bemutató oldal, készítette: AuraCode</span></footer>
-<div class="sav" id="sav"><span></span><a href="#keres">Tovább</a></div>
+
+<section class="keres" id="keres">
+ <h2>Miben segíthetek?</h2>
+ <p class="be">Jelölje meg, mire van szüksége, és írja le röviden. A pontos méretet és árat a helyszíni felmérés adja.</p>
+ <form novalidate>
+  <fieldset><legend>Erre lenne szükségem</legend></fieldset>
+  <label>Név<input name="nev" autocomplete="name" enterkeyhint="next"></label>
+  <label>Telefonszám<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+  <label>Település<input name="hely" autocomplete="address-level2" enterkeyhint="next"></label>
+  <label class="szeles">Darabszám, nagyjábóli méret, bármi, amit tudni érdemes<input name="uzenet" enterkeyhint="done"></label>
+  <div class="gomb"><button class="pill" type="submit">Küldés SMS-ben</button><button class="link" type="button" id="mail">Inkább e-mailben küldöm</button><span class="uz" role="status"></span></div>
+ </form>
+ <footer><span class="nev">Gorzsás István</span><a href="tel:+36709542728">06 70 954 2728</a><button type="button" id="masol">e36gyemant@gmail.com</button><p class="apro">Gorzsás István e.v. A képek illusztrációk.</p></footer>
+</section>
+<div class="also" aria-live="polite"><span></span><a href="#keres">Tovább</a></div>
 
 <script>
-{
-const T=[ // id, név, nyílás módja, szöveg, kép leírása
-['ablak','ablak','szarny','Ha huzatos vagy párásodik, ideje cserélni. Bukó-nyíló kivitelben könnyebb szellőztetni.','Nyitott ablak, mögötte kert'],
-['redony','redőny','fel','Sötét, hűvös szoba nyáron, plusz védelem télen. Gurtnival vagy motorral mozog.','Zöld házfal fehér redőnnyel, előtte pad'],
-['bejarati','bejárati ajtó','szarny','Ez az első, amit a vendég megfog. Legyen szép, jól záródó és hőszigetelt.','Piros bejárati ajtó világos falon'],
-['napellenzo','napellenző','fel','Árnyék a terasz vagy a kirakat fölé, amikor kell. Utána feltekerhető.','Kék-fehér csíkos napellenző ablak fölött'],
-['zsaluzia','zsaluzia','fel','Állítható lamellák kívül: bejön a fény, kint marad a forróság és a kíváncsi tekintet.','Lamellák között beszűrődő napfény'],
-['tolo','teraszajtó','tol','Nem vesz el helyet a szobából, és egy mozdulattal kinyílik a kert.','Kék keretes tolóajtó terasszal'],
-['zsalugater','zsalugáter','szarny','Szellőzik, árnyékol, és arcot ad a háznak. Nyáron csukva is átjár rajta a levegő.','Fehér zsalugáter piros falon'],
-['reluxa','reluxa','fel','A lamellák dőlésével pontosan annyi fényt enged be, amennyi jólesik.','Reluxás ablak tulipánokkal'],
-['roletta','textilroló','fel','Feszes textil az ablak előtt. Letompítja a napot, de nem sötétít be teljesen.','Narancs textilroló fehér falon'],
-['belteri','beltéri ajtó','szarny','Csendesebb szobák, egységes lakás. A régi tok mérete itt is sokat számít.','Fehér beltéri ajtók, nyílás az étkezőre'],
-['savrolo','sávroló','fel','Áttetsző és sűrű csíkok váltják egymást: egy húzás, és máris más a fény.','Türkiz konyha sávrolóval'],
-['szunyoghalo','szúnyogháló','tol','Egész éjjel nyitva maradhat az ablak. Ajtóra nyíló vagy pliszé kivitelben is.','Kitárt ablak, mögötte park']];
-const B={nap:['redony','zsaluzia','napellenzo'],huzat:['ablak','bejarati'],lat:['zsaluzia','reluxa','savrolo'],szu:['szunyoghalo']};
-const $=i=>document.getElementById(i),fal=$('fal'),sor=$('sor'),kis=matchMedia('(max-width:860px)'),kell=new Set,X='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg>';
-const rez=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-$('keres').insertAdjacentHTML('beforebegin',T.map(([i,n,m,s,a],k)=>`<article class="p ${m}" id="${i}" style="order:${k*10}"><div class="belul"><img src="img/p-${i}.webp" alt="${a}" width="760" height="760" ${k>3?'loading="lazy"':''}><button class="csuk" type="button" aria-label="${n}: becsukom">${X}</button><b class="nev" style="font-weight:300">${n}</b><div class="szov"><h3>${n}</h3><p>${s}</p><div><button class="btn" type="button" data-k="${i}">Ezt kérem</button></div></div></div><button class="lap" type="button" aria-expanded="false"><img src="img/r-${i}.webp" alt="" width="760" height="760" ${k>7?'loading="lazy"':''}><span>${n}</span></button></article>`).join(''));
-const el=T.map(t=>$(t[0]));let akt=null;
-// mobilon a szöveg a megnyitott tábla sora alatt, teljes szélességben jelenik meg
-const reszlet=i=>{akt=i;if(!i){sor.className='tab';sor.innerHTML='';return}const k=T.findIndex(t=>t[0]===i),t=T[k];sor.style.order=(k-k%2+1)*10+5;sor.className='tab van';sor.innerHTML=`<h3>${t[1]}</h3><p>${t[3]}</p><div><button class="btn" type="button" data-k="${i}">Ezt kérem</button></div>`;gomb()};
-const nyit=(e,v,r)=>{e.classList.toggle('ny',v);e.querySelector('.lap').setAttribute('aria-expanded',v);if(r)reszlet(v?e.id:akt===e.id?null:akt)};
-const gomb=()=>document.querySelectorAll('[data-k]').forEach(b=>{const v=kell.has(b.dataset.k);b.dataset.kell=v?1:0;b.textContent=v?'Kérésben van':'Ezt kérem'});
-const nev=i=>T.find(t=>t[0]===i)[1];
-const rajz=()=>{$('lista').innerHTML=kell.size?[...kell].map(i=>`<li><button type="button" data-ki="${i}" aria-label="${nev(i)} törlése">${nev(i)}${X}</button></li>`).join(''):'<li>Nyissa ki, ami érdekli, és tegye ide. Enélkül is írhat.</li>';$('sav').querySelector('span').textContent=kell.size+' tétel a kérésben';sav();gomb()};
-let lat=false;const sav=()=>$('sav').classList.toggle('van',kell.size>0&&!lat);
-new IntersectionObserver(e=>{lat=e[0].isIntersecting;sav()}).observe($('keres'));
-const ugras=i=>{const e=$(i);e.scrollIntoView({block:'center'})};
-fal.addEventListener('click',e=>{const l=e.target.closest('.lap'),c=e.target.closest('.csuk');
-  if(l){rez();const p=l.parentNode;nyit(p,true,true);if(!kis.matches)p.querySelector('.csuk').focus({preventScroll:true})}
-  if(c){const p=c.closest('.p');nyit(p,false,true);p.querySelector('.lap').focus({preventScroll:true})}
-  else if(!l&&kis.matches&&e.target.closest('.belul'))reszlet(e.target.closest('.p').id)});
-document.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),d=e.target.closest('[data-ki]'),n=e.target.closest('[data-n]'),b=e.target.closest('[data-b]');
-  if(k){rez();const i=k.dataset.k;kell.has(i)?kell.delete(i):kell.add(i);rajz()}
-  if(d){kell.delete(d.dataset.ki);rajz()}
-  if(n){el.forEach(x=>x.id!==n.dataset.n&&nyit(x,false));nyit($(n.dataset.n),true,true);ugras(n.dataset.n)}
-  if(b){rez();const s=B[b.dataset.b];document.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b));el.forEach(x=>nyit(x,s.includes(x.id)));reszlet(s[0]);ugras(s[0])}});
-document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{const p=$(a.hash.slice(1));if(p&&p.classList.contains('p'))nyit(p,true,true)}));
-// küldés: a telefon saját SMS- vagy levelezőappja nyílik meg, kitöltve
-const u=$('urlap');u.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const f=[...u.querySelectorAll('input,textarea')];f[f.indexOf(e.target)+1]?.focus()}});
-u.addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim(),m=e.submitter?.dataset.m||'sms';
-  if(!kell.size&&!v('f-meg')){$('uz').textContent='Írja le röviden, mire van szüksége.';$('f-meg').focus();return}
-  const s=['Jó napot! Ajánlatot szeretnék kérni.',kell.size&&'Érdekel: '+[...kell].map(nev).join(', '),v('f-meg'),v('f-hely')&&'Település: '+v('f-hely'),v('f-nev')&&'Név: '+v('f-nev'),v('f-tel')&&'Telefon: '+v('f-tel')].filter(Boolean).join('\n'),q=encodeURIComponent(s);
-  $('uz').textContent=m==='sms'?'Megnyílik az üzenet kitöltve, már csak el kell küldenie.':'Megnyílik a levél kitöltve, már csak el kell küldenie.';
-  location.href=m==='sms'?`sms:+36709542728${/iP(hone|ad|od)|Mac/.test(navigator.userAgent)?'&':'?'}body=${q}`:`mailto:e36gyemant@gmail.com?subject=${encodeURIComponent('Ajánlatkérés – nyílászáró, árnyékolás')}&body=${q}`});
-$('masol').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('e36gyemant@gmail.com');b.textContent='kimásolva'}catch(x){b.textContent='jelölje ki kézzel'}setTimeout(()=>b.textContent='cím másolása',2200)});
-rajz();nyit($('redony'),true);nyit($('zsalugater'),true);
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const T={nyilaszarok:[
+ ['ablak','Ablak','Bukó-nyíló, fix vagy középen felnyíló. Az osztást a ház stílusához választjuk.','Kétszárnyú ablak nyitott szárnnyal, mögötte kert'],
+ ['tolo','Terasz- és erkélyajtó','Nyíló vagy oldalra csúszó. A tolóajtó szárnya nem vesz el helyet a szobából.','Teraszra nyíló tolóajtó'],
+ ['bejarati','Bejárati ajtó','Az első, amit a házból látnak. Itt a szín és az üveg mérete legalább annyit számít, mint a zár.','Fa bejárat egy ház kertje felől'],
+ ['zsalugater','Zsalugáter','Nyitva keretezi az ablakot, csukva a lemezek között átengedi a levegőt.','Kinyitott fa zsalugáter, mögötte osztott ablak']],
+ arnyekolok:[
+ ['redony','Redőny','Leengedve szinte teljes sötétet ad. Meglévő ablakra is felkerülhet.','Leengedett redőny, rajta faágak árnyéka'],
+ ['zsaluzia','Zsaluzia','A lemezei dönthetők, így a kilátás marad, a tűző nap nem.','Zsaluzia nagy üvegfal előtt'],
+ ['napellenzo','Napellenző','Kihúzva árnyékot ad az ablaknak vagy a terasznak, feltekerve eltűnik.','Sárga-fehér csíkos napellenző egy ablak fölött'],
+ ['reluxa','Reluxa','Vékony lemezek az üveg belső oldalán. Egy mozdulattal állítható.','Reluxán átsütő arany fény']]};
+const kell=new Set;
+for(const k in T){const s=$('#'+k);
+ s.insertAdjacentHTML('beforeend',`<ul class="sor" tabindex="0" aria-label="${$('h2',s).textContent}">${T[k].map(([f,n,t,a])=>`<li><img src="img/${f}.webp" alt="${a}" width="1000" height="1100" loading="lazy"><h3>${n}</h3><p>${t}</p><button class="ker" type="button" data-n="${n}" aria-pressed="false">Ezt kérem</button></li>`).join('')}</ul><div class="lap" aria-hidden="true">${T[k].map(()=>'<i></i>').join('')}</div>`);
+ $('.fej',s).insertAdjacentHTML('beforeend','<div class="nyil"><button type="button" aria-label="Előző"><svg width="24" height="48" viewBox="0 0 24 48"><path d="M20 4L4 24l16 20"/></svg></button><button type="button" aria-label="Következő"><svg width="24" height="48" viewBox="0 0 24 48"><path d="M4 4l16 20L4 44"/></svg></button></div>');
+ const sor=$('.sor',s),li=$$('li',sor),pt=$$('.lap i',s),[b,j]=$$('.nyil button',s),lat=new Map;
+ const megy=d=>sor.scrollBy({left:d*li[0].offsetWidth,behavior:'smooth'});b.onclick=()=>megy(-1);j.onclick=()=>megy(1);
+ const o=new IntersectionObserver(es=>{es.forEach(e=>lat.set(e.target,e.intersectionRatio));const r=li.map(x=>lat.get(x)||0),m=r.indexOf(Math.max(...r));pt.forEach((p,i)=>p.classList.toggle('itt',i===m));b.disabled=r[0]>.97;j.disabled=r.at(-1)>.97},{root:sor,threshold:[0,.3,.6,.9,.98]});li.forEach(x=>o.observe(x));
 }
+const fs=$('fieldset');Object.values(T).flat().forEach(([,n])=>fs.insertAdjacentHTML('beforeend',`<button type="button" data-n="${n}" aria-pressed="false">${n}</button>`));
+const also=$('.also');let urlapnal=false;
+const rajz=()=>{$$('[data-n]').forEach(b=>{const v=kell.has(b.dataset.n);b.setAttribute('aria-pressed',v);if(b.classList.contains('ker'))b.textContent=v?'Hozzáadva':'Ezt kérem'});
+ if(kell.size)$('span',also).textContent=[...kell].join(', ');also.classList.toggle('van',kell.size>0&&!urlapnal)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n;kell.has(n)?kell.delete(n):kell.add(n);navigator.vibrate?.(8);rajz()});
+new IntersectionObserver(([e])=>{urlapnal=e.isIntersecting;rajz()}).observe($('#keres'));
+const f=$('form'),uz=$('.uz');
+const szoveg=()=>{const d=new FormData(f),g=k=>(d.get(k)||'').trim();return['Jó napot! Ajánlatot szeretnék kérni.',kell.size&&'Erre: '+[...kell].join(', '),g('uzenet'),g('hely')&&'Település: '+g('hely'),g('nev')&&'Név: '+g('nev'),g('tel')&&'Telefon: '+g('tel')].filter(Boolean).join('\n')};
+const jo=()=>{if(kell.size||f.uzenet.value.trim())return true;uz.textContent='Jelöljön meg legalább egy terméket, vagy írja le, mire van szüksége.';return false};
+f.onsubmit=e=>{e.preventDefault();if(!jo())return;uz.textContent='Megnyitottuk az üzenetküldőt, onnan küldheti el.';location.href='sms:+36709542728'+(/iP(hone|ad|od)|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(szoveg())};
+$('#mail').onclick=()=>{if(!jo())return;uz.textContent='Megnyitottuk a levelezőt, onnan küldheti el.';location.href='mailto:e36gyemant@gmail.com?subject='+encodeURIComponent('Ajánlatkérés: '+([...kell].join(', ')||'nyílászáró, árnyékoló'))+'&body='+encodeURIComponent(szoveg())};
+const mez=$$('input',f);mez.forEach((m,i)=>m.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();mez[i+1]?mez[i+1].focus():m.blur()}}));
+$('#masol').onclick=async e=>{const b=e.currentTarget,c='e36gyemant@gmail.com';try{await navigator.clipboard.writeText(c);b.textContent='E-mail-cím másolva';setTimeout(()=>b.textContent=c,1800)}catch{location.href='mailto:'+c}};
+/* mozgókép */
+const v=$('.hero video'),h=$('.hero'),g=$('.allj'),keves=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;let kez=keves;
+const allapot=()=>{h.classList.toggle('all',v.paused);g.setAttribute('aria-label',v.paused?'Mozgókép indítása':'Mozgókép megállítása')};
+v.muted=true;v.src=matchMedia('(max-width:860px)').matches?'img/hero-m.mp4':'img/hero.mp4';
+v.addEventListener('playing',()=>{v.classList.add('megy');allapot()});v.addEventListener('pause',allapot);
+g.onclick=()=>{kez=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()};allapot();
+new IntersectionObserver(([e])=>{e.isIntersecting?kez||v.play().catch(()=>{}):v.pause()}).observe(h);
 </script>
 </body>
 </html>
