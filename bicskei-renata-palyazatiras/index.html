@@ -11,7 +11,9 @@
 <style>
 @font-face{font-family:Brygada;src:url(fonts/brygada-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:Brygada;src:url(fonts/brygada-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
-:root{--por:#ecdcd8;--bor:#3d0f1e;--eg:#c3d7ea;--feher:#fff;--vonal:rgba(61,15,30,.22);--m:32px;
+@font-face{font-family:Mea;src:url(fonts/mea-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Mea;src:url(fonts/mea-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--mal:#b3264a;--tinta:#1f4f8f;--por:#ecdcd8;--bor:#3d0f1e;--eg:#c3d7ea;--feher:#fff;--vonal:rgba(61,15,30,.22);--m:32px;
 --t1:clamp(43px,5.75vw,92px);--t2:clamp(32px,3.65vw,58px);--t3:clamp(22px,2.2vw,35px);--t4:18px;--t5:15px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
@@ -62,13 +64,13 @@ html{scroll-padding-top:60px}
 .hero{min-height:calc(var(--hero-h,900px) - 68px);display:grid;grid-template:auto 1fr auto/minmax(0,1fr) minmax(0,1fr);column-gap:40px;padding:44px var(--m) 40px}
 .hero h1{grid-area:1/1/3/2}
 .rajz{grid-area:1/2/3/3;position:relative;min-height:420px}
-.rajz canvas{position:absolute;inset:0;width:100%;height:100%}
+.rajz canvas,.abra canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .hero .ki{grid-area:3/1;align-self:end;line-height:1.3}
 .hero .be{grid-area:3/2;padding-top:20px}
 .hero .be a{display:inline-flex;align-items:center;gap:16px;margin-top:32px;min-height:44px}
 .hero .be a span:last-child{display:grid;place-items:center;width:44px;height:44px;background:var(--bor);color:var(--por)}
 @media(max-width:800px){.hero{min-height:0;display:flex;flex-direction:column;padding:32px var(--m) 44px}
-.hero .ki{order:-1;align-self:flex-start;font-size:var(--t5);margin-bottom:14px}.rajz{min-height:0;height:330px;margin:14px 0 10px}.hero .be{padding:0}.hero .be a{margin-top:22px}}
+.hero .ki{order:-1;align-self:flex-start;font-size:var(--t5);margin-bottom:14px}.rajz{min-height:0;height:312px;margin:14px calc(var(--m)*-.5) 8px}.hero .be{padding:0}.hero .be a{margin-top:20px}}
 </style>
 <section class="hero">
   <h1>Jó terv.<br>Pontos pályázat.<br>Kész projekt.</h1>
@@ -81,34 +83,38 @@ html{scroll-padding-top:60px}
 </section>
 
 <style>
-.papir{position:relative;background:var(--bor);color:#f6e6e2;min-height:760px;display:flex;align-items:flex-end;overflow:hidden}
-.papir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.papir p{position:relative;font-size:clamp(33px,4.3vw,68px);line-height:1.08;letter-spacing:-.02em;padding:0 var(--m) 72px;margin-left:16.7%;max-width:17em;text-wrap:balance}
-@media(max-width:800px){.papir{min-height:560px}.papir p{margin:0;padding-bottom:36px}}
+.papir{padding:120px var(--m) 0;background:linear-gradient(var(--por) calc(100% - 64px),var(--eg) 0)}
+.papir p{font-size:clamp(35px,5.3vw,84px);line-height:1.04;letter-spacing:-.025em;max-width:15em;margin:0 auto;text-align:center;text-wrap:balance}
+.papir img{display:block;width:min(100%,1180px);height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 100%;margin:64px auto 0;clip-path:polygon(2.25% 100.00%,0.13% 92.87%,2.74% 86.41%,1.14% 78.74%,4.18% 73.09%,3.15% 65.05%,6.57% 60.33%,6.12% 52.08%,9.83% 48.37%,9.97% 40.07%,13.91% 37.46%,14.64% 29.29%,18.73% 27.83%,20.04% 19.95%,24.18% 19.66%,26.04% 12.23%,30.16% 13.13%,32.53% 6.31%,36.55% 8.37%,39.37% 2.29%,43.20% 5.47%,46.43% 0.25%,50.00% 4.50%,53.57% 0.25%,56.80% 5.47%,60.63% 2.29%,63.45% 8.37%,67.47% 6.31%,69.84% 13.13%,73.96% 12.23%,75.82% 19.66%,79.96% 19.95%,81.27% 27.83%,85.36% 29.29%,86.09% 37.46%,90.03% 40.07%,90.17% 48.37%,93.88% 52.08%,93.43% 60.33%,96.85% 65.05%,95.82% 73.09%,98.86% 78.74%,97.26% 86.41%,99.87% 92.87%,97.75% 100.00%)}
+@media(max-width:800px){.papir{padding-top:64px;background:linear-gradient(var(--por) calc(100% - 28px),var(--eg) 0);overflow:hidden}.papir img{width:128%;margin:36px 0 0 -14%}}
 </style>
 <section class="papir">
-  <picture><source media="(max-width:800px)" srcset="img/papir-m.jpg"><img src="img/papir.jpg" alt="" loading="lazy" width="2000" height="1333"></picture>
   <p>A jó pályázat nem a kiírással kezdődik, hanem azzal, hogy mire van szüksége a cégnek.</p>
+  <picture><source media="(max-width:800px)" srcset="img/papir-m.jpg"><img src="img/papir.jpg" alt="" loading="lazy" width="2000" height="1000"></picture>
 </section>
 
 <style>
 .kesz{background:var(--eg);padding:88px var(--m) 80px}
 .kesz h2{max-width:13em}
 .lapok{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:72px}
-.lap{background:var(--feher);padding:16px;display:flex;flex-direction:column;min-height:384px}
-.lap h3{font-size:var(--t3);line-height:1.14;letter-spacing:-.01em;min-height:3.6em}
+.lap{position:relative;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);background:var(--feher);padding:16px;display:flex;flex-direction:column;min-height:404px}
+.lap::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;background:#e3b7bd;clip-path:polygon(0 0,100% 100%,0 100%)}
+.lap h3{padding-right:26px;font-size:var(--t3);line-height:1.14;letter-spacing:-.01em;min-height:3.6em}
 .valasz{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--vonal)}
 .valasz button{height:96px;font-size:var(--t2);letter-spacing:-.02em;line-height:1;padding:0 10px;display:flex;align-items:flex-end;padding-bottom:12px;transition:background .15s}
 .valasz button+button{border-left:1px solid var(--vonal)}
 .valasz button[aria-pressed=true]{background:var(--bor);color:var(--feher)}
 @media(hover:hover){.valasz button:not([aria-pressed=true]):hover{background:var(--eg)}}
+.pecset{align-self:flex-end;margin:22px 8px 6px;min-height:45px;pointer-events:none;border:3px solid;outline:1px solid;outline-offset:3px;padding:5px 12px 7px;font-size:27px;line-height:1;font-weight:700;letter-spacing:.02em;transform:rotate(-8deg);mix-blend-mode:multiply;visibility:hidden}
+.pecset.i{color:var(--tinta);visibility:visible}.pecset.n{color:var(--mal);visibility:visible;transform:rotate(7deg)}
+.pecset.u{animation:ut .28s cubic-bezier(.2,.9,.3,1.2)}@keyframes ut{from{scale:1.9;opacity:0}60%{scale:.94;opacity:1}}
 .lap p{margin-top:auto;padding-top:20px;font-size:var(--t5);line-height:1.35}
 .ered{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px;margin-top:56px}
 .ered .lead{max-width:25em;min-height:2.4em}
 .pont{display:none}
 @media(max-width:1000px){.lapok,.sav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scroll-padding-inline:var(--m);scrollbar-width:none;overscroll-behavior-x:contain}
 .lapok::-webkit-scrollbar,.sav::-webkit-scrollbar{display:none}
-.lap{flex:0 0 min(80%,300px);scroll-snap-align:start;min-height:330px}
+.lap{flex:0 0 min(80%,300px);scroll-snap-align:start;min-height:392px}
 .pont{display:flex;gap:6px;margin-top:18px}.pont i{height:2px;flex:1;background:currentColor;opacity:.25;transition:opacity .2s}.pont i.a{opacity:1}}
 @media(max-width:800px){.kesz{padding-block:56px}.lapok{margin-top:36px}.ered{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:32px}.ered .lead{min-height:4.8em}}
 </style>
@@ -120,48 +126,53 @@ html{scroll-padding-top:60px}
 </section>
 
 <style>
-.ter{padding:96px var(--m) 110px}
-.cim{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--vonal);padding-bottom:20px}
-.cim h2{font-size:clamp(50px,8.6vw,138px);line-height:.98;letter-spacing:-.035em}
-.ter>.b{max-width:34em;margin:64px 0 72px}
-.sor{border-bottom:1px solid var(--vonal)}
-.sor h3{font-size:var(--t2);line-height:1.08;letter-spacing:-.018em}
-.sor h3 button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;padding:24px 14px 24px 0}
-.sor h3 .nyil{width:30px;height:30px;stroke-width:1.1;transition:transform .25s}
-.sor.ny h3 .nyil{transform:rotate(180deg)}
-.test{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;padding:16px 0 64px}
+.ter{padding:112px var(--m) 120px}
+.ter>h2{font-size:clamp(50px,8.6vw,138px);line-height:.98;letter-spacing:-.035em}
+.ter>.b{max-width:34em;margin:32px 0 72px}
+#sorok{display:grid;grid-template:auto auto/repeat(3,minmax(0,1fr))}
+.sor{display:contents;--h:var(--mal);--sz:#fbeeea}.sor:nth-child(2){--h:var(--eg);--sz:var(--bor)}.sor:nth-child(3){--h:var(--bor);--sz:var(--por)}
+.sor h3{grid-row:1;align-self:end;font-size:var(--t3);line-height:1.15;letter-spacing:-.01em}
+.sor h3 button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:72px;padding:0 24px;background:var(--h);color:var(--sz);border-radius:18px 18px 0 0;transition:min-height .2s}
+.sor.ny h3 button{min-height:92px}.sor h3 .nyil{display:none}
+.test{display:none;grid-area:2/1/3/4;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;background:var(--h);color:var(--sz);padding:32px 24px 40px;min-height:560px}
 .sor.ny .test{display:grid}
-.test ul{margin:28px 0 36px;border-top:1px solid var(--vonal)}
-.test li{border-bottom:1px solid var(--vonal);padding:11px 0}
-.test .lead{max-width:20em}
-@media(max-width:800px){.ter{padding-block:64px 72px}.ter>.b{margin:28px 0 36px}.sor h3 button{padding:20px 0}.sor h3 .nyil{width:24px;height:24px}.test{grid-template-columns:minmax(0,1fr);row-gap:20px;padding:4px 0 40px}.test ul{margin:20px 0 24px}.test .gomb{width:100%}}
+.abra{position:relative;min-height:320px}
+.sz{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.test ul{margin:0 0 32px;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.test li{border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:12px 0}
+.test .gomb{background:var(--sz);color:var(--h)}
+@media(max-width:800px){.ter{padding:72px 0 0}.ter>h2,.ter>.b{margin-inline:var(--m)}.ter>.b{margin-block:18px 40px}
+#sorok{display:block}.sor{display:block;background:var(--h);border-radius:20px 20px 0 0;margin-top:-20px;position:relative}.sor:first-child{margin-top:0}
+.sor h3{font-size:var(--t2);letter-spacing:-.018em}.sor h3 button,.sor.ny h3 button{min-height:112px;padding:0 var(--m) 20px;background:none}.sor.ny h3 button{min-height:84px;padding-bottom:0}.sor h3 .nyil{display:block;width:26px;height:26px;stroke-width:1.2}.sor.ny h3 .nyil{visibility:hidden}
+.test{grid-template-columns:minmax(0,1fr);gap:20px;background:none;padding:0 var(--m) 56px;min-height:0}.abra{min-height:0;height:270px}.sz{gap:24px}.test ul{margin-bottom:24px}.test .gomb{width:100%}}
 </style>
 <section class="ter" id="teruletek">
-  <div class="cim"><h2>Miben segítek</h2></div>
+  <h2>Miben segítek</h2>
   <p class="b">Kérheti külön is, de a legtöbbet együtt érnek: aki a tervet ismeri, az írja a pályázatot, és ugyanő figyel rá, hogy a projekt a vállalások szerint haladjon.</p>
   <div id="sorok"></div>
 </section>
 
 <style>
-.ut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--vonal)}
+.ut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ut .abra{flex:1;min-height:380px;margin-bottom:24px}
 .ut .bal{padding:88px 40px 88px var(--m);display:flex;flex-direction:column;justify-content:space-between;gap:64px;min-height:660px}
-.ut .jobb{background:var(--eg);padding:40px var(--m) 40px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.ut .jobb button{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:0 18px;background:var(--feher);font-size:var(--t3);letter-spacing:-.008em;transition:background .2s,color .2s}
-.ut .jobb button[aria-selected=true]{background:var(--bor);color:var(--por)}
-@media(hover:hover){.ut .jobb button:not([aria-selected=true]):hover{background:var(--por)}}
+.ut .jobb{background:var(--mal);padding:40px var(--m) 40px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.ut .jobb button{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:0 18px;background:#c9486a;color:#fff;font-size:var(--t3);letter-spacing:-.008em;transition:background .2s,color .2s}
+.ut .jobb button[aria-selected=true]{background:var(--por);color:var(--bor)}
+@media(hover:hover){.ut .jobb button:not([aria-selected=true]):hover{background:#d25f7e}}
 .sav article{display:none}.sav article.a{display:block}
 .sav h3{font-size:var(--t3);line-height:1.2;margin-bottom:20px}
 .sav p{max-width:30em}.sav p+p{margin-top:14px}
 @media(min-width:1001px){.sav h3{display:none}.sav article p:first-of-type{font-size:var(--t3);line-height:1.2;letter-spacing:-.008em;max-width:20em;margin-bottom:22px}}
-@media(max-width:1000px){.ut{display:block;background:var(--eg);border:0}.ut .jobb{display:none}.ut .bal{min-height:0;padding:56px var(--m);display:block}
-.sav{margin-top:32px}.sav article{display:block;flex:0 0 min(84%,340px);scroll-snap-align:start;background:var(--bor);color:var(--por);padding:18px 18px 24px}.sav h3{border-bottom:1px solid rgba(236,220,216,.3);padding-bottom:16px}}
+@media(max-width:1000px){.ut{display:flex;flex-direction:column;background:var(--mal);color:#fbeeea;padding:64px var(--m) 60px}.ut .bal{display:contents}.ut .jobb{display:contents}.ut .jobb button{display:none}
+.ut h2{order:1}.ut .abra{order:2;flex:none;height:290px;min-height:0;margin:12px 0 8px}.ut .bal>div{order:3}
+.sav article{display:block;flex:0 0 min(84%,340px);scroll-snap-align:start;background:var(--por);color:var(--bor);padding:18px 18px 24px}.sav h3{border-bottom:1px solid var(--vonal);padding-bottom:16px}}
 </style>
 <section class="ut" id="utja">
   <div class="bal">
     <h2>A beadás nem a vége, hanem a közepe</h2>
     <div><div class="sav" id="sav"></div><div class="pont" id="p2" aria-hidden="true"></div></div>
   </div>
-  <div class="jobb" id="fulek" role="tablist" aria-label="A pályázat szakaszai"></div>
+  <div class="jobb"><div class="abra"><canvas id="utrajz" role="img" aria-label="Betűkből kirakott kép, amely szakaszonként átrendeződik"></canvas></div><div id="fulek" role="tablist" aria-label="A pályázat szakaszai" style="display:contents"></div></div>
 </section>
 </main>
 
@@ -171,26 +182,30 @@ html{scroll-padding-top:60px}
 .elerh{margin-top:48px}
 .elerh a,.elerh button{display:flex;align-items:center;min-height:44px;font-size:var(--t3);line-height:1.3;overflow-wrap:anywhere}
 .elerh small{font-size:var(--t5);opacity:.75;display:block;min-height:1.5em;margin-top:6px}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px}
-form label{display:block;font-size:var(--t5)}form .w{grid-column:1/-1}
-input,textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid rgba(236,220,216,.55);border-radius:0;padding:8px 0 12px;font-size:var(--t3);line-height:1.25;outline:0}
-textarea{min-height:128px;field-sizing:content;resize:vertical}
-input:focus,textarea:focus{border-color:var(--eg);box-shadow:0 1px 0 var(--eg)}
-input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ffb3a7}
-.kuld{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.level{position:relative;background:#fbf4f1;color:var(--bor);padding:44px 40px 36px;font-size:var(--t3);line-height:1.62;letter-spacing:-.008em}
+.level p{max-width:22em}.level p+p{margin-top:.5em}
+.level input,.level textarea{font:inherit;letter-spacing:inherit;line-height:1.3;color:var(--tinta);background:none;border:0;border-bottom:1.5px solid var(--mal);border-radius:0;padding:2px 4px;outline:0;max-width:100%;vertical-align:baseline}
+.level input::placeholder,.level textarea::placeholder{color:rgba(61,15,30,.42);opacity:1}
+.level input:focus,.level textarea:focus{background:rgba(195,215,234,.5)}
+#fnev{width:11em}#ftel{width:9.5em}.level textarea{display:block;width:100%;min-height:3.9em;margin-top:6px;resize:none;field-sizing:content}
+.level [aria-invalid=true]{background:rgba(179,38,74,.13)}
+.alair{font:400 68px/1.1 Mea,cursive;color:var(--tinta);min-height:76px;letter-spacing:0;white-space:nowrap;overflow:hidden;padding:0 .15em}
+.belyeg{position:absolute;right:28px;top:28px;width:92px;height:112px;padding:9px;background:var(--mal);-webkit-mask:linear-gradient(#000 0 0) 50%/calc(100% - 12px) calc(100% - 12px) no-repeat,radial-gradient(circle 4px,#0000 96%,#000) -6.5px -7px/13px 14px;mask:linear-gradient(#000 0 0) 50%/calc(100% - 12px) calc(100% - 12px) no-repeat,radial-gradient(circle 4px,#0000 96%,#000) -6.5px -7px/13px 14px}
+.belyeg i{display:block;height:100%;background:var(--por) url(img/papir-m.jpg) 40% 100%/auto 100% no-repeat}
+.kuld{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
 .lab .gomb{background:var(--eg);color:var(--bor)}
 .kuld a{min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid}
 .uzen{font-size:var(--t5);min-height:1.4em}
 .nagy{font-size:14.9vw;line-height:.95;letter-spacing:-.045em;white-space:nowrap;margin:104px 0 28px -.05em}
 .also{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--vonal);padding-top:18px;font-size:var(--t5)}
 @media(hover:hover){.lab .gomb:hover{background:var(--feher)}.elerh a:hover,.elerh button:hover{color:var(--eg)}}
-@media(max-width:800px){.lab{padding-top:60px}.kap{grid-template-columns:minmax(0,1fr);row-gap:44px}.elerh{margin-top:28px}form{grid-template-columns:minmax(0,1fr);gap:22px}.kuld .gomb{width:100%}.nagy{margin:64px 0 20px -.04em;font-size:calc((100vw - 40px)*.155)}}
+@media(max-width:800px){.lab{padding-top:60px}.kap{grid-template-columns:minmax(0,1fr);row-gap:44px}.elerh{margin-top:28px}.level{padding:26px 20px 22px;margin-inline:-8px;line-height:1.7}.level p:first-child{padding-right:90px;min-height:84px}#fnev{width:calc(100% - 100px)}.belyeg{right:16px;top:16px;width:79px;height:98px}.alair{font-size:54px;min-height:62px}.kuld .gomb{width:100%}.nagy{margin:64px 0 20px -.04em;font-size:calc((100vw - 40px)*.155)}}
 @media(max-width:370px){:root{--t2:28px;--t1:39px}}
 </style>
 <footer class="lab" id="kapcsolat">
   <div class="kap">
     <div>
-      <h2>Írja le két mondatban, mire szeretne pályázni</h2>
+      <h2>A levél fele már kész, írja hozzá a többit</h2>
       <div class="elerh">
         <a href="tel:+36309223369">+36 30 922 3369</a>
         <button type="button" id="masol">bicskeireni@gmail.com</button>
@@ -198,11 +213,16 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ffb3a7}
       </div>
     </div>
     <form id="urlap" novalidate>
-      <label>Név<input id="fnev" name="name" autocomplete="name" enterkeyhint="next" required></label>
-      <label>Telefon<input id="ftel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></label>
-      <label class="w">Mit tervez?<textarea id="fmit" name="msg" required></textarea></label>
-      <div class="kuld w"><button class="gomb" type="submit"><span>Küldés e-mailben</span><svg class="nyil" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></button><a id="sms" href="sms:+36309223369">Inkább SMS-ben</a></div>
-      <p class="uzen w" id="uzen" role="status"></p>
+      <div class="level">
+        <span class="belyeg" aria-hidden="true"><i></i></span>
+        <p>Kedves Renáta!</p>
+        <p><input id="fnev" name="name" aria-label="Név" placeholder="az Ön neve" autocomplete="name" enterkeyhint="next" required> vagyok, és ehhez kérek segítséget:<textarea id="fmit" name="msg" aria-label="Mit tervez?" placeholder="pl. új gépet vennék a műhelybe" required></textarea></p>
+        <p>A <input id="ftel" name="tel" aria-label="Telefonszám" placeholder="telefonszáma" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" required> számon tud visszahívni.</p>
+        <p>Üdvözlettel:</p>
+        <div class="alair" id="alair" aria-hidden="true"></div>
+      </div>
+      <div class="kuld"><button class="gomb" type="submit"><span>Levél elküldése</span><svg class="nyil" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></button><a id="sms" href="sms:+36309223369">Inkább SMS-ben</a></div>
+      <p class="uzen" id="uzen" role="status"></p>
     </form>
   </div>
   <p class="nagy" aria-hidden="true">Bicskei Renáta</p>
@@ -229,24 +249,25 @@ const kerd=[
 ['Megvan hozzá az önerő?','az önerő','A támogatás többnyire a költségek egy részét fedezi, a többit a cég állja, és gyakran előre is kell fizetnie.'],
 ['Köztartozástól mentes a cég?','a köztartozás','Szinte minden kiírásnál alapfeltétel. Jobb a beadás előtt ellenőrizni, mint hiánypótláskor.']];
 const val=[null,null,null,null];
-$('#lapok').innerHTML=kerd.map((k,i)=>`<div class="lap"><h3>${k[0]}</h3><div class="valasz" role="group" aria-label="${k[0]}"><button type="button" data-i="${i}" data-v="1" aria-pressed="false">Igen</button><button type="button" data-i="${i}" data-v="0" aria-pressed="false">Nem</button></div><p>${k[2]}</p></div>`).join('');
+$('#lapok').innerHTML=kerd.map((k,i)=>`<div class="lap"><h3>${k[0]}</h3><div class="valasz" role="group" aria-label="${k[0]}"><button type="button" data-i="${i}" data-v="1" aria-pressed="false">Igen</button><button type="button" data-i="${i}" data-v="0" aria-pressed="false">Nem</button></div><span class="pecset" aria-hidden="true"></span><p>${k[2]}</p></div>`).join('');
 const felsorol=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' és '+a.at(-1);
 $('#lapok').onclick=e=>{const b=e.target.closest('button');if(!b)return;rezeg();
   val[b.dataset.i]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const pe=b.closest('.lap').querySelector('.pecset');pe.textContent=+b.dataset.v?'Rendben':'Tisztázni';pe.className='pecset '+(+b.dataset.v?'i':'n');void pe.offsetWidth;pe.classList.add('u');
   const kesz=val.filter(v=>v!==null).length,nem=kerd.filter((k,i)=>val[i]===0).map(k=>k[1]);
   $('#ered').textContent=kesz<4?`Még ${4-kesz} kérdés van hátra.`:nem.length?`Előbb ezt érdemes tisztázni: ${felsorol(nem)}. Nézzük át együtt, mielőtt kiírást keresünk.`:'Jó alapokkal indul. Jöhet a megfelelő kiírás keresése.'};
 $('#eredkuld').onclick=()=>{if(val.every(v=>v===null))return;elotolt('Pályázni szeretnék. '+[['Tudom, mire költeném.','Még nem tudom pontosan, mire költeném.'],['Van lezárt üzleti évem.','Még nincs lezárt üzleti évem.'],['Az önerő megvan.','Az önerő még nincs meg.'],['Köztartozás nincs.','Köztartozást még rendeznem kell.']].map((k,i)=>val[i]===null?'':k[val[i]?0:1]).filter(Boolean).join(' '))};
 
 /* Területek */
 const ter=[
-['Pályázatírás','Olyan pályázatot írok, amit a bíráló ért, Ön pedig később teljesíteni is tud.',['A cégéhez illő kiírás felkutatása','Jogosultság és feltételek ellenőrzése','Szakmai terv, költségvetés, ütemezés','Beadás és hiánypótlás']],
-['Projektmenedzsment','Kézben tartom a határidőket, a feladatokat és a papírokat, hogy Ön közben a cégét vezethesse.',['Ütemterv és felelősök','Egyeztetés beszállítókkal, partnerekkel','Költségkeret és határidők követése','Beszámoló és elszámolás előkészítése']],
-['Üzletviteli tanácsadás','Külső szemmel nézem át, hol tart a vállalkozás, és mi legyen a következő lépés.',['Üzleti terv és pénzügyi terv','Működés és folyamatok áttekintése','Fejlesztési irányok, sorrendben','Döntés-előkészítés konkrét kérdésben']]];
-$('#sorok').innerHTML=ter.map((t,i)=>`<div class="sor${i?'':' ny'}"><h3><button type="button" aria-expanded="${!i}" aria-controls="t${i}"><span>${t[0]}</span>${nyil}</button></h3><div class="test" id="t${i}"><p class="lead">${t[1]}</p><div><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="gomb" href="#kapcsolat" data-t="${t[0]}"><span>Ezt kérem</span>${nyil}</a></div></div></div>`).join('');
+['Pályázatírás','Olyan pályázatot írok, amit a bíráló ért, Ön pedig később teljesíteni is tud.',['A cégéhez illő kiírás felkutatása','Jogosultság és feltételek ellenőrzése','Szakmai terv, költségvetés, ütemezés','Beadás és hiánypótlás'],'Teleírt papírlap, betűkből kirakva'],
+['Projektmenedzsment','Kézben tartom a határidőket, a feladatokat és a papírokat, hogy Ön közben a cégét vezethesse.',['Ütemterv és felelősök','Egyeztetés beszállítókkal, partnerekkel','Költségkeret és határidők követése','Beszámoló és elszámolás előkészítése'],'Naptár, betűkből kirakva'],
+['Üzletviteli tanácsadás','Külső szemmel nézem át, hol tart a vállalkozás, és mi legyen a következő lépés.',['Üzleti terv és pénzügyi terv','Működés és folyamatok áttekintése','Fejlesztési irányok, sorrendben','Döntés-előkészítés konkrét kérdésben'],'Iránytű, betűkből kirakva']];
+$('#sorok').innerHTML=ter.map((t,i)=>`<div class="sor${i?'':' ny'}"><h3><button type="button" aria-expanded="${!i}" aria-controls="t${i}"><span>${t[0]}</span>${nyil}</button></h3><div class="test" id="t${i}"><div class="abra"><canvas id="c${i}" role="img" aria-label="${t[3]}"></canvas></div><div class="sz"><p class="lead">${t[1]}</p><div><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="gomb" href="#kapcsolat" data-t="${t[0]}"><span>Ezt kérem</span>${nyil}</a></div></div></div></div>`).join('');
 $('#sorok').onclick=e=>{const a=e.target.closest('[data-t]');if(a){elotolt(a.dataset.t+' miatt keresem. ');return}
-  const b=e.target.closest('h3 button');if(!b)return;const s=b.closest('.sor'),n=!s.classList.contains('ny');
-  $$('.sor').forEach(x=>{const y=x===s&&n;x.classList.toggle('ny',y);x.querySelector('h3 button').setAttribute('aria-expanded',y)});
-  const f=b.getBoundingClientRect().top;if(n&&f<68)s.scrollIntoView()};
+  const b=e.target.closest('h3 button');if(!b)return;const s=b.closest('.sor');if(s.classList.contains('ny'))return;rezeg();
+  $$('.sor').forEach(x=>{x.classList.toggle('ny',x===s);x.querySelector('h3 button').setAttribute('aria-expanded',x===s)});
+  if(b.getBoundingClientRect().top<68)s.querySelector('h3').scrollIntoView();dosszie($$('.sor').indexOf(s),true)};
 
 /* A pályázat útja */
 const ut=[
@@ -256,23 +277,23 @@ const ut=[
 ['Elszámoláskor','A támogatáshoz igazolni kell, hogy minden a terv szerint készült el.','Összegyűjtöm a számlákat és igazolásokat, és elkészítem a beszámolót.']];
 $('#sav').innerHTML=ut.map((u,i)=>`<article id="u${i}" class="${i?'':'a'}"><h3>${u[0]}</h3><p>${u[1]}</p><p>${u[2]}</p></article>`).join('');
 $('#fulek').innerHTML=ut.map((u,i)=>`<button type="button" role="tab" id="f${i}" aria-controls="u${i}" aria-selected="${!i}" tabindex="${i?-1:0}">${u[0]}</button>`).join('');
-const ful=i=>{$$('#fulek button').forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$$('#sav article').forEach((a,j)=>a.classList.toggle('a',i===j))};
+const ful=i=>{$$('#fulek button').forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$$('#sav article').forEach((a,j)=>a.classList.toggle('a',i===j));utkep(i)};
 $('#fulek').onclick=e=>{const b=e.target.closest('button');if(b)ful(+b.id[1])};
 $('#fulek').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(+document.activeElement.id[1]+d+4)%4;ful(i);$('#f'+i).focus()};
 
 /* Lapozójelzők */
-const pontok=(sav,p)=>{const el=[...sav.children];p.innerHTML=el.map((_,i)=>`<i class="${i?'':'a'}"></i>`).join('');
-  const lat=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>lat.set(e.target,e.intersectionRatio));let m=0;el.forEach((x,i)=>{if((lat.get(x)||0)>(lat.get(el[m])||0)+.01)m=i});[...p.children].forEach((x,i)=>x.classList.toggle('a',i===m))},{root:sav,threshold:[0,.25,.5,.75,.9,1]});el.forEach(x=>io.observe(x))};
-pontok($('#lapok'),$('#p1'));pontok($('#sav'),$('#p2'));
+const pontok=(sav,p,fn)=>{const el=[...sav.children];p.innerHTML=el.map((_,i)=>`<i class="${i?'':'a'}"></i>`).join('');
+  const lat=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>lat.set(e.target,e.intersectionRatio));let m=0;el.forEach((x,i)=>{if((lat.get(x)||0)>(lat.get(el[m])||0)+.01)m=i});[...p.children].forEach((x,i)=>x.classList.toggle('a',i===m));if(fn&&innerWidth<=1000)fn(m)},{root:sav,threshold:[0,.25,.5,.75,.9,1]});el.forEach(x=>io.observe(x))};
+pontok($('#lapok'),$('#p1'));
 
 /* Kapcsolat */
 const mit=$('#fmit'),szam='+36309223369',cim='bicskeireni@gmail.com';
 const elotolt=t=>{mit.value=t;smsFriss()};
-const szoveg=()=>['Kedves Renáta!','',mit.value.trim(),'',$('#fnev').value.trim(),$('#ftel').value.trim()].join('\n');
+const szoveg=()=>['Kedves Renáta!','',mit.value.trim(),'','Telefonszámom: '+$('#ftel').value.trim(),'','Üdvözlettel:',$('#fnev').value.trim()].join('\n');
 const smsFriss=()=>{const ios=/iP(hone|ad|od)/.test(navigator.userAgent);$('#sms').href='sms:'+szam+(ios?'&':'?')+'body='+encodeURIComponent(szoveg().trim())};
-$('#urlap').oninput=e=>{e.target.removeAttribute('aria-invalid');smsFriss()};
-$('#fnev').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#ftel').focus()}};
-$('#ftel').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();mit.focus()}};
+$('#urlap').oninput=e=>{$('#alair').textContent=$('#fnev').value.trim();e.target.removeAttribute('aria-invalid');smsFriss()};
+$('#fnev').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();mit.focus()}};
+$('#ftel').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#ftel').blur()}};
 $('#urlap').onsubmit=e=>{e.preventDefault();const h=['#fnev','#ftel','#fmit'].map($).filter(x=>!x.value.trim());
   if(h.length){h.forEach(x=>x.setAttribute('aria-invalid','true'));h[0].focus();$('#uzen').textContent='A nevét, a telefonszámát és a tervét is írja be, kérem.';return}
   $('#uzen').textContent='Megnyílik a levelezője a kész levéllel. Ott még el kell küldenie.';
@@ -280,38 +301,76 @@ $('#urlap').onsubmit=e=>{e.preventDefault();const h=['#fnev','#ftel','#fmit'].ma
 $('#masol').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(cim);ok=true;rezeg()}catch(e){}$('#masolt').textContent=ok?'Az e-mail-cím kimásolva.':'Írjon erre a címre: '+cim};
 smsFriss();
 
-/* Tollhegy betűkből: a maszkot rejtett vászon adja, a betűk pályázati szavak */
-const cv=$('#toll'),SZO='ötlet cél terv költségvetés ütemterv önerő melléklet beadás hiánypótlás döntés szerződés megvalósítás számla beszámoló elszámolás '.replace(/ /g,'·');
-let kep=0;
-const toll=anim=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const d=Math.min(devicePixelRatio||1,2);
-  const kis=W<520,cw=kis?5:6.7,ch=kis?6.6:8.6,o=Math.floor(W/cw),s=Math.floor(H/ch);
-  const m=document.createElement('canvas');m.width=W;m.height=H;const g=m.getContext('2d',{willReadFrequently:true});
-  const k=Math.min(W/600,H/470);
-  g.translate(W/2,H/2);g.scale(k,k);
-  /* aláírás-vonal */
-  g.strokeStyle='rgba(0,0,0,.95)';g.lineWidth=kis?17:13;g.lineCap=g.lineJoin='round';
-  g.beginPath();g.moveTo(-290,196);g.bezierCurveTo(-230,214,-150,176,-150,118);g.bezierCurveTo(-150,74,-206,78,-206,128);g.bezierCurveTo(-206,200,-130,206,-76,168);g.stroke();
-  /* toll */
-  g.save();g.translate(-76,168);g.rotate(.6);g.scale(1.42,1.12);
-  const f=g.createLinearGradient(-76,0,76,0);f.addColorStop(0,'rgba(0,0,0,.34)');f.addColorStop(.45,'rgba(0,0,0,.6)');f.addColorStop(.52,'rgba(0,0,0,.95)');f.addColorStop(1,'rgba(0,0,0,.8)');
-  g.fillStyle=f;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-14,-52,-74,-92,-74,-150);g.bezierCurveTo(-74,-188,-58,-212,-50,-236);g.lineTo(50,-236);g.bezierCurveTo(58,-212,74,-188,74,-150);g.bezierCurveTo(74,-92,14,-52,0,0);g.fill();
-  const n=g.createLinearGradient(-60,0,60,0);n.addColorStop(0,'rgba(0,0,0,.72)');n.addColorStop(.28,'rgba(0,0,0,.36)');n.addColorStop(.5,'rgba(0,0,0,1)');n.addColorStop(1,'rgba(0,0,0,1)');
-  g.fillStyle=n;g.beginPath();g.moveTo(-52,-252);g.lineTo(52,-252);g.lineTo(60,-560);g.lineTo(-60,-560);g.fill();
-  g.globalCompositeOperation='destination-out';g.lineWidth=kis?8:6;g.strokeStyle=g.fillStyle='#000';
-  g.beginPath();g.moveTo(0,-14);g.lineTo(0,-138);g.stroke();g.beginPath();g.arc(0,-150,17,0,7);g.fill();
-  g.beginPath();g.moveTo(-66,-318);g.lineTo(66,-318);g.stroke();
-  g.restore();
-  const p=g.getImageData(0,0,W,H).data,b=[];let q=0;
-  for(let y=0;y<s;y++)for(let x=0;x<o;x++){const X=Math.round((x+.5)*cw),Y=Math.round((y+.5)*ch);const a=p[(Math.min(Y,H-1)*W+Math.min(X,W-1))*4+3]/255;if(a>.2){b.push([X,Y,a,SZO[q%SZO.length]]);q++}}
-  cv.width=W*d;cv.height=H*d;const c=cv.getContext('2d');c.scale(d,d);c.fillStyle='#3d0f1e';c.textAlign='center';c.textBaseline='middle';c.font=`600 ${kis?7.8:10.4}px Brygada,Georgia,serif`;
-  cancelAnimationFrame(kep);
-  const rajzol=(i,j)=>{for(;i<j;i++){const z=b[i];c.globalAlpha=z[2];c.fillText(z[3],z[0],z[1])}};
-  if(!anim)return rajzol(0,b.length);
-  const t0=performance.now();let i=0;const lep=t=>{const e=Math.min(1,Math.max(0,t-t0)/1500),j=Math.round(b.length*(1-(1-e)**2));rajzol(i,j);i=Math.max(i,j);if(e<1)kep=requestAnimationFrame(lep)};kep=requestAnimationFrame(lep)};
+/* Betűképek: minden kép egy rejtett vászonra rajzolt alak, amelyet pályázati szavak betűi töltenek ki.
+   A betűk rugóval mennek a helyükre, ujj vagy egér elől kitérnek. Nyugalomban nem fut semmi. */
 const mozog=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-const indul=()=>toll(mozog);
-(document.fonts?document.fonts.load('600 13px Brygada','öő').then(indul,indul):indul());
-let sz=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sz){sz=innerWidth;toll(false)}});
+const BOR='#3d0f1e',MAL='#b3264a',POR='#fbeeea',EG='#c3d7ea';
+const ker=(g,x,y,w,h,k)=>{g.beginPath();g.roundRect(x,y,w,h,k);g.fill()};
+const ki=(g,f)=>{g.save();g.globalCompositeOperation='destination-out';g.globalAlpha=1;f();g.restore()};
+const von=(g,v,...p)=>{g.lineWidth=v;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};
+const atm=(g,a,b,...st)=>{const f=g.createLinearGradient(a,0,b,0);st.forEach(([p,c])=>f.addColorStop(p,c));return f};
+const alak={
+toll(g,kis){
+  g.strokeStyle=MAL;g.lineWidth=kis?17:13;g.beginPath();g.moveTo(-290,196);g.bezierCurveTo(-230,214,-150,176,-150,118);g.bezierCurveTo(-150,74,-206,78,-206,128);g.bezierCurveTo(-206,200,-130,206,-76,168);g.stroke();
+  g.save();g.translate(-76,168);g.rotate(.6);g.scale(1.42,1.12);const c=a=>`rgba(61,15,30,${a})`,m=a=>`rgba(179,38,74,${a})`;
+  g.fillStyle=atm(g,-76,76,[0,m(.5)],[.45,m(.85)],[.52,c(1)],[1,c(.85)]);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-14,-52,-74,-92,-74,-150);g.bezierCurveTo(-74,-188,-58,-212,-50,-236);g.lineTo(50,-236);g.bezierCurveTo(58,-212,74,-188,74,-150);g.bezierCurveTo(74,-92,14,-52,0,0);g.fill();
+  g.fillStyle=atm(g,-60,60,[0,c(.75)],[.28,c(.4)],[.5,c(1)],[1,c(1)]);g.beginPath();g.moveTo(-52,-252);g.lineTo(52,-252);g.lineTo(60,-560);g.lineTo(-60,-560);g.fill();
+  ki(g,()=>{von(g,kis?8:6,[0,-14],[0,-138]);g.beginPath();g.arc(0,-150,17,0,7);g.fill();von(g,kis?8:6,[-66,-318],[66,-318])});g.restore()},
+lap(g){g.rotate(-.1);g.fillStyle=atm(g,-150,150,[0,'rgba(251,238,234,.55)'],[1,POR]);g.beginPath();g.moveTo(-150,-205);g.lineTo(80,-205);g.lineTo(150,-135);g.lineTo(150,205);g.lineTo(-150,205);g.fill();
+  ki(g,()=>{von(g,15,[78,-210],[78,-132],[155,-132]);[-70,-28,14,56].forEach((y,i)=>von(g,21,[-112,y],[i===3?20:112,y]));von(g,26,[-112,-140],[20,-140])});
+  g.strokeStyle=EG;g.lineWidth=13;g.beginPath();g.moveTo(-60,150);g.bezierCurveTo(-20,90,10,110,-6,150);g.bezierCurveTo(-14,176,30,150,46,130);g.bezierCurveTo(56,160,84,150,112,140);g.stroke()},
+naptar(g){g.fillStyle=BOR;ker(g,-190,-165,380,90,[18,18,0,0]);g.fillStyle='rgba(61,15,30,.55)';ker(g,-126,-205,24,66,10);ker(g,102,-205,24,66,10);
+  for(let y=0;y<4;y++)for(let x=0;x<5;x++){const k=y*5+x;if(k>18)continue;g.fillStyle=k===12?MAL:k<12?BOR:'rgba(61,15,30,.42)';ker(g,-190+x*78,-58+y*66,68,56,4)}
+  ki(g,()=>{von(g,11,[-26,102],[-6,120],[34,82])})},
+iranytu(g){g.strokeStyle=POR;g.lineWidth=24;g.beginPath();g.arc(0,14,178,0,7);g.stroke();for(let i=0;i<12;i++){g.save();g.translate(0,14);g.rotate(i*Math.PI/6);g.fillStyle='rgba(251,238,234,.75)';g.fillRect(-6,-152,12,i%3?14:28);g.restore()}
+  g.fillStyle=POR;ker(g,-18,-222,36,40,8);g.save();g.translate(0,14);g.rotate(.62);g.fillStyle=EG;g.beginPath();g.moveTo(0,-128);g.lineTo(40,0);g.lineTo(-40,0);g.fill();g.fillStyle='rgba(251,238,234,.55)';g.beginPath();g.moveTo(0,128);g.lineTo(40,0);g.lineTo(-40,0);g.fill();ki(g,()=>{g.beginPath();g.arc(0,0,15,0,7);g.fill()});g.restore()},
+repulo(g){g.fillStyle=POR;g.beginPath();g.moveTo(270,-170);g.lineTo(-250,-20);g.lineTo(-92,44);g.fill();g.fillStyle='rgba(251,238,234,.55)';g.beginPath();g.moveTo(270,-170);g.lineTo(-62,62);g.lineTo(-40,180);g.fill();g.fillStyle=EG;g.beginPath();g.moveTo(270,-170);g.lineTo(6,82);g.lineTo(130,140);g.fill();
+  g.strokeStyle='rgba(251,238,234,.7)';g.lineWidth=11;g.setLineDash([34,26]);g.beginPath();g.moveTo(-290,200);g.bezierCurveTo(-240,130,-170,200,-90,196);g.stroke();g.setLineDash([])},
+nagyito(g){g.fillStyle='rgba(251,238,234,.38)';ker(g,-210,-190,250,370,6);ki(g,()=>{[-140,-98,-56,-14,28,70,112].forEach(y=>von(g,11,[-176,y],[8,y]))});
+  ki(g,()=>{g.beginPath();g.arc(50,-24,142,0,7);g.fill()});g.fillStyle='rgba(195,215,234,.6)';g.beginPath();g.arc(50,-24,104,0,7);g.fill();g.strokeStyle=POR;g.lineWidth=30;g.beginPath();g.arc(50,-24,122,0,7);g.stroke();
+  ki(g,()=>{von(g,20,[2,-24],[38,12],[102,-58])});g.lineWidth=44;von(g,44,[146,78],[236,176])},
+daru(g){g.strokeStyle=POR;von(g,17,[-70,205],[-70,-190]);von(g,17,[-18,205],[-18,-190]);for(let y=180;y>-120;y-=62)von(g,10,[-70,y],[-18,y-62]);
+  von(g,18,[-230,-128],[270,-128]);von(g,10,[-44,-205],[250,-134]);von(g,10,[-44,-205],[-220,-134]);g.fillStyle=POR;ker(g,-240,-120,74,62,4);
+  g.strokeStyle=EG;von(g,9,[196,-120],[196,-26]);g.fillStyle=EG;ker(g,136,-26,120,58,4);
+  g.fillStyle='rgba(251,238,234,.6)';for(let y=0;y<3;y++)for(let x=0;x<3-(y===2);x++)ker(g,40+x*82+(y%2)*0,152-y*58,74,50,3)},
+pecset(g){g.fillStyle=POR;g.beginPath();for(let i=0;i<48;i++){const a=i*Math.PI/24,q=i%2?172:196;g.lineTo(q*Math.cos(a),-26+q*Math.sin(a))}g.fill();
+  ki(g,()=>{g.lineWidth=11;g.beginPath();g.arc(0,-26,140,0,7);g.stroke();von(g,40,[-66,-26],[-16,26],[74,-76])});
+  g.fillStyle=EG;g.beginPath();g.moveTo(-104,140);g.lineTo(-20,176);g.lineTo(-62,236);g.lineTo(-88,206);g.lineTo(-134,212);g.fill();g.beginPath();g.moveTo(104,140);g.lineTo(20,176);g.lineTo(62,236);g.lineTo(88,206);g.lineTo(134,212);g.fill()}
+};
+const betukep=(cv,szavak)=>{const SZ=szavak.replace(/ /g,'·')+'·',c=cv.getContext('2d');let R=[],W=0,H=0,d=1,fs=10,fut=0,elozo=0,ujj=null;const minta=new Map();
+  const jel=(b,sz)=>{const k=b+sz;let m=minta.get(k);if(!m){m=document.createElement('canvas');const n=Math.ceil(fs*1.7*d);m.width=m.height=n;const q=m.getContext('2d');q.font=`650 ${fs*d}px Brygada,Georgia,serif`;q.textAlign='center';q.textBaseline='middle';q.fillStyle=sz;q.fillText(b,n/2,n/2);minta.set(k,m)}return m};
+  const rajz=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);const n=fs*1.7*d/2;for(const p of R){if(p.a<.03)continue;c.globalAlpha=p.a;c.drawImage(jel(p.b,p.sz),(p.x*d-n)|0,(p.y*d-n)|0)}};
+  const lep=t=>{const dt=Math.min(2,(t-elozo)/16.7||1);elozo=t;let el=false;
+    for(const p of R){if(p.v>0){p.v-=dt;el=true;continue}
+      let tx=p.tx,ty=p.ty;if(ujj){const dx=p.tx-ujj[0],dy=p.ty-ujj[1],q=dx*dx+dy*dy,s=W<520?52:74;if(q<s*s){const h=Math.sqrt(q)||1,e=(s-h)*1.15;tx+=dx/h*e;ty+=dy/h*e}}
+      const f=1-Math.pow(1-p.s,dt);p.x+=(tx-p.x)*f;p.y+=(ty-p.y)*f;p.a+=(p.ta-p.a)*f;
+      if(Math.abs(tx-p.x)+Math.abs(ty-p.y)>.3||Math.abs(p.ta-p.a)>.02)el=true;else{p.x=tx;p.y=ty;p.a=p.ta}}
+    rajz();fut=el||ujj?requestAnimationFrame(lep):0};
+  const megy=()=>{if(!fut){elozo=performance.now();fut=requestAnimationFrame(lep)}};
+  const kep=(nev,mod)=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const uj=w!==W||h!==H;
+    if(uj){W=w;H=h;d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;minta.clear()}
+    const kis=W<520,cw=kis?5:6.7,ch=kis?6.6:8.6;fs=kis?7.8:10.4;
+    const m=document.createElement('canvas');m.width=W;m.height=H;const g=m.getContext('2d',{willReadFrequently:true}),k=Math.min(W/600,H/470);
+    g.translate(W/2,H/2);g.scale(k,k);g.lineCap=g.lineJoin='round';alak[nev](g,kis);
+    const px=g.getImageData(0,0,W,H).data,cel=[];let q=0;
+    for(let y=ch/2;y<H;y+=ch)for(let x=cw/2;x<W;x+=cw){const i=((y|0)*W+(x|0))*4,a=px[i+3]/255;if(a>.2)cel.push([x,y,a,SZ[q++%SZ.length],`rgb(${px[i]>>3<<3},${px[i+1]>>3<<3},${px[i+2]>>3<<3})`])}
+    if(!R.length||mod==='ir'){R=cel.map((z,i)=>({x:z[0]+(Math.random()-.5)*70,y:z[1]-30-Math.random()*50,a:0,v:i/cel.length*70}))}
+    if(mod==='at'){for(let i=R.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[R[i],R[j]]=[R[j],R[i]]}}
+    while(R.length<cel.length){const o=R[Math.random()*R.length|0];R.push({x:o.x,y:o.y,a:0,v:0})}
+    R.forEach((p,i)=>{const z=cel[i];if(z){p.tx=z[0];p.ty=z[1];p.ta=z[2];p.b=z[3];p.sz=z[4]}else{const o=cel[i%cel.length];p.tx=o[0];p.ty=o[1];p.ta=0}p.s=mod==='ir'?.16:.07+Math.random()*.09;if(mod!=='ir')p.v=0});
+    if(!mozog||mod==='all'){R.forEach(p=>{p.x=p.tx;p.y=p.ty;p.a=p.ta;p.v=0});rajz()}else megy()};
+  if(mozog){const hol=e=>{const b=cv.getBoundingClientRect();ujj=[e.clientX-b.left,e.clientY-b.top];megy()},el=()=>{ujj=null;megy()};
+    cv.addEventListener('pointerdown',hol);cv.addEventListener('pointermove',hol);['pointerup','pointerleave','pointercancel'].forEach(x=>cv.addEventListener(x,el))}
+  return kep};
+const hero=betukep($('#toll'),'ötlet cél terv költségvetés ütemterv önerő melléklet beadás hiánypótlás döntés szerződés megvalósítás számla beszámoló elszámolás');
+const dk=[['lap','kiírás jogosultság szakmai terv költségvetés indoklás melléklet nyilatkozat beadás'],['naptar','határidő mérföldkő felelős egyeztetés beszállító teljesítés számla átadás'],['iranytu','irány döntés üzleti terv bevétel költség folyamat kockázat következő lépés']].map((x,i)=>[betukep($('#c'+i),x[1]),x[0]]);
+const dosszie=(i,ir)=>dk[i][0](dk[i][1],ir?'ir':'all');
+const utk=betukep($('#utrajz'),'cél feltétel beadás hiánypótlás döntés szerződés vállalás ütemterv teljesítés számla igazolás beszámoló'),utn=['repulo','nagyito','daru','pecset'];let utm=-1;
+const utkep=i=>{if(i===utm)return;utk(utn[i],utm<0?'all':'at');utm=i};
+const nyitott=()=>$$('.sor').findIndex(x=>x.classList.contains('ny'));
+const indul=()=>{hero('toll','ir');dosszie(nyitott());utkep(0);pontok($('#sav'),$('#p2'),utkep)};
+(document.fonts?Promise.all([document.fonts.load('650 13px Brygada','öő'),document.fonts.load('650 13px Brygada','a')]).then(indul,indul):indul());
+let sz=innerWidth;addEventListener('resize',()=>{if(innerWidth===sz)return;sz=innerWidth;hero('toll','all');dosszie(nyitott());utk(utn[Math.max(0,utm)],'all')});
 }
 </script>
 </body>
