@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vedd és vidd – antik és régiség</title>
+<meta name="description" content="Órák, porcelánok, lámpák, tükrök és régi masinák. Koppints arra, ami tetszik, és kérdezz rá üzenetben.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#8fd4cd">
+<link rel="preload" href="fonts/oi.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Oi;src:url(fonts/oi.woff2)format("woff2");font-display:swap}
+@font-face{font-family:Oi;src:url(fonts/oi-ext.woff2)format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Besley;src:url(fonts/besley.woff2)format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Besley;src:url(fonts/besley-ext.woff2)format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{--wall:#8fd4cd;--red:#d92f27;--ink:#2b1033;--lilac:#cbb8f2;--butter:#ffd55e;--peach:#ffbfa8;--pad:clamp(16px,1.4vw,24px);--big:clamp(29px,3.5vw,54px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Besley,Georgia,serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2,.oi{font:400 var(--big)/1.12 Oi,Georgia,serif}
+img{display:block;max-width:100%}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sm{font-size:14px}.md{font-size:22px;line-height:1.3;font-weight:600}
+/* árcédula alakú gomb */
+.tag{display:inline-flex;align-items:center;min-height:52px;padding:0 26px 0 42px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;position:relative;clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px),0 18px);transition:transform .15s}
+.tag::before{content:"";position:absolute;left:18px;width:10px;height:10px;border-radius:50%;background:var(--hole,#fff)}
+.tag:active{transform:scale(.97)}.tag.ink{background:var(--ink)}
+@media(hover:hover){.tag:hover{transform:rotate(-1.5deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.note{background:var(--ink);color:#fff;text-align:center;padding:8px 16px}
+.hero{background:var(--wall);position:relative;overflow:hidden}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:26px clamp(20px,2.4vw,40px) 0;position:relative;z-index:3}
+.logo{font:400 clamp(31px,3.1vw,48px)/.98 Oi,Georgia,serif;color:var(--red);text-decoration:none;transform:rotate(-9deg);justify-self:start;margin-top:12px}
+.logo span{display:block;white-space:nowrap;padding-left:.55em}
+nav{display:flex;gap:clamp(20px,3vw,48px);padding-top:4px}
+nav a,.tel{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.tel{justify-self:end;margin-top:4px}
+.scene{position:relative;aspect-ratio:1440/590;margin-top:-20px}
+.cloth{position:absolute;inset:0;width:100%;height:100%}.cloth.m{display:none}
+.it{position:absolute;left:calc(var(--x)*100%/1440);bottom:calc((590 - var(--b))*100%/590);width:calc(var(--w)*100%/1440);z-index:var(--z,1);-webkit-tap-highlight-color:transparent}
+.it img{width:100%;height:auto;position:relative;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.it i{position:absolute;inset:0;background:#3a0f2c;opacity:.36;-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%;transform-origin:50% 100%;transform:translateY(-3%) skewX(-52deg) scaleY(.36);filter:blur(3px)}
+.it.fal i{transform:translate(9%,4%);opacity:.24;filter:blur(4px)}
+.it b{position:absolute;left:50%;top:-10px;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:5px 12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:9}
+.it.fal b{top:auto;bottom:-44px}
+.it[aria-pressed=true] img{transform:translateY(-40%) scale(.9);opacity:0}
+.it[aria-pressed=true] i{opacity:.5}
+@media(hover:hover){.it:hover,.it:focus-visible{z-index:8}.it:hover img{transform:translateY(-4%) rotate(-2deg)}.it:hover b,.it:focus-visible b{opacity:1}.it[aria-pressed=true]:hover img{transform:translateY(-10%);opacity:.35}}
+@media(max-width:760px){
+ header{grid-template-columns:1fr auto;padding:16px 18px 0}
+ nav{display:none}.tel{margin-top:0}.logo{margin-top:16px}
+ .scene{aspect-ratio:390/430;margin-top:-34px}
+ .cloth{display:none}.cloth.m{display:block}
+ .it{left:calc(var(--mx)*100%/390);bottom:calc((430 - var(--mb))*100%/430);width:calc(var(--mw)*100%/390)}
+ .it.no{display:none}
+}
+</style>
+<p class="note sm">Bemutató oldal. A képeken mintadarabok láthatók.</p>
+<div class="hero" id="top">
+ <header>
+  <a class="logo" href="#top" aria-label="Vedd és vidd">Vedd<span>és vidd</span></a>
+  <nav aria-label="Főmenü"><a href="#fajtak">Mi van?</a><a href="#polc">A polc</a><a href="#uzenet">Mit keresel?</a></nav>
+  <a class="tel" href="tel:+36307394779">+36 30 739 4779</a>
+ </header>
+ <div class="scene" id="scene">
+  <svg class="cloth" id="cd" viewBox="0 0 1440 590" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg class="cloth m" id="cm" viewBox="0 0 390 430" preserveAspectRatio="none" aria-hidden="true"></svg>
+ </div>
+</div>
+
+<style>
+.head{text-align:center;padding:clamp(56px,6.4vw,96px) 20px clamp(32px,4vw,56px)}
+.head p{max-width:34em;margin:14px auto 0}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--pad);padding:0 var(--pad)}
+.kind{display:block;text-align:center;text-decoration:none}
+.pan{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;aspect-ratio:4/5;background:var(--c);overflow:hidden}
+.pan img{width:auto;height:auto;max-width:72%;max-height:66%;filter:drop-shadow(10px 12px 9px #2b103345);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.kind .md{display:block;padding:18px 0 4px}
+@media(hover:hover){.kind:hover img,.card button:hover img{transform:rotate(-4deg) scale(1.05)}}
+@media(max-width:760px){
+ .kinds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 18px;scroll-padding:0 18px;scrollbar-width:none}
+ .kinds::-webkit-scrollbar{display:none}.kind{flex:0 0 68%;scroll-snap-align:start}
+}
+</style>
+<main>
+<section id="fajtak">
+ <div class="head"><h1>Vedd, ami tetszik</h1><p>Régiségek és antik darabok Szalontai Csabától. Koppints az asztalon bármire, és máris nálad van.</p></div>
+ <div class="kinds" id="kinds"></div>
+</section>
+
+<style>
+.half{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(64px,8vw,120px)}
+.half .pic{background:var(--c);display:grid;place-items:center;aspect-ratio:1/1;max-height:760px;width:100%}
+.half .txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px clamp(20px,5vw,80px)}
+.half .txt p{max-width:27em;margin:18px 0 30px}
+#nagy .pic img{width:min(66%,520px);height:auto;filter:drop-shadow(26px 22px 14px #2b10334d)}
+@media(max-width:760px){.half{grid-template-columns:minmax(0,1fr)}.half .pic{aspect-ratio:1/1}}
+</style>
+<section class="half" id="nagy" style="--c:var(--peach)">
+ <div class="pic"><img src="img/fotel.webp" width="966" height="1100" loading="lazy" alt="Fafaragásos karosszék zöld háttal, bordó mintás üléssel"></div>
+ <div class="txt"><h2>Ez nem fér el a hónod alatt</h2><p>Nagyobb daraboknál a méretet és az átvételt telefonon érdemes megbeszélni. Tedd a többi mellé, vagy hívd fel Csabát.</p><button class="tag" data-take="fotel">Viszem a fotelt</button></div>
+</section>
+
+<style>
+#polc{scroll-margin-top:0}
+.fil{display:flex;gap:6px 28px;justify-content:center;flex-wrap:wrap;padding:0 18px 30px}
+.fil button{min-height:44px;border-bottom:3px solid transparent}.fil [aria-pressed=true]{border-color:var(--red);font-weight:600}
+.rail{display:flex;gap:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 calc((100% - 3*var(--pad))/4.25);scroll-snap-align:start}
+.card[hidden]{display:none}
+.card>button{display:block;width:100%;text-align:left}
+.card .row{display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-weight:600}
+.card .row u{flex:none;color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px}
+.card p{padding-top:3px;color:#66536c}
+.card [aria-pressed=true] img{opacity:.16;filter:brightness(0);transform:none}
+.arr{display:flex;justify-content:center;gap:14px;padding-top:34px}
+.arr button{width:52px;height:52px;border:2px solid var(--ink);display:grid;place-items:center}
+.arr button:active{background:var(--butter)}
+.arr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5}
+@media(max-width:1000px){.card{flex-basis:calc((100% - 2*var(--pad))/2.4)}}
+@media(max-width:760px){.card{flex-basis:70%}.rail{gap:12px;padding:0 18px;scroll-padding:0 18px}
+ .fil{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:24px;scrollbar-width:none}.fil::-webkit-scrollbar{display:none}.fil button{flex:none}.arr{display:none}}
+</style>
+<section id="polc">
+ <div class="head"><h2>Ami most a polcon van</h2></div>
+ <div class="fil" id="fil" role="group" aria-label="Válogatás"></div>
+ <div class="rail" id="rail" tabindex="0" aria-label="Darabok"></div>
+ <div class="arr"><button id="prev" aria-label="Előző"><svg viewBox="0 0 16 16"><path d="M11 1 4 8l7 7"/></svg></button><button id="next" aria-label="Következő"><svg viewBox="0 0 16 16"><path d="m5 1 7 7-7 7"/></svg></button></div>
+</section>
+
+<style>
+#uzenet .pic{position:relative}
+.glass{position:relative;width:min(50%,350px);aspect-ratio:576/1000}
+.glass img{width:100%;height:auto;position:relative;filter:drop-shadow(16px 16px 10px #2b10334d)}
+.glass::before{content:"";position:absolute;inset:0;background:url(img/uveg.webp) 0 0/100% 100%}
+.glass output{position:absolute;inset:30% 20% 22%;display:grid;place-items:center;text-align:center;font:400 22px/1.2 Oi,Georgia,serif;color:var(--red);overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+form{width:100%;max-width:480px;text-align:left;margin-top:26px}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{width:100%;min-height:54px;border:2px solid var(--ink);border-radius:0;background:#fff;font:inherit;color:inherit;padding:0 16px}
+.list{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.list button{width:66px;height:66px;background:var(--lilac);display:grid;place-items:center;position:relative}
+.list img{max-width:50px;max-height:54px;width:auto;height:auto}
+.list svg{position:absolute;right:0;top:0;width:20px;height:20px;background:var(--ink);stroke:#fff;stroke-width:2;padding:5px}
+.msg{margin:22px 0;padding:16px 18px;background:#f4effc;white-space:pre-line}
+.half form .msg{max-width:none;margin:22px 0}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.glass output{font-size:17px;inset:26% 16% 26%}}.glass output.hosszu{font-size:14px}
+</style>
+<section class="half" id="uzenet" style="--c:var(--butter)">
+ <div class="txt"><h2>Mit keresel?</h2>
+  <form id="form"><label for="want">Írd be, és nézd meg a tükörben</label><input id="want" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="petróleumlámpa">
+   <ul class="list" id="list" aria-label="Amit kiválasztottál"></ul>
+   <p class="msg" id="msg" aria-live="polite"></p>
+   <div class="acts"><a class="tag" id="sms" href="sms:+36307394779">Elküldöm SMS-ben</a><button type="button" class="tag ink" id="copy">Kimásolom</button></div></form></div>
+ <div class="pic"><div class="glass"><img src="img/keret.webp" width="576" height="1000" loading="lazy" alt="Aranyozott, hullámos tükörkeret"><output id="out" for="want"></output></div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--red);color:#fff;padding:clamp(48px,6vw,88px) clamp(20px,2.4vw,40px) 110px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:36px}
+footer .oi{display:block;font-size:min(var(--big),7.6vw);text-decoration:none;margin-top:8px;white-space:nowrap}
+footer nav{display:flex!important;flex-wrap:wrap;gap:0 28px;padding:0}
+#bar{position:fixed;z-index:20;left:50%;bottom:16px;width:min(520px,calc(100% - 24px));transform:translate(-50%,calc(100% + 30px));visibility:hidden;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;transition:transform .3s,visibility .3s}
+#bar.on{transform:translate(-50%,0);visibility:visible}
+#bar .th{display:flex;flex:none}#bar .th img{width:44px;height:48px;object-fit:contain}#bar .th img+img{margin-left:-14px}
+#bar span{flex:1;line-height:1.25;font-size:14px}#bar .tag{flex:none;--hole:var(--ink);min-height:48px;padding-right:18px}
+</style>
+<footer><div><p>Szalontai Csaba</p><a class="oi" href="tel:+36307394779">06 30 739 4779</a></div><nav aria-label="Lábléc"><a href="#fajtak">Mi van?</a><a href="#polc">A polc</a><a href="#uzenet">Mit keresel?</a></nav></footer>
+<div id="bar" role="status"><div class="th" id="th"></div><span id="bt"></span><a class="tag" href="#uzenet">Kérem</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// kulcs: [név, leírás, fajta, szín, szélesség, magasság]
+const D={
+ ora:['Fogantyús asztali óra','Kék mintás oldallappal','ora','peach',551,900],
+ kanna:['Kávéskanna két csészével','Jelenetes, virágos porcelán','porc','butter',900,882],
+ varrogep:['Kézi varrógép','Fekete, aranyozott díszítéssel','gep','lilac',1000,603],
+ aranytukor:['Kis fali tükör','Dúsan faragott, arany keretben','tukor','wall',421,900],
+ gesa:['Porcelán hölgyek','Két figura, rózsákkal','porc','butter',710,900],
+ gyertya:['Háromkarú gyertyatartó','Leveles karokkal','feny','peach',757,1000],
+ csorgo:['Csörgőóra','Két haranggal, szépen megkopva','ora','lilac',664,900],
+ bodon:['Fedeles porcelánedény','Kék-fehér, virágmintás','porc','peach',386,391],
+ lampa:['Asztali lámpa','Halványkék talppal és ernyővel','feny','butter',557,1000],
+ daralo:['Kávédaráló','Fiókos, fából és fémből','gep','wall',400,800],
+ urna:['Fedeles váza','Kézzel festett virágokkal','porc','lilac',484,900],
+ telefon:['Tárcsás telefon','Drapp színű, asztali','gep','wall',900,573],
+ clown:['Clownfigura','Kék kalapban és csíkos nyakkendőben','fig','butter',551,900],
+ zsebora:['Zsebóra','Római számos számlappal','ora','peach',800,490],
+ csesze:['Három csésze','Fehér és aranyszegélyes porcelán','porc','wall',900,358],
+ par:['Táncoló pár','Cilinderes figura','fig','lilac',490,900],
+ ebreszto:['Harangos ébresztőóra','Római számokkal, barna számlappal','ora','wall',545,839],
+ keret:['Hullámos tükörkeret','Kagylódísszel a tetején','tukor','lilac',576,1000],
+ fotel:['Karosszék','Zöld hát, bordó mintás ülés','butor','peach',966,1100]};
+const img=(k,l)=>`<img src="img/${k}.webp" width="${D[k][4]}" height="${D[k][5]}" alt="" ${l?'loading="lazy"':''}>`;
+
+// terítő: a csíkok a távolba tartanak, elöl hullámos szegély lóg le
+const cloth=(el,W,H,yb,yf,xb,n,o)=>{let s='';const x0=-o,x1=W+o,b0=xb,b1=W-xb,L=(a,b,t)=>a+(b-a)*t,sw=(x1-x0)/n;
+ s+=`<path fill="#fff" d="M${b0} ${yb}H${b1}L${x1} ${yf}H${x0}z"/>`;
+ for(let i=0;i<n;i+=2){const t=i/n,u=(i+1)/n;s+=`<path fill="#d92f27" d="M${L(b0,b1,t)} ${yb}H${L(b0,b1,u)}L${L(x0,x1,u)} ${yf}H${L(x0,x1,t)}z"/>`}
+ for(let i=0;i<n;i++){const x=x0+i*sw,y=H-sw*.42;s+=`<path fill="${i%2?'#e3dbe8':'#a81d1d'}" d="M${x} ${yf}h${sw}V${y}a${sw/2} ${sw*.36} 0 0 1 ${-sw} 0z"/>`}
+ el.innerHTML=`<rect y="${yf}" width="${W}" height="${H-yf}" fill="#2b1033"/>`+s};
+cloth($('cd'),1440,590,238,518,235,19,70);cloth($('cm'),390,430,176,360,40,11,26);
+
+// [kulcs, x, talp y, szélesség, réteg | mobil: x, y, szélesség (0 = nem látszik)]
+const S=[['aranytukor',1010,192,80,1,322,146,56],
+['lampa',290,296,146,2,14,226,92],['par',442,300,92,2,0],['gyertya',560,304,196,2,112,222,122],['daralo',806,304,96,2,0],['urna',915,312,112,2,246,226,66],['varrogep',1048,326,236,2,0],
+['bodon',596,346,124,3,138,240,72],['csesze',776,392,206,4,0],['csorgo',338,424,140,4,60,286,66],['gesa',1010,470,184,5,262,344,122],['telefon',110,470,206,5,-8,340,128],['kanna',506,498,232,6,116,352,150],['zsebora',812,496,130,6,0],['ora',1240,488,108,6,0]];
+$('scene').insertAdjacentHTML('beforeend',S.map(([k,x,b,w,z,mx,mb,mw])=>`<button class="it${z<2?' fal':''}${mw?'':' no'}" data-take="${k}" aria-label="${D[k][0]}" style="--x:${x};--b:${b};--w:${w};--z:${z};--mx:${mx||0};--mb:${mb||0};--mw:${mw||0};--m:url(img/${k}.webp)"><i></i>${img(k)}<b>${D[k][0]}</b></button>`).join(''));
+
+const K=[['ora','Órák','ebreszto','butter'],['porc','Porcelánok','urna','wall'],['feny','Fények','lampa','peach'],['tukor','Tükrök','aranytukor','lilac'],['gep','Masinák','daralo','butter']];
+$('kinds').innerHTML=K.map(([k,n,i,c])=>`<a class="kind" href="#polc" data-f="${k}"><span class="pan" style="--c:var(--${c})">${img(i,1)}</span><span class="md">${n}</span></a>`).join('');
+$('fil').innerHTML=[['','Mind'],...K].map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('');
+$('rail').innerHTML=Object.keys(D).filter(k=>k!='fotel').map(k=>`<div class="card" data-k="${D[k][2]}"><button data-take="${k}"><span class="pan" style="--c:var(--${D[k][3]})">${img(k,1)}</span><span class="row">${D[k][0]}<u>Viszem</u></span></button><p>${D[k][1]}</p></div>`).join('');
+const filter=f=>{document.querySelectorAll('.card').forEach(c=>c.hidden=f&&c.dataset.k!=f);$('fil').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==f));$('rail').scrollLeft=0};filter('');
+
+const bag=new Set();let last='',near=false;
+const text=()=>{const w=$('want').value.trim();let t='Szia Csaba! A Vedd és vidd oldaláról írok.';
+ if(bag.size)t+='\nEzek tetszenek: '+[...bag].map(k=>D[k][0].toLowerCase()).join(', ')+'.';
+ if(w)t+='\nEzt keresem: '+w+'.';
+ return t+(bag.size?'\nMegvannak még?':(w?'\nVan most ilyesmid?':'\nMi van most nálad?'))};
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+const draw=()=>{const n=bag.size;
+ document.querySelectorAll('[data-take]').forEach(b=>{const on=bag.has(b.dataset.take);b.setAttribute('aria-pressed',on);const u=b.querySelector('u');if(u)u.textContent=on?'Nálad van':'Viszem'});
+ document.querySelector('#nagy .tag').textContent=bag.has('fotel')?'Nálad a fotel':'Viszem a fotelt';
+ $('list').innerHTML=[...bag].map(k=>`<li><button type="button" data-take="${k}" aria-label="${D[k][0]}: visszateszem">${img(k)}<svg viewBox="0 0 10 10"><path d="m0 0 10 10M10 0 0 10"/></svg></button></li>`).join('');
+ $('msg').textContent=text();$('sms').href='sms:+36307394779'+(ios?'&':'?')+'body='+encodeURIComponent(text());
+ $('out').textContent=$('want').value.trim()||$('want').placeholder;$('out').className=$('out').textContent.length>16?'hosszu':'';
+ $('th').innerHTML=[...bag].slice(-3).map(k=>img(k)).join('');
+ $('bt').textContent=n>1?`${n} darab van nálad`:last?D[last][0]:'';
+ $('bar').classList.toggle('on',n>0&&!near)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-take]'),f=e.target.closest('[data-f]');
+ if(b){const k=b.dataset.take;bag.has(k)?bag.delete(k):bag.add(k);last=[...bag].pop()||'';navigator.vibrate?.(8);draw()}
+ if(f)filter(f.dataset.f)});
+$('want').addEventListener('input',draw);
+$('form').addEventListener('submit',e=>{e.preventDefault();$('want').blur()});
+$('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(text())}catch{ok=false}
+ if(!ok)getSelection().selectAllChildren($('msg'));$('copy').textContent=ok?'Kimásolva':'Kijelölve';setTimeout(()=>$('copy').textContent='Kimásolom',1800)});
+const step=d=>$('rail').scrollBy({left:d*$('rail').clientWidth*.8,behavior:'smooth'});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const io=new IntersectionObserver(a=>{near=a[0].isIntersecting;draw()},{rootMargin:'0px 0px -120px'});io.observe($('form'));
+draw();
+}
+</script>
+</body></html>
