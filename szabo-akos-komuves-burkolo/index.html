@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:Onest;src:url(fonts/onest-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:Onest;src:url(fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
-:root{--ink:#1c1617;--mid:#6b6062;--line:#cfc8c6;--ox:#7c1a2c;--pink:#f3c0ba;--sky:#a8d0e8;--gap:3px;--pad:clamp(20px,4.2vw,60px);
+:root{--ink:#1c1617;--mid:#6b6062;--line:#cfc8c6;--co:#1a43b0;--ye:#f8d45c;--sky:#bcd6f3;--gap:3px;--pad:clamp(20px,4.2vw,60px);
 --xl:clamp(40px,5.1vw,76px);--l:clamp(29px,3vw,44px);--m:clamp(20px,1.7vw,24px);--b:17px;--s:15px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -20,7 +20,7 @@ h1{font-size:var(--xl)}h2{font-size:var(--l)}
 h3{font-size:var(--m);font-weight:500;letter-spacing:-.01em;line-height:1.2}
 a{color:inherit;text-decoration:none}img,svg,canvas{display:block}
 button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
 .ar{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
 .lead{font-size:var(--m);line-height:1.4;max-width:29em}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -45,9 +45,9 @@ nav a:hover{color:var(--ink)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ar" viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8"/></symbol>
-<pattern id="p1" width="50" height="50" patternUnits="userSpaceOnUse"><path fill="#7c1a2c" d="M0 0h50v50H0z"/><path fill="#f3c0ba" d="M0 0h25A25 25 0 0 1 0 25zM50 50H25A25 25 0 0 1 50 25z"/><path fill="#d8566a" d="M25 0h25v25A25 25 0 0 1 25 0zM0 25a25 25 0 0 1 25 25H0z"/></pattern>
-<pattern id="p2" width="60" height="60" patternUnits="userSpaceOnUse"><path fill="#a8d0e8" d="M0 0h60v60H0z"/><path fill="#1f5876" d="M0 0h30L0 30zM30 0h30v30zM60 30v30H30zM0 30l30 30H0z"/><path fill="#fff" d="M30 15 45 30 30 45 15 30z"/></pattern>
-<pattern id="p3" width="50" height="50" patternUnits="userSpaceOnUse"><path fill="#7c1a2c" d="M0 0h50v50H0z"/><g fill="#f3c0ba"><path d="M0 25a25 25 0 0 1 50 0zM-25 50a25 25 0 0 1 50 0zM25 50a25 25 0 0 1 50 0z"/></g><g fill="#7c1a2c"><path d="M12.5 25a12.5 12.5 0 0 1 25 0zM-12.500 50a12.500 12.500 0 0 1 25 0zM37.500 50a12.500 12.500 0 0 1 25 0z"/></g></pattern>
+<pattern id="p1" width="50" height="50" patternUnits="userSpaceOnUse"><path fill="#1a43b0" d="M0 0h50v50H0z"/><path fill="#f8d45c" d="M0 0h25A25 25 0 0 1 0 25zM50 50H25A25 25 0 0 1 50 25z"/><path fill="#fff" d="M25 0h25v25A25 25 0 0 1 25 0zM0 25a25 25 0 0 1 25 25H0z"/></pattern>
+<pattern id="p2" width="60" height="60" patternUnits="userSpaceOnUse"><path fill="#f3efe6" d="M0 0h60v60H0z"/><path fill="#c14a2a" d="M0 0h30L0 30zM30 0h30v30zM60 30v30H30zM0 30l30 30H0z"/><path fill="#1a43b0" d="M30 15 45 30 30 45 15 30z"/></pattern>
+<pattern id="p3" width="50" height="50" patternUnits="userSpaceOnUse"><path fill="#1a43b0" d="M0 0h50v50H0z"/><g fill="#bcd6f3"><path d="M0 25a25 25 0 0 1 50 0zM-25 50a25 25 0 0 1 50 0zM25 50a25 25 0 0 1 50 0z"/></g><g fill="#1a43b0"><path d="M12.5 25a12.5 12.5 0 0 1 25 0zM-12.5 50a12.5 12.5 0 0 1 25 0zM37.5 50a12.5 12.5 0 0 1 25 0z"/></g></pattern>
 </defs></svg>
 
 <header class="hero" id="top">
@@ -63,11 +63,11 @@ nav a:hover{color:var(--ink)}
 <div class="wall">
 <img src="img/h-homlokzat.jpg" width="600" height="700" alt="Téglahomlokzatú házak kék ég előtt">
 <svg viewBox="0 0 300 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#p1)" d="M0 0h300v350H0z"/></svg>
-<img src="img/h-furdo.jpg" width="600" height="700" alt="Fürdőszoba rózsaszín, kézműves csempével">
+<img src="img/h-sarga.jpg" width="600" height="700" alt="Sárga és fehér mozaikcsempe egy fülkében">
 <svg viewBox="0 0 300 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#p2)" d="M0 0h300v350H0z"/></svg>
-<img src="img/h-teglasor.jpg" width="600" height="700" alt="Kéz téglát igazít a friss habarcsba">
-<img src="img/h-ablak.jpg" width="600" height="700" alt="Vörös téglafal fehér ablakkerettel">
-<img src="img/h-mosdo.jpg" width="600" height="700" alt="Mosdó rózsaszín csempével, ovális tükörrel">
+<img src="img/h-fal.jpg" width="600" height="700" alt="Kőműves téglafalat rak">
+<img src="img/h-medit.jpg" width="600" height="700" alt="Sárga vakolt fal kék csempével">
+<img src="img/h-kek.jpg" width="600" height="700" alt="Fehér-kék fürdőszoba hatszögletű padlólappal">
 <img src="img/h-tegla.jpg" width="600" height="700" alt="Szabályosan fugázott téglafal">
 <svg viewBox="0 0 300 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#p3)" d="M0 0h300v360H0z"/></svg>
 </div>
@@ -89,16 +89,16 @@ nav a:hover{color:var(--ink)}
 <section id="komuves" aria-labelledby="k1">
 <div class="top"><h2 id="k1">Kőművesmunka, a nyers faltól a sima felületig.</h2><p>Egy jó burkolat a fal síkjánál kezdődik. Ezért szeretem, ha már az alapfelületet is én készítem elő.</p></div>
 <div class="board" id="board" tabindex="0" role="group" aria-label="Kőművesmunkák">
-<article><img src="img/falazas.jpg" width="800" height="800" loading="lazy" alt="Téglafalazás, kőműveskanállal"><div class="t" style="--c:var(--pink)"><h3>Falazás</h3><p>Teherhordó fal, válaszfal, kerítés és lábazat téglából vagy zsalukőből.</p><button class="ask" data-ask="Falazás">Ezt kérem <svg class="ar"><use href="#ar"/></svg></button></div></article>
-<article><img src="img/vakolas.jpg" width="800" height="800" loading="lazy" alt="Fal simítása széles glettvassal"><div class="t" style="--c:var(--ox);--k:#fff"><h3>Vakolás</h3><p>Kézi vakolás kívül és belül, síkba húzva, élvédővel, festésre vagy burkolásra készen.</p><button class="ask" data-ask="Vakolás">Ezt kérem <svg class="ar"><use href="#ar"/></svg></button></div></article>
+<article><img src="img/falazas.jpg" width="800" height="800" loading="lazy" alt="Téglafalazás, kőműveskanállal"><div class="t" style="--c:var(--ye)"><h3>Falazás</h3><p>Teherhordó fal, válaszfal, kerítés és lábazat téglából vagy zsalukőből.</p><button class="ask" data-ask="Falazás">Ezt kérem <svg class="ar"><use href="#ar"/></svg></button></div></article>
+<article><img src="img/vakolas.jpg" width="800" height="800" loading="lazy" alt="Fal simítása széles glettvassal"><div class="t" style="--c:var(--co);--k:#fff"><h3>Vakolás</h3><p>Kézi vakolás kívül és belül, síkba húzva, élvédővel, festésre vagy burkolásra készen.</p><button class="ask" data-ask="Vakolás">Ezt kérem <svg class="ar"><use href="#ar"/></svg></button></div></article>
 <article><img src="img/beton.jpg" width="800" height="800" loading="lazy" alt="Friss beton elsimítása vibrólappal"><div class="t" style="--c:var(--sky)"><h3>Beton, aljzat</h3><p>Aljzatbeton, járda, lépcső és kisebb alapozás, szintre lehúzva.</p><button class="ask" data-ask="Betonozás, aljzat">Ezt kérem <svg class="ar"><use href="#ar"/></svg></button></div></article>
-<article><img src="img/javitas.jpg" width="800" height="800" loading="lazy" alt="Rózsaszín fal, amelyről lemállott a vakolat"><div class="t" style="--c:#ece9e8"><h3>Javítás, átalakítás</h3><p>Málló vakolat, megrepedt fal, befalazott ajtó vagy új nyílás a régi helyén.</p><button class="ask" data-ask="Javítás, átalakítás">Ezt kérem <svg class="ar"><use href="#ar"/></svg></button></div></article>
+<article><img src="img/javitas.jpg" width="800" height="800" loading="lazy" alt="Sárga fal, amelyről lemállott a vakolat"><div class="t" style="--c:#ece9e8"><h3>Javítás, átalakítás</h3><p>Málló vakolat, megrepedt fal, befalazott ajtó vagy új nyílás a régi helyén.</p><button class="ask" data-ask="Javítás, átalakítás">Ezt kérem <svg class="ar"><use href="#ar"/></svg></button></div></article>
 </div>
 <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><span>Húzza oldalra</span></div>
 </section>
 
 <style>
-#cv{width:100%;height:clamp(340px,38vw,560px);background:#ddd}
+#cv{width:100%;height:clamp(340px,38vw,560px);background:#ddd;cursor:pointer;touch-action:manipulation}
 .pick{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);padding:clamp(24px,3vw,44px) 0 0}
 .pick>*{padding:0 var(--pad)}.pick>div:last-child{padding-left:0;display:flex;flex-direction:column}
 legend{padding:0;font-size:var(--s);color:var(--mid);margin-bottom:10px}
@@ -106,15 +106,15 @@ legend{padding:0;font-size:var(--s);color:var(--mid);margin-bottom:10px}
 .lay label,.sw label{position:relative;cursor:pointer}
 .pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .lay span{display:block;padding:12px 0 10px;border-top:3px solid var(--line);font-weight:500}
-.lay input:checked+span{border-color:var(--ox);color:var(--ox)}
-.pick label:has(:focus-visible){outline:3px solid var(--ox);outline-offset:3px}
+.lay input:checked+span{border-color:var(--co);color:var(--co)}
+.pick label:has(:focus-visible){outline:3px solid var(--co);outline-offset:3px}
 .sws{display:flex;flex-wrap:wrap;gap:20px 44px;margin-top:22px}
 .sw{display:flex;gap:var(--gap)}
 .sw span{display:block;width:46px;height:46px;background:var(--c);box-shadow:inset 0 0 0 1px #0002}
 .sw input:checked+span{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 6px #fff}
 #why{font-size:var(--m);line-height:1.4;min-height:5.6em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:0;border-radius:0;background:var(--ox);color:#fff;font-weight:600;cursor:pointer;transition:background .2s,transform .12s}
-.btn:hover{background:#5f1020}.btn:active{transform:scale(.98)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:0;border-radius:0;background:var(--co);color:#fff;font-weight:600;cursor:pointer;transition:background .2s,transform .12s}
+.btn:hover{background:#12318a}.btn:active{transform:scale(.98)}
 .pick .btn{align-self:flex-start;margin-top:22px}
 .rooms{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);margin-top:clamp(72px,9vw,132px)}
 .rooms img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1.05}
@@ -125,23 +125,23 @@ legend{padding:0;font-size:var(--s);color:var(--mid);margin-bottom:10px}
 .rooms>div{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 </style>
 <section id="burkolas" aria-labelledby="b1">
-<div class="top"><h2 id="b1">Ugyanaz a csempe négyféleképpen.</h2><p>A rakásmód legalább annyit számít, mint a szín. Próbálja ki, melyik illik a falára.</p></div>
-<canvas id="cv" role="img" aria-label="Burkolatminta a kiválasztott rakással és színnel"></canvas>
+<div class="top"><h2 id="b1">Egyetlen lap, sokféle minta.</h2><p>A mintás cementlapnál az számít, merre fordítom. Koppintson egy lapra, és elfordul.</p></div>
+<canvas id="cv" role="img" aria-label="Mintás cementlapokból kirakott fal, a lapok koppintásra elfordulnak"></canvas>
 <form class="pick" id="pick">
 <div>
-<fieldset><legend>Rakás</legend><div class="lay">
-<label><input type="radio" name="r" value="halo"><span>Hálós</span></label>
-<label><input type="radio" name="r" value="kotes"><span>Kötéses</span></label>
-<label><input type="radio" name="r" value="hal" checked><span>Halszálka</span></label>
-<label><input type="radio" name="r" value="atlo"><span>Átlós</span></label></div></fieldset>
+<fieldset><legend>Rend</legend><div class="lay">
+<label><input type="radio" name="r" value="roz" checked><span>Rozetta</span></label>
+<label><input type="radio" name="r" value="hul"><span>Hullám</span></label>
+<label><input type="radio" name="r" value="sor"><span>Sorban</span></label>
+<label><input type="radio" name="r" value="sza"><span>Szabad</span></label></div></fieldset>
 <div class="sws">
-<fieldset><legend>Csempe</legend><div class="sw" id="cs"></div></fieldset>
-<fieldset><legend>Fuga</legend><div class="sw" id="fu"></div></fieldset>
+<fieldset><legend>Szín</legend><div class="sw" id="cs"></div></fieldset>
+<fieldset><legend>Lap</legend><div class="sw" id="fu"></div></fieldset>
 </div></div>
 <div><p id="why" aria-live="polite"></p><button type="button" class="btn" id="want">Ilyet szeretnék</button></div>
 </form>
 <div class="rooms">
-<img src="img/burkolas.jpg" width="1300" height="1500" loading="lazy" alt="Fürdőszoba rózsaszín falicsempével és halszálka padlóval">
+<img src="img/burkolas.jpg" width="1300" height="1500" loading="lazy" alt="Fürdőszoba nagy, kék falburkolattal">
 <div><h2>Ahová burkolat kell.</h2>
 <dl>
 <div><dt>Fürdőszoba</dt><dd>Fal és padló, a zuhanynál is, kenhető vízszigeteléssel a lapok alatt.</dd></div>
@@ -153,7 +153,7 @@ legend{padding:0;font-size:var(--s);color:var(--mid);margin-bottom:10px}
 </section>
 
 <style>
-.end{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);background:var(--pink);margin-top:clamp(72px,9vw,132px)}
+.end{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);background:var(--ye);margin-top:clamp(72px,9vw,132px)}
 .end>*{padding:clamp(48px,6vw,92px) var(--pad)}
 .end>div{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .end h2{font-size:var(--xl)}
@@ -182,7 +182,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;pa
 .board article:last-child{scroll-snap-align:end}
 .board .t{aspect-ratio:auto;min-height:220px}
 .dots{display:flex;align-items:center;gap:6px;padding:18px var(--pad) 0;font-size:var(--s);color:var(--mid)}
-.dots i{width:12px;height:12px;background:var(--line);transition:background .2s}.dots i.on{background:var(--ox)}.dots span{margin-left:auto}
+.dots i{width:12px;height:12px;background:var(--line);transition:background .2s}.dots i.on{background:var(--co)}.dots span{margin-left:auto}
 .pick{gap:28px}.lay span{font-size:var(--s)}.sws{gap:20px 24px}
 .pick .btn{align-self:stretch}#why{min-height:5.6em}
 .rooms img{aspect-ratio:1}.rooms>div{padding-top:40px;gap:0}.rooms h2{padding-bottom:28px}
@@ -211,43 +211,38 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;pa
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const CS={feher:['Fehér',['#f4f1ec']],rozsa:['Rózsaszín',['#eeb0a8','#e79c95','#f3c4bd']],meggy:['Meggypiros',['#7c1a2c','#8c2236','#6d1425']],kek:['Égkék',['#a8d0e8','#94c2de','#bcdcee']],vegyes:['Vegyes',['#f3c0ba','#7c1a2c','#a8d0e8','#f4f1ec','#d8566a']]};
-const FU={vilagos:['Világos','#fbfaf8'],szurke:['Szürke','#a7a3a1'],sotet:['Sötét','#2b2628']};
-const RA={halo:['hálós','Nyugodt, szabályos rács. A legkevesebb vágással jár, így jellemzően 5–10% ráhagyás elég a lapból.'],
-kotes:['kötéses','Téglasor módjára, fél lappal eltolva. Kis csempével a legszebb, nagyjából 10% ráhagyással számoljon.'],
-hal:['halszálka','Ez a leglátványosabb, és ezzel van a legtöbb munka. A sok vágás miatt 15% körüli ráhagyást érdemes venni.'],
-atlo:['átlós','Szélesebbnek mutatja a szűk helyiséget. A szélek mind vágottak, ezért 15% körüli ráhagyás kell.']};
-$('cs').innerHTML=Object.entries(CS).map(([k,[n,c]])=>`<label title="${n}"><input type="radio" name="c" value="${k}" aria-label="${n}" ${k=='rozsa'?'checked':''}><span style="--c:${c.length>3?`conic-gradient(${c[0]} 25%,${c[1]} 0 50%,${c[2]} 0 75%,${c[3]} 0)`:c[0]}"></span></label>`).join('');
-$('fu').innerHTML=Object.entries(FU).map(([k,[n,c]])=>`<label title="${n}"><input type="radio" name="g" value="${k}" aria-label="${n}" ${k=='vilagos'?'checked':''}><span style="--c:${c}"></span></label>`).join('');
-const cv=$('cv'),x=cv.getContext('2d');let raf=0,T=[];
+const CS={kek:['kobalt és vajsárga',['#1a43b0','#f8d45c','#fff']],tegla:['téglavörös és krém',['#c14a2a','#f3e6cf','#1f2a44']],eg:['égkék és fehér',['#bcd6f3','#fff','#1a43b0']],szen:['szénfekete és fehér',['#25262b','#f4f2ee','#f8d45c']]};
+const M={iv:'íves',haromszog:'háromszöges',csik:'csíkos'};
+const RA={roz:['rozetta','Négy lap ad ki egy kört. Itt a kezdősoron múlik minden: a fal közepére egész rozettának kell esnie.'],
+hul:['hullám','Laponként váltom az irányt, így a minta végigfut a falon. Hosszú falon és folyosón mutat a legjobban.'],
+sor:['egyirányú','Minden lap ugyanarra néz. Nyugodt minta, kis helyiségben sem lesz sok.'],
+sza:['szabad','Nincs ismétlődés. Lerakás előtt szárazon kiterítem a lapokat, és közösen döntünk.']};
+// egy lap 0..1 méretben, c=[alap, minta, részlet]
+const lap=(x,m,c)=>{x.fillStyle=c[0];x.fillRect(0,0,1,1);
+ if(m=='iv'){for(const[r,k]of[[.92,1],[.6,0],[.32,2]]){x.fillStyle=c[k];x.beginPath();x.moveTo(1,1);x.arc(1,1,r,Math.PI,Math.PI*1.5);x.fill()}x.fillStyle=c[1];x.beginPath();x.moveTo(0,0);x.arc(0,0,.2,0,Math.PI/2);x.fill()}
+ else if(m=='haromszog'){x.fillStyle=c[1];x.beginPath();x.moveTo(1,0);x.lineTo(1,1);x.lineTo(0,1);x.fill();x.fillStyle=c[2];x.beginPath();x.moveTo(1,.5);x.lineTo(1,1);x.lineTo(.5,1);x.fill()}
+ else{x.lineWidth=.17;for(const[d,k]of[[.5,1],[1,2],[1.5,1]]){x.strokeStyle=c[k];x.beginPath();x.moveTo(d+.2,-.2);x.lineTo(-.2,d+.2);x.stroke()}}};
+const pre=(m,c)=>{const e=document.createElement('canvas');e.width=e.height=96;const x=e.getContext('2d');x.scale(96,96);lap(x,m,c);return e.toDataURL()};
+$('cs').innerHTML=Object.entries(CS).map(([k,[n,c]],i)=>`<label title="${n}"><input type="radio" name="c" value="${k}" aria-label="${n}" ${i?'':'checked'}><span style="--c:linear-gradient(135deg,${c[0]} 50%,${c[1]} 0)"></span></label>`).join('');
+$('fu').innerHTML=Object.entries(M).map(([k,n],i)=>`<label title="${n}"><input type="radio" name="g" value="${k}" aria-label="${n}" ${i?'':'checked'}><span style="--c:url(${pre(k,CS.kek[1])}) center/100%"></span></label>`).join('');
+const cv=$('cv'),x=cv.getContext('2d');let raf=0,S=0,N=0,R=0,ox=0,oy=0,dp=1,A=[],own=false;
 const rnd=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
 const val=n=>$('pick').elements[n].value;
-function tiles(r,W,H){
- const o=[],k=W<700?.62:1,R=Math.ceil(Math.hypot(W,H)/2);
- if(r=='halo'){const s=104*k;for(let i=0;i*s<W;i++)for(let j=0;j*s<H;j++)o.push([i*s,j*s,s,s,i,j])}
- else if(r=='kotes'){const w=176*k,h=76*k;for(let j=0;j*h<H;j++)for(let i=-1;i*w<W;i++)o.push([i*w+(j%2)*w/2,j*h,w,h,i,j])}
- else if(r=='atlo'){const s=104*k,n=Math.ceil(R/s);for(let i=-n;i<n;i++)for(let j=-n;j<n;j++)o.push([i*s,j*s,s,s,i,j])}
- else{const s=50*k,n=4,N=Math.ceil(R/s)+n;for(let i=-N;i<N;i++)for(let j=-N;j<N;j++){const m=(((i-j)%(2*n))+2*n)%(2*n);if(m==0)o.push([i*s,j*s,n*s,s,i,j]);else if(m==2*n-1)o.push([i*s,j*s,s,n*s,i,j])}}
- return o}
-function draw(anim){
- cancelAnimationFrame(raf);
- const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2),r=val('r'),pal=CS[val('c')][1],rot=r=='hal'||r=='atlo',g=W<700?1.4:2;
- cv.width=W*d;cv.height=H*d;
- const base=()=>{x.setTransform(d,0,0,d,0,0);x.fillStyle=FU[val('g')][1];x.fillRect(0,0,W,H);if(rot){x.translate(W/2,H/2);x.rotate(Math.PI/4)}};
- const c=Math.SQRT1_2;
- T=tiles(r,W,H).map(t=>{let cx=t[0]+t[2]/2,cy=t[1]+t[3]/2;if(rot)[cx,cy]=[(cx-cy)*c+W/2,(cx+cy)*c+H/2];return{t,cx,cy,o:(cx/W)*.75+(1-cy/H)*.25}}).filter(q=>{const m=Math.max(q.t[2],q.t[3]);return q.cx>-m&&q.cx<W+m&&q.cy>-m&&q.cy<H+m}).sort((a,b)=>a.o-b.o);
- const one=({t:[a,b,w,h,i,j]})=>{const v=rnd(i,j);x.fillStyle=pal[Math.floor(v*pal.length)];x.fillRect(a+g,b+g,w-2*g,h-2*g);const l=rnd(j,i+9)-.5;x.fillStyle=l>0?`rgba(255,255,255,${l*.2})`:`rgba(40,10,15,${-l*.16})`;x.fillRect(a+g,b+g,w-2*g,h-2*g);x.fillStyle='rgba(255,255,255,.16)';x.fillRect(a+g,b+g,w-2*g,1.5)};
- base();
- if(!anim||calm){T.forEach(one);return}
- let n=0,t0=performance.now();const step=t=>{const to=Math.min(T.length,Math.ceil(T.length*(t-t0)/650));while(n<to)one(T[n++]);if(n<T.length)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const goal=(i,j)=>({roz:[[0,1],[3,2]][j%2][i%2],hul:[[0,2],[2,0]][j%2][i%2]+(j%2?1:0),sor:0,sza:Math.floor(rnd(i+3,j+7)*4)})[val('r')];
+function size(){const W=cv.clientWidth,H=cv.clientHeight;dp=Math.min(devicePixelRatio||1,2);cv.width=W*dp;cv.height=H*dp;R=W<700?4:4;S=H/R;N=Math.ceil(W/S);if(N%2)N++;ox=(W-N*S)/2;oy=0;A=[];for(let j=0;j<R;j++)for(let i=0;i<N;i++){const g=goal(i,j);A.push({i,j,a:g,g,t:0})}}
+function one(q){const c=CS[val('c')][1],g=1.2,s=S-2*g;x.setTransform(dp,0,0,dp,0,0);const X=ox+q.i*S,Y=oy+q.j*S;x.fillStyle='#e9e6df';x.fillRect(X,Y,S,S);x.save();x.beginPath();x.rect(X+g,Y+g,s,s);x.clip();x.translate(X+S/2,Y+S/2);x.rotate(q.a*Math.PI/2);x.scale(s,s);x.translate(-.5,-.5);lap(x,val('g'),c);x.restore();const l=rnd(q.j,q.i+9)-.5;x.fillStyle=l>0?`rgba(255,255,255,${l*.12})`:`rgba(10,15,40,${-l*.12})`;x.fillRect(X+g,Y+g,s,s)}
+function run(){cancelAnimationFrame(raf);const step=t=>{let b=false;for(const q of A){if(q.a===q.g)continue;if(calm)q.a=q.g;else{q.s??=t+q.d;const k=Math.min(1,Math.max(0,(t-q.s)/320));q.f??=q.a;q.a=k<1?q.f+(q.g-q.f)*(1-(1-k)**3):q.g}if(q.a===q.g){q.s=q.f=undefined;q.a=q.g=((q.g%4)+4)%4}else b=true;one(q)}if(b)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const all=()=>A.forEach(one);
 const say=()=>{$('why').textContent=RA[val('r')][1]};
-$('pick').addEventListener('change',()=>{say();draw(true);navigator.vibrate?.(8)});
+$('pick').addEventListener('change',e=>{navigator.vibrate?.(8);if(e.target.name=='r'){own=false;say();A.forEach(q=>{q.f=undefined;q.s=undefined;q.d=(q.i+q.j)*28;let g=goal(q.i,q.j);while(g<q.a)g+=4;q.g=g});run()}
+ else{if(e.target.name=='c')$('fu').querySelectorAll('span').forEach((s,i)=>s.style.setProperty('--c',`url(${pre(Object.keys(M)[i],CS[val('c')][1])}) center/100%`));all()}});
 $('pick').addEventListener('submit',e=>e.preventDefault());
-say();draw();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;draw()}});
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),i=Math.floor((e.clientX-b.left-ox)/S),j=Math.floor((e.clientY-b.top)/S),q=A.find(q=>q.i==i&&q.j==j);if(!q)return;own=true;q.f=undefined;q.s=undefined;q.d=0;q.g=Math.round(q.g)+1;navigator.vibrate?.(8);run()});
+say();size();all();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;size();all()}});
 
 const ask=s=>{const m=$('mi');m.value=m.value.trim()?m.value.trim()+'\n'+s:s;$('kapcsolat').scrollIntoView();$('nev').focus({preventScroll:true})};
 document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.ask+': ')));
-$('want').addEventListener('click',()=>ask(`Burkolás: ${RA[val('r')][0]} rakás, ${CS[val('c')][0].toLowerCase()} csempe, ${FU[val('g')][0].toLowerCase()} fuga. `));
+$('want').addEventListener('click',()=>ask(`Mintás burkolat: ${M[val('g')]} lap, ${own?'saját':RA[val('r')][0]} elrendezés, ${CS[val('c')][0]}. `));
 $('nev').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();$('hely').focus()}});
 $('hely').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();$('mi').focus()}});
 $('f').addEventListener('submit',e=>{e.preventDefault();const w=$('mi').value.trim();
