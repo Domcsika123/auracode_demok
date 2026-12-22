@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antal István – térkövezés, kerítésépítés, építőipari munkák</title>
+<meta name="description" content="Antal István egyéni vállalkozó: térkövezés, kerítésépítés és építőipari munkák. Hívja: +36 30 856 5904.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7b3227">
+<link rel="preload" href="familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Familjen;src:url(familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Familjen;src:url(familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{--brick:#7b3227;--deep:#431a15;--ink:#1c1110;--rose:#f6d9cb;--stone:#c8ccc8;--slate:#20282a;--pine:#143029;--sage:#a9c7b4;--u:60px;--h:900px;--pad:calc(var(--u)*1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.45 Familjen,"Helvetica Neue",Arial,sans-serif;background:var(--brick);color:var(--rose);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-weight:400;letter-spacing:-.045em;line-height:.9}
+h2{font-size:clamp(68px,10.6vw,176px)}
+.lead{font-size:clamp(23px,2.2vw,34px);line-height:1.22;letter-spacing:-.02em;text-wrap:pretty}
+.small{font-size:16px;line-height:1.4}
+section{position:relative;scroll-margin-top:0}
+
+/* menü */
+nav{position:fixed;z-index:9;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:var(--ink);color:#d9c3b9;border-radius:8px;padding:0 6px;font-size:16px;font-weight:500;white-space:nowrap}
+nav a{display:flex;align-items:center;min-height:46px;padding:0 13px;text-decoration:none}
+nav a:hover,nav a[aria-current]{color:#fff}
+nav svg{width:24px;height:18px;display:block}
+nav .go{min-height:34px;border-radius:4px;background:var(--rose);color:var(--ink);margin-left:6px}
+nav .go:hover{background:#fff;color:var(--ink)}
+
+/* fugaháló */
+.joints{background-image:linear-gradient(to right,rgba(255,222,205,.17) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,222,205,.17) 1px,transparent 1px);background-size:var(--u) var(--u)}
+
+/* nyitó */
+.hero{height:var(--h);overflow:hidden}
+.hero figure{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--t)*var(--u))}
+.hero .mid{top:calc(var(--h)/2 + var(--y)*var(--u))}
+.hero .low{top:auto;bottom:calc(var(--y)*var(--u))}
+.hero h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:calc(var(--u)*4.5);line-height:.84;letter-spacing:-.06em;color:#fff;pointer-events:none}
+.hero .say{position:absolute;left:calc(9*var(--u));width:calc(7*var(--u));bottom:calc(var(--u)*.75);text-align:center;color:#fff}
+
+/* bevezető */
+.intro{padding:calc(var(--u)*3) var(--pad);display:grid;grid-template-columns:8fr 14fr;gap:0 var(--u);background:var(--brick)}
+
+/* térkő */
+.pave{background:var(--stone);color:var(--slate);padding-top:calc(var(--u)*2.4)}
+.top{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--u);align-items:end}
+.pick{padding:calc(var(--u)*1.4) var(--pad) 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.bonds{display:flex;flex-wrap:wrap;gap:0 34px}
+.bonds button,.tone button{background:none;border:0;padding:0;cursor:pointer}
+.bonds button{min-height:52px;font-size:clamp(23px,2.2vw,34px);letter-spacing:-.02em;color:#5d6866;border-bottom:2px solid transparent}
+.bonds button[aria-pressed=true]{color:var(--slate);border-color:currentColor}
+.tone{display:flex;gap:10px}
+.tone button{width:52px;height:52px;border:3px solid var(--stone);outline:1px solid transparent}
+.tone button[aria-pressed=true]{outline:2px solid var(--slate)}
+.tone button:focus-visible{outline:3px solid #7b3227}
+.field{height:calc(var(--u)*9);overflow:hidden;background:#8f9592;position:relative}
+.field svg{position:absolute;top:0;left:0;display:block}
+.field rect{transform-box:fill-box;transform-origin:center;animation:lay .34s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d)}
+@keyframes lay{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+.why{padding:26px var(--pad) calc(var(--u)*2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px var(--u);min-height:calc(var(--u)*4.6)}
+.act{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;border-bottom:1px solid;font-weight:500;background:none;border-width:0 0 1px;padding:0;cursor:pointer}
+.act svg{width:14px;height:14px;transition:transform .2s}.act:hover svg{transform:translateX(4px)}
+.act:active,.send button:active,.jobs label:active{transform:scale(.98)}
+
+/* fotó + szó */
+.wide{height:calc(var(--u)*13);overflow:hidden}
+.wide img{object-position:50% 100%}
+.wide p{position:absolute;left:0;right:0;bottom:calc(var(--u)*.45);text-align:center;color:#fff;font-size:clamp(68px,10.6vw,176px);letter-spacing:-.045em;line-height:.9}
+
+/* szolgáltatás */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--u);padding:calc(var(--u)*2) 0 calc(var(--u)*2) var(--pad)}
+.svc .txt{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*.7);padding-right:var(--u)}
+.svc ul{list-style:none;padding:0;width:100%;margin-top:auto}
+.svc li{border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);padding:13px 0}
+.fence{background:var(--pine);color:var(--sage)}
+.build{background:var(--deep);color:#e3a78f;grid-template-columns:calc(var(--u)*9) minmax(0,1fr);padding:0 var(--pad) 0 0}
+.build .pic{min-height:calc(var(--u)*13);position:relative}.build .pic img{position:absolute;inset:0}
+.build .txt{padding:calc(var(--u)*2) 0 calc(var(--u)*1.5) var(--u)}
+.strip{display:flex;gap:var(--g,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:calc(var(--u)*11)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column}
+.strip img{flex:1;min-height:0}
+.strip figcaption{padding-top:12px}
+.count{display:flex;gap:4px;margin-top:20px}
+.count i{height:4px;width:34px;background:currentColor;opacity:.3}
+.count i.on{opacity:1}
+
+/* kapcsolat */
+.ask{background-color:var(--brick);padding:calc(var(--u)*3) var(--pad) calc(var(--u)*2)}
+.ask h2{color:#fff}
+.two{display:grid;grid-template-columns:8fr 13fr;gap:calc(var(--u)*1);margin-top:calc(var(--u)*1.5)}
+.rows{border-bottom:1px solid rgba(255,222,205,.4);align-self:start}
+.rows a,.rows button{display:block;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,222,205,.4);background:var(--brick);padding:18px 0;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
+.rows .small{display:block;color:#eabfac}
+form{background:var(--rose);color:var(--ink);padding:calc(var(--u)*.7);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 30px}
+form .full{grid-column:1/-1}
+fieldset{border:0;padding:0;min-width:0}
+legend,form label.f{font-size:16px;color:#6d4438;padding:0}
+form input:not([type=radio]),textarea{display:block;width:100%;border:0;border-bottom:1px solid #8d6558;background:none;border-radius:0;padding:8px 0 10px;min-height:46px;font-size:19px;color:var(--ink);resize:vertical}
+form input:focus,textarea:focus{outline:0;border-color:var(--brick);box-shadow:0 1px 0 var(--brick)}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;border:1px solid #8d6558}
+.jobs label{position:relative;display:grid;place-items:center;min-height:50px;cursor:pointer;border-left:1px solid #8d6558}
+.jobs label:first-of-type{border:0}
+.jobs input{position:absolute;opacity:0}
+.jobs label:has(:checked){background:var(--brick);color:#fff}
+.jobs label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.send{display:flex;flex-wrap:wrap;gap:10px}
+.send button{flex:1 1 200px;min-height:56px;border:1px solid var(--ink);background:none;cursor:pointer;font-weight:500}
+.send button.p{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#c9aea3;padding:34px var(--pad);display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between}
+.toast{position:fixed;z-index:10;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:14px 20px;opacity:0;visibility:hidden;transition:opacity .2s}
+.toast.on{opacity:1;visibility:visible}
+
+@media(max-width:760px){
+ :root{--pad:calc(var(--u)*.45)}
+ body{font-size:18px}
+ nav{left:12px;right:12px;top:12px;transform:none;justify-content:space-between;padding:0 6px}
+ nav a{padding:0 8px;min-height:48px}
+ nav .go{padding:0 11px;margin-left:2px;min-height:38px}
+ .hero h1{font-size:calc(var(--u)*3)}
+ .hero figure{left:calc(var(--mx)*var(--u));width:calc(var(--mw)*var(--u));height:calc(var(--mt)*var(--u));top:calc(var(--my)*var(--u))}
+ .hero .mid{top:calc(var(--h)/2 + var(--my)*var(--u))}
+ .hero .no{display:none}
+ .hero .say{left:calc(3.45*var(--u));right:12px;width:auto;text-align:left;bottom:calc(var(--u)*.6);font-size:20px}
+ .intro,.top,.why,.two,.svc,.build{grid-template-columns:minmax(0,1fr)}
+ .intro{padding-block:calc(var(--u)*2);gap:26px}
+ .top{gap:28px}.pave{padding-top:calc(var(--u)*1.8)}
+ .pick{padding-top:34px;padding-bottom:20px}
+ .bonds{display:grid;grid-template-columns:auto auto;gap:0 30px;justify-content:start}.bonds button{text-align:left}
+ .field{height:calc(var(--u)*8)}
+ .why{min-height:calc(var(--u)*6.4);padding-bottom:calc(var(--u)*1.6);align-content:start}
+ .wide{height:calc(var(--u)*11)}
+ .wide img{object-position:58% 50%}
+ .svc{padding:calc(var(--u)*1.8) 0 calc(var(--u)*1.6) var(--pad);gap:40px}
+ .svc .txt{gap:28px;padding-right:var(--pad)}
+ .strip{--g:10px;height:calc(var(--u)*8.6)}
+ .build{padding:0}.build .pic{min-height:calc(var(--u)*8)}
+ .build .txt{padding:0 var(--pad) calc(var(--u)*1.6)}
+ .ask{padding-block:calc(var(--u)*2) calc(var(--u)*1.2)}
+ form{grid-template-columns:minmax(0,1fr);padding:24px 18px;margin-inline:calc(var(--pad)*-.45)}
+}
+@media(max-width:350px){nav a{padding:0 6px}nav .go{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.field rect{animation:none}}
+</style>
+</head>
+<body>
+<script>
+/* A lap egy fugahálóra épül: --u egy lap mérete, --h a nyitó magassága egész lapokban. Csak szélességváltozáskor mér. */
+{const r=document.documentElement;let w=0;const set=()=>{const c=r.clientWidth;if(c===w)return;w=c;const n=c>760?24:8,u=c/n;r.style.setProperty('--u',u+'px');r.style.setProperty('--h',2*Math.min(9,Math.max(n>8?7:6,Math.round(innerHeight/u/2)))*u+'px')};set();addEventListener('resize',set)}
+</script>
+<nav aria-label="Fő menü">
+ <a href="#top" aria-label="Az oldal tetejére"><svg viewBox="0 0 24 18" fill="#c9614a" aria-hidden="true"><path d="M0 0h15v5H0zM17 0h7v5h-7zM0 6.500h7v5H0zM9 6.500h15v5H9zM0 13h15v5H0zM17 13h7v5h-7z"/></svg></a>
+ <a href="#terko">Térkő</a><a href="#kerites">Kerítés</a><a href="#epites">Építés</a><a class="go" href="#ajanlat">Ajánlat</a>
+</nav>
+
+<main id="top">
+<section class="hero joints">
+ <figure class="no" style="--x:0;--y:0;--w:3;--t:4"><img src="img/jarda.webp" alt="Íves térkő járda" width="700" height="1050"></figure>
+ <figure style="--x:17;--y:2;--w:6;--t:4;--mx:3;--my:2;--mw:5;--mt:3"><img src="img/kapu.webp" alt="Térkövezett kocsibeálló kerítésoszlopok között" width="1200" height="800"></figure>
+ <figure class="mid" style="--x:4;--y:-3;--w:4;--t:6;--mx:0;--my:1;--mw:3;--mt:4"><img src="img/rakas.webp" alt="Térkő lerakása homokágyra" width="1000" height="1500"></figure>
+ <figure class="mid" style="--x:16;--y:0;--w:3;--t:5;--mx:6;--my:-1;--mw:2;--mt:3"><img src="img/tegla.webp" alt="Tégla falazása kézzel" width="1000" height="1412"></figure>
+ <figure class="no low" style="--x:0;--y:0;--w:5;--t:3"><img src="img/kerites.webp" alt="Téglaoszlopos kerítés" width="1200" height="900"></figure>
+ <figure class="no low" style="--x:20;--y:1;--w:4;--t:2"><img src="img/fa.webp" alt="Fakerítés és kapu" width="1200" height="665"></figure>
+ <h1><span>Antal</span><span>István</span></h1>
+ <p class="say lead">Térkövezés, kerítés és építőipari munka.</p>
+</section>
+
+<section class="intro">
+ <p class="small">Antal István E.V.</p>
+ <p class="lead">Kocsibeálló, járda, terasz, kerítés, falazás. Ha az udvaron vagy a ház körül kell építeni valamit, egy emberrel beszél róla: velem. Megnézem a helyszínt, megmondom, mire van szükség, és ajánlatot adok rá.</p>
+</section>
+
+<section class="pave" id="terko">
+ <div class="top"><h2>Térkő</h2><p class="lead">Ugyanaz a kő egészen más udvart ad, ha másképp rakják. Válasszon mintát, és nézze meg egyben.</p></div>
+ <div class="pick">
+  <div class="bonds" role="group" aria-label="Rakásminta">
+   <button type="button" data-b="halszalka" aria-pressed="true">Halszálka</button><button type="button" data-b="futosor" aria-pressed="false">Futósor</button><button type="button" data-b="parketta" aria-pressed="false">Parketta</button><button type="button" data-b="vegyes" aria-pressed="false">Vegyes</button>
+  </div>
+  <div class="tone" role="group" aria-label="A kő színe">
+   <button type="button" data-t="antracit" aria-pressed="true" aria-label="Antracit" style="background:#3e4649"></button><button type="button" data-t="szürke" aria-pressed="false" aria-label="Szürke" style="background:#a4a8a3"></button><button type="button" data-t="vörös" aria-pressed="false" aria-label="Vörös" style="background:#9a4a38"></button>
+  </div>
+ </div>
+ <div class="field" role="img" aria-label="Térkőburkolat mintája"></div>
+ <div class="why"><p class="lead" id="why" aria-live="polite"></p><p><button type="button" class="act" id="want"><span>Ezt a mintát kérem</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button></p></div>
+</section>
+
+<section class="wide"><img src="img/terulet.webp" alt="Térkövezés közben: a kész felület, a homokágy és a felrakott kövek" loading="lazy" width="2000" height="1333"><p>Kövenként.</p></section>
+
+<section class="svc fence" id="kerites">
+ <div class="txt"><h2>Kerítés</h2><p class="lead">A kerítést mindenki látja, aki elmegy a ház előtt. Falazott vagy fa, tömör vagy áttört: a házhoz és az utcához választjuk ki.</p>
+ <a class="act" href="#ajanlat" data-job="Kerítés"><span>Kerítést szeretnék</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+ <ul><li>Alap és lábazat</li><li>Oszlopok, falazott mezők</li><li>Kapu és kiskapu helye</li><li>Régi kerítés bontása</li></ul></div>
+ <div><div class="strip" tabindex="0" aria-label="Kerítések, oldalra húzható">
+  <figure><img src="img/kerites.webp" alt="Barna kerítés téglaoszlopokkal" loading="lazy" width="1200" height="900"><figcaption class="small">Tégla oszlop, fém mező</figcaption></figure>
+  <figure><img src="img/fa.webp" alt="Tömör fakerítés kapuval" loading="lazy" width="1200" height="665"><figcaption class="small">Tömör fa, betonozott bejáró</figcaption></figure>
+  <figure><img src="img/utcafront.webp" alt="Utcafronti kerítés falazott oszlopokkal" loading="lazy" width="1200" height="800"><figcaption class="small">Utcafront falazott oszlopokkal</figcaption></figure>
+ </div><div class="count" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+</section>
+
+<section class="svc build" id="epites">
+ <div class="pic"><img src="img/falazas.webp" alt="Téglafal rakása kőműveskanállal" loading="lazy" width="1000" height="1500"></div>
+ <div class="txt"><h2>Építés</h2><p class="lead">A burkolat és a kerítés mellett a kőműves munka is belefér: ami kell elé, alá vagy mellé.</p>
+ <a class="act" href="#ajanlat" data-job="Építés"><span>Megbeszélném</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+ <ul><li>Betonozás, alapozás</li><li>Falazás</li><li>Támfal, lépcső, szegély</li><li>Kisebb javítások</li></ul></div>
+</section>
+
+<section class="ask joints" id="ajanlat">
+ <h2>Mesélje el,<br>mit építsünk.</h2>
+ <div class="two">
+  <div class="rows">
+   <a href="tel:+36308565904"><span class="small">Telefon</span><span class="lead">+36 30 856 5904</span></a>
+   <button type="button" id="copy"><span class="small">E-mail, koppintásra másolja</span><span class="lead">istvanantal14@gmail.com</span></button>
+  </div>
+  <form id="f">
+   <fieldset class="full"><legend>Miről van szó?</legend><div class="jobs"><label><input type="radio" name="job" value="Térkő" checked>Térkő</label><label><input type="radio" name="job" value="Kerítés">Kerítés</label><label><input type="radio" name="job" value="Építés">Építés</label></div></fieldset>
+   <label class="f">Név<input name="nev" autocomplete="name" enterkeyhint="next" required></label>
+   <label class="f">Telefon<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></label>
+   <label class="f">Település<input name="hely" autocomplete="address-level2" enterkeyhint="next"></label>
+   <label class="f">Méret, nagyjából<input name="meret" placeholder="pl. 60 m² vagy 25 méter" enterkeyhint="next"></label>
+   <label class="f full">Leírás<textarea name="msg" rows="3"></textarea></label>
+   <div class="send full"><button class="p" type="submit" value="mail">Küldés e-mailben</button><button type="submit" value="sms">Küldés SMS-ben</button></div>
+  </form>
+ </div>
+</section>
+</main>
+<footer class="small"><span>Antal István E.V.</span><span>A fotók illusztrációk.</span></footer>
+<div class="toast" role="status"></div>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+/* rakásminta */
+const TONES={antracit:['#3e4649','#475053','#363d40','#4f585a'],'szürke':['#a4a8a3','#b0b4ae','#999d98','#babdb6'],'vörös':['#9a4a38','#a75643','#8b4031','#b06550']},JOINT={antracit:'#20282a','szürke':'#7c817d','vörös':'#5b2a20'};
+const WHY={halszalka:'A kövek egymásba kapaszkodnak, ezért autó alá ez a legbiztosabb. Kocsibeállóra ajánlom.',futosor:'Nyugodt, hosszú vonalak. Keskeny járdát és kerti utat szépen megnyújt.',parketta:'Páronként elforduló kövek. Teraszra és pihenősarokba illik, ahol közelről nézik.',vegyes:'Több méret, szabálytalan ritmus. Nagy udvaron nem lesz egyhangú.'};
+const NAME={halszalka:'halszálka',futosor:'futósor',parketta:'parketta',vegyes:'vegyes'};
+let bond='halszalka',tone='antracit';const field=$('.field');
+function bricks(k,W,H){const o=[],m=(a,b)=>((a%b)+b)%b;
+ if(k==='halszalka')for(let y=-1;y<H;y++)for(let x=-1;x<W;x++){const r=m(x-y,4);if(r===0)o.push([x,y,2,1]);if(r===3)o.push([x,y,1,2])}
+ if(k==='futosor')for(let y=0;y<H;y++)for(let x=-(y%2);x<W;x+=2)o.push([x,y,2,1]);
+ if(k==='parketta')for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)(x+y)%4?o.push([x,y,1,2],[x+1,y,1,2]):o.push([x,y,2,1],[x,y+1,2,1]);
+ if(k==='vegyes'){let s=11;const R=()=>(s=s*16807%2147483647)/2147483647,g=new Set,S=[[3,2],[2,2],[2,2],[2,3],[2,1],[1,2],[1,1]];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(g.has(x+','+y))continue;const p=S.map(v=>[R(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);p.push([1,1]);
+   for(const[w,h]of p){let ok=1;for(let i=0;i<w;i++)for(let j=0;j<h;j++)if(g.has((x+i)+','+(y+j)))ok=0;if(!ok)continue;for(let i=0;i<w;i++)for(let j=0;j<h;j++)g.add((x+i)+','+(y+j));o.push([x,y,w,h]);break}}}
+ return o}
+function lay(){const w=field.clientWidth,h=field.clientHeight,c=w>760?w/24:w/8,W=Math.ceil(w/c),H=Math.ceil(h/c)+1,T=TONES[tone],g=c*.028;let s=17,q='';const R=()=>(s=s*16807%2147483647)/2147483647;
+ for(const[x,y,a,b]of bricks(bond,W,H))q+=`<rect x="${(x*c+g).toFixed(1)}" y="${(y*c+g).toFixed(1)}" width="${(a*c-2*g).toFixed(1)}" height="${(b*c-2*g).toFixed(1)}" rx="${(c*.04).toFixed(1)}" fill="${T[R()*4|0]}" style="--d:${Math.max(0,(x+y)*(w>760?20:32))}ms"/>`;
+ field.style.background=JOINT[tone];field.innerHTML=`<svg width="${w}" height="${h}" aria-hidden="true">${q}</svg>`;$('#why').textContent=WHY[bond]}
+const buzz=()=>navigator.vibrate&&navigator.vibrate(8);
+$$('.bonds button').forEach(b=>b.onclick=()=>{bond=b.dataset.b;$$('.bonds button').forEach(x=>x.setAttribute('aria-pressed',x===b));buzz();lay()});
+$$('.tone button').forEach(b=>b.onclick=()=>{tone=b.dataset.t;$$('.tone button').forEach(x=>x.setAttribute('aria-pressed',x===b));buzz();lay()});
+{let w=0;const go=()=>{if(field.clientWidth!==w){w=field.clientWidth;lay()}};addEventListener('resize',go);go();
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){lay();o.disconnect()}},{threshold:.25}).observe(field)}
+/* ajánlat */
+const f=$('#f'),job=v=>{$(`input[value="${v}"]`,f).checked=true};
+$('#want').onclick=()=>{job('Térkő');f.msg.value=`Térkő, ${NAME[bond]} minta, ${tone} szín.`;$('#ajanlat').scrollIntoView();buzz()};
+$$('[data-job]').forEach(a=>a.onclick=()=>job(a.dataset.job));
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=radio])')){e.preventDefault();const l=$$('input:not([type=radio]),textarea',f);l[l.indexOf(e.target)+1].focus()}});
+f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),t=[`Munka: ${d.get('job')}`,`Név: ${d.get('nev')}`,`Telefon: ${d.get('tel')}`,d.get('hely')&&`Település: ${d.get('hely')}`,d.get('meret')&&`Méret: ${d.get('meret')}`,d.get('msg')].filter(Boolean).join('\n'),b=encodeURIComponent(t);
+ location.href=e.submitter&&e.submitter.value==='sms'?`sms:+36308565904${/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?'}body=${b}`:`mailto:istvanantal14@gmail.com?subject=${encodeURIComponent('Ajánlatkérés – '+d.get('job'))}&body=${b}`};
+let tt;const toast=m=>{const t=$('.toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('istvanantal14@gmail.com');toast('E-mail-cím kimásolva')}catch{location.href='mailto:istvanantal14@gmail.com'}};
+/* lapozó és menü */
+{const s=$('.strip'),i=$$('.count i'),fs=$$('figure',s),o=new IntersectionObserver(es=>es.forEach(e=>i[fs.indexOf(e.target)].classList.toggle('on',e.isIntersecting)),{root:s,threshold:.6});fs.forEach(x=>o.observe(x))}
+{const o=new IntersectionObserver(es=>es.forEach(e=>{const a=$(`nav a[href="#${e.target.id}"]`);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -50% 0px'});$$('section[id]').forEach(s=>o.observe(s))}
+</script>
+</body>
+</html>
