@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fábiánné Kovács Anna, mandalák és természetképek</title>
+<meta name="description" content="Mandalák és természetképek párban, ugyanazokból a színekből. Próbálja ki a falon, és írja meg, melyiket szeretné.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DCEBEA">
+<link rel="preload" as="font" type="font/woff2" href="font/julius-sans-one-latin-400-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:Julius;src:url(font/julius-sans-one-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026}
+@font-face{font-family:Julius;src:url(font/julius-sans-one-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02AF}
+@font-face{font-family:Afacad;src:url(font/afacad-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026}
+@font-face{font-family:Afacad;src:url(font/afacad-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02AF}
+:root{--g:#DCEBEA;--d:#07343F;--w:#E0936B;--pad:clamp(18px,5.6%,84px);--big:clamp(30px,4.3vw,62px);--mid:clamp(22px,2.1vw,30px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:var(--d);font:18px/1.5 Afacad,"Trebuchet MS",sans-serif;transition:background-color .7s,color .7s;overflow-x:clip}
+h1,h2,h3{font-family:Julius,"Gill Sans",sans-serif;font-weight:400;margin:0;text-wrap:balance}
+h1,h2{font-size:var(--big);line-height:1.08}
+h3,.nev{font-size:var(--mid);line-height:1.15}
+p{margin:0}a{color:inherit}img{display:block;width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active,.gomb:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--d);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+header{position:relative;z-index:2;height:64px;padding:0 var(--pad);display:flex;justify-content:space-between;align-items:center}
+header a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+.fel{position:absolute;left:50%;top:0;width:176px;height:88px;margin-left:-88px;background:var(--d);color:var(--g);border-radius:0 0 88px 88px;justify-content:center;font:30px/1 Julius,sans-serif;padding-bottom:8px;transition:background-color .7s,color .7s}
+header .fel:hover{text-decoration:none}
+
+.hero{padding:0 var(--pad)}
+.sav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sav::-webkit-scrollbar{display:none}
+.sav>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.sav img{aspect-ratio:16/9;object-fit:cover}
+.ala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:start;padding-top:26px}
+.ala p{margin-top:10px}
+.szinek{display:flex;align-items:center;margin-top:8px}
+.szinek button{width:46px;height:46px;display:grid;place-items:center}
+.szinek i{width:24px;height:24px;border-radius:50%;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);transition:box-shadow .3s,transform .3s}
+.szinek [aria-current=true] i{box-shadow:0 0 0 4px var(--g),0 0 0 5.5px var(--d);transform:scale(1.12)}
+.most{min-width:86px;text-align:right}
+
+.par{padding:clamp(84px,11vw,168px) var(--pad) 0}
+.bev{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,4vw,60px)}
+.bev p{max-width:44ch}
+.parok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px)}
+.parok article{position:relative}
+.parok article:first-child{grid-column:1/-1}
+.duo{display:grid;grid-template-columns:3fr 2fr}
+.duo img{height:100%;object-fit:cover}
+.duo button:first-child img{aspect-ratio:3/2}.duo button:last-child img{aspect-ratio:1}
+.duo button{overflow:hidden;cursor:zoom-in;transform:none!important}
+.cim{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:10px}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+.pot{display:none}
+
+.kozel{position:relative;margin-top:clamp(84px,11vw,168px)}
+.kozel img{aspect-ratio:21/9;object-fit:cover}
+.kozel p{position:absolute;right:0;bottom:12%;background:var(--g);padding:16px var(--pad) 16px 26px;transition:background-color .7s}
+
+.fal{padding:clamp(84px,11vw,168px) var(--pad) clamp(84px,10vw,150px)}
+.fal h2{margin-bottom:clamp(28px,3.4vw,48px)}
+.racs{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:clamp(28px,3.6vw,56px)}
+.szoba{position:relative;overflow:hidden;aspect-ratio:17/14;isolation:isolate;align-self:start}
+.belso{position:absolute;left:0;top:0;width:146.5%;aspect-ratio:2490/1400;background:var(--fal,#E0936B);transition:background-color .5s}
+.belso>img{position:absolute;inset:0;width:100%;height:100%}
+.feny{mix-blend-mode:multiply}
+.kepek{position:absolute;left:27.6%;top:37%;display:flex;align-items:center;gap:0;transform:translate(-50%,-50%);width:calc(var(--sz)*.2249%)}
+.kepek img{box-shadow:0 .4em .5em #0005,.3em 1.3em 1.8em #0005}
+.kepek .t{flex:0 0 auto}.kepek .m{flex:0 0 auto;margin-left:auto}
+.belso .kepek,.belso .kepek img{transition:width .45s cubic-bezier(.2,.7,.2,1)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{padding:0;margin-bottom:6px}
+.v{display:flex;flex-wrap:wrap;gap:0 22px}
+.v label{position:relative;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.v input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.v span{border-bottom:1.5px solid transparent;opacity:.68}
+.v input:checked+span{border-color:var(--d);opacity:1}
+.v input:focus-visible+span,.v input:focus-visible+i{outline:2px solid var(--d);outline-offset:4px}
+.sz{gap:0 6px;margin-left:-8px}.sz label{width:44px;justify-content:center}
+.sz i{width:28px;height:28px;background:var(--a)}
+.sz input:checked+i{box-shadow:0 0 0 3px var(--g),0 0 0 4.5px var(--d)}
+.mezo{display:block;margin-bottom:16px}
+.mezo input,.mezo textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--d);border-radius:0;padding:8px 0;resize:vertical}
+.mezo :focus{outline:0;border-bottom-width:2px;padding-bottom:7px}
+.gomb{display:flex;align-items:center;justify-content:center;min-height:56px;width:100%;background:var(--d);color:var(--g);text-decoration:none;margin-top:22px;transition:background-color .7s}
+.kuld{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.kuld a{min-height:44px;display:inline-flex;align-items:center}
+.ossz{min-height:3em;margin:4px 0 16px}
+
+footer{background:var(--d);color:var(--g);padding:clamp(56px,7vw,100px) var(--pad) 32px;transition:background-color .7s,color .7s}
+footer :focus-visible{outline-color:var(--g)}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px}
+.lab a,.lab button{display:flex;align-items:center;min-height:48px;font-size:var(--mid);text-decoration:none;overflow-wrap:anywhere;text-align:left}
+.lab a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.apro{margin-top:clamp(48px,6vw,90px);font-size:16px;opacity:.82}
+
+dialog{border:0;padding:0;margin:auto;background:var(--g);color:var(--d);width:min(1100px,100% - 28px);max-width:none;max-height:none}
+dialog::backdrop{background:var(--d);opacity:.94}
+dialog img{max-width:100%}
+dialog.m{width:min(720px,100% - 28px)}
+dialog div{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 20px;flex-wrap:wrap}
+dialog div span{display:flex;gap:24px}
+
+@media(max-width:760px){
+ header{height:60px}
+ .fel{width:124px;height:62px;margin-left:-62px;font-size:22px;padding-bottom:6px}
+ .sav img{aspect-ratio:4/5}
+ .ala{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}
+ .szinek{order:-1;margin:0 -8px;align-items:center}.szinek .most{margin-left:auto;padding-right:8px}
+ .bev{grid-template-columns:minmax(0,1fr)}
+ .parok{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 18px;scroll-padding:0 18px}
+ .par,.hero,.fal,header{--pad:18px}footer{--pad:18px}
+ .parok::-webkit-scrollbar{display:none}
+ .parok article{flex:0 0 84%;scroll-snap-align:start}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .pot{display:flex;gap:9px;margin-top:14px}.pot i{width:24px;height:2px;background:var(--d);opacity:.25;transition:opacity .3s}.pot .on{opacity:1}
+ .kozel img{aspect-ratio:4/5;object-position:58% 50%}.kozel p{padding:14px 18px 14px 20px}
+ .racs{grid-template-columns:minmax(0,1fr)}
+ .szoba{margin:0 -18px;aspect-ratio:1/.91}.belso{width:162.5%;left:-5.5%}
+ .lab{grid-template-columns:minmax(0,1fr)}
+}
+</style></head><body>
+<header><a href="#kepek">Képek</a><a class="fel" href="#" aria-label="Anna, az oldal teteje">Anna</a><a href="#fal">Kérek egyet</a></header>
+<main>
+<section class="hero">
+ <div class="sav" id="sav" tabindex="0" role="region" aria-label="Szobák, oldalra húzható"></div>
+ <div class="ala">
+  <div><h1>Mandalák és természetképek</h1><p>Fábiánné Kovács Anna képei otthonra és ajándékba.</p></div>
+  <div class="szinek" id="szinek"></div>
+ </div>
+</section>
+
+<section class="par" id="kepek">
+ <div class="bev"><h2>Ugyanaz a táj, kétszer</h2><p>Egyszer úgy, ahogy a szem látja, egyszer mandalaként. A két kép ugyanazokból a színekből készül, így egymás mellett és külön is megállnak a falon.</p></div>
+ <div class="parok" id="parok"></div>
+ <div class="pot" id="pot" aria-hidden="true"></div>
+</section>
+
+<section class="kozel"><img src="img/kozel.webp" width="2100" height="1200" loading="lazy" alt="A Tó mandala közelről: türkiz, fehér és barack színű, kidomborodó pontok körökben"><p>Tó, közelről</p></section>
+
+<section class="fal" id="fal">
+ <h2>Nézze meg a falán</h2>
+ <div class="racs">
+  <div class="szoba" id="szoba"><div class="belso" id="belso">
+   <img class="feny" src="img/feny.webp" alt="" loading="lazy" width="800" height="450">
+   <div class="kepek" id="kepekfal"><img class="t" alt="" width="840" height="560"><img class="m" alt="" width="560" height="560"></div>
+   <img src="img/butor.webp" alt="" loading="lazy" width="1800" height="1012">
+  </div></div>
+  <form id="urlap">
+   <fieldset><legend class="sr">Melyik pár</legend><div class="v" id="fpar"></div></fieldset>
+   <fieldset><legend class="sr">Mit szeretne belőle</legend><div class="v" id="fmit"></div></fieldset>
+   <fieldset><legend class="sr">Milyen magas legyen</legend><div class="v" id="fmag"></div></fieldset>
+   <fieldset><legend>A fal színe</legend><div class="v sz" id="fszin"></div></fieldset>
+   <p class="ossz" id="ossz" aria-live="polite"></p>
+   <label class="mezo">Az Ön neve<input id="nev" autocomplete="name" enterkeyhint="next"></label>
+   <label class="mezo">Üzenet Annának<textarea id="uzenet" rows="2" placeholder="Például más színekkel, vagy a saját kedvenc tája alapján"></textarea></label>
+   <a class="gomb" id="mail" href="mailto:anyica67@gmail.com">Megírom e-mailben</a>
+   <div class="kuld"><a id="sms" href="sms:+36304376585">Inkább SMS-ben</a><a href="tel:+36304376585">Felhívom</a></div>
+  </form>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="lab"><h2>Fábiánné Kovács Anna</h2><div><a href="tel:+36304376585">+36 30 437 6585</a><button id="masol" type="button" aria-label="E-mail-cím másolása">anyica67@gmail.com</button><p id="toast" role="status" style="min-height:1.5em"></p></div></div>
+ <p class="apro">Bemutató oldal. A képek látványtervek, a helyükre Anna saját munkái kerülnek. Készítette: AuraCode</p>
+</footer>
+<dialog id="nagy" aria-label="Kép nagyban"><img alt=""><div><h3></h3><span><button class="link" id="ra">Felteszem a falra</button><button class="link" id="zar">Bezárom</button></span></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const K=[
+ {i:2,n:'Tó',w:'#E0936B',g:'#DCEBEA',d:'#07343F',a:'#E0936B',b:'#1C93A5',t:'hegyi tó hajnalban, türkiz víz és narancsos csúcsok',m:'türkiz, fehér és barack pontokból'},
+ {i:1,n:'Levendula',w:'#A78CC8',g:'#ECE5F3',d:'#2A1E4A',a:'#A78CC8',b:'#F08C86',t:'levendulasorok naplementében',m:'lila, kék és lazac szirmokból'},
+ {i:3,n:'Fenyves',w:'#2F5A43',g:'#E2EADD',d:'#12291F',a:'#2F5A43',b:'#A9BF7E',t:'ködös fenyőerdő',m:'zöld levelekből, arany pontokkal'},
+ {i:4,n:'Juhar',w:'#E3A93C',g:'#F8E7BF',d:'#3A0F0C',a:'#E3A93C',b:'#D8341F',t:'vörös és sárga őszi levelek',m:'vörös, narancs és sárga szirmokból'},
+ {i:5,n:'Rózsa',w:'#A93B5B',g:'#F6DEE0',d:'#4F1329',a:'#A93B5B',b:'#F3B4C0',t:'nyíló rózsaszín rózsa',m:'rózsaszín szirmokból'}];
+const root=document.documentElement.style,sav=$('sav');
+sav.innerHTML=K.map((k,j)=>`<picture><source media="(max-width:760px)" srcset="img/szoba${k.i}-m.webp"><img src="img/szoba${k.i}.webp" width="2000" height="1125" ${j?'loading="lazy"':'fetchpriority="high"'} alt="${k.n}: a mandala és a táj egy szoba falán"></picture>`).join('');
+$('szinek').innerHTML=K.map((k,j)=>`<button data-j="${j}" aria-label="${k.n}" style="--a:${k.a};--b:${k.b}"><i></i></button>`).join('')+'<span class="most" id="most"></span>';
+const pont=[...$('szinek').querySelectorAll('button')];
+function tema(j){const k=K[j];root.setProperty('--g',k.g);root.setProperty('--d',k.d);root.setProperty('--w',k.w);
+ document.querySelector('[name=theme-color]').content=k.g;$('most').textContent=k.n;pont.forEach((p,x)=>p.setAttribute('aria-current',x===j))}
+tema(0);
+pont.forEach((p,j)=>p.onclick=()=>{sav.scrollTo({left:sav.clientWidth*j});tema(j)});
+const heroIO=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)tema([...sav.children].indexOf(x.target))}),{root:sav,threshold:.6});
+[...sav.children].forEach(c=>heroIO.observe(c));
+
+$('parok').innerHTML=K.map((k,j)=>`<article><div class="duo"><button data-k="${j}t" aria-label="${k.n}, táj nagyban"><img src="img/taj${k.i}${j?'-k':''}.webp" width="1500" height="1000" loading="lazy" alt="${k.n}: ${k.t}"></button><button data-k="${j}m" aria-label="${k.n}, mandala nagyban"><img src="img/mandala${k.i}${j?'-k':''}.webp" width="1200" height="1200" loading="lazy" alt="${k.n} mandala ${k.m}"></button></div><div class="cim"><h3>${k.n}</h3><button class="link" data-f="${j}">Felteszem a falra</button></div></article>`).join('');
+$('pot').innerHTML=K.map(()=>'<i></i>').join('');
+const parIO=new IntersectionObserver(e=>e.forEach(x=>$('pot').children[[...$('parok').children].indexOf(x.target)].classList.toggle('on',x.isIntersecting)),{root:$('parok'),threshold:.7});
+[...$('parok').children].forEach(c=>parIO.observe(c));
+
+const MIT=[['mindketto','A kettő együtt'],['m','Csak a mandala'],['t','Csak a táj']],MAG=[40,60,80],SZ=[['#E0936B','barack'],['#A78CC8','lila'],['#2F5A43','zöld'],['#E3A93C','sárga'],['#A93B5B','bordó'],['#F4F1EA','fehér']];
+const r=(n,v,l,c,k)=>`<label>${`<input type="radio" name="${n}" id="${n}${k}" value="${v}" ${c?'checked':''} ${l.s?`aria-label="${l.s}"`:''}>`}${l.s?`<i style="--a:${v}"></i>`:`<span>${l}</span>`}</label>`;
+$('fpar').innerHTML=K.map((k,j)=>r('par',j,k.n,!j,j)).join('');
+$('fmit').innerHTML=MIT.map((m,j)=>r('mit',m[0],m[1],!j,j)).join('');
+$('fmag').innerHTML=MAG.map((m,j)=>r('mag',m,m+' cm magas',m===80,j)).join('');
+$('fszin').innerHTML=SZ.map((s,j)=>r('szin',s[0],{s:s[1]},!j,j)).join('');
+const U=$('urlap'),val=n=>U.elements[n].value,tk=document.querySelector('.kepek .t'),mk=document.querySelector('.kepek .m');
+const ios=/iP(hone|ad|od)|Mac/.test(navigator.userAgent);
+function fal(){
+ const k=K[+val('par')],mit=val('mit'),h=+val('mag'),kell={t:mit!=='m',m:mit!=='t'},res=kell.t&&kell.m?h*.12:0;
+ const sz=(kell.t?h*1.5:0)+(kell.m?h:0)+res;
+ const ts=`img/taj${k.i}-k.webp`,ms=`img/mandala${k.i}-k.webp`;
+ if(tk.getAttribute('src')!==ts){tk.src=ts;mk.src=ms}
+ tk.hidden=!kell.t;mk.hidden=!kell.m;tk.style.display=kell.t?'':'none';mk.style.display=kell.m?'':'none';
+ $('kepekfal').style.setProperty('--sz',sz);tk.style.width=h*1.5/sz*100+'%';mk.style.width=h/sz*100+'%';
+ $('belso').style.setProperty('--fal',val('szin'));
+ const mer=[kell.t&&`táj ${h*1.5} × ${h} cm`,kell.m&&`mandala ${h} × ${h} cm`].filter(Boolean).join(', ');
+ $('ossz').textContent=`${k.n}: ${mer}.`;
+ const nev=$('nev').value.trim(),uz=$('uzenet').value.trim();
+ const sz2=`Kedves Anna!\n\nEz a kép érdekelne: ${k.n}, ${mer}.${uz?'\n'+uz:''}\n\n${nev?'Üdvözlettel:\n'+nev:'Üdvözlettel:'}`;
+ $('mail').href=`mailto:anyica67@gmail.com?subject=${encodeURIComponent('Képet szeretnék: '+k.n)}&body=${encodeURIComponent(sz2)}`;
+ $('sms').href=`sms:+36304376585${ios?'&':'?'}body=${encodeURIComponent(sz2)}`;
+}
+U.addEventListener('input',fal);U.addEventListener('submit',e=>e.preventDefault());
+$('nev').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('uzenet').focus()}});
+fal();
+function falra(j,mit){U.elements.par.value=j;U.elements.mit.value=mit;U.elements.szin.value=K[j].w;fal();navigator.vibrate?.(8);$('fal').scrollIntoView()}
+const D=$('nagy');let nyit=null;
+$('parok').addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]'),b=e.target.closest('[data-k]');
+ if(f)return falra(+f.dataset.f,'mindketto');
+ if(b){const j=+b.dataset.k[0],m=b.dataset.k[1],k=K[j],im=D.querySelector('img');nyit=[j,m];im.width=m==='m'?1200:1500;im.height=m==='m'?1200:1000;
+  im.src=`img/${m==='m'?'mandala':'taj'}${k.i}.webp`;im.alt=b.querySelector('img').alt;D.className=m;D.querySelector('h3').textContent=k.n+(m==='m'?', mandala':', táj');D.showModal()}
+});
+$('zar').onclick=()=>D.close();D.addEventListener('click',e=>{if(e.target===D)D.close()});
+$('ra').onclick=()=>{D.close();falra(...nyit)};
+$('masol').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText('anyica67@gmail.com')}catch{ok=false}$('toast').textContent=ok?'Az e-mail-cím a vágólapon van.':'Nem sikerült másolni, kérem, jelölje ki a címet.';setTimeout(()=>$('toast').textContent='',3500)};
+}
+</script></body></html>
