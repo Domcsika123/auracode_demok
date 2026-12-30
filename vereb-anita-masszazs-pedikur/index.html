@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veréb Anita – Masszázs és pedikűr</title>
+<meta name="description" content="Veréb Anita – masszázs és pedikűr. Időpontkérés telefonon, SMS-ben vagy e-mailben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3b1d3a;
+  --coral:#f0694f;
+  --peach:#ffd5c2;
+  --sage:#b8d8b0;
+  --lav:#cdbdf3;
+  --blush:#fff3ee;
+  --white:#ffffff;
+  --line:1px solid var(--plum);
+  --pad:clamp(18px,3.2vw,44px);
+  --serif:"DM Serif Display",Georgia,"Times New Roman",serif;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.55;color:var(--plum);background:var(--white);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.ico{width:16px;height:16px;flex:0 0 16px;display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* type scale: 13 / 17 / 28 / clamp 40-60 / clamp 54-112 */
+.label{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.h-sec{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1.02;letter-spacing:-.01em}
+.h-card{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+
+/* marquee bar */
+.bar{background:var(--plum);color:var(--white);overflow:hidden;border-bottom:var(--line)}
+.bar__track{display:flex;width:max-content;gap:48px;padding:9px 0;animation:mq 26s linear infinite}
+.bar__track span{white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);border-bottom:var(--line);background:var(--white)}
+.logo{font-family:var(--serif);font-size:28px;line-height:1;text-decoration:none;white-space:nowrap}
+.logo i{font-style:italic;color:var(--coral)}
+.nav{display:flex;gap:28px}
+.nav a{text-decoration:none;font-weight:500}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:var(--line);background:var(--sage);color:var(--plum);font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent}
+.pill:hover{background:#a6cf9c}
+.pill:active{transform:scale(.97)}
+.pill--light{background:var(--white)}
+.pill--light:hover{background:var(--blush)}
+.top .pill{min-height:44px;padding:0 18px}
+
+/* hero 50/50 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:var(--line)}
+.hero__panel{background:var(--coral);color:var(--white);padding:clamp(36px,5vw,72px) var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;border-right:var(--line)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,8.2vw,112px);line-height:.94;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--peach)}
+.hero p{max-width:30em}
+.hero__sub{font-size:13px;opacity:.95}
+.hero__sub a{font-weight:600;white-space:nowrap}
+.hero__media{position:relative;min-height:560px;background:var(--peach)}
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+
+/* treatments row */
+.row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:clamp(48px,6vw,88px) var(--pad) 22px;border-bottom:var(--line)}
+.row-head p{max-width:26em}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:var(--line)}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:26px var(--pad) 26px;min-height:420px;border-right:var(--line)}
+.tile:last-child{border-right:0}
+.tile:nth-child(1){background:var(--peach)}
+.tile:nth-child(2){background:var(--lav)}
+.tile:nth-child(3){background:var(--sage)}
+.tile:nth-child(4){background:var(--blush)}
+.tile__tag{display:flex;justify-content:space-between;align-items:center}
+.tile .h-card{margin-bottom:12px}
+.tile button{align-self:flex-start}
+.dots,.swipe{display:none}
+
+/* split: image + statement */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:var(--line)}
+.split__img{border-right:var(--line);background:var(--blush)}
+.split__img img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 55%}
+.split__text{background:var(--lav);padding:clamp(36px,5vw,72px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.split__text .h-sec em{font-style:italic}
+.split__list{list-style:none;border-top:var(--line)}
+.split__list li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:var(--line)}
+.split__list .ico{margin-top:4px}
+
+/* big marquee */
+.big{overflow:hidden;border-bottom:var(--line);background:var(--white)}
+.big__track{display:flex;width:max-content;padding:22px 0;animation:mq 34s linear infinite}
+.big__track span{font-family:var(--serif);font-size:clamp(40px,5vw,60px);line-height:1;white-space:nowrap;display:inline-flex;align-items:center;gap:32px;padding-right:32px}
+.big__track span:nth-child(odd) i{font-style:italic;color:var(--coral)}
+.big__track svg{width:30px;height:30px;color:var(--sage)}
+@media (prefers-reduced-motion:reduce){.bar__track,.big__track{animation:none}}
+
+/* channels */
+.chan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:var(--line)}
+.chan__left{padding:clamp(48px,6vw,88px) var(--pad);border-right:var(--line);display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+.chan__left p{max-width:24em}
+.chan__list{display:grid;grid-template-rows:repeat(3,auto)}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:32px var(--pad);border-bottom:var(--line);text-decoration:none;background:var(--white);transition:background .15s ease;cursor:pointer;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.ch:last-child{border-bottom:0}
+.ch:hover,.ch:focus-visible{background:var(--blush)}
+.ch:active{background:var(--peach)}
+.ch__val{display:block;font-family:var(--serif);font-size:28px;line-height:1.15;word-break:break-word;margin-top:4px}
+.ch__go{width:52px;height:52px;border-radius:50%;border:var(--line);display:grid;place-items:center;background:var(--sage)}
+.ch:nth-child(2) .ch__go{background:var(--lav)}
+.ch:nth-child(3) .ch__go{background:var(--peach)}
+
+/* form */
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--peach);border-bottom:var(--line)}
+.req__intro{padding:clamp(48px,6vw,88px) var(--pad);border-right:var(--line);display:flex;flex-direction:column;gap:22px}
+.req__intro .h-sec em{font-style:italic;color:var(--coral)}
+.form{padding:clamp(36px,5vw,72px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px;align-content:start}
+.f{display:flex;flex-direction:column;gap:6px}
+.f--w{grid-column:1/-1}
+.f label{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:12px 16px;border:var(--line);border-radius:14px;background:var(--white);font-size:17px;outline:none}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{box-shadow:0 0 0 3px var(--lav)}
+.form__end{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px}
+.form__end small{font-size:13px}
+
+/* footer */
+.foot{background:var(--plum);color:var(--white);padding:clamp(48px,6vw,80px) var(--pad) 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 40px;align-items:end}
+.foot__name{font-family:var(--serif);font-size:clamp(54px,8.2vw,112px);line-height:.94}
+.foot__name i{color:var(--peach)}
+.foot__links{display:flex;flex-direction:column;gap:8px;text-align:right}
+.foot__links a{text-decoration:none}
+.foot__links a:hover{text-decoration:underline}
+.foot small{grid-column:1/-1;font-size:13px;opacity:.75;border-top:1px solid rgba(255,255,255,.3);padding-top:20px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--plum);color:var(--white);padding:12px 20px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* tablet */
+@media (max-width:1000px){
+  .nav{display:none}
+  .track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile:nth-child(2){border-right:0}
+  .tile:nth-child(-n+2){border-bottom:var(--line)}
+}
+/* mobile */
+@media (max-width:760px){
+  body{font-size:16px}
+  .logo{font-size:24px}
+  .top .pill span{display:none}
+  .top .pill{width:44px;padding:0}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero__panel{border-right:0;border-bottom:var(--line);order:2}
+  .hero__media{min-height:0;aspect-ratio:4/3.4;order:1}
+  .row-head{flex-direction:column;align-items:flex-start;gap:14px}
+  /* swipe track */
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:0}
+  .track::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 80%;scroll-snap-align:start;min-height:360px;border-bottom:0!important;border-right:var(--line)!important}
+  .tile:last-child{border-right:0!important}
+  .swipe{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);border-top:var(--line);border-bottom:var(--line)}
+  .swipe__hint{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+  .dots{display:flex;gap:8px}
+  .dots i{width:10px;height:10px;border-radius:50%;border:var(--line);background:transparent;transition:background .2s ease}
+  .dots i.on{background:var(--plum)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split__img{border-right:0;border-bottom:var(--line)}
+  .split__img img{aspect-ratio:1/1}
+  .chan{grid-template-columns:minmax(0,1fr)}
+  .chan__left{border-right:0;border-bottom:var(--line)}
+  .ch{padding:24px var(--pad)}
+  .ch__val{font-size:24px}
+  .req{grid-template-columns:minmax(0,1fr)}
+  .req__intro{border-right:0;border-bottom:var(--line)}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .form .pill{width:100%}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .foot__links{text-align:left}
+}
+@media (max-width:360px){
+  .ch__go{width:44px;height:44px}
+  .ch__val{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar" aria-hidden="true">
+  <div class="bar__track">
+    <span>Masszázs</span><span>Pedikűr</span><span>Időpontkérés egy hívással</span><span>Nyugodt, barátságos légkör</span>
+    <span>Masszázs</span><span>Pedikűr</span><span>Időpontkérés egy hívással</span><span>Nyugodt, barátságos légkör</span>
+  </div>
+</div>
+
+<header class="top">
+  <a class="logo" href="#">Veréb <i>Anita</i></a>
+  <nav class="nav" aria-label="Fő menü">
+    <a href="#kezelesek">Kezelések</a>
+    <a href="#pedikur">Pedikűr</a>
+    <a href="#elerhetoseg">Elérhetőség</a>
+  </nav>
+  <a class="pill" href="tel:+36303060589" aria-label="Hívás: +36 30 306 0589">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    <span>+36 30 306 0589</span>
+  </a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero__panel">
+    <p class="label">Masszázs és pedikűr</p>
+    <h1>Lazuljon el<br><em>tetőtől</em><br>talpig.</h1>
+    <p>Egy nyugodt óra, amikor csak Önre figyelünk: oldó masszázs a fáradt izmoknak és gondos pedikűr az ápolt, könnyű léptekért.</p>
+    <a class="pill" href="#idopont">
+      Időpontot kérek
+      <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+    <p class="hero__sub">Vagy hívjon most: <a href="tel:+36303060589">+36 30 306 0589</a></p>
+  </div>
+  <div class="hero__media">
+    <img src="https://images.pexels.com/photos/11011755/pexels-photo-11011755.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1869" alt="Kéz masszírozza egy vendég vállát és karját">
+  </div>
+</section>
+
+<section id="kezelesek" aria-labelledby="kez-cim">
+  <div class="row-head">
+    <h2 class="h-sec" id="kez-cim">Mit kérhet?</h2>
+    <p>Válassza ki, mire vágyik, és a gombbal azonnal kitöltjük Önnek az időpontkérést. A részleteket telefonon szívesen megbeszéljük.</p>
+  </div>
+  <div class="track" id="track">
+    <article class="tile">
+      <div class="tile__tag"><span class="label">Masszázs</span></div>
+      <div>
+        <h3 class="h-card">Frissítő teljes testmasszázs</h3>
+        <p>Hosszú, nyugodt fogások, amelyek oldják a napi feszültséget és átmelegítik az izmokat.</p>
+      </div>
+      <button class="pill pill--light" type="button" data-pick="Frissítő teljes testmasszázs">Ezt kérem</button>
+    </article>
+    <article class="tile">
+      <div class="tile__tag"><span class="label">Masszázs</span></div>
+      <div>
+        <h3 class="h-card">Hát, váll és nyak</h3>
+        <p>Célzott masszázs oda, ahol a legtöbb feszültség gyűlik össze: ülőmunka és sok rohanás után.</p>
+      </div>
+      <button class="pill pill--light" type="button" data-pick="Hát-, váll- és nyakmasszázs">Ezt kérem</button>
+    </article>
+    <article class="tile">
+      <div class="tile__tag"><span class="label">Pedikűr</span></div>
+      <div>
+        <h3 class="h-card">Ápoló pedikűr</h3>
+        <p>Körömformázás, bőrkeményedés és bőrápolás, hogy a lába újra könnyű és ápolt legyen.</p>
+      </div>
+      <button class="pill pill--light" type="button" data-pick="Ápoló pedikűr">Ezt kérem</button>
+    </article>
+    <article class="tile">
+      <div class="tile__tag"><span class="label">Kombinálva</span></div>
+      <div>
+        <h3 class="h-card">Masszázs és pedikűr</h3>
+        <p>Szeretné egy alkalommal mindkettőt? Írja meg, és egyeztetjük, hogyan oldható meg.</p>
+      </div>
+      <button class="pill pill--light" type="button" data-pick="Masszázs és pedikűr egy alkalommal">Ezt kérem</button>
+    </article>
+  </div>
+  <div class="swipe">
+    <span class="swipe__hint">
+      <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M10 4l4 4-4 4"/></svg>
+      Húzza oldalra
+    </span>
+    <span class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+  </div>
+</section>
+
+<section class="split" id="pedikur" aria-labelledby="ped-cim">
+  <div class="split__img">
+    <img src="https://images.pexels.com/photos/17056221/pexels-photo-17056221.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Pedikűr kezelés közelről, kesztyűs kéz ápolja a lábujjakat" loading="lazy">
+  </div>
+  <div class="split__text">
+    <h2 class="h-sec" id="ped-cim">Ápolt láb,<br><em>könnyű</em> léptek.</h2>
+    <ul class="split__list">
+      <li><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Tiszta, rendezett eszközök és nyugodt tempó, kapkodás nélkül.</span></li>
+      <li><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Kérdéseire és igényeire mindig van idő a kezelés előtt.</span></li>
+      <li><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Az időpontot és a helyszínt előre, telefonon egyeztetjük.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="big" aria-hidden="true">
+  <div class="big__track">
+    <span><i>Lazítás</i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+    <span>Ápolás<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+    <span><i>Feltöltődés</i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+    <span>Egy óra csak Önnek<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+    <span><i>Lazítás</i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+    <span>Ápolás<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+    <span><i>Feltöltődés</i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+    <span>Egy óra csak Önnek<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+  </div>
+</div>
+
+<section class="chan" id="elerhetoseg" aria-labelledby="ch-cim">
+  <div class="chan__left">
+    <h2 class="h-sec" id="ch-cim">Ahogy Önnek kényelmes.</h2>
+    <p>Hívjon, írjon SMS-t vagy e-mailt. Ha éppen kezelés közben keres, visszahívjuk, amint lehet.</p>
+  </div>
+  <div class="chan__list">
+    <a class="ch" href="tel:+36303060589">
+      <span><span class="label">Hívás</span><span class="ch__val">+36 30 306 0589</span></span>
+      <span class="ch__go"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+    </a>
+    <a class="ch" id="sms" href="sms:+36303060589?body=Kedves%20Anita!%20Id%C5%91pontot%20szeretn%C3%A9k%20k%C3%A9rni.">
+      <span><span class="label">SMS, előre megírva</span><span class="ch__val">Időpontot kérek</span></span>
+      <span class="ch__go"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+    </a>
+    <button class="ch" type="button" id="copy" data-mail="anitaesgabi@gmail.com">
+      <span><span class="label">E-mail-cím másolása</span><span class="ch__val">anitaesgabi@gmail.com</span></span>
+      <span class="ch__go"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    </button>
+  </div>
+</section>
+
+<section class="req" id="idopont" aria-labelledby="req-cim">
+  <div class="req__intro">
+    <p class="label">Időpontkérés</p>
+    <h2 class="h-sec" id="req-cim">Szánjon egy órát <em>magára.</em></h2>
+    <p>Töltse ki a pár mezőt, és a gomb megnyitja a levelezőjét egy előre megírt üzenettel. Válaszban egyeztetjük a pontos időpontot és helyszínt.</p>
+  </div>
+  <form class="form" id="form" novalidate>
+    <div class="f">
+      <label for="nev">Név</label>
+      <input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required>
+    </div>
+    <div class="f">
+      <label for="tel">Telefonszám</label>
+      <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
+    </div>
+    <div class="f f--w">
+      <label for="kezeles">Kezelés</label>
+      <select id="kezeles" name="kezeles">
+        <option>Frissítő teljes testmasszázs</option>
+        <option>Hát-, váll- és nyakmasszázs</option>
+        <option>Ápoló pedikűr</option>
+        <option>Masszázs és pedikűr egy alkalommal</option>
+        <option>Még nem tudom, tanácsot kérek</option>
+      </select>
+    </div>
+    <div class="f f--w">
+      <label for="mikor">Mikor lenne jó?</label>
+      <input id="mikor" name="mikor" placeholder="pl. hétköznap délután" enterkeyhint="next">
+    </div>
+    <div class="f f--w">
+      <label for="uzenet">Üzenet (nem kötelező)</label>
+      <textarea id="uzenet" name="uzenet" enterkeyhint="send"></textarea>
+    </div>
+    <div class="form__end">
+      <button class="pill" type="submit">
+        Időpontkérés küldése
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </button>
+      <small>A küldés a saját levelezőjéből történik.</small>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__name">Veréb<br><i>Anita</i></div>
+  <div class="foot__links">
+    <span class="label">Masszázs és pedikűr</span>
+    <a href="tel:+36303060589">+36 30 306 0589</a>
+    <a href="mailto:anitaesgabi@gmail.com">anitaesgabi@gmail.com</a>
+  </div>
+  <small>© 2026 Veréb Anita. Időpont csak előzetes egyeztetéssel.</small>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MAIL='anitaesgabi@gmail.com';
+  var toast=document.getElementById('toast'),tt;
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)}
+  function buzz(){if(navigator.vibrate)navigator.vibrate(8)}
+
+  // iOS SMS body separator
+  var sms=document.getElementById('sms');
+  if(/iPad|iPhone|iPod/.test(navigator.userAgent))sms.href=sms.href.replace('?body=','&body=');
+
+  // copy e-mail
+  document.getElementById('copy').addEventListener('click',function(){
+    buzz();
+    var done=function(){say('E-mail-cím kimásolva: '+MAIL)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(MAIL).then(done,function(){location.href='mailto:'+MAIL})}
+    else{var t=document.createElement('textarea');t.value=MAIL;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){location.href='mailto:'+MAIL}t.remove()}
+  });
+
+  // "Ezt kérem" -> prefill form
+  var sel=document.getElementById('kezeles');
+  document.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click',function(){
+      buzz();sel.value=b.getAttribute('data-pick');
+      document.getElementById('idopont').scrollIntoView({behavior:'smooth',block:'start'});
+      say('Kiválasztva: '+sel.value);
+      setTimeout(function(){document.getElementById('nev').focus({preventScroll:true})},600);
+    });
+  });
+
+  // Enter -> next field
+  var order=['nev','tel','mikor'];
+  order.forEach(function(id,i){
+    document.getElementById(id).addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();var n=order[i+1]?document.getElementById(order[i+1]):document.getElementById('uzenet');n.focus()}
+    });
+  });
+
+  // mailto submit
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();buzz();
+    var f=e.target,nev=f.nev.value.trim();
+    if(!nev){f.nev.focus();say('Kérjük, adja meg a nevét.');return}
+    var body='Kedves Anita!\n\nIdőpontot szeretnék kérni.\n\nNév: '+nev+'\nTelefon: '+(f.tel.value.trim()||'-')+'\nKezelés: '+f.kezeles.value+'\nMikor lenne jó: '+(f.mikor.value.trim()||'-')+'\n\n'+(f.uzenet.value.trim()?f.uzenet.value.trim()+'\n\n':'')+'Köszönöm!';
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Időpontkérés – '+f.kezeles.value)+'&body='+encodeURIComponent(body);
+  });
+
+  // swipe dots
+  var track=document.getElementById('track'),dots=document.querySelectorAll('#dots i');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.6){var k=[].indexOf.call(track.children,en.target);dots.forEach(function(d,j){d.classList.toggle('on',j===k)})}});
+    },{root:track,threshold:[.6]});
+    [].forEach.call(track.children,function(c){io.observe(c)});
+  }
+})();
+</script>
+</body>
+</html>

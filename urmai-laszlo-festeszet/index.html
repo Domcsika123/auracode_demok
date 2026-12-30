@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urmai László – Festészet</title>
+<meta name="description" content="Urmai László festő és grafikus. Eredeti festmények, grafikák, egyedi megrendelések. Érdeklődés e-mailben vagy telefonon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9f9f7;--ink:#151515;--mute:#6d6d69;--line:#d8d8d2;
+  --u:#1c2cc2;--u-ink:#fff;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --pad:clamp(20px,4.2vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:300 19px/1.5 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font:400 11.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.wrap{padding:0 var(--pad)}
+.rule{border-top:1px solid var(--ink)}
+
+/* fejléc */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px var(--pad) 0}
+.top .name{font:400 19px/1 var(--serif)}
+.top nav{display:flex;gap:28px}
+.top nav a{padding:10px 0;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+.top .write{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--pad);padding:clamp(56px,9vw,128px) var(--pad) clamp(64px,8vw,120px);align-items:end}
+.prelude{color:var(--mute);margin-bottom:22px}
+h1{font:300 clamp(64px,9.6vw,148px)/.9 var(--serif);letter-spacing:-.035em}
+h1 em{font-style:italic;font-weight:300}
+.hero .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;max-width:30ch;margin-top:36px;color:#2a2a28}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:40px;min-height:48px;padding:0 22px;background:var(--u);color:var(--u-ink);font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:transform .12s}
+.cta:active{transform:scale(.97)}
+.cta svg{width:14px;height:14px;flex:none}
+.wall{display:flex;flex-direction:column;align-items:flex-start}
+.canvas{width:100%;aspect-ratio:4/5;background:var(--u)}
+.label{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:16px;color:var(--mute)}
+.label b{font-weight:500;color:var(--ink)}
+
+/* panelek (kép + felirat) */
+.panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--pad);padding:0 var(--pad);margin-bottom:clamp(72px,10vw,150px);align-items:start}
+.panel.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.panel.rev .ph{order:2}
+.panel .ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.panel .ph.tall img{aspect-ratio:4/5}
+.cap{padding-top:18px}
+.cap .prelude{margin-bottom:28px}
+h2{font:300 clamp(32px,3.7vw,52px)/1.04 var(--serif);letter-spacing:-.02em}
+.cap p{margin-top:22px;max-width:36ch;color:#2a2a28}
+.cap p+p{margin-top:14px}
+.meta{margin-top:30px;color:var(--mute)}
+
+/* kínálat */
+.offer{padding:0 var(--pad);margin-bottom:clamp(72px,10vw,150px)}
+.offer-head h2{font:400 11.5px/1.5 var(--mono);letter-spacing:.08em}
+.offer-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-top:18px;margin-bottom:40px}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);list-style:none}
+.tile{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column}
+.tile .n{color:var(--mute)}
+.tile h3{font:300 clamp(26px,2.3vw,32px)/1.1 var(--serif);letter-spacing:-.01em;margin:44px 0 14px}
+.tile p{font-size:17px;line-height:1.5;color:#3a3a37;flex:1}
+.tile button{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:44px;color:var(--ink);font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;align-self:flex-start;border-bottom:1px solid var(--ink);transition:color .15s,border-color .15s,transform .12s}
+.tile button svg{width:13px;height:13px}
+.tile button:hover,.tile button:focus-visible{color:var(--u);border-color:var(--u)}
+.tile button:active{transform:translateY(1px)}
+.dots,.swipe{display:none}
+
+/* érdeklődés */
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--pad);padding:0 var(--pad);margin-bottom:clamp(72px,9vw,130px)}
+.ask .cap p{max-width:32ch}
+.chan{margin-top:34px;display:grid;gap:2px}
+.chan a,.chan button{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;border-bottom:1px solid var(--line);font-size:19px;text-align:left;width:100%}
+.chan .mono{color:var(--mute)}
+.chan a:hover,.chan button:hover{color:var(--u)}
+.chan .sms{display:none}
+form{padding-top:18px;border-top:1px solid var(--ink)}
+fieldset{border:0}
+legend{margin-bottom:16px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);font-size:17px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.chips input:checked+label{background:var(--u);border-color:var(--u);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--u);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.f{display:flex;flex-direction:column;margin-bottom:26px}
+.f.full{grid-column:1/-1}
+.f label{color:var(--mute);margin-bottom:6px}
+.f input,.f textarea{font:300 19px/1.4 var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;border-radius:0;outline:none;width:100%}
+.f textarea{resize:vertical;min-height:96px}
+.f input:focus,.f textarea:focus{border-color:var(--u)}
+.send{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.send .cta{margin-top:0}
+.send small{color:var(--mute);font-size:15px;max-width:34ch}
+
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(--mute)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .hero,.panel,.panel.rev,.ask{grid-template-columns:minmax(0,1fr)}
+  .panel.rev .ph{order:0}
+  .track{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .wall{max-width:420px}
+}
+@media (max-width:640px){
+  body{font-size:18px}
+  .top nav{display:none}
+  .top .write{display:inline-flex;align-items:center;min-height:44px;color:var(--u)}
+  .hero{padding-top:56px;gap:48px}
+  .hero .lead{margin-top:26px}
+  .wall{max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:16px;align-items:end}
+  .label{grid-template-columns:minmax(0,1fr);margin-top:0;gap:2px}
+  .label span:nth-child(odd){margin-top:8px}
+  .panel .ph{margin:0 calc(var(--pad) * -1)}
+  /* húzható sáv */
+  .offer{padding:0}
+  .offer-head{padding:18px 0 0;margin:0 var(--pad) 28px}
+  .track{display:flex;grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .track::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 78%;scroll-snap-align:start;min-width:0}
+  .tile h3{margin-top:32px}
+  .dots{display:flex;gap:8px;padding:22px var(--pad) 0;align-items:center}
+  .dots i{width:18px;height:2px;background:var(--line);transition:background .2s,width .2s}
+  .dots i.on{background:var(--u);width:32px}
+  .swipe{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+  .swipe svg{width:14px;height:14px}
+  .chan .sms{display:flex}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .send .cta{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#">Urmai László</a>
+  <nav class="mono" aria-label="Fő menü">
+    <a href="#muterem">Műterem</a>
+    <a href="#kinalat">Kínálat</a>
+    <a href="#erdeklodes">Érdeklődés</a>
+  </nav>
+  <a class="write mono" href="#erdeklodes">Írjon</a>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div>
+    <p class="prelude mono">Festészet&nbsp;·&nbsp;Grafika</p>
+    <h1 id="h1">Urmai<br><em>László</em></h1>
+    <p class="lead">Festmények és grafikák. Eredeti művek, és ha valami egészen a saját terébe kell, egyedi megrendelésre készülő kép.</p>
+    <a class="cta" href="#erdeklodes">Érdeklődöm
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+  <figure class="wall">
+    <div class="canvas" role="img" aria-label="Ultramarin színmező"></div>
+    <figcaption class="label mono">
+      <span>Szín</span><b>Ultramarin</b>
+      <span>Hely</span><b>A következő műnek</b>
+      <span>Állapot</span><b>Szabad fal</b>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="panel" id="muterem" aria-labelledby="h-muterem">
+  <div class="ph tall">
+    <img src="https://images.pexels.com/photos/19655324/pexels-photo-19655324.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Üres festőállvány egy világos, nagy ablakos szobában" loading="lazy">
+  </div>
+  <div class="cap rule">
+    <p class="prelude mono">Műterem</p>
+    <h2 id="h-muterem">Ahol a képek lassan, a fénnyel együtt készülnek.</h2>
+    <p>A festészet idő, figyelem és sok újrakezdés. Ezen az oldalon a művek kapnak helyet: ami elkészült, ami éppen születik, és ami Önnek készülhet.</p>
+    <p>Egy-egy kép megtekintése, vagy egy megrendelés átbeszélése előzetes egyeztetés után lehetséges.</p>
+    <p class="meta mono">Látogatás előzetes egyeztetéssel</p>
+  </div>
+</section>
+
+<section class="offer" id="kinalat" aria-labelledby="h-kinalat">
+  <div class="offer-head rule">
+    <h2 id="h-kinalat" class="mono">Kínálat</h2>
+    <span class="swipe mono">Húzza oldalra
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+    </span>
+  </div>
+  <ul class="track" id="track">
+    <li class="tile">
+      <span class="n mono">01</span>
+      <h3>Eredeti festmények</h3>
+      <p>Elkészült, egyedi darabok. Ha egy kép megszólítja, kérdezzen róla bátran: méretről, technikáról, megtekintésről.</p>
+      <button type="button" data-pick="Festmény vásárlása">Erről érdeklődöm
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    </li>
+    <li class="tile">
+      <span class="n mono">02</span>
+      <h3>Grafikák</h3>
+      <p>Papírra készült munkák, kisebb méretben is. Jól illenek dolgozószobába, előszobába, vagy ajándéknak.</p>
+      <button type="button" data-pick="Grafika">Erről érdeklődöm
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    </li>
+    <li class="tile">
+      <span class="n mono">03</span>
+      <h3>Egyedi megrendelés</h3>
+      <p>Kép egy konkrét falra, térbe vagy alkalomra. A méretet, a hangulatot és a színeket közösen beszéljük át.</p>
+      <button type="button" data-pick="Egyedi megrendelés">Erről érdeklődöm
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    </li>
+    <li class="tile">
+      <span class="n mono">04</span>
+      <h3>Műteremlátogatás</h3>
+      <p>A képeket élőben nézni egészen más. Egyeztessünk egy időpontot, és nézze meg őket közelről.</p>
+      <button type="button" data-pick="Műteremlátogatás">Erről érdeklődöm
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    </li>
+  </ul>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="panel rev" aria-labelledby="h-megrendeles">
+  <div class="ph">
+    <img src="https://images.pexels.com/photos/2900935/pexels-photo-2900935.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Használt ecsetek fémpohárban, festőállvány mellett, világos háttérrel" loading="lazy">
+  </div>
+  <div class="cap rule">
+    <p class="prelude mono">Megrendelésre</p>
+    <h2 id="h-megrendeles">Egy kép, ami pontosan oda készül, ahová szánja.</h2>
+    <p>Írja meg, hová képzeli a képet, nagyjából mekkora felületről van szó, és milyen hangulatot szeretne. Ha van, küldjön egy fotót a helyről is. Erre válaszul egyeztetjük a részleteket.</p>
+  </div>
+</section>
+
+<section class="ask" id="erdeklodes" aria-labelledby="h-ask">
+  <div class="cap rule">
+    <p class="prelude mono">Érdeklődés</p>
+    <h2 id="h-ask">Kérdezzen egy képről, vagy kérjen egyet.</h2>
+    <p>A levél az Ön levelezőjében nyílik meg kitöltve, csak el kell küldenie.</p>
+    <div class="chan">
+      <a href="tel:+36202174121"><span>+36 20 217 4121</span><span class="mono">Hívás</span></a>
+      <a class="sms" id="sms" href="sms:+36202174121?body=J%C3%B3%20napot%20k%C3%ADv%C3%A1nok!%20A%20k%C3%A9peivel%20kapcsolatban%20%C3%A9rdekl%C5%91dn%C3%A9k."><span>SMS küldése</span><span class="mono">Üzenet</span></a>
+      <button type="button" id="copy"><span>urmaigrafika@gmail.com</span><span class="mono">Másolás</span></button>
+    </div>
+  </div>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend class="mono">Miben segíthetek?</legend>
+      <div class="chips">
+        <input type="radio" name="tema" id="t1" value="Festmény vásárlása" checked><label for="t1">Festmény vásárlása</label>
+        <input type="radio" name="tema" id="t2" value="Grafika"><label for="t2">Grafika</label>
+        <input type="radio" name="tema" id="t3" value="Egyedi megrendelés"><label for="t3">Egyedi megrendelés</label>
+        <input type="radio" name="tema" id="t4" value="Műteremlátogatás"><label for="t4">Műteremlátogatás</label>
+      </div>
+    </fieldset>
+    <div class="fields">
+      <div class="f"><label class="mono" for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+      <div class="f"><label class="mono" for="tel">Telefon (nem kötelező)</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+      <div class="f full"><label class="mono" for="meret">Hely, méret (nem kötelező)</label><input id="meret" name="meret" enterkeyhint="next" placeholder="pl. nappali, kb. 80 × 100 cm"></div>
+      <div class="f full"><label class="mono" for="uzenet">Üzenet</label><textarea id="uzenet" name="uzenet" rows="4" enterkeyhint="enter"></textarea></div>
+    </div>
+    <div class="send">
+      <button class="cta" type="submit">Levél megnyitása
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </button>
+      <small>Címzett: urmaigrafika@gmail.com</small>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="mono">
+  <span>Urmai László – Festészet</span>
+  <span>Festmény · Grafika</span>
+</footer>
+
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s);
+  const buzz=()=>{if(navigator.vibrate)navigator.vibrate(8)};
+  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+  /* kínálatból érdeklődés */
+  document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+    const r=[...document.querySelectorAll('input[name=tema]')].find(i=>i.value===b.dataset.pick);
+    if(r)r.checked=true;buzz();
+    $('#erdeklodes').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>$('#nev').focus({preventScroll:true}),600);
+  }));
+
+  /* húzható sáv pöttyei */
+  const track=$('#track'),dots=[...document.querySelectorAll('#dots i')];
+  if('IntersectionObserver' in window){
+    const tiles=[...track.children];
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting&&e.intersectionRatio>.6){const i=tiles.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}
+    }),{root:track,threshold:[.6]});
+    tiles.forEach(t=>io.observe(t));
+  }
+
+  /* e-mail másolása */
+  $('#copy').addEventListener('click',async()=>{
+    const m='urmaigrafika@gmail.com';
+    try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+    buzz();toast('E-mail-cím kimásolva');
+  });
+
+  /* iOS sms: &body= */
+  if(/iP(hone|ad|od)/.test(navigator.userAgent)){const s=$('#sms');s.href=s.href.replace('?body=','&body=')}
+
+  /* Enter: következő mező */
+  const order=['#nev','#tel','#meret','#uzenet'];
+  order.slice(0,3).forEach((s,i)=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(order[i+1]).focus()}}));
+
+  /* mailto */
+  $('#form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=e.target,tema=f.tema.value,nev=f.nev.value.trim();
+    if(!nev){f.nev.focus();toast('Kérem, adja meg a nevét');return}
+    const sor=[
+      'Kedves Urmai László!','',
+      'Téma: '+tema,
+      f.meret.value.trim()?'Hely, méret: '+f.meret.value.trim():'',
+      '',f.uzenet.value.trim()||'Szeretnék érdeklődni.','',
+      'Üdvözlettel:',nev,f.tel.value.trim()?'Telefon: '+f.tel.value.trim():''
+    ].filter((l,i,a)=>!(l===''&&a[i-1]===''));
+    buzz();
+    location.href='mailto:urmaigrafika@gmail.com?subject='+encodeURIComponent('Érdeklődés – '+tema)+'&body='+encodeURIComponent(sor.join('\n'));
+  });
+})();
+</script>
+</body>
+</html>
