@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riczu Kézműves Dekor – kézzel készült dekorációk</title>
+<meta name="description" content="Kézzel készült dekorációk otthonra, ünnepekre és ajándékba. Egyedi kérésre is. Riczu Csabáné kézműves dekor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..400,100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#4a5a3c;--olive-dk:#36422b;--olive-lt:#8a9479;
+  --linen:#ebe5d8;--linen-2:#e1d9c8;--paper:#f4f0e6;
+  --ink:#2a2d24;--muted:#5f6253;--line:rgba(42,45,36,.18);
+  --clay:#9a4a2c;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+
+/* type scale: 5 sizes */
+.t-xl{font-size:clamp(44px,6.4vw,96px);line-height:.98}
+.t-l{font-size:clamp(30px,3.6vw,52px);line-height:1.08}
+.t-m{font-size:clamp(20px,1.7vw,24px);line-height:1.35}
+.t-label{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+/* body = 16px */
+
+/* underline link — the reference's only button form */
+.ul{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;position:relative;cursor:pointer;background:none;border:0;padding:0;color:inherit;font-family:var(--sans)}
+.ul span{border-bottom:1px solid currentColor;padding-bottom:3px}
+.ul svg{width:14px;height:14px;flex:0 0 14px;transition:transform .25s ease}
+.ul:hover svg,.ul:focus-visible svg{transform:translateX(4px)}
+.ul:active{transform:translateY(1px)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.nav{display:flex;gap:28px}
+.nav a{text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:12px 0}
+.nav a:hover{color:var(--olive)}
+.logo{text-decoration:none;text-align:center;line-height:1}
+.logo b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.02em;font-variation-settings:"SOFT" 100,"opsz" 72}
+.logo small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-top:5px;color:var(--muted)}
+.hdr-r{justify-self:end}
+
+/* hero — editorial mosaic */
+.hero{padding:clamp(40px,6vw,88px) 0 clamp(56px,8vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:start}
+.hero-txt{grid-column:1 / span 5;padding-top:clamp(8px,4vw,64px);position:relative;z-index:1}
+.hero-txt .t-label{color:var(--olive);display:block;margin-bottom:28px}
+.hero-txt h1{margin-bottom:32px}
+.hero-txt h1 em{font-style:italic;color:var(--olive)}
+.hero-txt p{max-width:30em;color:var(--muted);margin-bottom:28px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.mosaic{grid-column:6 / span 7;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(12px,1.6vw,22px);row-gap:clamp(12px,1.6vw,22px)}
+.mosaic figure{margin:0;position:relative;overflow:hidden;background:var(--linen-2)}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.m1{grid-column:1 / span 4;grid-row:1 / span 2;aspect-ratio:3/4.3}
+.m2{grid-column:5 / span 3;grid-row:1;aspect-ratio:4/5;margin-top:clamp(40px,7vw,110px)!important}
+.m3{grid-column:6 / span 2;grid-row:2;aspect-ratio:1/1;align-self:end}
+.mosaic figcaption{position:absolute;left:0;bottom:0;padding:8px 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--paper);color:var(--muted)}
+
+/* statement */
+.stmt{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--linen)}
+.stmt .wrap{padding-top:clamp(64px,9vw,140px);padding-bottom:clamp(64px,9vw,140px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.stmt .t-label{grid-column:1 / span 3;color:var(--olive);padding-top:12px}
+.stmt h2{grid-column:4 / span 8}
+.stmt h2 em{font-style:italic;color:var(--olive)}
+
+/* dual banner */
+.dual{padding:clamp(56px,8vw,120px) 0}
+.dual .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ban figure{margin:0 0 22px;overflow:hidden;background:var(--linen-2)}
+.ban img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s ease}
+.ban:hover img{transform:scale(1.025)}
+.ban h3{font-size:clamp(20px,1.7vw,24px);line-height:1.35;font-weight:400;margin-bottom:6px}
+.ban p{color:var(--muted);max-width:34em;margin-bottom:6px}
+.ban:nth-child(2){margin-top:clamp(0px,8vw,120px)}
+
+/* occasions slider */
+.occ{background:var(--olive);color:var(--paper);padding:clamp(64px,8vw,120px) 0}
+.occ-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,4vw,48px)}
+.occ-head .t-label{color:#cdd3bf;display:block;margin-bottom:16px}
+.occ-head p{max-width:26em;color:#d9dccf}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*24px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);max-width:1360px;margin:0 auto;scroll-padding:0 var(--pad)}
+.track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;min-width:0}
+.card figure{margin:0 0 18px;overflow:hidden;background:var(--olive-dk)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.card h3{font-size:clamp(20px,1.7vw,24px);line-height:1.35;font-weight:400;margin-bottom:6px}
+.card p{color:#d9dccf;margin-bottom:4px;font-size:15px}
+.card .ul{color:var(--paper)}
+.dots{display:none;justify-content:center;gap:10px;margin-top:22px}
+.dots i{width:28px;height:2px;background:rgba(244,240,230,.3);transition:background .3s}
+.dots i.on{background:var(--paper)}
+.hint{display:none;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#cdd3bf}
+.hint svg{width:14px;height:14px}
+
+/* maker */
+.maker{padding:clamp(64px,9vw,140px) 0}
+.maker .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:center}
+.maker figure{grid-column:1 / span 5;margin:0;background:var(--linen-2)}
+.maker figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.maker-txt{grid-column:7 / span 5}
+.maker-txt .t-label{color:var(--olive);display:block;margin-bottom:24px}
+.maker-txt h2{margin-bottom:28px}
+.maker-txt p{color:var(--muted);margin-bottom:18px;max-width:32em}
+.sig{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(30px,3.6vw,52px);line-height:1.08;color:var(--olive);margin-top:28px;font-variation-settings:"SOFT" 100,"opsz" 144}
+.sig small{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+/* contact */
+.contact{background:var(--linen);border-top:1px solid var(--line);padding:clamp(64px,9vw,140px) 0}
+.contact .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
+.c-intro{grid-column:1 / span 5}
+.c-intro .t-label{color:var(--olive);display:block;margin-bottom:24px}
+.c-intro h2{margin-bottom:24px}
+.c-intro p{color:var(--muted);max-width:28em;margin-bottom:32px}
+.chan{border-top:1px solid var(--line)}
+.chan a,.chan button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;border:0;border-bottom:1px solid var(--line);background:none;padding:0;text-decoration:none;font-family:var(--sans);font-size:16px;color:var(--ink);cursor:pointer;text-align:left}
+.chan span:first-child{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted);min-width:96px}
+.chan strong{font-weight:500;flex:1;text-align:right;padding-right:14px;overflow-wrap:anywhere}
+.chan svg{width:14px;height:14px;flex:0 0 14px;color:var(--olive)}
+.chan a:active,.chan button:active{background:var(--linen-2)}
+.sms-only{display:none!important}
+form{grid-column:7 / span 6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;align-content:start}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1 / -1}
+label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(42,45,36,.4);border-radius:0;padding:10px 0;min-height:46px;width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234a5a3c' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:24px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--clay);box-shadow:0 1px 0 var(--clay)}
+.send{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 30px;background:var(--clay);color:#fbf6ee;border:0;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .2s,transform .1s}
+.btn svg{width:14px;height:14px}
+.btn:hover{background:#86401f}
+.btn:active{transform:translateY(1px) scale(.99)}
+.send small{color:var(--muted);font-size:13px;max-width:26em}
+
+footer{background:var(--olive-dk);color:#d9dccf;padding:48px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer .logo{text-align:left;color:var(--paper)}
+footer .logo small{color:#aeb59f}
+footer p{max-width:36em}
+footer a{text-decoration:none;border-bottom:1px solid rgba(217,220,207,.4)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+/* tablet */
+@media (max-width:1020px){
+  .nav{gap:18px}
+  .hero-txt{grid-column:1 / span 6}
+  .mosaic{grid-column:7 / span 6}
+  .track{grid-auto-columns:calc((100% - 2*20px)/2.4);gap:20px}
+}
+/* mobile */
+@media (max-width:760px){
+  .hdr .wrap{grid-template-columns:1fr auto;height:60px}
+  .nav{display:none}
+  .logo{text-align:left}
+  .logo b{font-size:22px}
+  .hdr-r .ul span{border:0}
+  .hero{padding-top:28px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-txt,.mosaic{grid-column:1 / -1}
+  .hero-txt{padding-top:0;margin-bottom:36px}
+  .hero-txt .t-label{margin-bottom:18px}
+  .hero-txt h1{margin-bottom:22px}
+  .mosaic{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .m1{grid-column:1 / span 4;grid-row:1 / span 2;aspect-ratio:3/4.4}
+  .m2{grid-column:5 / span 2;grid-row:1;aspect-ratio:3/4.6;margin-top:28px!important}
+  .m3{grid-column:5 / span 2;grid-row:2;aspect-ratio:3/4}
+  .mosaic figcaption{display:none}
+  .stmt .wrap,.maker .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .stmt .t-label,.stmt h2,.maker figure,.maker-txt,.c-intro,form{grid-column:1 / -1}
+  .stmt .t-label{padding:0 0 20px}
+  .dual .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .ban:nth-child(2){margin-top:0}
+  .ban:nth-child(2) figure{margin-left:18%}
+  .occ-head{display:block}
+  .occ-head p{margin-top:14px}
+  .track{grid-auto-columns:78%;gap:14px}
+  .dots,.hint{display:flex}
+  .maker figure{margin:0 18% 40px 0}
+  .c-intro{margin-bottom:48px}
+  form{grid-template-columns:minmax(0,1fr)}
+  .sms-only{display:flex!important}
+  .send{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <nav class="nav" aria-label="Fő navigáció">
+      <a href="#targyak">Tárgyak</a>
+      <a href="#alkalmak">Alkalmak</a>
+      <a href="#keszitoje">A készítő</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="Riczu Kézműves Dekor – vissza a tetejére"><b>Riczu</b><small>kézműves dekor</small></a>
+    <div class="hdr-r"><a class="ul" href="#kapcsolat"><span>Írjon nekem</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="t-label">Kézzel készült dekorációk</span>
+      <h1 class="t-xl">Tárgyak, amelyeket <em>kéz</em> formált, nem gép.</h1>
+      <p>Riczu Csabáné kézműves dekorációi otthonra, ünnepekre és ajándékba. Minden darab kézzel készül, ezért nincs két egyforma, és kérésre az Ön teréhez, színeihez igazítva is elkészülhet.</p>
+      <div class="hero-meta">
+        <a class="ul" href="#kapcsolat"><span>Egyedi darabot kérek</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="ul" href="#alkalmak"><span>Alkalmak</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="mosaic" aria-label="Hangulatképek">
+      <figure class="m1"><img src="https://images.pexels.com/photos/6963598/pexels-photo-6963598.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Szárazvirág-csokor natúr kerámiavázában, világos háttér előtt" fetchpriority="high"><figcaption>Hangulatkép</figcaption></figure>
+      <figure class="m2"><img src="https://images.pexels.com/photos/6850579/pexels-photo-6850579.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1500" alt="Kézzel csomózott natúr fonal közelről"></figure>
+      <figure class="m3"><img src="https://images.pexels.com/photos/6958742/pexels-photo-6958742.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="1200" alt="Kagyló formájú fehér váza szárított virágokkal, lenvásznon"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="stmt">
+  <div class="wrap">
+    <span class="t-label">A szemlélet</span>
+    <h2 class="t-l">Kevés, de jól megválasztott darab: egy csokor a polcon, egy dísz az ajtón, valami, ami <em>meleggé</em> teszi a szobát, és amiről tudni lehet, hogy valaki kézzel készítette.</h2>
+  </div>
+</section>
+
+<section class="dual" id="targyak">
+  <div class="wrap">
+    <article class="ban">
+      <figure><img src="https://images.pexels.com/photos/6641247/pexels-photo-6641247.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Pampafű és szárazvirágok üvegvázákban, natúr tónusokban" loading="lazy"></figure>
+      <h3>Otthonra</h3>
+      <p>Asztalra, polcra, ablakpárkányra szánt dekorációk, visszafogott, natúr színekben, hogy bármilyen enteriőrbe illeszkedjenek.</p>
+      <button class="ul pick" data-pick="Otthoni dekoráció"><span>Ilyet kérek</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </article>
+    <article class="ban">
+      <figure><img src="https://images.pexels.com/photos/32795060/pexels-photo-32795060.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1866" alt="Kézzel kivágott fehér virágformák fa felületen" loading="lazy"></figure>
+      <h3>Egyedi kérésre</h3>
+      <p>Írja meg, hová, milyen alkalomra és milyen színvilágban képzeli el, és közösen kitaláljuk, hogyan készüljön el.</p>
+      <button class="ul pick" data-pick="Egyedi kérés"><span>Elmondom az ötletem</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </article>
+  </div>
+</section>
+
+<section class="occ" id="alkalmak">
+  <div class="wrap occ-head">
+    <div>
+      <span class="t-label">Alkalmak</span>
+      <h2 class="t-l">Minden térnek és alkalomnak<br>más illik</h2>
+    </div>
+    <p>Néhány irány, amiből kiindulhatunk. Válasszon egyet, és az ajánlatkérő már ki is töltődik.</p>
+  </div>
+  <div class="track" id="track">
+    <article class="card">
+      <figure><img src="https://images.pexels.com/photos/6964155/pexels-photo-6964155.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Szárított kalászok krémszínű vázában" loading="lazy"></figure>
+      <h3>Polcra és asztalra</h3>
+      <p>Csokrok, asztaldíszek a mindennapokra.</p>
+      <button class="ul pick" data-pick="Polcra és asztalra"><span>Ezt kérem</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </article>
+    <article class="card">
+      <figure><img src="https://images.pexels.com/photos/7260282/pexels-photo-7260282.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Textil falidísz világos falon, posztamensek mellett" loading="lazy"></figure>
+      <h3>Falra és ajtóra</h3>
+      <p>Falidíszek, koszorúk, függeszthető darabok.</p>
+      <button class="ul pick" data-pick="Falra és ajtóra"><span>Ezt kérem</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </article>
+    <article class="card">
+      <figure><img src="https://images.pexels.com/photos/5709852/pexels-photo-5709852.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1349" alt="Szárított növények fonott kosárban, gyapjúgombolyagokkal" loading="lazy"></figure>
+      <h3>Ünnepekre</h3>
+      <p>Szezonális díszek, amelyek évről évre előkerülnek.</p>
+      <button class="ul pick" data-pick="Ünnepi dekoráció"><span>Ezt kérem</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </article>
+    <article class="card">
+      <figure><img src="https://images.pexels.com/photos/5793645/pexels-photo-5793645.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Fehér kerámia szobor és bordázott váza fa felületen" loading="lazy"></figure>
+      <h3>Ajándékba</h3>
+      <p>Személyes ajándék, ami nem a polcról jön.</p>
+      <button class="ul pick" data-pick="Ajándék"><span>Ezt kérem</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </article>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Húzza oldalra</div>
+</section>
+
+<section class="maker" id="keszitoje">
+  <div class="wrap">
+    <figure><img src="https://images.pexels.com/photos/9130761/pexels-photo-9130761.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="1800" alt="Szárított mákgubók és ágak fehér kerámiavázában" loading="lazy"></figure>
+    <div class="maker-txt">
+      <span class="t-label">A készítő</span>
+      <h2 class="t-l">Lassan, kézzel, odafigyelve</h2>
+      <p>A dekorációk nem sorozatgyártásból érkeznek: mindegyik kézzel, egyenként készül. Ettől lesz mindegyik egy kicsit más, és ettől illeszthető könnyen ahhoz a helyhez, ahová szánja.</p>
+      <p>Ha van elképzelése, színe, mérete vagy alkalma, írja meg nyugodtan. Ha még nincs, abban is szívesen segítek.</p>
+      <div class="sig">Riczu Csabáné<small>kézműves dekoráció</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kapcsolat">
+  <div class="wrap">
+    <div class="c-intro">
+      <span class="t-label">Kapcsolat</span>
+      <h2 class="t-l">Meséljen arról, mit képzel el</h2>
+      <p>Írjon pár sort az alkalomról, a helyről és a színekről, és hamarosan visszajelzek. Telefonon is szívesen beszélünk.</p>
+      <div class="chan">
+        <a href="tel:+36308506471"><span>Telefon</span><strong>+36 30 850 6471</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="sms-only" id="sms" href="sms:+36308506471"><span>SMS</span><strong>Üzenet előre megírva</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <button type="button" id="copy" data-mail="riczune@gmail.com"><span>E-mail</span><strong>riczune@gmail.com</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg></button>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+      <div class="f"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+      <div class="f full"><label for="alk">Mihez kér dekorációt?</label>
+        <select id="alk" name="alk">
+          <option>Otthoni dekoráció</option>
+          <option>Polcra és asztalra</option>
+          <option>Falra és ajtóra</option>
+          <option>Ünnepi dekoráció</option>
+          <option>Ajándék</option>
+          <option>Egyedi kérés</option>
+        </select>
+      </div>
+      <div class="f full"><label for="msg">Elképzelés</label><textarea id="msg" name="msg" enterkeyhint="send" placeholder="Pl. színek, méret, hová kerülne, mikorra kellene"></textarea></div>
+      <div class="send">
+        <button class="btn" type="submit">Üzenet küldése<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <small>A küldés az Ön levelezőjében nyit meg egy kitöltött e-mailt.</small>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><b>Riczu</b><small>kézműves dekor</small></a>
+    <p>Riczu Csabáné · <a href="tel:+36308506471">+36 30 850 6471</a> · <a href="mailto:riczune@gmail.com">riczune@gmail.com</a><br>Az oldalon látható fotók hangulatképek.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s);
+  const buzz=()=>{if(navigator.vibrate)navigator.vibrate(8)};
+  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)};
+
+  // "Ezt kérem" -> előtölti az űrlapot és odagörget
+  document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
+    buzz();const sel=$('#alk');sel.value=b.dataset.pick;
+    $('#kapcsolat').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>$('#nev').focus({preventScroll:true}),600);
+    toast('Kiválasztva: '+b.dataset.pick);
+  }));
+
+  // e-mail másolása
+  $('#copy').addEventListener('click',async e=>{
+    const m=e.currentTarget.dataset.mail;buzz();
+    try{await navigator.clipboard.writeText(m);toast('E-mail-cím kimásolva')}
+    catch(_){location.href='mailto:'+m}
+  });
+
+  // előre megírt SMS (iOS: &body=, máshol ?body=)
+  const body=encodeURIComponent('Jó napot! Kézműves dekoráció miatt keresem. ');
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+  $('#sms').href='sms:+36308506471'+(ios?'&':'?')+'body='+body;
+
+  // Enter -> következő mező
+  const fields=[...document.querySelectorAll('#form input,#form select')];
+  fields.forEach((f,i)=>f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(fields[i+1]||$('#msg')).focus()}}));
+
+  // mailto küldés
+  $('#form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=$('#nev').value.trim();
+    if(!n){$('#nev').focus();toast('Kérem, adja meg a nevét');return}
+    const subj='Dekoráció érdeklődés – '+$('#alk').value;
+    const txt='Név: '+n+'\nTelefon: '+$('#tel').value+'\nAlkalom: '+$('#alk').value+'\n\n'+$('#msg').value;
+    buzz();location.href='mailto:riczune@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(txt);
+  });
+
+  // lapozópöttyök a húzható sávhoz
+  const track=$('#track'),dots=[...document.querySelectorAll('#dots i')];
+  const cards=[...track.children];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const i=cards.indexOf(en.target);dots.forEach((d,j)=>d.classList.toggle('on',j===i))}})},{root:track,threshold:[.6]});
+    cards.forEach(c=>io.observe(c));
+  }
+})();
+</script>
+</body>
+</html>

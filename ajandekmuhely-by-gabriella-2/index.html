@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajándékműhely by Gabriella – fényképes ajándéktárgyak</title>
+<meta name="description" content="Ajándékműhely by Gabriella (A. M. G.): fényképes, személyre szóló ajándéktárgyak. Küldje el a fotót, és egyeztetjük a részleteket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2433;--ink-2:#2a3347;--paper:#f5efe6;--powder:#ecdfd6;--line:#d9ccbd;
+  --gold:#b0905c;--gold-lt:#d8bf8f;--muted:#5d6475;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
+  --s-xs:12px;--s-body:16px;--s-lead:22px;--s-h2:clamp(38px,5vw,60px);--s-hero:clamp(52px,8vw,116px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 var(--s-body)/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.eyebrow{font:600 var(--s-xs)/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.ico{width:14px;height:14px;flex:none}
+
+/* felső sáv + fejléc (Smythson-szerű középre zárt masthead) */
+.topbar{background:var(--ink);color:#e9e1d4;text-align:center;padding:11px 16px;font-size:var(--s-xs);letter-spacing:.06em}
+.topbar a{color:var(--gold-lt);border-bottom:1px solid rgba(216,191,143,.4)}
+header.mast{text-align:center;padding:30px 0 26px;background:var(--paper)}
+.logo{display:inline-block}
+.logo .mono{display:block;font:500 var(--s-xs)/1 var(--sans);letter-spacing:.5em;margin-right:-.5em;color:var(--gold)}
+.logo .word{display:block;font:500 34px/1.1 var(--serif);letter-spacing:.14em;text-transform:uppercase;margin:10px 0 6px}
+.logo .by{display:block;font:italic 400 var(--s-lead)/1 var(--serif);color:var(--muted)}
+nav.main{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.main ul{list-style:none;display:flex;justify-content:center;gap:42px;padding:0 24px}
+nav.main a{display:inline-flex;align-items:center;min-height:52px;font-size:var(--s-xs);letter-spacing:.16em;text-transform:uppercase;font-weight:500;border-bottom:1px solid transparent}
+nav.main a:hover,nav.main a.on{border-color:var(--ink)}
+
+/* hero: kicsi keretezett kép, köré szervezett nagy serif felirat */
+.hero{padding:72px 0 88px;text-align:center;overflow:clip}
+.hero .eyebrow{color:var(--muted);margin-bottom:40px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(20px,3vw,44px)}
+.sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w1,.w2{font:400 var(--s-hero)/.92 var(--serif);letter-spacing:-.01em}
+.w1{text-align:right;align-self:start;padding-top:4%}
+.w2{text-align:left;align-self:end;padding-bottom:4%;font-style:italic}
+.frame{width:clamp(220px,24vw,310px);background:#fbf8f3;padding:clamp(18px,2vw,26px);border:1px solid var(--ink);box-shadow:0 0 0 7px var(--paper),0 0 0 8px var(--gold)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;height:auto}
+.frame figcaption{font-size:var(--s-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.hero .lead{max-width:520px;margin:56px auto 30px;font-size:var(--s-body);color:var(--ink-2)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 30px;background:var(--ink);color:#f5efe6;font:600 var(--s-xs)/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;border:0;cursor:pointer;transition:background .2s,transform .1s}
+.cta:hover{background:#111725}
+.cta:active{transform:scale(.98)}
+.cta .ico{color:var(--gold-lt)}
+.textlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:var(--s-xs);letter-spacing:.16em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--gold);margin-left:28px}
+
+/* szekciófej */
+.sec{padding:110px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 64px}
+.sec-head .eyebrow{color:var(--gold)}
+.sec-head h2{font:400 var(--s-h2)/1.05 var(--serif);margin:16px 0 18px}
+.sec-head h2 em{font-style:italic}
+.sec-head p{color:var(--muted)}
+
+/* alkalmak: szerkesztőségi csempék */
+.occ{background:var(--paper);border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
+.tile{display:flex;flex-direction:column;text-align:center}
+.tile .ph{background:var(--powder);padding:22px}
+.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;height:auto}
+.tile h3{font:400 var(--s-lead)/1.2 var(--serif);font-size:30px;margin:22px 0 8px}
+.tile p{color:var(--muted);font-size:15px;max-width:30ch;margin:0 auto 14px}
+.tile button{align-self:center;background:none;border:0;border-bottom:1px solid var(--gold);font:600 var(--s-xs)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);padding:14px 2px 8px;min-height:44px;cursor:pointer}
+.tile button:active{transform:translateY(1px)}
+.credit{text-align:center;color:var(--muted);font-size:var(--s-xs);margin-top:44px;letter-spacing:.04em}
+.dots,.swipe{display:none}
+
+/* az ajándékozás művészete – tintakék sáv */
+.art{background:var(--ink);color:#ece4d8}
+.art .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,110px);align-items:center}
+.art figure{background:var(--ink-2);padding:clamp(20px,3vw,36px)}
+.art img{width:100%;aspect-ratio:1/1;object-fit:cover;height:auto}
+.art .eyebrow{color:var(--gold-lt)}
+.art h2{font:400 var(--s-h2)/1.05 var(--serif);margin:18px 0 26px}
+.art h2 em{color:var(--gold-lt)}
+.art p{color:#c9c3b8;max-width:46ch}
+.art dl{margin-top:44px;border-top:1px solid rgba(216,191,143,.28)}
+.art dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid rgba(216,191,143,.28)}
+.art dt{font:italic 400 var(--s-lead)/1.2 var(--serif);color:#fff}
+.art dd{color:#c9c3b8;font-size:15px;align-self:center}
+
+/* rendelés */
+.order{background:var(--powder)}
+.order .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,110px)}
+.order h2{font:400 var(--s-h2)/1.05 var(--serif);margin:16px 0 22px}
+.order .side p{color:var(--ink-2);margin-bottom:28px}
+.contact{border-top:1px solid var(--line)}
+.contact a,.contact button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;border:0;border-bottom:1px solid var(--line);background:none;font:500 var(--s-body)/1.3 var(--sans);color:var(--ink);text-align:left;cursor:pointer;gap:12px}
+.contact small{display:block;font-size:var(--s-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.contact .ico{color:var(--gold)}
+.contact .sms{display:none}
+form{background:var(--paper);padding:clamp(26px,4vw,52px);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+label{display:block;margin-bottom:24px}
+label span{display:block;font-size:var(--s-xs);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:6px}
+input,textarea,select{width:100%;font:400 var(--s-body)/1.5 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;border-radius:0;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:110px}
+fieldset{border:0;margin-bottom:26px}
+legend{font-size:var(--s-xs);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);font:500 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin:0;cursor:pointer;background:#fbf8f3}
+.chips input:checked+span{background:var(--ink);color:#f5efe6;border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.form-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:8px}
+.form-foot p{font-size:var(--s-xs);color:var(--muted);max-width:34ch;line-height:1.6}
+
+footer{background:var(--ink);color:#c9c3b8;padding:64px 0 40px;text-align:center;font-size:var(--s-xs);letter-spacing:.08em}
+footer .logo .word{color:#f5efe6;font-size:26px}
+footer .logo .by{color:#a7a196}
+footer p{margin-top:28px}
+footer a{color:var(--gold-lt)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#f5efe6;padding:14px 22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .art .grid,.order .grid{grid-template-columns:minmax(0,1fr)}
+  .tiles{gap:40px 24px}
+}
+@media (max-width:720px){
+  .wrap{width:calc(100% - 40px)}
+  .topbar{font-size:11px;padding:10px 14px}
+  header.mast{padding:24px 0 20px}
+  .logo .word{font-size:26px;letter-spacing:.1em}
+  .logo .by{font-size:19px}
+  nav.main ul{justify-content:center;gap:clamp(14px,5vw,28px);overflow-x:auto;scrollbar-width:none;padding:0 12px}
+  nav.main ul::-webkit-scrollbar{display:none}
+  nav.main li{flex:none}
+  nav.main li.tel{display:none}
+  nav.main a{letter-spacing:.12em}
+  nav.main a{min-height:48px}
+  .hero{padding:44px 0 64px}
+  .hero .eyebrow{margin-bottom:28px}
+  .stage{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:0}
+  .w1,.w2{text-align:center;padding:0;align-self:auto;font-size:clamp(48px,15vw,72px);position:relative;z-index:2}
+  .w1{margin-bottom:22px}
+  .w1 br,.w2 br{display:none}
+  .w2{margin-top:18px}
+  .frame{width:min(64%,250px);padding:14px;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--gold)}
+  .frame figcaption{display:none}
+  .hero .lead{margin:36px auto 26px}
+  .hero .actions{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .textlink{margin-left:0}
+  .sec{padding:76px 0}
+  .sec-head{margin-bottom:40px}
+  /* alkalmak: húzható kártyasáv */
+  .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-20px;padding:0 20px 6px;scrollbar-width:none;scroll-padding-inline:20px}
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 78%;scroll-snap-align:start}
+  .tile .ph{padding:14px}
+  .dots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+  .dots i{width:22px;height:1px;background:var(--line);transition:background .2s}
+  .dots i.on{background:var(--ink);height:2px}
+  .swipe{display:flex;justify-content:center;align-items:center;gap:8px;font-size:var(--s-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+  .art dl div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .contact .sms{display:flex}
+  .form-foot .cta{width:100%}
+}
+@media (hover:none){.tile button:active,.contact a:active{opacity:.7}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Személyre szóló, fényképes ajándékok &nbsp;·&nbsp; <a href="#rendeles">Ajánlatkérés</a></div>
+
+<header class="mast" id="top">
+  <a class="logo" href="#top" aria-label="Ajándékműhely by Gabriella – vissza a tetejére">
+    <span class="mono">A · M · G</span>
+    <span class="word">Ajándékműhely</span>
+    <span class="by">by Gabriella</span>
+  </a>
+</header>
+<nav class="main" aria-label="Fő navigáció">
+  <ul>
+    <li><a href="#alkalmak">Alkalmak</a></li>
+    <li><a href="#muhely">A műhelyről</a></li>
+    <li><a href="#rendeles">Rendelés</a></li>
+    <li class="tel"><a href="tel:+36302525608">+36 30 252 5608</a></li>
+  </ul>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Fényképes ajándéktárgyak</p>
+    <div class="stage">
+      <h1 class="sr">Egy pillanat, ami megmarad – fényképes ajándéktárgyak</h1>
+      <p class="w1" aria-hidden="true">Egy <br>pillanat,</p>
+      <figure class="frame">
+        <img src="https://images.pexels.com/photos/7014425/pexels-photo-7014425.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1750" alt="Kézben tartott, előhívott fényképek" fetchpriority="high">
+        <figcaption>Az Ön fotójából</figcaption>
+      </figure>
+      <p class="w2" aria-hidden="true">ami <br>megmarad.</p>
+    </div>
+    <p class="lead">Az Ajándékműhely by Gabriella a kedves fotóiból készít személyre szóló ajándéktárgyat. Küldje el a képet és az alkalmat, a részleteket pedig személyesen egyeztetjük.</p>
+    <div class="actions">
+      <a class="cta" href="#rendeles">Ajándékot kérek
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec occ" id="alkalmak">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Alkalmak</p>
+      <h2>Ajándék, ami <em>róla</em> szól</h2>
+      <p>Egy közös fotó többet mond bármilyen bolti ajándéknál. Válassza ki az alkalmat, és az ajánlatkérőt már ezzel kitöltve találja.</p>
+    </div>
+    <div class="tiles" id="tiles">
+      <article class="tile">
+        <div class="ph"><img src="https://images.pexels.com/photos/11474317/pexels-photo-11474317.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1750" alt="Keretezett közös fotó egy asztalon, mellette ékszerdoboz" loading="lazy"></div>
+        <h3>Évforduló, esküvő</h3>
+        <p>Az első közös kép, a nagy nap, egy utazás emléke.</p>
+        <button type="button" data-occ="Évforduló / esküvő">Ezt kérem</button>
+      </article>
+      <article class="tile">
+        <div class="ph"><img src="https://images.pexels.com/photos/10252177/pexels-photo-10252177.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1750" alt="Keretezett portré egy fa polcon" loading="lazy"></div>
+        <h3>Születésnap, névnap</h3>
+        <p>Egy kedves arc, egy név és egy dátum, ami csak az övé.</p>
+        <button type="button" data-occ="Születésnap / névnap">Ezt kérem</button>
+      </article>
+      <article class="tile">
+        <div class="ph"><img src="https://images.pexels.com/photos/7014491/pexels-photo-7014491.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1750" alt="Fényképek válogatása egy asztalon" loading="lazy"></div>
+        <h3>Ünnepek, családi emlék</h3>
+        <p>Karácsonyra, anyák napjára, a nagyszülőknek.</p>
+        <button type="button" data-occ="Ünnep / családi emlék">Ezt kérem</button>
+      </article>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="swipe"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h12M10 4l4 4-4 4"/></svg>Húzza oldalra</p>
+    <p class="credit">A képek hangulati illusztrációk (Pexels), nem a műhely saját munkái.</p>
+  </div>
+</section>
+
+<section class="sec art" id="muhely">
+  <div class="wrap grid">
+    <figure><img src="https://images.pexels.com/photos/7670677/pexels-photo-7670677.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1400" alt="Fehér ajándékdoboz fekete szalaggal" loading="lazy"></figure>
+    <div>
+      <p class="eyebrow">A műhelyről</p>
+      <h2>A kép az Öné,<br><em>a gondosság a miénk.</em></h2>
+      <p>Az Ajándékműhely by Gabriella fényképes ajándéktárgyakat készít. Nem polcról levett termék lesz belőle, hanem egy darab, amit az Ön fotója és az Ön története tesz egyedivé.</p>
+      <dl>
+        <div><dt>A fotó</dt><dd>Küldje el a kiválasztott képet vagy képeket e-mailben.</dd></div>
+        <div><dt>Az egyeztetés</dt><dd>Megbeszéljük a tárgyat, a feliratot és a határidőt.</dd></div>
+        <div><dt>Az ajándék</dt><dd>Elkészül a személyre szóló darab, amit már csak át kell adni.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec order" id="rendeles">
+  <div class="wrap grid">
+    <div class="side">
+      <p class="eyebrow" style="color:var(--gold)">Rendelés</p>
+      <h2>Mesélje el, <em>kinek</em> készül.</h2>
+      <p>Írja meg az alkalmat és az elképzelését. Az üzenet az Ön levelezőjében nyílik meg, a fotót oda csatolhatja.</p>
+      <div class="contact">
+        <a href="tel:+36302525608"><span><small>Telefon</small>+36 30 252 5608</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="sms" id="sms" href="sms:+36302525608?body=Kedves%20Gabriella%2C%20fényképes%20ajándékot%20szeretnék%20rendelni."><span><small>SMS</small>Üzenet előre megírva</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button type="button" id="copy"><span><small>E-mail</small>szarvas.gabriella82@gmail.com</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="8" height="8"/><path d="M3 11V3h8"/></svg></button>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>Alkalom</legend>
+        <div class="chips">
+          <label><input type="radio" name="occ" value="Évforduló / esküvő"><span>Évforduló, esküvő</span></label>
+          <label><input type="radio" name="occ" value="Születésnap / névnap"><span>Születésnap, névnap</span></label>
+          <label><input type="radio" name="occ" value="Ünnep / családi emlék"><span>Ünnep, családi emlék</span></label>
+          <label><input type="radio" name="occ" value="Egyéb"><span>Egyéb</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label><span>Név</span><input name="name" autocomplete="name" enterkeyhint="next" required></label>
+        <label><span>Telefon</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+      </div>
+      <div class="row">
+        <label><span>Milyen tárgyra gondolt?</span><input name="item" enterkeyhint="next" placeholder="Ha már tudja"></label>
+        <label><span>Mikorra kellene?</span><input name="date" enterkeyhint="next" placeholder="pl. jövő hét péntek"></label>
+      </div>
+      <label><span>Elképzelés, felirat</span><textarea name="msg" enterkeyhint="done"></textarea></label>
+      <div class="form-foot">
+        <p>A küldés megnyitja a levelezőjét, kitöltött üzenettel a szarvas.gabriella82@gmail.com címre.</p>
+        <button class="cta" type="submit">Üzenet küldése
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo"><span class="mono">A · M · G</span><span class="word">Ajándékműhely</span><span class="by">by Gabriella</span></span>
+    <p><a href="tel:+36302525608">+36 30 252 5608</a> &nbsp;·&nbsp; <a href="mailto:szarvas.gabriella82@gmail.com">szarvas.gabriella82@gmail.com</a></p>
+    <p>© Ajándékműhely by Gabriella</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),buzz=()=>navigator.vibrate&&navigator.vibrate(8);
+  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)};
+  // iOS: &body=, máshol ?body=
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const s=$('#sms');s.href=s.href.replace('?body=','&body=')}
+  // e-mail másolása
+  $('#copy').addEventListener('click',async()=>{buzz();const m='szarvas.gabriella82@gmail.com';
+    try{await navigator.clipboard.writeText(m);toast('E-mail-cím kimásolva')}catch(e){location.href='mailto:'+m}});
+  // "Ezt kérem" -> előtölti az alkalmat
+  document.querySelectorAll('[data-occ]').forEach(b=>b.addEventListener('click',()=>{buzz();
+    const r=document.querySelector('input[name=occ][value="'+b.dataset.occ+'"]');if(r)r.checked=true;
+    $('#rendeles').scrollIntoView({behavior:'smooth'});toast('Alkalom kiválasztva: '+b.dataset.occ)}));
+  // Enter -> következő mező
+  const f=$('#f'),fields=[...f.querySelectorAll('input:not([type=radio])')];
+  fields.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(fields[i+1]||f.querySelector('textarea')).focus()}}));
+  f.addEventListener('submit',e=>{e.preventDefault();buzz();const d=new FormData(f);
+    if(!d.get('name')){f.name.focus();toast('Kérjük, adja meg a nevét');return}
+    const body=['Kedves Gabriella!','',`Alkalom: ${d.get('occ')||'-'}`,`Tárgy: ${d.get('item')||'-'}`,`Határidő: ${d.get('date')||'-'}`,'',`${d.get('msg')||''}`,'',`${d.get('name')}`,`${d.get('tel')||''}`,'','(A fotót csatolom.)'].join('\n');
+    location.href='mailto:szarvas.gabriella82@gmail.com?subject='+encodeURIComponent('Ajándékrendelés – '+(d.get('occ')||'érdeklődés'))+'&body='+encodeURIComponent(body)});
+  // kártyasáv pöttyök
+  const tiles=$('#tiles'),dots=[...document.querySelectorAll('#dots i')];
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const i=[...tiles.children].indexOf(en.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}}),{root:tiles,threshold:[.6]});
+  [...tiles.children].forEach(t=>io.observe(t));
+  // aktív menüpont
+  const links=[...document.querySelectorAll('nav.main a[href^="#"]')];
+  const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  ['alkalmak','muhely','rendeles'].forEach(id=>so.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>

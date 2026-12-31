@@ -3,423 +3,417 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Molnárné Stander Judit – Ingatlanközvetítés</title>
-<meta name="description" content="Ingatlan eladása, bérbeadása és értékbecslés kérése – személyesen, Molnárné Stander Judittal.">
+<title>Stander Judit Ingatlan – ingatlan eladása és vásárlása személyes kísérettel</title>
+<meta name="description" content="Molnárné Stander Judit egyéni ingatlanközvetítő: ingatlan eladása, vétele, értékbecslés kérése. Hívjon vagy írjon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#14213d;
-  --navy-2:#2a3756;
-  --sand:#efe7da;
-  --sand-2:#e5d9c6;
-  --paper:#f8f4ec;
-  --line:rgba(20,33,61,.16);
-  --muted:#5b6377;
-  --terra:#b4532d;
-  --terra-d:#9a4424;
-  --serif:"Gloock",Georgia,serif;
-  --sans:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --pad:clamp(20px,4.2vw,56px);
+  --slate:#2e3a46;
+  --slate-2:#3a4855;
+  --ink:#1e262e;
+  --mute:#5d6873;
+  --line:#d9dde1;
+  --mist:#eef0f2;
+  --white:#fff;
+  --brass:#b08d57;
+  --brass-d:#957444;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --hdr:88px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--navy);background:var(--sand);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
-.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.ico{width:14px;height:14px;flex:none;display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cap{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:1.5px;line-height:15px;text-transform:uppercase}
+.ico{width:14px;height:14px;flex:none;display:inline-block;vertical-align:-2px}
+.ico-lg{width:18px;height:18px}
 
-/* ---------- fejléc ---------- */
-.top{position:sticky;top:0;z-index:20;background:var(--sand);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
-.brand b{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:-.01em}
-.brand span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.nav{display:flex;gap:32px;align-items:center}
-.nav a{text-decoration:none;font-size:16px;padding:10px 0;border-bottom:1px solid transparent}
-.nav a:hover{border-color:var(--navy)}
-.callbtn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;border:1px solid var(--navy);border-radius:999px;padding:0 18px;min-height:44px}
-.nav .callbtn{border:1px solid var(--navy);padding:0 18px}
-.callbtn:hover{background:var(--navy);color:var(--paper)}
-.callbtn:active{transform:scale(.97)}
-.t-short{display:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border:1px solid currentColor;background:transparent;color:inherit;text-decoration:none;font:600 12px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-cta{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn-cta:hover{background:var(--brass-d);border-color:var(--brass-d)}
+.btn-line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.on-dark .btn-line:hover{background:#fff;color:var(--slate);border-color:#fff}
 
-/* ---------- hero ---------- */
-.hero{padding:clamp(40px,6vw,88px) 0 0}
-.hero-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:32px;margin-bottom:clamp(28px,3.5vw,48px)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.6vw,104px);line-height:.98;letter-spacing:-.025em;max-width:11ch}
-.hero-aside{max-width:30ch;color:var(--muted);padding-bottom:10px}
-.hero-aside .label{display:block;color:var(--navy);margin-bottom:12px}
-.stage{position:relative}
-.frame{position:relative;border-radius:44px;overflow:hidden;aspect-ratio:1320/640;background:var(--sand-2)}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.frame-cap{position:absolute;right:28px;top:24px;color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* header */
+.hdr{height:var(--hdr);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;background:#fff}
+.hdr nav{display:flex;gap:28px}
+.hdr nav a{text-decoration:none}
+.hdr nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{text-align:center;text-decoration:none;line-height:1}
+.brand b{display:block;font:italic 400 28px/1 var(--serif);letter-spacing:.3px}
+.brand span{display:block;margin-top:7px;font:600 10px/1 var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--mute)}
+.hdr-r{display:flex;justify-content:flex-end;align-items:center;gap:26px}
+.hdr-r a{text-decoration:none}
+.hdr-tel{font-size:15px;font-weight:500;white-space:nowrap}
+.hdr-ico{display:none}
 
-.picker{position:absolute;z-index:2;left:32px;bottom:32px;width:min(460px,calc(100% - 64px));background:#fff;border-radius:28px;padding:26px 26px 24px}
-.picker h2{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:16px;letter-spacing:-.01em}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--sand);border-radius:16px;padding:4px;margin-bottom:16px}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:12px;cursor:pointer;font-weight:500;font-size:16px;padding:0 6px;line-height:1.15}
-.seg input:checked+label{background:var(--navy);color:var(--paper)}
-.seg input:focus-visible+label{outline:2px solid var(--navy);outline-offset:2px}
-.seg label:active{transform:scale(.97)}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
-.fld{display:flex;flex-direction:column;gap:6px}
-.fld span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:46px;padding:10px 14px;font-size:16px;outline:none;appearance:none;-webkit-appearance:none}
-.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%2314213d' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy)}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--terra);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;padding:0 24px}
-.cta:hover{background:var(--terra-d)}
-.cta:active{transform:scale(.98)}
+/* hero */
+.hero{position:relative;display:flex;min-height:max(560px,calc(var(--hero-h,800px) - var(--hdr)));background:var(--slate);color:#fff}
+.hero-img{position:relative;width:50%;overflow:hidden;background:#6b5a4b}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-img::after{content:"";position:absolute;inset:0;background:rgba(20,26,32,.22)}
+.hero h1{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;margin:0;text-align:center;font:italic 400 76px/80px var(--serif);letter-spacing:.5px;color:#fff;pointer-events:none}
+.hero-panel{width:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 64px}
+.hero-small{width:min(300px,calc((var(--hero-h,800px) - var(--hdr) - 330px) / 1.5));aspect-ratio:2/3;object-fit:cover;height:auto}
+.hero-lead{max-width:380px;margin:26px auto 30px;font:400 20px/26px var(--serif);letter-spacing:.2px}
+.hero-acts{display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-call{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-size:15px;font-weight:500;color:rgba(255,255,255,.86)}
+.hero-call:hover{color:#fff}
 
-/* ---------- kijelentés ---------- */
-.statement{padding:clamp(88px,11vw,160px) 0;text-align:center}
-.statement p{font-family:var(--serif);font-size:clamp(32px,4.2vw,56px);line-height:1.1;letter-spacing:-.02em;max-width:20ch;margin:0 auto}
-.statement .label{display:block;margin-bottom:28px;color:var(--muted)}
+/* statement band */
+.band{background:var(--mist);text-align:center;padding:64px 24px 60px}
+.band p{max-width:520px;margin:0 auto 28px;font:400 20px/26px var(--serif);letter-spacing:.2px}
+.band p i{font-style:italic}
 
-/* ---------- szolgáltatások ---------- */
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--navy);padding-top:16px;margin-bottom:28px;gap:16px}
-.sec-head .hint{display:none;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;align-items:center;gap:8px}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{display:flex;flex-direction:column}
-.card .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--sand-2);margin-bottom:20px}
-.card .ph img{width:100%;height:100%;object-fit:cover}
-.card h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:8px}
-.card p{color:var(--muted);max-width:36ch;margin-bottom:16px}
-.more{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid var(--navy);padding:10px 0 6px;min-height:44px;font-weight:600;cursor:pointer}
-.more:active{transform:translateY(1px)}
-.dots{display:none}
+/* services */
+.svc{padding:0 90px 80px}
+.h2{margin:0;padding:68px 0 44px;text-align:center;font:italic 400 44px/48px var(--serif);letter-spacing:.6px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.tile{display:flex;flex-direction:column;gap:16px}
+.tile-img{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--mist)}
+.tile-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover .tile-img img{transform:scale(1.03)}
+.tile-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font:400 20px/24px var(--serif);letter-spacing:.2px}
+.tile p{margin:-6px 0 0;color:var(--mute);max-width:34ch}
+.tile-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font:600 12px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase}
+.tile-go:active{transform:translateY(1px)}
+.swipe-ui{display:none}
 
-/* ---------- módszer ---------- */
-.how{padding:clamp(96px,11vw,160px) 0 clamp(80px,9vw,128px)}
-.how-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
-.how h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin-top:20px;max-width:12ch}
-.how-list{list-style:none}
-.how-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;border-top:1px solid var(--line);padding:24px 0}
-.how-list li:last-child{border-bottom:1px solid var(--line)}
-.how-list h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2}
-.how-list p{color:var(--muted)}
+/* search band */
+.seek{background:var(--slate);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.seek-txt{padding:80px 90px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.seek-txt .cap{color:rgba(255,255,255,.66)}
+.seek-txt h2{margin:18px 0 22px;font:italic 400 44px/48px var(--serif);letter-spacing:.6px}
+.seek-txt p{margin:0 0 32px;max-width:44ch;color:rgba(255,255,255,.82)}
+.seek-img{position:relative;min-height:440px}
+.seek-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* ---------- kapcsolat ---------- */
-.contact{background:var(--paper);padding:clamp(80px,9vw,128px) 0;border-top:1px solid var(--line)}
-.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
-.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.6vw,104px);line-height:.98;letter-spacing:-.025em;margin:20px 0 32px}
-.ch{list-style:none;border-top:1px solid var(--line)}
-.ch li{border-bottom:1px solid var(--line)}
-.ch a,.ch button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:12px 0;text-decoration:none;background:none;border:0;cursor:pointer;text-align:left}
-.ch small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ch strong{font-weight:500;font-size:24px;font-family:var(--serif);font-weight:400;word-break:break-word}
-.ch .ico{width:16px;height:16px}
-.ch a:active,.ch button:active{opacity:.7}
-.sms{display:none}
+/* request */
+.req{padding:0 90px 96px}
+.req-wrap{max-width:760px;margin:0 auto}
+.req-intro{text-align:center;max-width:520px;margin:0 auto 40px;font:400 20px/26px var(--serif)}
+.choice{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin-bottom:36px}
+.choice label{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;padding:14px;text-align:center;transition:background .2s,color .2s}
+.choice span b{font:italic 400 30px/1.1 var(--serif)}
+.choice span small{font-size:12px;letter-spacing:.4px;color:var(--mute)}
+.choice label+label span{border-left:1px solid var(--ink)}
+.choice input:checked+span{background:var(--slate);color:#fff}
+.choice input:checked+span small{color:rgba(255,255,255,.72)}
+.choice input:focus-visible+span{outline:2px solid var(--brass);outline-offset:-4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:12px 0;border:0;border-bottom:1px solid #9aa3ab;border-radius:0;background:transparent;font:400 17px/1.4 var(--sans);color:var(--ink);-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231e262e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:24px}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--slate);box-shadow:0 1px 0 var(--slate)}
+.req-acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
+.req-note{font-size:13px;color:var(--mute);margin:18px 0 0}
+.alt{display:flex;flex-wrap:wrap;gap:12px 28px}
+.alt a,.alt button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer}
+.alt a:hover,.alt button:hover{text-decoration:underline;text-underline-offset:4px}
 
-.form{background:#fff;border-radius:32px;padding:clamp(22px,3vw,40px)}
-.form .seg{margin-bottom:20px}
-.form .fld{margin-bottom:14px}
-.form textarea{min-height:120px;resize:vertical}
-.form .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
-.form .row2{margin-bottom:0}
+/* footer */
+.ftr{background:var(--mist);padding:52px 90px 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+.ftr .brand{text-align:left}
+.ftr ul{list-style:none;margin:14px 0 0;padding:0;font-size:17px;line-height:32px}
+.ftr ul a{text-decoration:none}
+.ftr ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.ftr small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;color:var(--mute);font-size:13px}
 
-footer{background:var(--navy);color:var(--sand);padding:56px 0 40px}
-footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-footer b{font-family:var(--serif);font-weight:400;font-size:24px;display:block}
-footer span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-footer nav{display:flex;gap:24px;flex-wrap:wrap}
-footer a{text-decoration:none;opacity:.9}
-footer a:hover{opacity:1;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,24px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;font-size:14px;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px);text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* ---------- tablet ---------- */
-@media (max-width:980px){
-  .nav a:not(.callbtn){display:none}
-  .hero-head{grid-template-columns:minmax(0,1fr)}
-  .hero-aside{padding-bottom:0}
-  .frame{aspect-ratio:4/3}
-  .how-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+/* tablet */
+@media (max-width:1100px){
+  .hdr{padding:0 24px}
+  .hdr nav{gap:18px}
+  .hero h1{font-size:60px;line-height:64px;width:420px}
+  .svc,.req{padding-left:32px;padding-right:32px}
+  .seek-txt{padding:64px 40px}
+  .ftr{padding-left:32px;padding-right:32px}
 }
 
-/* ---------- mobil ---------- */
-@media (max-width:680px){
-  .top .wrap{height:60px}
-  .brand b{font-size:18px}
-  .brand span{display:none}
-  .nav .callbtn{padding:0 14px}
-  .callbtn .t-long{display:none}
-  .callbtn .t-short{display:inline}
-  .frame{aspect-ratio:4/5;border-radius:32px}
-  .frame-cap{right:20px;top:18px}
-  .picker{position:relative;left:auto;bottom:auto;width:auto;margin:-96px 12px 0;padding:20px 18px 18px;border-radius:24px;box-shadow:0 1px 0 var(--line)}
-  .picker h2{font-size:20px}
-  .seg label{font-size:15px;white-space:nowrap}
-  .row2{grid-template-columns:minmax(0,1fr)}
-  .statement p{font-size:34px}
+/* mobile */
+@media (max-width:820px){
+  :root{--hdr:60px}
+  .hdr{grid-template-columns:44px 1fr 44px;padding:0 10px}
+  .hdr nav,.hdr-r .hdr-tel,.hdr-r .hdr-req{display:none}
+  .hdr-r{gap:0}
+  .hdr-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .hdr-ico:active{transform:scale(.92)}
+  .brand b{font-size:23px}
+  .brand span{font-size:9px;letter-spacing:2.6px;margin-top:5px}
 
-  /* húzható kártyasáv */
-  .sec-head .hint{display:inline-flex}
-  .svc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .svc::-webkit-scrollbar{display:none}
-  .card{flex:0 0 82%;scroll-snap-align:start;scroll-margin-left:var(--pad)}
-  .card .ph{aspect-ratio:4/4.4;border-radius:24px}
-  .dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
-  .dots i{width:24px;height:3px;border-radius:2px;background:var(--line);transition:background .2s}
-  .dots i.on{background:var(--navy)}
+  .hero{display:block;min-height:0}
+  .hero-img{width:100%;aspect-ratio:4/5}
+  .hero h1{left:0;right:0;width:auto;top:62.5vw;transform:translateY(-50%);padding:0 22px;font-size:46px;line-height:50px}
+  .hero-panel{width:100%;padding:34px 26px 44px}
+  .hero-small{display:none}
+  .hero-lead{margin:0 auto 26px;font-size:18px;line-height:24px}
+  .hero-acts{width:100%}
+  .hero-acts .btn{width:100%;max-width:340px}
 
-  .how-list li{grid-template-columns:minmax(0,1fr);gap:6px}
-  .how-list h3{font-size:20px}
-  .contact h2{font-size:48px}
-  .ch strong{font-size:20px}
-  .sms{display:block}
-  footer .wrap{flex-direction:column;align-items:flex-start}
-}
-@media (max-width:380px){
-  .form{padding:18px 14px}
-  .seg{grid-template-columns:repeat(3,auto)}
-  .form .seg label{font-size:14px;padding:0 6px}
-}
-@media (max-width:360px){
-  .seg label{font-size:14px;padding:0 4px}
-  .nav .callbtn{padding:0 12px}
+  .band{padding:44px 26px 42px}
+  .band p{font-size:18px;line-height:24px}
+
+  .svc{padding:0 0 56px}
+  .h2{padding:48px 22px 30px;font-size:32px;line-height:36px}
+  .tiles{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px;scroll-padding:0 22px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{scroll-snap-align:start}
+  .tile-img{aspect-ratio:4/5}
+  .tile-meta{font-size:18px;line-height:22px}
+  .swipe-ui{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 0}
+  .dots{display:flex;gap:8px}
+  .dots button{width:26px;height:44px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+  .dots button::after{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--line);transition:background .2s}
+  .dots button[aria-current="true"]::after{background:var(--ink)}
+  .swipe-hint{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+
+  .seek{grid-template-columns:minmax(0,1fr)}
+  .seek-img{min-height:0;aspect-ratio:3/2;order:-1}
+  .seek-txt{padding:40px 26px 48px}
+  .seek-txt h2{font-size:32px;line-height:36px;margin:14px 0 16px}
+  .seek-txt .btn{width:100%}
+
+  .req{padding:0 22px 64px}
+  .req-intro{font-size:18px;line-height:24px;margin-bottom:28px}
+  .choice{margin-bottom:28px}
+  .choice span{min-height:88px}
+  .choice span b{font-size:26px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .req-acts{flex-direction:column;align-items:stretch}
+  .req-acts .btn{width:100%}
+  .alt{justify-content:space-between}
+
+  .ftr{grid-template-columns:minmax(0,1fr);padding:40px 22px 32px;gap:26px}
 }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Molnárné Stander Judit – vissza a tetejére">
-      <b>Molnárné Stander Judit</b>
-      <span>Ingatlanközvetítés</span>
+<header class="hdr">
+  <nav aria-label="Fő menü">
+    <a class="cap" href="#szolgaltatasok">Eladóknak</a>
+    <a class="cap" href="#kereses">Vevőknek</a>
+    <a class="cap" href="#ajanlatkeres">Értékbecslés</a>
+  </nav>
+  <a class="hdr-ico" href="#ajanlatkeres" aria-label="Ajánlatkérés e-mailben">
+    <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+  </a>
+  <a class="brand" href="#" aria-label="Stander Judit Ingatlan – az oldal tetejére">
+    <b>Stander Judit</b><span>Ingatlan</span>
+  </a>
+  <div class="hdr-r">
+    <a class="hdr-tel" href="tel:+36709461605">+36 70 946 1605</a>
+    <a class="cap hdr-req" href="#ajanlatkeres">Ajánlatkérés</a>
+    <a class="hdr-ico" href="tel:+36709461605" aria-label="Hívás: +36 70 946 1605">
+      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
     </a>
-    <nav class="nav" aria-label="Fő navigáció">
-      <a href="#szolgaltatasok">Szolgáltatások</a>
-      <a href="#hogyan">Hogyan dolgozom</a>
-      <a href="#kapcsolat">Kapcsolat</a>
-      <a class="callbtn" href="tel:+36709461605">
-        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 1.5h2.2l1.1 3.2-1.5 1a8.6 8.6 0 0 0 4.9 4.9l1-1.5 3.2 1.1v2.2c0 .8-.6 1.4-1.4 1.4A12.2 12.2 0 0 1 2.2 2.9c0-.8.6-1.4 1.4-1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <span><span class="t-long">+36 70 946 1605</span><span class="t-short">Hívás</span></span>
-      </a>
-    </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-head">
-        <h1>Otthonok, gondos kézben.</h1>
-        <p class="hero-aside"><span class="label">Eladás · Bérbeadás · Értékbecslés</span>Ha eladná vagy kiadná az ingatlanát, vagy előbb csak azt szeretné tudni, mennyit érhet, kezdje itt – személyesen veszem fel Önnel a kapcsolatot.</p>
-      </div>
-
-      <div class="stage">
-      <div class="frame">
-        <img src="https://images.pexels.com/photos/5997993/pexels-photo-5997993.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Családi ház kertkapuval és kerti úttal, felhős ég alatt" fetchpriority="high">
-        <span class="frame-cap">Illusztráció</span>
-      </div>
-        <form class="picker" id="picker" aria-label="Gyors ajánlatkérés">
-          <h2>Miben segíthetek?</h2>
-          <div class="seg" role="radiogroup" aria-label="Szolgáltatás">
-            <input type="radio" name="p-cel" id="p1" value="Eladás" checked><label for="p1">Eladnám</label>
-            <input type="radio" name="p-cel" id="p2" value="Bérbeadás"><label for="p2">Kiadnám</label>
-            <input type="radio" name="p-cel" id="p3" value="Értékbecslés"><label for="p3">Mennyit ér?</label>
-          </div>
-          <div class="row2">
-            <label class="fld"><span>Ingatlan típusa</span>
-              <select id="p-tipus">
-                <option>Lakás</option><option>Családi ház</option><option>Telek</option><option>Nyaraló</option><option>Egyéb</option>
-              </select>
-            </label>
-            <label class="fld"><span>Település</span>
-              <input id="p-hely" type="text" placeholder="pl. a település neve" autocomplete="address-level2" enterkeyhint="go">
-            </label>
-          </div>
-          <button class="cta" type="submit">Ajánlatot kérek
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section class="statement">
-    <div class="wrap">
-      <span class="label">Személyesen, az első hívástól</span>
-      <p>Egy ingatlan eladása mindig egy élethelyzet lezárása is. Ehhez nyugalom, idő és egy megbízható kísérő kell.</p>
-    </div>
-  </section>
-
-  <section id="szolgaltatasok">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">Szolgáltatások</span>
-        <span class="hint">Húzza oldalra
-          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        </span>
-      </div>
-      <div class="svc" id="svc">
-        <article class="card">
-          <div class="ph"><img src="https://images.pexels.com/photos/1974596/pexels-photo-1974596.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1750" loading="lazy" alt="Fehér, modern családi ház napsütésben"></div>
-          <h3>Ingatlan eladása</h3>
-          <p>A felméréstől a hirdetésen és a bemutatásokon át az adásvételig: végig egy kézben marad az ügye.</p>
-          <button class="more" type="button" data-cel="Eladás">Ezt kérem
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        </article>
-        <article class="card">
-          <div class="ph"><img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1750" loading="lazy" alt="Napfényes szoba barna bőrkanapéval"></div>
-          <h3>Bérbeadás</h3>
-          <p>Segítek megtalálni a megfelelő bérlőt, és rendezetten előkészíteni a bérbeadást.</p>
-          <button class="more" type="button" data-cel="Bérbeadás">Ezt kérem
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        </article>
-        <article class="card">
-          <div class="ph"><img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1750" loading="lazy" alt="Világos nappali lépcsővel és bézs kanapéval"></div>
-          <h3>Értékbecslés kérése</h3>
-          <p>Mielőtt döntene, megnézzük együtt, reálisan milyen áron lehet piacra vinni az ingatlanát.</p>
-          <button class="more" type="button" data-cel="Értékbecslés">Ezt kérem
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        </article>
-      </div>
-      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section class="how" id="hogyan">
-    <div class="wrap how-grid">
-      <div>
-        <span class="label">Hogyan dolgozom</span>
-        <h2>Kevesebb körbetelefonálás, több figyelem.</h2>
-      </div>
-      <ul class="how-list">
-        <li><h3>Megismerem az ingatlant</h3><p>Személyesen nézem meg, és meghallgatom, mit szeretne: gyors eladást, a legjobb árat, vagy biztos bérlőt.</p></li>
-        <li><h3>Reális kép az árról</h3><p>A környék hasonló ingatlanai alapján mondom el, mire számíthat – szépítés nélkül.</p></li>
-        <li><h3>Bemutatás, amit érdemes megnézni</h3><p>Rendezett hirdetés, átgondolt fotók és előre egyeztetett megtekintések az érdeklődőkkel.</p></li>
-        <li><h3>Az átadásig Ön mellett</h3><p>A tárgyalásokon, a papírok előkészítésében és a kulcsátadásnál is számíthat rám.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="contact" id="kapcsolat">
-    <div class="wrap contact-grid">
-      <div>
-        <span class="label">Kapcsolat</span>
-        <h2>Beszéljünk az ingatlanáról.</h2>
-        <ul class="ch">
-          <li><a href="tel:+36709461605"><span><small>Telefon</small><strong>+36 70 946 1605</strong></span>
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
-          <li class="sms"><a id="smsLink" href="sms:+36709461605?body=J%C3%B3%20napot%20k%C3%ADv%C3%A1nok!%20Ingatlan%C3%BCgyben%20keresn%C3%A9m."><span><small>SMS</small><strong>Üzenet küldése</strong></span>
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
-          <li><button type="button" id="copyMail"><span><small>E-mail – koppintásra másolja</small><strong>jdtingatlan@gmail.com</strong></span>
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></li>
-        </ul>
-      </div>
-
-      <form class="form" id="form" novalidate>
-        <div class="seg" role="radiogroup" aria-label="Miben segíthetek?">
-          <input type="radio" name="cel" id="f1" value="Eladás" checked><label for="f1">Eladás</label>
-          <input type="radio" name="cel" id="f2" value="Bérbeadás"><label for="f2">Bérbeadás</label>
-          <input type="radio" name="cel" id="f3" value="Értékbecslés"><label for="f3">Értékbecslés</label>
-        </div>
-        <div class="row2">
-          <label class="fld"><span>Ingatlan típusa</span>
-            <select id="f-tipus" name="tipus">
-              <option>Lakás</option><option>Családi ház</option><option>Telek</option><option>Nyaraló</option><option>Egyéb</option>
-            </select>
-          </label>
-          <label class="fld"><span>Település</span>
-            <input id="f-hely" name="hely" type="text" autocomplete="address-level2" enterkeyhint="next">
-          </label>
-        </div>
-        <div class="row2">
-          <label class="fld"><span>Név</span>
-            <input id="f-nev" name="nev" type="text" autocomplete="name" enterkeyhint="next" required>
-          </label>
-          <label class="fld"><span>Telefonszám</span>
-            <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
-          </label>
-        </div>
-        <label class="fld"><span>Üzenet (nem kötelező)</span>
-          <textarea id="f-msg" name="msg" enterkeyhint="send" placeholder="Pár szó az ingatlanról, és hogy mikor kereshetem."></textarea>
-        </label>
-        <button class="cta" type="submit">Ajánlatkérés elküldése
-          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        </button>
-        <p class="note">A gomb megnyitja a levelezőjét egy előre kitöltött e-maillel a jdtingatlan@gmail.com címre.</p>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div><b>Molnárné Stander Judit e.v.</b><span>Ingatlanközvetítés</span></div>
-    <nav aria-label="Elérhetőségek">
-      <a href="tel:+36709461605">+36 70 946 1605</a>
-      <a href="mailto:jdtingatlan@gmail.com">jdtingatlan@gmail.com</a>
-    </nav>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-img">
+    <img src="https://images.pexels.com/photos/2379980/pexels-photo-2379980.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Belső udvar erkélyekkel, alulról fotózva">
   </div>
+  <h1 id="hero-title">Jó kézben az&nbsp;otthona</h1>
+  <div class="hero-panel on-dark">
+    <img class="hero-small" src="https://images.pexels.com/photos/4906392/pexels-photo-4906392.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="1200" alt="Gangos ház zöld bejárati ajtókkal">
+    <p class="hero-lead">Ingatlan eladása és vásárlása személyes kísérettel – Molnárné Stander Judit egyéni ingatlanközvetítő.</p>
+    <div class="hero-acts">
+      <a class="btn btn-cta" href="#ajanlatkeres">Ajánlatot kérek
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </a>
+      <a class="hero-call" href="tel:+36709461605">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+        +36 70 946 1605
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <p>Egy ingatlan eladása vagy megvásárlása az élet nagy döntései közé tartozik. Ehhez <i>nyugodt tempó</i>, világos lépések és egy mindig elérhető ember kell.</p>
+  <a class="btn btn-line" href="tel:+36709461605">Beszéljünk</a>
+</section>
+
+<section class="svc" id="szolgaltatasok" aria-labelledby="svc-title">
+  <h2 class="h2" id="svc-title">Miben segíthetek?</h2>
+  <ul class="tiles" id="tiles">
+    <li class="tile" id="t-elad">
+      <div class="tile-img"><img src="https://images.pexels.com/photos/6908500/pexels-photo-6908500.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1935" alt="Világos nappali kanapéval és szobanövényekkel" loading="lazy"></div>
+      <div class="tile-meta"><span>Ingatlan eladása</span></div>
+      <p>Felkészítés a bemutatásra, hirdetés, érdeklődők szűrése és megmutatása, kísérés az adásvételig.</p>
+      <button class="tile-go" type="button" data-choice="elad" data-note="">Ezt kérem
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    </li>
+    <li class="tile" id="t-vesz">
+      <div class="tile-img"><img src="https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Napfényes étkező téglafallal és teraszajtóval" loading="lazy"></div>
+      <div class="tile-meta"><span>Ingatlan keresése</span></div>
+      <p>Elmondja, milyen otthont keres, én pedig szólok, ha olyan ingatlan kerül elém, és elkísérem a megtekintésre.</p>
+      <button class="tile-go" type="button" data-choice="vesz" data-note="">Ezt kérem
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    </li>
+    <li class="tile" id="t-ertek">
+      <div class="tile-img"><img src="https://images.pexels.com/photos/38136136/pexels-photo-38136136.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Klasszikus bérház kupolás saroktoronnyal" loading="lazy"></div>
+      <div class="tile-meta"><span>Értékbecslés kérése</span></div>
+      <p>Mielőtt döntene: reális kép arról, mennyit érhet ma az ingatlana, és mi befolyásolja az árát.</p>
+      <button class="tile-go" type="button" data-choice="elad" data-note="Értékbecslést kérnék az ingatlanomra.">Ezt kérem
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    </li>
+  </ul>
+  <div class="swipe-ui" aria-hidden="false">
+    <div class="dots" id="dots" role="tablist" aria-label="Szolgáltatások lapozása">
+      <button type="button" aria-label="1. kártya" aria-current="true"></button>
+      <button type="button" aria-label="2. kártya"></button>
+      <button type="button" aria-label="3. kártya"></button>
+    </div>
+    <span class="cap swipe-hint">Húzza oldalra
+      <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+    </span>
+  </div>
+</section>
+
+<section class="seek on-dark" id="kereses" aria-labelledby="seek-title">
+  <div class="seek-txt">
+    <span class="cap">Keresési megbízás</span>
+    <h2 id="seek-title">Mit keres?</h2>
+    <p>Lakás, családi ház vagy telek – írja meg, milyen környéken, mekkora otthont és milyen keretből keres. Nem kell mindent tudnia előre: az első beszélgetésből kiderül, mi a fontos Önnek.</p>
+    <button class="btn btn-line" type="button" data-choice="vesz" data-note="">Leírom, mit keresek
+      <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+  </div>
+  <div class="seek-img">
+    <img src="https://images.pexels.com/photos/8293778/pexels-photo-8293778.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Kulcsátadás kézfogással" loading="lazy">
+  </div>
+</section>
+
+<section class="req" id="ajanlatkeres" aria-labelledby="req-title">
+  <h2 class="h2" id="req-title">Ajánlatkérés</h2>
+  <div class="req-wrap">
+    <p class="req-intro">Válassza ki, miben segíthetek. A gomb egy előre megírt levelet nyit meg a levelezőjében – csak el kell küldenie.</p>
+    <form id="form" novalidate>
+      <fieldset class="choice" style="padding:0;margin-inline:0">
+        <legend class="sr">Miben segíthetek?</legend>
+        <label><input type="radio" name="tipus" value="elad" checked><span><b>Eladnám</b><small>ingatlant értékesítenék</small></span></label>
+        <label><input type="radio" name="tipus" value="vesz"><span><b>Vennék</b><small>ingatlant keresek</small></span></label>
+      </fieldset>
+      <div class="grid">
+        <div class="f"><label class="cap" for="nev">Név</label><input id="nev" name="nev" type="text" autocomplete="name" enterkeyhint="next" placeholder="Az Ön neve"></div>
+        <div class="f"><label class="cap" for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36"></div>
+        <div class="f"><label class="cap" for="hely" id="hely-l">Az ingatlan helye</label><input id="hely" name="hely" type="text" autocomplete="address-level2" enterkeyhint="next" placeholder="Település, városrész"></div>
+        <div class="f"><label class="cap" for="fajta">Ingatlan típusa</label>
+          <select id="fajta" name="fajta"><option value="">Válasszon</option><option>Lakás</option><option>Családi ház</option><option>Ikerház, sorház</option><option>Telek</option><option>Egyéb</option></select></div>
+        <div class="f full"><label class="cap" for="uzenet">Üzenet</label><textarea id="uzenet" name="uzenet" enterkeyhint="done" placeholder="Pár mondat az ingatlanról vagy arról, amit keres"></textarea></div>
+      </div>
+      <div class="req-acts">
+        <a class="btn btn-cta" id="send" href="mailto:jdtingatlan@gmail.com?subject=Elad%C3%B3%20ingatlan%20%E2%80%93%20aj%C3%A1nlatk%C3%A9r%C3%A9s&amp;body=Kedves%20Judit!%0A%0AEladn%C3%A1m%20az%20ingatlanomat%2C%20k%C3%A9rem%2C%20keressen%20meg.%0A%0AK%C3%B6sz%C3%B6nettel%3A">Levél megnyitása
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <div class="alt">
+          <a href="tel:+36709461605"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Inkább hívom</a>
+          <button type="button" id="copy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><path d="M16 8V3H3v13h5"/></svg>E-mail-cím másolása</button>
+        </div>
+      </div>
+      <p class="req-note">Az oldal nem tárol adatot: a levelet Ön küldi el a saját levelezőjéből a jdtingatlan@gmail.com címre.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div>
+    <a class="brand" href="#"><b>Stander Judit</b><span>Ingatlan</span></a>
+    <p style="margin:18px 0 0;color:var(--mute);max-width:34ch">Molnárné Stander Judit e.v. – ingatlan eladása, vétele és értékbecslés kérése.</p>
+  </div>
+  <div>
+    <span class="cap">Kapcsolat</span>
+    <ul>
+      <li><a href="tel:+36709461605">+36 70 946 1605</a></li>
+      <li><a href="mailto:jdtingatlan@gmail.com?subject=%C3%89rdekl%C5%91d%C3%A9s&amp;body=Kedves%20Judit!%0A%0A">jdtingatlan@gmail.com</a></li>
+    </ul>
+  </div>
+  <div>
+    <span class="cap">Segítség</span>
+    <ul>
+      <li><a href="#szolgaltatasok">Ingatlan eladása</a></li>
+      <li><a href="#kereses">Ingatlan keresése</a></li>
+      <li><a href="#ajanlatkeres">Értékbecslés kérése</a></li>
+    </ul>
+  </div>
+  <small>© 2026 Molnárné Stander Judit e.v.</small>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (()=>{
+  const MAIL='jdtingatlan@gmail.com';
   const $=s=>document.querySelector(s);
+  const form=$('#form'),send=$('#send'),hl=$('#hely-l'),msg=$('#uzenet');
   const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+  const val=n=>(form.elements[n].value||'').trim();
+  const kind=()=>form.querySelector('input[name=tipus]:checked').value;
 
-  const setCel=v=>{const r=document.querySelector('input[name="cel"][value="'+v+'"]');if(r)r.checked=true};
-  const goForm=()=>{$('#kapcsolat').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#f-nev').focus({preventScroll:true}),600)};
-
-  // hero választó -> ajánlatkérő előtöltése
-  $('#picker').addEventListener('submit',e=>{
-    e.preventDefault();buzz();
-    setCel(document.querySelector('input[name="p-cel"]:checked').value);
-    $('#f-tipus').value=$('#p-tipus').value;
-    if($('#p-hely').value.trim())$('#f-hely').value=$('#p-hely').value.trim();
-    goForm();
-  });
-  // szolgáltatás "Ezt kérem"
-  document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{buzz();setCel(b.dataset.cel);goForm()}));
-
-  // Enter -> következő mező
-  const order=['#f-hely','#f-nev','#f-tel','#f-msg'];
-  order.slice(0,-1).forEach((s,i)=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(order[i+1]).focus()}}));
-
-  // mailto küldés
-  $('#form').addEventListener('submit',e=>{
-    e.preventDefault();
-    const nev=$('#f-nev').value.trim();
-    if(!nev){$('#f-nev').focus();toast('Kérem, adja meg a nevét.');return}
-    const cel=document.querySelector('input[name="cel"]:checked').value;
-    const hely=$('#f-hely').value.trim();
-    const subj=cel+' – '+$('#f-tipus').value+(hely?' ('+hely+')':'');
-    const body=['Jó napot kívánok!','','Szolgáltatás: '+cel,'Ingatlan típusa: '+$('#f-tipus').value,'Település: '+(hely||'-'),'Név: '+nev,'Telefon: '+($('#f-tel').value.trim()||'-'),'',$('#f-msg').value.trim()].join('\n');
-    buzz();
-    location.href='mailto:jdtingatlan@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  });
-
-  // e-mail másolás
-  $('#copyMail').addEventListener('click',async()=>{
-    const m='jdtingatlan@gmail.com';buzz();
-    try{await navigator.clipboard.writeText(m);toast('E-mail-cím kimásolva')}
-    catch(e){location.href='mailto:'+m}
-  });
-
-  // SMS: iOS-en &body=
-  if(/iP(hone|ad|od)/.test(navigator.userAgent)){const a=$('#smsLink');a.href=a.href.replace('?body=','&body=')}
-
-  // kártyasáv pöttyök
-  const track=$('#svc'),dots=[...document.querySelectorAll('#dots i')];
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=[...track.children].indexOf(en.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}})},{root:track,threshold:.6});
-    [...track.children].forEach(c=>io.observe(c));
+  function build(){
+    const elad=kind()==='elad';
+    hl.textContent=elad?'Az ingatlan helye':'Keresett környék';
+    const subj=elad?'Eladó ingatlan – ajánlatkérés':'Ingatlant keresek – érdeklődés';
+    const L=['Kedves Judit!','',elad?'Eladnám az ingatlanomat, kérem, keressen meg.':'Ingatlant keresek, kérem, keressen meg.',''];
+    if(val('fajta'))L.push('Ingatlan típusa: '+val('fajta'));
+    if(val('hely'))L.push((elad?'Helye: ':'Keresett környék: ')+val('hely'));
+    if(val('uzenet'))L.push('Üzenet: '+val('uzenet'));
+    L.push('','Név: '+(val('nev')||''),'Telefon: '+(val('tel')||''),'','Köszönettel');
+    send.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(L.join('\n'));
   }
+  form.addEventListener('input',build);form.addEventListener('change',build);build();
+  form.addEventListener('submit',e=>e.preventDefault());
+
+  // Enter -> next field
+  const order=['nev','tel','hely','fajta','uzenet'];
+  form.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.target.tagName==='TEXTAREA')return;
+    const i=order.indexOf(e.target.id);if(i<0)return;
+    e.preventDefault();const nx=document.getElementById(order[i+1]);nx&&nx.focus();
+  });
+
+  // "Ezt kérem" / choice buttons -> preselect + jump
+  document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
+    buzz();
+    form.querySelector('input[value="'+b.dataset.choice+'"]').checked=true;
+    if(b.dataset.note && !msg.value.includes(b.dataset.note))msg.value=b.dataset.note+(msg.value?' '+msg.value:'');
+    build();
+    $('#ajanlatkeres').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  form.querySelectorAll('input[name=tipus]').forEach(r=>r.addEventListener('change',buzz));
+
+  // copy e-mail
+  const toast=$('#toast');let tt;
+  const show=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+  $('#copy').addEventListener('click',async()=>{
+    buzz();
+    try{await navigator.clipboard.writeText(MAIL);show('Kimásolva: '+MAIL)}
+    catch(e){show(MAIL)}
+  });
+
+  // swipe dots
+  const strip=$('#tiles'),dots=[...document.querySelectorAll('#dots button')],tiles=[...strip.children];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const i=tiles.indexOf(en.target);dots.forEach((d,j)=>d.setAttribute('aria-current',j===i?'true':'false'))}})},{root:strip,threshold:[.6]});
+    tiles.forEach(t=>io.observe(t));
+  }
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{strip.scrollTo({left:tiles[i].offsetLeft-strip.offsetLeft-22,behavior:'smooth'})}));
 })();
 </script>
 </body>
