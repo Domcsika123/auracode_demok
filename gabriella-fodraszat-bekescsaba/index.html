@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriella Fodrászat – Báthori Gabriella mesterfodrász, Békéscsaba</title>
+<meta name="description" content="Női, férfi és gyermek fodrászat Békéscsaba belvárosában, az Irányi utcában. Vágás, festés, melír, balayage, bio dauer, alkalmi frizura. Időpont: +36 30 207 8899.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mandarin:#FF7417;
+  --mandarin-d:#E85F05;
+  --pink:#FFC4D3;
+  --pink-l:#FFE3EA;
+  --teal:#5ED8CB;
+  --teal-l:#C9F3EE;
+  --ink:#1E1B3A;
+  --ink-2:#4B4766;
+  --bg:#FFFCF9;
+  --r:34px;
+  --pad:clamp(20px,4.2vw,56px);
+  --display:'Syne',system-ui,sans-serif;
+  --body:'Nunito Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ico{width:14px;height:14px;flex:0 0 auto;display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top nav (OYG-like: wordmark left, quiet links right) ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);background:var(--bg)}
+.brand{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--mandarin);display:grid;place-items:center;color:#fff}
+.brand i svg{width:16px;height:16px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:13px;font-weight:700;letter-spacing:.02em}
+.nav ul a{text-decoration:none;padding:12px 0}
+.nav ul a:hover{color:var(--mandarin-d)}
+.nav .call{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;min-height:44px}
+.nav .call:hover{background:var(--ink);color:#fff}
+
+/* ---------- hero: split colour blocks + sticker composition ---------- */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:0 14px}
+.blk{border-radius:var(--r);position:relative;overflow:hidden}
+.blk-a{background:var(--mandarin);padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:620px;container-type:inline-size}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-family:var(--display);font-weight:800;font-size:min(calc(100cqi / 7.9),132px);line-height:.9;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 .w2{color:#fff}
+.hero-lead{font-size:clamp(20px,1.9vw,26px);line-height:1.32;max-width:30ch;font-weight:700}
+.hero-lead a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.hero-lead a:hover{color:#fff}
+.longbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:18px;border:2px solid currentColor;border-radius:999px;padding:13px 26px;font-weight:800;font-size:17px;text-decoration:none;min-height:48px;transition:transform .15s,background .15s,color .15s;width:max-content;max-width:100%}
+.longbtn .line{width:64px;height:14px}
+.longbtn:active{transform:scale(.97)}
+.blk-a .longbtn:hover{background:var(--ink);color:var(--mandarin);border-color:var(--ink)}
+
+.blk-b{background:var(--pink);min-height:620px}
+.blk-b .photo{position:absolute;left:12%;right:9%;top:9%;bottom:15%;border-radius:999px 999px 46px 46px;overflow:hidden;border:8px solid #fff;transform:rotate(2.5deg);background:var(--pink-l)}
+.blk-b .photo img{width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.blk-b .teal-dot{position:absolute;left:-60px;bottom:-70px;width:250px;height:250px;border-radius:50%;background:var(--teal)}
+.sticker{position:absolute;right:5%;bottom:5%;width:clamp(130px,13vw,176px);aspect-ratio:1;border-radius:50%;background:var(--teal);color:var(--ink);display:grid;place-items:center;transform:rotate(-10deg);box-shadow:0 0 0 7px #fff}
+.sticker svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sticker svg.ring{animation:none}}
+.sticker .mid{font-family:var(--display);font-weight:800;font-size:13px;line-height:1.05;text-align:center;letter-spacing:.02em}
+.tag{position:absolute;left:7%;top:6%;background:#fff;border-radius:18px;padding:12px 16px;transform:rotate(-5deg);font-size:13px;font-weight:800;line-height:1.25}
+.tag b{display:block;font-family:var(--display);font-size:24px;letter-spacing:-.02em;color:var(--mandarin-d)}
+.door{position:absolute;left:5%;bottom:7%;width:clamp(92px,9vw,124px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;transform:rotate(8deg);background:#eee}
+.door img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- statement (OYG statement typography) ---------- */
+.statement{padding:clamp(80px,10vw,150px) var(--pad) clamp(60px,7vw,100px);max-width:1280px}
+.statement p{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.9vw,54px);line-height:1.14;letter-spacing:-.02em}
+.statement strong{font-weight:800;color:var(--mandarin-d)}
+.statement u{text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--teal)}
+
+/* ---------- works: two-column sticker grid ---------- */
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--pad);margin-bottom:34px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5.6vw,84px);line-height:.92;letter-spacing:-.035em}
+.note{font-size:13px;color:var(--ink-2);max-width:34ch}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,40px);padding:0 var(--pad)}
+.work{margin:0}
+.work .pic{border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:7px solid #fff;outline:2px solid var(--ink);transition:transform .2s}
+.work:nth-child(3n+1) .pic{transform:rotate(-1.6deg);background:var(--pink)}
+.work:nth-child(3n+2) .pic{transform:rotate(1.2deg);background:var(--teal-l)}
+.work:nth-child(3n) .pic{transform:rotate(-.6deg);background:#FFD9BF}
+.work:hover .pic,.work.tap .pic{transform:rotate(0) scale(1.015)}
+.work .pic img{width:100%;height:100%;object-fit:cover}
+.work figcaption{margin-top:16px;font-size:13px}
+.work figcaption b{font-weight:800;margin-right:8px}
+.swipe-ui{display:none}
+
+/* ---------- services: big typographic rows ---------- */
+.services{margin-top:clamp(90px,10vw,150px);padding:0 var(--pad)}
+.svc-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:40px}
+.svc-intro p{font-size:17px;max-width:44ch;color:var(--ink-2)}
+.svc-list{list-style:none;border-top:2px solid var(--ink)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border-bottom:2px solid var(--ink);padding:20px 0}
+.svc h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,40px);letter-spacing:-.02em;line-height:1.05}
+.svc h3 small{display:block;font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:0;margin-top:6px}
+.want{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:800;min-height:44px;transition:background .15s,color .15s,transform .15s;white-space:nowrap}
+.want:hover,.want:focus-visible{background:var(--mandarin);border-color:var(--mandarin);color:#fff}
+.want:active{transform:scale(.96)}
+.svc:hover h3{color:var(--mandarin-d)}
+
+/* ---------- visit ---------- */
+.visit{margin:clamp(90px,10vw,150px) 14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+.visit .blk{padding:clamp(28px,4vw,56px)}
+.v-photo{background:var(--teal);min-height:520px}
+.v-photo .shop{position:absolute;inset:9% 14% 9% 14%;border-radius:46px;overflow:hidden;border:8px solid #fff;transform:rotate(-2.5deg)}
+.v-photo .shop img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.v-info{background:#fff;outline:2px solid var(--ink);outline-offset:-2px}
+.v-info h2{margin-bottom:30px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 34px}
+.facts dt{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mandarin-d);margin-bottom:8px}
+.facts dd{font-size:17px}
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:3px 0}
+.hours td+td{text-align:right;font-weight:700}
+.hours tr.off td{color:var(--ink-2);font-weight:400}
+.src{font-size:13px;color:var(--ink-2);margin-top:8px}
+.maplink{margin-top:34px}
+.v-info .longbtn:hover{background:var(--ink);color:#fff}
+
+/* ---------- booking: pink closing block (OYG "Let's chat") ---------- */
+.book{margin:14px;background:var(--pink);border-radius:var(--r);padding:clamp(34px,6vw,90px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);position:relative;overflow:hidden}
+.book-l{container-type:inline-size}
+.book .big{font-family:var(--display);font-weight:800;font-size:min(calc(100cqi / 7.6),104px);line-height:.88;letter-spacing:-.04em;color:var(--ink)}
+.book .big em{font-style:normal;color:var(--mandarin-d)}
+.book-l p{margin-top:24px;max-width:36ch;font-size:17px}
+.bigcall{white-space:nowrap;margin-top:40px;display:inline-flex;align-items:center;gap:22px;background:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:18px 32px;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.1vw,28px);text-decoration:none;letter-spacing:-.01em;transition:background .15s,color .15s,transform .15s;max-width:100%}
+.bigcall .line{width:80px;height:16px}
+.bigcall:hover{background:var(--ink);color:var(--pink)}
+.bigcall:active{transform:scale(.97)}
+form{background:var(--bg);border-radius:28px;padding:clamp(22px,3vw,36px);align-self:start;position:relative;z-index:1}
+form h3{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em;margin-bottom:18px}
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;min-height:50px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--teal);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.days label{margin:0}
+.days input{position:absolute;opacity:0;width:1px;height:1px}
+.days span{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;background:#fff}
+.days input:checked+span{background:var(--teal);}
+.days input:focus-visible+span{outline:3px solid var(--mandarin);outline-offset:2px}
+.send{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 22px;font-weight:800;font-size:17px;min-height:50px;border:2px solid var(--ink);text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--mandarin);border-color:var(--mandarin);color:#fff;flex:1 1 auto}
+.btn-main:hover{background:var(--mandarin-d);border-color:var(--mandarin-d)}
+.btn-ghost{background:#fff;flex:1 1 auto}
+.btn-ghost:hover{background:var(--teal-l)}
+.fine{font-size:13px;color:var(--ink-2);margin-top:12px}
+
+/* ---------- footer ---------- */
+footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;padding:30px var(--pad) 40px;font-size:13px;font-weight:800;color:var(--mandarin-d)}
+footer a{text-decoration:none}
+footer nav{display:flex;gap:6px 26px;flex-wrap:wrap;align-items:center}
+footer button{font-weight:800;color:var(--mandarin-d);min-height:44px}
+
+/* ---------- mobile dock + toast ---------- */
+.dock{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 40px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= responsive ================= */
+@media (max-width:1020px){
+  .nav ul{display:none}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .visit{grid-template-columns:minmax(0,1fr)}
+  .v-photo{min-height:440px}
+  .book{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{padding-bottom:84px}
+  .nav{padding:14px 18px}
+  .brand{font-size:16px}
+  .nav .call{padding:0;width:46px;height:46px;justify-content:center}
+  .nav .call span{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 10px}
+  .blk-a{min-height:0;gap:32px;padding:28px 22px 30px}
+  h2{font-size:min(11vw,46px)}
+  .kicker{font-size:12px}
+  .longbtn .line{width:40px}
+  .blk-b{min-height:0;aspect-ratio:1/1.02}
+  .blk-b .photo{left:13%;right:11%;top:11%;bottom:14%;border-width:6px}
+  .sticker{width:118px;right:3%;bottom:3%}
+  .door{width:84px;border-width:5px}
+  .tag{padding:9px 12px}
+  .tag b{font-size:19px}
+  .statement{padding:64px 22px 48px}
+  .sec-head{padding:0 22px;flex-direction:column;align-items:flex-start}
+  /* works become a swipe strip */
+  .works{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .works::-webkit-scrollbar{display:none}
+  .work{flex:0 0 78%;scroll-snap-align:center}
+  .swipe-ui{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 0;font-size:13px;font-weight:800;color:var(--ink-2)}
+  .swipe-ui .hint{display:inline-flex;align-items:center;gap:8px}
+  .dots{display:flex;gap:7px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#d9d3cf;transition:background .2s,width .2s}
+  .dots i.on{background:var(--mandarin);width:22px;border-radius:5px}
+  .services{padding:0 22px}
+  .svc-intro{grid-template-columns:minmax(0,1fr)}
+  .svc{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 0}
+  .want{justify-self:start}
+  .visit{margin-left:10px;margin-right:10px;gap:10px}
+  .visit .blk{padding:28px 22px}
+  .v-photo{min-height:0;aspect-ratio:1/1}
+  .facts{grid-template-columns:minmax(0,1fr);gap:24px}
+  .book{margin:10px;padding:34px 18px 18px}
+  .book-l{padding:0 4px}
+  .bigcall{padding:16px 22px;gap:14px;font-size:min(6.4vw,30px);width:100%;justify-content:center}
+  .bigcall .line{width:36px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  form{padding:22px 16px}
+  footer{flex-direction:column;padding:24px 22px 30px}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:8px;background:var(--ink);border-radius:22px;padding:8px}
+  .dock a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;font-weight:800;font-size:15px;text-decoration:none;color:#fff;padding:0 10px;white-space:nowrap}
+  .dock a.d-call{background:var(--mandarin)}
+  .dock a.d-sms{background:#2f2b52}
+  .dock a:active{transform:scale(.97)}
+}
+@media (max-width:400px){
+  .bigcall{font-family:var(--body);font-size:22px}
+  form h3{font-size:19px}
+  .brand{font-size:14px}
+  .brand i{display:none}
+}
+@media (max-width:360px){
+  .bigcall .line{display:none}
+  .dock a{font-size:14px}
+  .tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></g></symbol>
+  <symbol id="i-line" viewBox="0 0 80 16" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M1 8h77M70 1l8 7-8 7"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Gabriella Fodrászat – vissza a tetejére"><i><svg><use href="#i-scissors"/></svg></i>Gabriella Fodrászat</a>
+  <ul>
+    <li><a href="#munkak">Munkáim</a></li>
+    <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+    <li><a href="#hol">Hol talál</a></li>
+    <li><a href="#idopont">Időpont</a></li>
+  </ul>
+  <a class="call" href="tel:+36302078899" data-buzz><svg class="ico"><use href="#i-phone"/></svg><span>30 207 8899</span></a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Bemutatkozás">
+    <div class="blk blk-a">
+      <p class="kicker">Báthori Gabriella · mesterfodrász · Békéscsaba</p>
+      <h1><span>Gabriella</span><span class="w2">fodrászat</span></h1>
+      <div>
+        <p class="hero-lead">Nőknek, férfiaknak és gyerekeknek: <a href="#szolgaltatasok">vágás</a>, <a href="#szolgaltatasok">festés</a> és <a href="#szolgaltatasok">bio dauer</a> a belvárosban, az Irányi utcában.</p>
+        <p style="margin-top:28px"><a class="longbtn" href="#idopont">Időpontot kérek <svg class="line"><use href="#i-line"/></svg></a></p>
+      </div>
+    </div>
+    <div class="blk blk-b">
+      <span class="teal-dot" aria-hidden="true"></span>
+      <div class="photo"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5pirIxWZZ9WjSMRi0gglFELyJebPV3ul7iESzkAnP-cFSUFIzdhvfsOT1xUyadJgaFmAeA7OOFBsClTAJkdehBEaHOgfNkoP_VZbZJ0opiiy07dJIXvbaDRME3G62UDHLCv_laMpW-hHtu=w1400-h1400-k-no" width="1400" height="788" alt="A Gabriella Fodrászat szalonja belülről: hajmosók, tükrök, világos falak"></div>
+      <p class="tag">Nő · Férfi · Gyermek<b>mesterfodrász</b></p>
+      <div class="door"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb42HZJ6YuaFXhy4JMsZHucqFx-V5qlRvXChhF9-4ASNci4MLTbdunzBqytS_2iAYnXnMiKRVYLF-r6Qu-wSboVA_wqDJBp6Fyar3oVk7XngfX6X9SBTY-aa_9x_umAgzbjnafvmr3xmXjk=w500-h700-k-no" width="500" height="700" alt="A szalon piros bejárata az Irányi utcában"></div>
+      <div class="sticker" aria-label="Mindenki másképp csinálja">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text font-family="Syne, sans-serif" font-weight="800" font-size="19" letter-spacing="2.6" fill="#1E1B3A"><textPath href="#circ">MINDENKI MÁSKÉPP CSINÁLJA · MINDENKI MÁSKÉPP CSINÁLJA ·</textPath></text></svg>
+        <span class="mid"><svg style="width:30px;height:30px;display:block;margin:0 auto 4px"><use href="#i-scissors"/></svg>Gabriella</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="Röviden">
+    <p><strong>Mindenki másképp csinálja</strong> – én úgy, hogy előbb meghallgatom, mit szeretne. Rövid <u>női vágás</u>, élénk <u>szín</u>, laza <u>dauer</u>, gyerekfrizura vagy <u>szakálligazítás</u>: egy helyen, nyugodt tempóban.</p>
+  </section>
+
+  <section id="munkak" aria-labelledby="h-munkak">
+    <div class="sec-head">
+      <h2 id="h-munkak">Munkáim</h2>
+      <p class="note">Néhány frizura a szalonból, a Google-adatlapomon megosztott képekből.</p>
+    </div>
+    <div class="works" id="works">
+      <figure class="work"><div class="pic"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7be2Oq4m2qJ0jdRB1o6irnuPA94CUOZowffPKbzf45gfK7t9jzd9I-FU0BywQn9MdsspSKf1MtczIBcpq01NBSnpPzxAtLyblVDvDoIR4jvYQ588i_WlcBQz7WrDGm2oMUjthT1DsOIB0=w900-h1600-k-no" width="900" height="1600" alt="Kékre festett bob frizura, előtte és utána képek"></div><figcaption><b>Kék bob</b>Festés</figcaption></figure>
+      <figure class="work"><div class="pic"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb524t9EyLcQS6I65K-lnfsrCsgJjyl55gP1ZHaRZ3nHiW6dwYe40P8tJGGfP8MW82QhaJ68o9HngImcfB2_fCfVuLEytaiS6fgdQdd60Q3iMeunpl9YzMNg8znodPiuvWz3wupC0LzhfkeL=w900-h1600-k-no" width="900" height="1600" alt="Hosszú hajon készült dauer, csavarókkal és a kész göndör eredménnyel"></div><figcaption><b>Göndör hosszú haj</b>Bio dauer</figcaption></figure>
+      <figure class="work"><div class="pic"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5YT803tQIiAJ8Ys0CFkal-F9-Oe9k_XhdSbFs0TchLtHXvIL7WWBD878Bhngqp7OsQNW2RqIaNmQudGoZ5OvtG4QQAwZurgRinAEPb0ixZT9givS8bzDRu8epPIizBQkgC2WORWESbJgOR=w900-h1600-k-no" width="900" height="1600" alt="Vörös és rézszínű festések egyenes hajon"></div><figcaption><b>Vörös árnyalatok</b>Festés</figcaption></figure>
+      <figure class="work"><div class="pic"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4uUDNVxrbtr_xqdnrVgE65WSottxAg2vwGPfb51Jy-3p22sNRgyrHWqMguLDMHAMX4crj_2RKfsBDzmJ6EXPosy5EiiA6pFZs_sYp91GjNzi2chHcZ24NjLRONz-uZwupkJNxLV-XWnxs=w900-h1600-k-no" width="900" height="1600" alt="Rövid, melírozott női frizura több szögből"></div><figcaption><b>Rövid, melírozott</b>Vágás és melír</figcaption></figure>
+      <figure class="work"><div class="pic"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb71cVn8tfkreUNLZr8vqTQ4TG2AH20bzz-PGAA62CXzcUx2pHAme7vFsCFesTyXLtzJeifxKkVwsx3erhY1B_cVkjcjkRUQgSNCDX_w1A-qOaSmYbCFsJg302eYoq-WPf0t7HRk1T2o5YCB=w900-h1600-k-no" width="900" height="1600" alt="Sötét haj, hosszúból bob frizura vágás előtte és utána"></div><figcaption><b>Bob frizura</b>Vágás</figcaption></figure>
+      <figure class="work"><div class="pic"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6dPsP2KzoG9F9zKyBejNGqU1UGXTYFuRCWAtqaVdfqiG-z1PikybUR7w3h5GGl_TDPDmVVKoASte0cz9bo0S_3iUZEl1ADPzWvrS1XZx85iM1A52KXYawyl3B5E-NbGSlI9zDd7gAOrUNd=w900-h1600-k-no" width="900" height="1600" alt="Sűrű, apró fürtös dauer rövidebb hajon"></div><figcaption><b>Apró fürtök</b>Bio dauer</figcaption></figure>
+    </div>
+    <div class="swipe-ui" aria-hidden="true"><span class="hint"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</span><span class="dots" id="dots"></span></div>
+  </section>
+
+  <section class="services" id="szolgaltatasok" aria-labelledby="h-szolg">
+    <div class="svc-intro">
+      <h2 id="h-szolg">Mit<br>csinálok?</h2>
+      <div>
+        <p>Nyomja meg az „Ezt kérem” gombot, és a szolgáltatás bekerül az időpontkérő üzenetbe, amit SMS-ben vagy e-mailben küldhet el.</p>
+      </div>
+    </div>
+    <ul class="svc-list">
+      <li class="svc"><h3>Stílusos hajvágás, szárítás<small>Női, férfi és gyerek vágás</small></h3><button class="want" data-svc="Hajvágás, szárítás"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Festés, szőkítés<small>A finomtól az egészen élénk színekig</small></h3><button class="want" data-svc="Festés, szőkítés"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Melírozás<small>Világosabb tincsek, több dimenzió</small></h3><button class="want" data-svc="Melírozás"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Balayage, ombre<small>Lágy, átmenetes színek</small></h3><button class="want" data-svc="Balayage, ombre"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Színleszedés<small>Ha egy korábbi színtől szabadulna</small></h3><button class="want" data-svc="Színleszedés"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Bio dauerolás<small>Nőknek és férfiaknak</small></h3><button class="want" data-svc="Bio dauer"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Berakás<small>Klasszikus, tartós forma</small></h3><button class="want" data-svc="Berakás"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Alkalmi frizurák, konty<small>Esküvőre, ballagásra, ünnepre</small></h3><button class="want" data-svc="Alkalmi frizura, konty"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+      <li class="svc"><h3>Szakáll- és bajuszvágás<small>Férfiaknak, akár hajvágással együtt</small></h3><button class="want" data-svc="Szakáll- és bajuszvágás"><svg class="ico"><use href="#i-plus"/></svg>Ezt kérem</button></li>
+    </ul>
+  </section>
+
+  <section class="visit" id="hol" aria-labelledby="h-hol">
+    <div class="blk v-photo">
+      <div class="shop"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb42HZJ6YuaFXhy4JMsZHucqFx-V5qlRvXChhF9-4ASNci4MLTbdunzBqytS_2iAYnXnMiKRVYLF-r6Qu-wSboVA_wqDJBp6Fyar3oVk7XngfX6X9SBTY-aa_9x_umAgzbjnafvmr3xmXjk=w1000-h1400-k-no" width="1000" height="1400" alt="A Gabriella Fodrászat piros portálja és kitett táblája az Irányi utcában"></div>
+    </div>
+    <div class="blk v-info">
+      <h2 id="h-hol">Hol talál?</h2>
+      <dl class="facts">
+        <div><dt>Cím</dt><dd>5600 Békéscsaba,<br>Irányi utca 4–6., IV. üzlet</dd><p class="src">A Belvárosi Parkolóházzal és a Halcentrummal szemben, piros ajtó.</p></div>
+        <div><dt>Nyitvatartás</dt><dd>
+          <table class="hours">
+            <tr><td>Hétfő–csütörtök</td><td>6:00–18:00</td></tr>
+            <tr class="off"><td>Péntek–vasárnap</td><td>zárva</td></tr>
+          </table></dd><p class="src">A Google-adatlap szerint. Érdemes előre időpontot kérni.</p></div>
+        <div><dt>Fizetés</dt><dd>Készpénzzel</dd></div>
+        <div><dt>Parkolás</dt><dd>Szemben a parkolóház, az utcán fizetős parkolás</dd></div>
+      </dl>
+      <p class="maplink"><a class="longbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Gabriella%20fodr%C3%A1szat%20B%C3%A9k%C3%A9scsaba&amp;query_place_id=ChIJX1owAwArREcRPiAc7IVvmO0" target="_blank" rel="noopener">Útvonal a térképen <svg class="line"><use href="#i-line"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="book" id="idopont" aria-labelledby="h-book">
+    <div class="book-l">
+      <h2 class="big" id="h-book">Jöjjön<br>be egy<br><em>frizuráért!</em></h2>
+      <p>A leggyorsabb, ha felhív. Ha éppen vendégem van, küldjön SMS-t: írja meg, mit szeretne és mikor érne rá, és visszajelzek.</p>
+      <a class="bigcall" href="tel:+36302078899" data-buzz>+36 30 207 8899 <svg class="line"><use href="#i-line"/></svg></a>
+    </div>
+    <form id="bf" novalidate>
+      <h3>Időpontkérés üzenetben</h3>
+      <div class="field"><label for="f-name">Az Ön neve</label><input id="f-name" name="name" autocomplete="name" enterkeyhint="next" placeholder="pl. Kovács Anna"></div>
+      <div class="row2">
+        <div class="field"><label for="f-svc">Mit szeretne?</label>
+          <select id="f-svc" name="svc">
+            <option>Hajvágás, szárítás</option><option>Festés, szőkítés</option><option>Melírozás</option><option>Balayage, ombre</option><option>Színleszedés</option><option>Bio dauer</option><option>Berakás</option><option>Alkalmi frizura, konty</option><option>Szakáll- és bajuszvágás</option><option>Gyerek hajvágás</option>
+          </select></div>
+        <div class="field"><label for="f-who">Kinek?</label>
+          <select id="f-who" name="who"><option>Nőnek</option><option>Férfinak</option><option>Gyereknek</option></select></div>
+      </div>
+      <div class="field"><span style="display:block;font-size:13px;font-weight:800;margin-bottom:6px">Melyik nap jó? (H–Cs)</span>
+        <div class="days">
+          <label><input type="checkbox" name="day" value="hétfő"><span>Hétfő</span></label>
+          <label><input type="checkbox" name="day" value="kedd"><span>Kedd</span></label>
+          <label><input type="checkbox" name="day" value="szerda"><span>Szerda</span></label>
+          <label><input type="checkbox" name="day" value="csütörtök"><span>Csüt.</span></label>
+        </div></div>
+      <div class="field"><label for="f-msg">Megjegyzés (nem kötelező)</label><textarea id="f-msg" name="msg" enterkeyhint="done" placeholder="pl. délelőtt jobb, vagy egy kép a kívánt színről"></textarea></div>
+      <div class="send">
+        <a class="btn btn-main" id="go-sms" href="sms:+36302078899" data-buzz><svg class="ico"><use href="#i-sms"/></svg>SMS-ben küldöm</a>
+        <a class="btn btn-ghost" id="go-mail" href="mailto:mesterfodrasz71@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>E-mailben</a>
+      </div>
+      <p class="fine">A gomb megnyitja a telefonja üzenetküldőjét a kitöltött szöveggel, Ön küldi el.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>Gabriella Fodrászat · Báthori Gabriella mesterfodrász · Békéscsaba</span>
+  <nav>
+    <a href="tel:+36302078899">+36 30 207 8899</a>
+    <button type="button" id="copy-mail">mesterfodrasz71@gmail.com</button>
+  </nav>
+</footer>
+
+<div class="dock" aria-label="Gyors elérés">
+  <a class="d-call" href="tel:+36302078899" data-buzz><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+  <a class="d-sms" id="dock-sms" href="sms:+36302078899" data-buzz><svg class="ico"><use href="#i-sms"/></svg>SMS-foglalás</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var PHONE='+36302078899', MAIL='mesterfodrasz71@gmail.com';
+  var iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var sep=iOS?'&':'?';
+  var f=document.getElementById('bf');
+  function buzz(){if(navigator.vibrate)navigator.vibrate(8)}
+  document.querySelectorAll('[data-buzz]').forEach(function(a){a.addEventListener('click',buzz)});
+  function text(){
+    var n=f.name.value.trim(), days=[].map.call(f.querySelectorAll('input[name=day]:checked'),function(c){return c.value});
+    var t='Jó napot, Gabriella! Időpontot szeretnék kérni.\nSzolgáltatás: '+f.svc.value+' ('+f.who.value.toLowerCase()+')';
+    t+='\nJó nap: '+(days.length?days.join(', '):'bármelyik (H–Cs)');
+    if(f.msg.value.trim())t+='\nMegjegyzés: '+f.msg.value.trim();
+    if(n)t+='\nKöszönöm: '+n;
+    return t;
+  }
+  function sync(){
+    var t=text();
+    var sms='sms:'+PHONE+sep+'body='+encodeURIComponent(t);
+    document.getElementById('go-sms').href=sms;
+    document.getElementById('dock-sms').href=sms;
+    document.getElementById('go-mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Időpontkérés – '+f.svc.value)+'&body='+encodeURIComponent(t);
+  }
+  f.addEventListener('input',sync);f.addEventListener('change',sync);sync();
+  f.addEventListener('submit',function(e){e.preventDefault()});
+  f.name.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();f.svc.focus()}});
+
+  var toast=document.getElementById('toast'),tt;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2400)}
+
+  // "Ezt kérem" -> prefill booking, scroll there
+  document.querySelectorAll('.want').forEach(function(b){
+    b.addEventListener('click',function(){
+      buzz();
+      var v=b.getAttribute('data-svc');
+      [].forEach.call(f.svc.options,function(o){if(o.text===v)f.svc.value=o.text});
+      sync();
+      document.getElementById('idopont').scrollIntoView({behavior:'smooth',block:'start'});
+      say('„'+v+'” bekerült az üzenetbe');
+    });
+  });
+
+  // copy e-mail
+  document.getElementById('copy-mail').addEventListener('click',function(){
+    var done=function(){say('E-mail-cím kimásolva')};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(MAIL).then(done,function(){location.href='mailto:'+MAIL})}
+    else location.href='mailto:'+MAIL;
+  });
+
+  // tap = hover on touch for work tiles
+  document.querySelectorAll('.work').forEach(function(w){w.addEventListener('touchstart',function(){document.querySelectorAll('.work.tap').forEach(function(x){x.classList.remove('tap')});w.classList.add('tap')},{passive:true})});
+
+  // swipe-strip dots (IntersectionObserver with the strip as root)
+  var strip=document.getElementById('works'),dots=document.getElementById('dots'),items=strip.querySelectorAll('.work');
+  items.forEach(function(){dots.appendChild(document.createElement('i'))});
+  var ds=dots.children; ds[0].classList.add('on');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=[].indexOf.call(items,e.target);[].forEach.call(ds,function(d,k){d.classList.toggle('on',k===i)})}})},{root:strip,threshold:.6});
+    items.forEach(function(it){io.observe(it)});
+  }
+})();
+</script>
+</body>
+</html>
