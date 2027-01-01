@@ -8,11 +8,24 @@ if(sb){if(calm)sb.remove();else sb.addEventListener('click',()=>{play=!play;sb.s
 const clock=(el,fn)=>{let seen=false,raf=0,last=0,t=0;const go=()=>{if(!raf&&seen&&play){last=0;raf=requestAnimationFrame(tick)}},tick=n=>{raf=0;t+=last?Math.min(60,n-last):0;last=n;fn(t,n);if(seen&&play)raf=requestAnimationFrame(tick)};
   new IntersectionObserver(([e])=>{seen=e.isIntersecting;go()}).observe(el);subs.push(go)};
 
-/* layered website: leans a little towards the pointer */
-const sc=$('.stg');
-if(sc&&!calm&&matchMedia('(hover:hover)').matches){const h=sc.closest('.hx');
-  h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();sc.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5)*14+'deg');sc.style.setProperty('--ty',(.5-(e.clientY-r.top)/r.height)*8+'deg')});
-  h.addEventListener('pointerleave',()=>{sc.style.setProperty('--tx','0deg');sc.style.setProperty('--ty','0deg')})}
+/* one sentence, five businesses: full-screen scenes that wipe over each other */
+const wb=$('.wb');
+if(wb){const W=$$('.wd',wb),B=$$('.wb-nv div button',wb),lab=$('.wb-nv p',wb),nav=$('.nav');
+  /* text, button background, button text */
+  const C=[['#F6DCD0','#F6DCD0','#1A0410'],['#FFD3CC','#FFC9C2','#3A1F42'],['#FFF3EA','#E8762C','#1E0F08'],['#FFFFFF','#FFFFFF','#0B0B0B'],['#FFFFFF','#FFFFFF','#16211B']];
+  const navC=i=>i===2?'#2A1410':i===1?'#2B1133':C[i][0];
+  const DUR=4600;let cur=0,t0=0,busy=false,now=0;
+  const ready=i=>{const m=$('img',W[i]);m.loading='eager';return m.decode().catch(()=>{})};
+  const go=async i=>{if(busy||i===cur)return;busy=true;await ready(i);const a=W[cur],b=W[i];W.forEach(w=>w.classList.remove('in','out'));a.classList.add('out');a.classList.remove('on');b.classList.add('on','in');
+    wb.style.cssText=`--wc:${C[i][0]};--wb:${C[i][1]};--wt:${C[i][2]}`;if(nav)nav.style.cssText=`--wc:${navC(i)};--wb:${navC(i)===C[i][0]?C[i][1]:navC(i)};--wt:${navC(i)===C[i][0]?C[i][2]:'#F7ECE4'}`;
+    B.forEach((x,j)=>{x.setAttribute('aria-pressed',i===j);$('i',x).style.transform=j<i?'scaleX(1)':''});lab.textContent=B[i].getAttribute('aria-label');cur=i;t0=now;
+    setTimeout(()=>{a.classList.remove('out');busy=false;ready((cur+1)%W.length)},calm?0:1300)};
+  B.forEach((b,i)=>b.addEventListener('click',()=>{go(i);if(!play)$('i',b).style.transform='scaleX(1)'}));
+  let sx=0,sy=0;wb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  wb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go((cur+(dx<0?1:W.length-1))%W.length)},{passive:true});
+  addEventListener('load',()=>ready(1),{once:true});
+  if(calm)$('i',B[0]).style.transform='scaleX(1)';
+  else clock(wb,t=>{now=t;if(busy)return;const q=(t-t0)/DUR;$('i',B[cur]).style.transform=`scaleX(${Math.min(1,q)})`;if(q>=1)go((cur+1)%W.length)})}
 
 /* numbers made of dots */
 const dc=$('.dots');
@@ -57,21 +70,4 @@ if(fl){const sv=$('svg',fl),[bg,fg]=$$('path',sv),dot=$('circle',sv),li=$$('li',
   const start=()=>{lay();if(calm)show(L);else clock(fl,t=>show(Math.min(1,(t%T)/(T*RUN))*L));let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;lay();if(calm)show(L)}})};
   (document.fonts?document.fonts.ready:Promise.resolve()).then(start)}
 
-/* loose notes that settle into the board, then keep moving along it */
-const kb=$('.kb');
-if(kb){const ul=$$('ul',kb),cnt=()=>ul.forEach(u=>{$('.kh span',u.parentElement).textContent=u.children.length});
-  const box=kb.closest('.brd'),cards=$$('li',kb),small=innerWidth<821;
-  if(!calm&&kb.animate){const wide=innerWidth>=1100,hr=(wide?kb.closest('.hx'):box).getBoundingClientRect();
-    /* start positions as fractions of the hero (wide) or of the board (small): never over the text or the button */
-    const R=wide?[[.735,.1,-8],[.02,.66,7],[.3,.83,-11],[.86,.17,10],[.47,.64,-6],[.71,.25,6],[.6,.8,12],[.84,.7,-9],[.15,.84,-5]]:small?[[.04,.03,-9],[.3,.2,8],[.02,.42,6],[.45,.05,11],[.1,.66,-7],[.5,.5,-12],[.35,.72,9],[.55,.3,5],[.2,.34,-5]]:[[0,.05,-8],[.3,.2,7],[.1,.6,6],[.55,.05,10],[.4,.66,-7],[.75,.3,-10],[.62,.7,8],[.2,.35,5],[.8,.6,-5]];
-    cards.forEach((c,i)=>{const q=c.getBoundingClientRect(),[fx,fy,r]=R[i%9],x=hr.left+Math.min(fx*hr.width,hr.width-q.width-20)-q.left,y=hr.top+fy*hr.height-q.top;c.style.zIndex=5;
-      c.animate([{transform:`translate(${x}px,${y}px) rotate(${r}deg)`,boxShadow:'0 24px 40px -14px rgba(40,28,16,.4)'},{transform:`translate(${x}px,${y-10}px) rotate(${r+2}deg)`,boxShadow:'0 24px 40px -14px rgba(40,28,16,.4)',offset:.42,easing:'cubic-bezier(.7,0,.15,1)'},{transform:'none',boxShadow:'0 1px 2px rgba(40,28,16,.08)'}],{duration:3000,delay:i*70,fill:'backwards'}).onfinish=()=>{c.style.zIndex=''}});
-    $$('.lane',kb).forEach((l,i)=>{const o={duration:1900,delay:i*110,fill:'backwards'};l.animate([{backgroundColor:'rgba(221,210,191,0)'},{backgroundColor:'rgba(221,210,191,0)',offset:.5},{backgroundColor:'#DDD2BF'}],o);$('.kh',l).animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],o)});
-    /* afterwards one card at a time steps to the next column; a finished one returns as a new enquiry */
-    let lt=0,n=0;const seq=[2,1,0,3];
-    clock(box,t=>{if(t<5200||t-lt<2600)return;lt=t;const from=seq[n++%4],to=(from+1)%4,c=ul[from].lastElementChild;if(!c)return;
-      const all=$$('li',kb),was=new Map(all.map(x=>[x,x.getBoundingClientRect()]));ul[to].prepend(c);cnt();
-      all.forEach(x=>{const a=was.get(x),b=x.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy)return;
-        x.style.zIndex=x===c?6:'';x.animate(x===c?[{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx*.5}px,${dy*.5-26}px) rotate(3deg) scale(1.05)`,boxShadow:'0 24px 40px -14px rgba(40,28,16,.4)'},{transform:'none'}]:[{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:x===c?950:650,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{x.style.zIndex=''}})})}
-}
 })();

@@ -125,8 +125,8 @@ def ld(slug,name,desc,q,low=None):
     return {"@context":"https://schema.org","@graph":[ORG,sv,{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":c}} for a,c in q]},
       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Főoldal","item":SITE},{"@type":"ListItem","position":2,"name":name,"item":SITE+slug}]}]}
 def phones(ids,b="../"):
-    return '<div class="phones sw">'+"".join(f'<div>{img(b,f"w/{d}-m","(max-width:820px) 62vw, 22vw",f"Weboldalterv telefonon: {t}",eager=i<2)}<p>{n}<br><span>{t}</span></p></div>' for i,(d,_,n,t) in enumerate(w for w in W if w[0] in ids))+"</div>"
-HH="<script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}</script>"
+    return '<div class="phones sw">'+"".join(f'<div>{img(b,f"w/{d}-m","(max-width:820px) 62vw, 22vw",f"Weboldalterv telefonon: {t}",eager=False)}<p>{n}<br><span>{t}</span></p></div>' for i,(d,_,n,t) in enumerate(w for w in W if w[0] in ids))+"</div>"
+HH="<script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px');r.classList.toggle('sh',w<821&&innerHeight<650)};set();addEventListener('resize',set)}</script>"
 PZ='<button type="button" class="stp" aria-pressed="false" aria-label="Mozgás megállítása"></button>'
 PROMO='''<div class="promo"><div class="p1"><b class="big">−20%</b><p class="t3">Most minden weboldalra és webshopra.</p></div>
 <div class="p2"><div><h3>Ajándék foglalási rendszer</h3><p>Minden oldalhoz jár, ha kéred. Az ügyfeleid online foglalnak időpontot.</p></div><p class="pz"><s>39 990 Ft</s><b class="big">0 Ft</b></p></div></div>'''
@@ -156,10 +156,17 @@ def home():
     page("","AuraCode | Weboldal, hirdetés és automatizáció vállalkozásoknak",desc,m,{"@context":"https://schema.org","@graph":[ORG,{"@type":"WebSite","url":SITE,"name":"AuraCode","inLanguage":"hu"}]}," on dk","wall.js")
 
 # ---------- WEB ----------
-R3={"cim": [25.03, 9.56, 50.21, 1446, 478], "alair": [60.76, 15.44, 15.66, 451, 180], "auto": [-13, 35, 78, 1299, 712], "jegy": [72.85, 78.56, 22.36, 644, 310]}  # layer positions (left %, top %, width %, px size); cut by tools/layers.py
-def scene():
-    l="".join(f'<img class="ly {n}" src="../img/r/{n}.webp" alt="" width="{w}" height="{h}" style="left:{x}%;top:{y}%;width:{wd}%" decoding="async">' for n,(x,y,wd,w,h) in R3.items())
-    return f'''<div class="scn" role="img" aria-label="Egy autókereskedés weboldala rétegekből áll össze, majd ajánlatkérés érkezik"><div class="stg"><img class="ly alap" src="../img/r/alap-1000.webp" srcset="../img/r/alap-1000.webp 1000w, ../img/r/alap-1800.webp 1800w" sizes="(max-width:820px) 110vw, 58vw" width="1800" height="1125" alt="" fetchpriority="high">{l}<div class="ly toast"><b>Új ajánlatkérés érkezett</b><span>E 220 d, próbaútra jönne</span></div></div></div>'''
+# hero of the web page: one sentence set for five different businesses
+WD=[("joga","Jógastúdió",(1200,2000),900,2000,1250),("haz","Építőipar",(1200,2000),900,2000,1300),("kanape","Bútorbolt",(1200,2000),900,2000,1500),("tetko","Tetoválószalon",(1200,2000),900,2000,1181),("ut","Lakóautó-bérlés",(1200,1920),900,1920,1080)]
+def worlds():
+    o=""
+    for i,(k,n,ws,m,w,h) in enumerate(WD):
+        f=lambda x:f"../img/v/{k}-{2000 if x==1920 else x}.webp"
+        pic=(f'<source media="(max-width:820px)" srcset="../img/v/{k}-m-{m}.webp">' if m else "")+f'<img src="{f(ws[0])}" srcset="{f(ws[0])} {ws[0]}w, {f(ws[1])} {ws[1]}w" sizes="(max-width:820px) 110vw, 100vw" width="{w}" height="{h}" alt="" {"fetchpriority=high" if i==0 else "loading=lazy"} decoding="async">'
+        t="Weboldal, ami ügyfelet hoz."
+        ln={"joga":['<i class="W">W</i>eboldal,',"ami ügyfelet","hoz."],"haz":["Weboldal, ami","ügyfelet hoz."],"kanape":['<i class="W">W</i>eboldal,',"ami","ügyfelet","hoz."],"tetko":["Weboldal,","ami","ügyfelet","hoz."],"ut":["Weboldal, ami","ügyfelet hoz."]}[k]
+        o+=f'<div class="wd {k}{" on" if i==0 else ""}" aria-hidden="true"><picture>{pic}</picture><p class="hl">'+"".join(f"<span><b>{x}</b></span> " for x in ln)+"</p></div>"
+    return o
 def web():
     s=S[0]
     q=[("Mennyi idő alatt készül el a weboldal?","A demó oldalt 24 órán belül megmutatjuk. A teljes weboldal a terjedelemtől függően 1–4 hét alatt készül el."),
@@ -174,7 +181,8 @@ def web():
     who=[("Szépségipar","Fodrászok, kozmetikusok és szalonok online foglalással.","p/szalon"),("Vendéglátás","Éttermek és kávézók menüvel és asztalfoglalással.","p/konyha"),("Edzőtermek és trénerek","Bérletek, órarend és jelentkezés egy helyen.","p/edzes"),("Szakiparosok","Villanyszerelők, burkolók, kivitelezők ajánlatkérő űrlappal.","p/muhely"),("Webshopok","Induló és bővülő webáruházak online fizetéssel.","p/csomag"),("Szolgáltató irodák","Ügyvédek, könyvelők és tanácsadók bizalomépítő megjelenéssel.","p/iroda low")]
     tl="".join(f'<div class="tile"><div class="im">{img("../",p,"(max-width:820px) 74vw, 32vw")}</div><h3>{a}</h3><p>{t}</p></div>' for a,t,p in who)
     desc="Weboldal és webshop készítés kkv-knak: ingyenes demó oldal 24 órán belül, 1–4 hét átfutás, fix ár és 30 nap garancia."
-    m=f'''{HH}<section class="hx we"><div class="w"><div class="tx"><h1>Weboldal, ami <em>ügyfelet hoz.</em></h1><p class="t3">Elavult, lassú, vagy nem hoz megkeresést a mostani oldalad? Gyors, mobilra tervezett weboldalt és webshopot készítünk, fix áron.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a><a class="lnk" href="#arak">Árak</a></div></div>{scene()}</div></section>
+    m=f'''{HH}<section class="wb"><h1 class="vh">Weboldal, ami ügyfelet hoz.</h1>{worlds()}<div class="wb-in"><p class="t3">Elavult, lassú, vagy nem hoz megkeresést a mostani oldalad? Gyors, mobilra tervezett weboldalt és webshopot készítünk, fix áron.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a><a class="lnk" href="#arak">Árak</a></div></div>
+<div class="wb-nv"><p aria-hidden="true">{WD[0][1]}</p><div role="group" aria-label="Ugyanaz a mondat öt különböző vállalkozásnak megtervezve">{"".join(f'<button type="button" aria-label="{w[1]}" aria-pressed="{"true" if i==0 else "false"}"><i></i></button>' for i,w in enumerate(WD))}</div>{PZ}</div></section>
 <section class="sand pan"><div class="w">{phones(["joga","butor","otthon","taska"])}<p class="ph-n">Válogatás a saját weboldalterveinkből.</p></div></section>
 <section class="sec">{'<div class="w">'}{hd("Ismerős helyzetek?","A legtöbb kkv weboldala nem a vállalkozás miatt nem hoz ügyfelet, hanem mert az oldal nem ügyfélszerzésre épült.")}{rows([("Az oldalad elavult, és mobilon nehezen használható.","Mobilra tervezett, modern felületet építünk, ami minden képernyőn gyors és átlátható."),("Nem találnak meg a Google-ben.","Technikai SEO-alapokkal adjuk át az oldalt: gyors betöltés, helyes címstruktúra, meta adatok és sitemap."),("Jönnek látogatók, de nem kérnek ajánlatot.","Minden szekcióból egyértelmű út vezet az egyszerű ajánlatkérő űrlapig."),("Nem tudod, mennyibe kerül és meddig tart.","Fix árat és 1–4 hetes ütemtervet adunk, a demó oldalt pedig 24 órán belül megmutatjuk.")])}</div></section>
 <section class="sec" id="arak"><div class="w">{hd("Fix árak, rejtett költség nélkül.")}{PROMO}<div class="plans">{plans}</div><div class="grid incl"><h3>Mindhárom csomagban benne van</h3><p>Reszponzív dizájn, alap SEO beállítás, domain és tárhely beüzemelése, 30 nap garancia.</p></div><div class="after"><p><a class="lnk" style="padding:0" href="#kapcsolat" data-want="Weboldal / webshop" data-note="Egyedi igényem van:">Egyedi igényed van? Kérj személyre szabott ajánlatot.</a></p></div></div></section>
@@ -183,7 +191,7 @@ def web():
 {faq("Gyakori kérdések",q)}
 {others(s[0])}
 {contact("Nézd meg <em>a saját demó oldalad.</em>","Írd meg, mivel foglalkozik a vállalkozásod, és 24 órán belül megmutatjuk, hogyan nézhetne ki az új weboldalad.","Weboldal / webshop","Például: fodrászszalonom van Győrben, és szeretnék online foglalást.","Szia! Érdekelne egy ingyenes demó oldal a cégemnek. ")}'''
-    page(s[0],"Weboldal készítés kkv-knak 119 990 Ft-tól | AuraCode",desc,m,ld(s[0],s[1],desc,q,119990),"","fx.js")
+    page(s[0],"Weboldal készítés kkv-knak 119 990 Ft-tól | AuraCode",desc,m,ld(s[0],s[1],desc,q,119990)," on im","fx.js")
 
 # ---------- ADS ----------
 def ads():
@@ -247,13 +255,7 @@ def crm():
        ("Hol fut a rendszer, és mennyire biztonságos?","Megbízható felhőszolgáltatónál üzemeltetjük, titkosított kapcsolattal, jogosultságkezeléssel és rendszeres biztonsági mentéssel."),
        ("Mi van, ha később új funkció kell?","A rendszert bővíthetőre tervezzük, így később is hozzá tudunk adni új modulokat vagy integrációkat.")]
     desc="Egyedi CRM- és szoftverfejlesztés kkv-knak: belső rendszerek, admin felületek és ügyfélportálok a működésedre szabva."
-    cols=[("Új érdeklődő",[("Minta Kft.","Weboldal és hirdetés","Visszahívás ma"),("Példa Stúdió","Online foglalás",""),("Teszt Autószerviz","Ügyfélportál","")]),
-          ("Ajánlat kiküldve",[("Minta Bisztró","Asztalfoglalás","Válasz holnapig"),("Példa Rendelő","Időpontfoglaló","")]),
-          ("Folyamatban",[("Teszt Burkolás","Weboldal",""),("Minta Porta","Webshop","Átadás pénteken")]),
-          ("Kész",[("Minta Szalon","Weboldal és CRM",""),("Példa Kert","Webshop","")])]
-    kb="".join(f'<div class="lane"><p class="kh">{t}<span>{len(c)}</span></p><ul>'+"".join(f'<li><b>{a}</b><span>{b}</span>{f"<br><em>{e}</em>" if e else ""}</li>' for a,b,e in c)+"</ul></div>" for t,c in cols)
-    m=f'''<section class="sand hx cr"><div class="w"><h1>Egy rendszer, ami úgy működik, <em>mint a céged.</em></h1><div class="grid row"><p class="t3">Táblázatokból, üzenetekből és több, félig megfelelő programból viszed a céget? Olyan belső rendszert építünk, ami a te folyamataidhoz igazodik.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Egyedi szoftver / CRM">Ingyenes konzultáció</a></div></div>
-<div class="brd"><div class="kb" role="img" aria-label="Minta értékesítési tábla négy oszloppal: új érdeklődő, ajánlat kiküldve, folyamatban, kész">{kb}</div></div><p class="nt">Szemléltető minta</p></div>{PZ}</section>
+    m=f'''{HH}<section class="sand pv"><canvas aria-hidden="true"></canvas><div class="w"><h1>Egy rendszer, ami úgy működik, <em>mint a céged.</em></h1><div class="pv-t"><p class="t3">Táblázatokból, üzenetekből és több, félig megfelelő programból viszed a céget? Olyan belső rendszert építünk, ami a te folyamataidhoz igazodik.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Egyedi szoftver / CRM">Ingyenes konzultáció</a></div></div></div>{PZ}</section>
 <section class="sec"><div class="w">{hd("Amikor a cég kinövi a táblázatokat.","Egy ponton túl az Excel, a jegyzetek és a dobozos programok több időt visznek el, mint amennyit megspórolnak.")}{rows([("Táblázatok és jegyzetek között vész el az információ.","Egy központi rendszerben látod az ügyfeleket, ajánlatokat, feladatokat és határidőket."),("A dobozos CRM túl bonyolult, vagy épp azt nem tudja, ami kell.","Csak azt építjük meg, amire szükséged van, a saját folyamataid és elnevezéseid szerint."),("Az ügyfelek e-mailben kérdezik, hol tart a munkájuk.","Ügyfélportált készítünk, ahol bejelentkezve látják az állapotot, a dokumentumokat és a számlákat."),("A programjaid nem beszélnek egymással.","Összekötjük a rendszert a weboldaladdal, a számlázóval, a naptárral és a többi eszközöddel.")])}</div></section>
 <section class="sec"><div class="w grid split r"><div class="ph tall">{img("../","p/muhely","(max-width:820px) 92vw, 40vw","Autószerelő munka közben a műhelyben")}</div><div class="tx">{hd("Kicsiben indul, és veled együtt bővül.")}{defs([("Egyedi céges CRM","Ügyfelek, érdeklődők, ajánlatok és értékesítés egy helyen."),("Admin felületek","Kezelőfelület tartalmakhoz, rendelésekhez, foglalásokhoz vagy készlethez."),("Ügyfélportál","Az ügyfeleid a saját adataikat, dokumentumaikat és státuszukat látják."),("Integrációk","Kapcsolat a weboldaladdal, számlázóval, naptárral API-n keresztül."),("Jogosultságok","Szerepkörök, naplózás és biztonsági mentés, hogy mindenki csak azt lássa, amit kell."),("Továbbfejlesztés","Új funkciók, javítások és támogatás, ahogy a céged nő.")],"two")}</div></div></section>
 <section class="coral pan"><div class="w">{hd("Szakaszokban fejlesztünk, hogy menet közben kipróbálhasd.")}{steps([("Igényfelmérés","Feltérképezzük a folyamataidat, és hogy ki mit csinál a rendszerben."),("Specifikáció és prototípus","Leírjuk a funkciókat, és kattintható prototípuson mutatjuk meg a működést."),("Fejlesztés","Rövid ciklusokban haladunk, így menet közben is visszajelezhetsz."),("Bevezetés és betanítás","Adatátvitel a régi rendszerekből, élesítés és a csapat betanítása."),("Támogatás","Hibajavítás, karbantartás és új funkciók igény szerint.")])}</div></section>
@@ -261,10 +263,10 @@ def crm():
 {faq("Gyakori kérdések",q)}
 {others(s[0])}
 {contact("Beszéljük át, <em>milyen rendszer kell neked.</em>","Egy ingyenes konzultáción átnézzük a mostani működésedet, és javaslatot teszünk, mit érdemes egyedi rendszerre bízni.","Egyedi szoftver / CRM","Például: Excelben követjük az ügyfeleket, hárman dolgozunk benne, és elvesznek a határidők.","Szia! Érdekelne egy egyedi CRM a cégemnek. ")}'''
-    page(s[0],"Egyedi CRM és szoftverfejlesztés kkv-knak | AuraCode",desc,m,ld(s[0],s[1],desc,q)," on sa","fx.js")
+    page(s[0],"Egyedi CRM és szoftverfejlesztés kkv-knak | AuraCode",desc,m,ld(s[0],s[1],desc,q)," on sa","papers.js")
 
 os.makedirs(f"{OUT}/assets/fonts",exist_ok=True)
-for f in ("host.woff2","host-hu.woff2","serif.woff2","serif-hu.woff2"): shutil.copy(f"{HERE}/fonts/{f}",f"{OUT}/assets/fonts/{f}")
-[shutil.copy(f"{HERE}/{f}",f"{OUT}/assets/{f}") for f in ("site.js","wall.js","fx.js")]; shutil.copy(f"{HERE}/apple-touch-icon.png",f"{OUT}/assets/apple-touch-icon.png")
+for f in ("host.woff2","host-hu.woff2","serif.woff2","serif-hu.woff2",*[f"h-{x}.woff2" for x in ("joga","toll","haz","kanape","tetko","ut")]): shutil.copy(f"{HERE}/fonts/{f}",f"{OUT}/assets/fonts/{f}")
+[shutil.copy(f"{HERE}/{f}",f"{OUT}/assets/{f}") for f in ("site.js","wall.js","fx.js","papers.js")]; shutil.copy(f"{HERE}/apple-touch-icon.png",f"{OUT}/assets/apple-touch-icon.png")
 open(f"{OUT}/assets/favicon.svg","w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40"><path d="M17 1 33 10v20L17 39 1 30V10z" fill="#141615"/><path d="M12 15.6 7.6 20l4.4 4.4M22 15.6l4.4 4.4-4.4 4.4M19.3 13.4l-4.6 13.2" fill="none" stroke="#FF6A3D" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 home();web();ads();auto();crm();print("built")
