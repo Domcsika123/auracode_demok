@@ -8,17 +8,11 @@ if(sb){if(calm)sb.remove();else sb.addEventListener('click',()=>{play=!play;sb.s
 const clock=(el,fn)=>{let seen=false,raf=0,last=0,t=0;const go=()=>{if(!raf&&seen&&play){last=0;raf=requestAnimationFrame(tick)}},tick=n=>{raf=0;t+=last?Math.min(60,n-last):0;last=n;fn(t,n);if(seen&&play)raf=requestAnimationFrame(tick)};
   new IntersectionObserver(([e])=>{seen=e.isIntersecting;go()}).observe(el);subs.push(go)};
 
-/* before / after */
-const ba=$('.ba');
-if(ba){const r=$('input',ba),set=v=>{ba.style.setProperty('--x',v+'%');r.value=v};let hand=false,drag=false;
-  const at=e=>{const b=ba.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100)))};
-  ba.addEventListener('pointerdown',e=>{if(e.button)return;hand=true;drag=true;ba.setPointerCapture(e.pointerId);if(e.pointerType==='mouse'){e.preventDefault();r.focus({preventScroll:true})}at(e)});
-  ba.addEventListener('pointermove',e=>{if(drag)at(e)});
-  ['pointerup','pointercancel'].forEach(n=>ba.addEventListener(n,()=>{drag=false}));
-  r.addEventListener('input',()=>{hand=true;set(+r.value)});
-  const end=matchMedia('(max-width:820px)').matches?42:33;
-  if(calm)set(end);else{const im=$$('img',ba);Promise.all(im.map(i=>i.decode().catch(()=>{}))).then(()=>{new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();let t0=0;
-    const f=n=>{if(hand)return;t0=t0||n;const q=Math.min(1,Math.max(0,(n-t0-900)/1900)),k=q<.5?8*q**4:1-(-2*q+2)**4/2;set(100-(100-end)*k);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.2}).observe(ba)})}}
+/* layered website: leans a little towards the pointer */
+const sc=$('.stg');
+if(sc&&!calm&&matchMedia('(hover:hover)').matches){const h=sc.closest('.hx');
+  h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();sc.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5)*14+'deg');sc.style.setProperty('--ty',(.5-(e.clientY-r.top)/r.height)*8+'deg')});
+  h.addEventListener('pointerleave',()=>{sc.style.setProperty('--tx','0deg');sc.style.setProperty('--ty','0deg')})}
 
 /* numbers made of dots */
 const dc=$('.dots');
