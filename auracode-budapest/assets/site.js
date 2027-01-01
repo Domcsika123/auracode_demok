@@ -15,11 +15,10 @@ if(menu){const set=o=>{menu.classList.toggle('on',o);op.setAttribute('aria-expan
   $$('a',menu).forEach(a=>a.addEventListener('click',()=>set(false)));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))set(false)});
   matchMedia('(min-width:821px)').addEventListener('change',e=>{if(e.matches&&menu.classList.contains('on'))set(false)});}
-/* works: hovering or focusing a trade shows its site, clicking opens it */
-const wl=$$('.wk-list a'),wi=$$('.wk-it');
-if(wl.length){const show=i=>{wl.forEach((a,j)=>a.classList.toggle('on',i===j));wi.forEach((a,j)=>a.classList.toggle('on',i===j))};
-  wl.forEach((a,i)=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});a.addEventListener('focus',()=>show(i));
-    a.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches&&a.dataset.seen!=='1'){e.preventDefault();wl.forEach(x=>x.dataset.seen='');a.dataset.seen='1';show(i)}})});
+/* works: pictures only; hovering, focusing or tapping a trade shows its design */
+const wl=$$('.wk-list button'),wi=$$('.wk-it');
+if(wl.length){const show=i=>{wl.forEach((a,j)=>{a.classList.toggle('on',i===j);a.setAttribute('aria-pressed',i===j)});wi.forEach((a,j)=>a.classList.toggle('on',i===j))};
+  wl.forEach((a,i)=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});a.addEventListener('focus',()=>show(i));a.addEventListener('click',()=>show(i))});
   const pre=()=>wi.forEach(w=>$$('img',w).forEach(m=>{m.loading='eager';const n=new Image;n.sizes=m.sizes;n.srcset=m.srcset}));
   $('.wk-list').addEventListener('pointerenter',pre,{once:true});}
 /* form */

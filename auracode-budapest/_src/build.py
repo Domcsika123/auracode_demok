@@ -10,15 +10,16 @@ S=[("weboldal-keszites","Weboldal készítés","Landing, céges oldal, webshop",
    ("hirdeteskezeles","Hirdetéskezelés","Facebook, Instagram, Google Ads","Hirdetéskezelés"),
    ("automatizacio","Automatizáció","Űrlap, CRM, naptár, számlázó összekötve","Automatizáció"),
    ("egyedi-szoftver-crm","Egyedi szoftver és CRM","Belső rendszerek és ügyfélportálok","Egyedi szoftver / CRM")]
-W=[("kolibri-fitness","Fitneszterem","Kolibri Fitness","Női fitneszterem, Szeged"),
-   ("babai-gabor-viz-gaz-futes","Vízszerelő","Babai Gábor","Víz-, gáz- és fűtésszerelés"),
-   ("happy-day-boat","Hajóbérlés","Happy Day Boat","Privát hajóutak, Budapest"),
-   ("kati-szalon-mako","Szépségszalon","Kati Szalon","Egészség és szépség, Makó"),
-   ("cc-tactical-budapest","Vagyonvédelem","CC Tactical","Biztonsági szolgálat, Budapest"),
-   ("kezmuves-kavek","Kávépörkölő","Baristar","Webshop kézműves kávéval"),
-   ("sumegi-peter-acs","Ács","Sümegi Ács","Tetők, kiülők, könnyűszerkezet"),
-   ("nyir-butor-nyiregyhaza","Bútorkészítő","Nyír Bútor","Franciaágyak, Nyíregyháza"),
-   ("sajtos-anita-portrefesto","Portréfestő","Sajtos Anita","Kézzel festett portrék")]
+# showcased designs: brand names are invented
+W=[("auto","Autókereskedés","Távlat Autó","Prémium használt autók"),
+   ("epito","Építőipar","Hajlék Építő","Építőipari kivitelezés"),
+   ("joga","Jógastúdió","Mályva Stúdió","Jóga és relaxáció"),
+   ("butor","Bútorbolt","Derű Bútor","Kanapék és bútorok"),
+   ("homlokzat","Homlokzat","Mészház","Festés és homlokzatszigetelés"),
+   ("taska","Kézműves táska","Tarsoly és Társa","Egyedi bőrtáskák, színtervezővel"),
+   ("otthon","Idősotthon","Esthajnal","Családias magán idősotthon"),
+   ("lakoauto","Lakóautó-bérlés","Kóborló","Kisbuszok és lakóautók"),
+   ("kovacs","Kovácsműhely","Vasliliom","Kovácsoltvas kapuk és kerítések")]
 
 def svg(light=False):
     k="#F4F0E8" if light else "#141615"; c="#FF6A3D"; c2=c if light else "#FF6A3D"
@@ -124,14 +125,15 @@ def ld(slug,name,desc,q,low=None):
     return {"@context":"https://schema.org","@graph":[ORG,sv,{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":c}} for a,c in q]},
       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Főoldal","item":SITE},{"@type":"ListItem","position":2,"name":name,"item":SITE+slug}]}]}
 def phones(ids,b="../"):
-    return '<div class="phones sw">'+"".join(f'<a href="{PAGES}{d}/" target="_blank" rel="noopener">{img(b,f"w/{d}-m","(max-width:820px) 62vw, 22vw",f"{n} weboldala telefonon",eager=i<2)}<p>{n}<br><span>{t}</span></p></a>' for i,(d,_,n,t) in enumerate(w for w in W if w[0] in ids))+"</div>"
-PROMO='Minden oldalhoz jár igény szerint egy ingyenes foglalási rendszer, 39 990 Ft helyett 0 Ft-ért.'
+    return '<div class="phones sw">'+"".join(f'<div>{img(b,f"w/{d}-m","(max-width:820px) 62vw, 22vw",f"Weboldalterv telefonon: {t}",eager=i<2)}<p>{n}<br><span>{t}</span></p></div>' for i,(d,_,n,t) in enumerate(w for w in W if w[0] in ids))+"</div>"
+PROMO='''<div class="promo"><div class="p1"><b class="big">−20%</b><p class="t3">Most minden weboldalra és webshopra.</p></div>
+<div class="p2"><div><h3>Ajándék foglalási rendszer</h3><p>Minden oldalhoz jár, ha kéred. Az ügyfeleid online foglalnak időpontot.</p></div><p class="pz"><s>39 990 Ft</s><b class="big">0 Ft</b></p></div></div>'''
 
 # ---------- HOME ----------
 def home():
-    li="".join(f'<li><a href="{PAGES}{d}/" target="_blank" rel="noopener"{" class=on" if i==0 else ""}>{t}<i>{n}</i></a></li>' for i,(d,t,n,_) in enumerate(W))
-    st="".join(f'''<a class="wk-it{" on" if i==0 else ""}" href="{PAGES}{d}/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="wk-im">{img("",f"w/{d}-d","(max-width:1100px) 74vw, 47vw",f"{n} weboldala",eager=i==0)}{img("",f"w/{d}-m","(max-width:1100px) 21vw, 14vw","",eager=i==0)}</div><div class="wk-cap"><p>{n} <span>{x}</span></p><p class="g">Élő demó megnyitása</p></div></a>''' for i,(d,t,n,x) in enumerate(W))
-    mb="".join(f'<a href="{PAGES}{d}/" target="_blank" rel="noopener">{img("",f"w/{d}-m","(max-width:820px) 68vw, 1px",f"{n} weboldala telefonon",eager=False)}<p>{n}<span>{x}</span></p></a>' for d,t,n,x in W)
+    li="".join(f'<li><button type="button" aria-pressed="{"true" if i==0 else "false"}"{" class=on" if i==0 else ""}>{t}<i>{n}</i></button></li>' for i,(d,t,n,_) in enumerate(W))
+    st="".join(f'''<div class="wk-it{" on" if i==0 else ""}"><div class="wk-im">{img("",f"w/{d}-d","(max-width:1100px) 74vw, 47vw",f"{n} weboldalterve")}{img("",f"w/{d}-m","(max-width:1100px) 21vw, 14vw","")}</div><div class="wk-cap"><p>{n}</p><p class="g">{x}</p></div></div>''' for i,(d,t,n,x) in enumerate(W))
+    mb="".join(f'<div>{img("",f"w/{d}-m","(max-width:820px) 68vw, 1px",f"{n} weboldalterve telefonon",eager=False)}<p>{n}<span>{x}</span></p></div>' for d,t,n,x in W)
     tl=[("weboldal-keszites","Nem találnak meg az ügyfelek?","Gyors, mobilbarát oldal, ahol egyértelmű, hogyan kérjenek ajánlatot.","Weboldal készítés","p/iroda"),
         ("hirdeteskezeles","Hirdetsz, de nincs eredménye?","Meta- és Google-kampányok, amiknél látod, mennyibe kerül egy ügyfél.","Hirdetéskezelés","p/telefon"),
         ("automatizacio","Elúszol az adminisztrációban?","Visszaigazolás, emlékeztető, foglalás és számla kézi munka nélkül.","Automatizáció","p/hajvagas"),
@@ -140,12 +142,13 @@ def home():
     pr=[("Landing oldal","1 termék vagy szolgáltatás bemutatására","149 990 Ft","119 990 Ft-tól"),("Céges weboldal","Bemutatkozó oldal 4–6 aloldallal","199 990 Ft","159 990 Ft-tól"),("Webshop","Online értékesítés, korlátlan termékkel","249 990 Ft","199 990 Ft-tól")]
     prs="".join(f'<a href="weboldal-keszites/#arak"><h3>{n}</h3><p>{f}</p><span class="amt"><s>{o}</s>{p}</span></a>' for n,f,o,p in pr)
     m=f'''<section class="hero"><div class="w"><h1 class="xl">Előbb megmutatjuk. <br><em>Utána döntesz.</em></h1>
-<div class="grid row"><p class="t3">Elkészítjük a céged új weboldalának demóját 24 órán belül, ingyen. Ha tetszik, befejezzük. Ha nem, nem tartozol semmivel.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a><a class="lnk" href="#munkak">Munkáink</a></div><ul class="facts"><li><b>24 óra</b><span>a demó oldalig</span></li><li><b>1–4 hét</b><span>a kész weboldalig</span></li><li><b>30 nap</b><span>garancia átadás után</span></li></ul></div></div></section>
+<div class="grid row"><p class="t3">Elkészítjük a céged új weboldalának demóját 24 órán belül, ingyen. Ha tetszik, befejezzük. Ha nem, nem tartozol semmivel.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a><a class="lnk" href="#munkak">Munkáink</a></div><ul class="facts"><li><b>24 óra</b><span>a demó oldalig</span></li><li><b>1–4 hét</b><span>a kész weboldalig</span></li><li class="hot"><b>−20%</b><span>most minden weboldalra</span></li></ul></div></div></section>
 <section id="munkak"><div class="w"><h2 class="skip">Munkák</h2><div class="grid wk"><ul class="wk-list">{li}</ul><div class="wk-stage">{st}</div></div><div class="wk-m">{mb}</div></div></section>
-<div class="w wk-n"><p class="g">Valódi vállalkozásoknak készített, működő demó oldalak. Nyisd meg őket, és próbáld ki telefonon is.</p></div>
+<div class="w wk-n"><p class="g">Válogatás a saját weboldalterveinkből. A cégneveket kitaláltakra cseréltük.</p></div>
 <section class="ink pan" id="szolgaltatasok"><div class="w">{hd("Hol akad el most a vállalkozásod?","A válasz határozza meg, mit és hogyan építünk.")}<div class="tiles lst">{ts}</div></div></section>
-<section class="sec top end"><div class="w">{hd("Tudod az árat, mielőtt elkezdjük.","Most 20% kedvezménnyel. Alanyi adómentesek vagyunk, ezért ezek végleges árak, ÁFA nincs rajtuk.")}<div class="rows pr">{prs}</div><div class="after g"><p>{PROMO}</p><p>A hirdetéskezelés, az automatizáció és az egyedi szoftver ára a feladattól függ, ezekre ingyenes felmérés után adunk ajánlatot.</p></div></div></section>
-<section class="coral pan"><div class="w say"><div><p class="state">A demó ingyenes, és nem kötelez semmire. Az ár fix, rejtett költség nélkül. Az átadás után 30 napig garanciát vállalunk. Minden megkeresésre 24 órán belül válaszolunk.</p><a class="btn dk" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a></div><div class="two-ph">{img("","w/sumegi-peter-acs-m","(max-width:820px) 42vw, 17vw")}{img("","w/kezmuves-kavek-m","(max-width:820px) 42vw, 17vw")}</div></div></section>
+<section class="sec top end"><div class="w">{hd("Tudod az árat, mielőtt elkezdjük.")}{PROMO}<div class="rows pr">{prs}</div><div class="after g"><p>A hirdetéskezelés, az automatizáció és az egyedi szoftver ára a feladattól függ, ezekre ingyenes felmérés után adunk ajánlatot.</p></div></div></section>
+<section class="coral pan"><div class="w"><div class="say"><div><h2>A demó ingyenes, <em>és nem kötelez semmire.</em></h2><a class="btn dk" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a></div><div class="two-ph">{img("","w/joga-m","(max-width:820px) 42vw, 17vw")}{img("","w/epito-m","(max-width:820px) 42vw, 17vw")}</div></div>
+<ul class="prom"><li><b>Fix ár</b><p>Nincs rejtett költség. Annyit fizetsz, amennyiben megegyeztünk.</p></li><li class="dk"><b>30 nap</b><p>Ennyi ideig garanciát vállalunk az átadás után.</p></li><li><b>24 óra</b><p>Ennyi időn belül válaszolunk minden megkeresésre.</p></li></ul></div></section>
 {contact("Írd meg, <em>mivel foglalkozol.</em>","24 órán belül válaszolunk. Az első konzultáció is ingyenes.","","Például: fodrászszalonom van Győrben, és szeretnék online foglalást.","Szia! Érdekelne egy ingyenes demó oldal a cégemnek. ")}'''
     desc="Weboldal készítés, hirdetéskezelés, üzleti automatizáció és egyedi CRM kkv-knak. Ingyenes demó oldal 24 órán belül, fix ár, 30 nap garancia."
     page("","AuraCode | Weboldal, hirdetés és automatizáció vállalkozásoknak",desc,m,{"@context":"https://schema.org","@graph":[ORG,{"@type":"WebSite","url":SITE,"name":"AuraCode","inLanguage":"hu"}]})
@@ -154,21 +157,21 @@ def home():
 def web():
     s=S[0]
     q=[("Mennyi idő alatt készül el a weboldal?","A demó oldalt 24 órán belül megmutatjuk. A teljes weboldal a terjedelemtől függően 1–4 hét alatt készül el."),
-       ("Mennyibe kerül egy weboldal?","Landing oldal 119 990 Ft-tól, többoldalas céges weboldal 159 990 Ft-tól, webshop 199 990 Ft-tól. Alanyi adómentesek vagyunk, így ezek végleges árak, ÁFA nincs."),
+       ("Mennyibe kerül egy weboldal?","Landing oldal 119 990 Ft-tól, többoldalas céges weboldal 159 990 Ft-tól, webshop 199 990 Ft-tól."),
        ("Mi az az ingyenes demó oldal?","Az igényfelmérés után 24 órán belül elkészítünk egy demó oldalt, amin látod a tervezett megjelenést és felépítést. Ingyenes, és nem kötelez semmire."),
        ("Kell saját domain és tárhely?","Kell, de nem kell vele foglalkoznod: segítünk kiválasztani, és mindkettőt beállítjuk. Ha már van domained, azt használjuk."),
        ("Megtalálnak majd a Google-ben?","Minden oldalt technikai SEO-alapokkal adunk át: gyors betöltés, helyes címstruktúra, meta adatok, strukturált adatok és sitemap. A helyezés a versenytől és a tartalomtól is függ, ezért konkrét helyezést nem ígérünk."),
        ("Mi történik az átadás után?","30 napig garanciát vállalunk. Utána igény szerint karbantartást, tartalomfrissítést és továbbfejlesztést is vállalunk.")]
     def plan(n,f,o,p,inc,ex,dk=False):
-        return f'<div class="plan{" mid" if dk else ""}"><h3>{n}</h3><p class="for">{f}</p><p class="amt">{p}<small>Ft-tól</small></p><p class="old"><s>{o} Ft</s> helyett, 20% kedvezménnyel</p><ul>{"".join(f"<li>{x}</li>" for x in inc)}</ul><p class="ex">Külön felár: {ex}.</p><a class="btn{"" if dk else " dk"}" href="#kapcsolat" data-want="Weboldal / webshop" data-note="Érdekel a {n} csomag.">{n} kérése</a></div>'
+        return f'<div class="plan{" mid" if dk else ""}"><h3>{n}</h3><p class="for">{f}</p><p class="old"><s>{o} Ft</s><b>−20%</b></p><p class="amt">{p}<small>Ft-tól</small></p><ul>{"".join(f"<li>{x}</li>" for x in inc)}<li>Foglalási rendszer, ha kéred <b>0 Ft</b></li></ul><p class="ex">Külön felár: {ex}.</p><a class="btn{"" if dk else " dk"}" href="#kapcsolat" data-want="Weboldal / webshop" data-note="Érdekel a {n} csomag.">{n} kérése</a></div>'
     plans=plan("Landing oldal","1 termék vagy szolgáltatás bemutatására","149 990","119 990",["1 oldal","Kapcsolatűrlap"],"tartalomírás, fotózás")+plan("Céges weboldal","Bemutatkozó oldal több aloldallal","199 990","159 990",["4–6 aloldal","Kapcsolatűrlap"],"tartalomírás, fotózás",True)+plan("Webshop","Online értékesítés, korlátlan termékkel","249 990","199 990",["Korlátlan termékszám","Kosár és fizetési integráció"],"termékfotózás, termékleírások, egyedi szállítási integráció")
     who=[("Szépségipar","Fodrászok, kozmetikusok és szalonok online foglalással.","p/szalon"),("Vendéglátás","Éttermek és kávézók menüvel és asztalfoglalással.","p/konyha"),("Edzőtermek és trénerek","Bérletek, órarend és jelentkezés egy helyen.","p/edzes"),("Szakiparosok","Villanyszerelők, burkolók, kivitelezők ajánlatkérő űrlappal.","p/muhely"),("Webshopok","Induló és bővülő webáruházak online fizetéssel.","p/csomag"),("Szolgáltató irodák","Ügyvédek, könyvelők és tanácsadók bizalomépítő megjelenéssel.","p/iroda low")]
     tl="".join(f'<div class="tile"><div class="im">{img("../",p,"(max-width:820px) 74vw, 32vw")}</div><h3>{a}</h3><p>{t}</p></div>' for a,t,p in who)
     desc="Weboldal és webshop készítés kkv-knak: ingyenes demó oldal 24 órán belül, 1–4 hét átfutás, fix ár és 30 nap garancia."
     m=f'''<section class="ph1 hero"><div class="w"><h1>Weboldal, ami <em>ügyfelet hoz.</em></h1><div class="grid row"><p class="t3">Elavult, lassú, vagy nem hoz megkeresést a mostani oldalad? Gyors, mobilra tervezett weboldalt és webshopot készítünk, fix áron.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a><a class="lnk" href="#arak">Árak</a></div></div></div></section>
-<section class="sand pan"><div class="w">{phones(["kolibri-fitness","babai-gabor-viz-gaz-futes","kati-szalon-mako","nyir-butor-nyiregyhaza"])}</div></section>
+<section class="sand pan"><div class="w">{phones(["auto","butor","otthon","taska"])}<p class="ph-n">Válogatás a saját weboldalterveinkből, kitalált cégnevekkel.</p></div></section>
 <section class="sec">{'<div class="w">'}{hd("Ismerős helyzetek?","A legtöbb kkv weboldala nem a vállalkozás miatt nem hoz ügyfelet, hanem mert az oldal nem ügyfélszerzésre épült.")}{rows([("Az oldalad elavult, és mobilon nehezen használható.","Mobilra tervezett, modern felületet építünk, ami minden képernyőn gyors és átlátható."),("Nem találnak meg a Google-ben.","Technikai SEO-alapokkal adjuk át az oldalt: gyors betöltés, helyes címstruktúra, meta adatok és sitemap."),("Jönnek látogatók, de nem kérnek ajánlatot.","Minden szekcióból egyértelmű út vezet az egyszerű ajánlatkérő űrlapig."),("Nem tudod, mennyibe kerül és meddig tart.","Fix árat és 1–4 hetes ütemtervet adunk, a demó oldalt pedig 24 órán belül megmutatjuk.")])}</div></section>
-<section class="sec" id="arak"><div class="w">{hd("Fix árak, rejtett költség nélkül.","Alanyi adómentesek vagyunk, ezért ezek végleges árak, ÁFA nincs rajtuk.")}<div class="plans">{plans}</div><div class="grid incl"><h3>Mindhárom csomagban benne van</h3><p>Reszponzív dizájn, alap SEO beállítás, domain és tárhely beüzemelése, 30 nap garancia. {PROMO}</p></div><div class="after"><p><a class="lnk" style="padding:0" href="#kapcsolat" data-want="Weboldal / webshop" data-note="Egyedi igényem van:">Egyedi igényed van? Kérj személyre szabott ajánlatot.</a></p></div></div></section>
+<section class="sec" id="arak"><div class="w">{hd("Fix árak, rejtett költség nélkül.")}{PROMO}<div class="plans">{plans}</div><div class="grid incl"><h3>Mindhárom csomagban benne van</h3><p>Reszponzív dizájn, alap SEO beállítás, domain és tárhely beüzemelése, 30 nap garancia.</p></div><div class="after"><p><a class="lnk" style="padding:0" href="#kapcsolat" data-want="Weboldal / webshop" data-note="Egyedi igényem van:">Egyedi igényed van? Kérj személyre szabott ajánlatot.</a></p></div></div></section>
 <section class="coral pan"><div class="w">{hd("A demótól az élesítésig.")}{steps([("Igényfelmérés","Átbeszéljük a céljaidat, a célközönséget és a versenytársakat."),("Ingyenes demó","24 órán belül elkészítjük a demó oldalt, hogy lásd az irányt."),("Fejlesztés","A visszajelzéseid alapján elkészítjük a teljes oldalt."),("Átadás és élesítés","Beállítjuk a domaint, a tárhelyet és a mérést, majd élesítünk."),("Támogatás","30 nap garancia, utána igény szerint karbantartás és fejlesztés.")])}</div></section>
 <section class="sec top"><div class="w">{hd("Ahol a látogatóból ügyfél lesz.")}<div class="tiles three sw">{tl}</div></div></section>
 {faq("Gyakori kérdések",q)}
