@@ -8,6 +8,9 @@ if(dd){const b=$('button',dd),set=o=>{dd.classList.toggle('on',o);b.setAttribute
   document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)});
   dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))set(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
+/* header takes the hero's colour while the hero is under it */
+const nv=$('.nav.on'),he=$('main>section');
+if(nv)new IntersectionObserver(([e])=>nv.classList.toggle('on',e.isIntersecting),{rootMargin:'-71px 0px 0px 0px'}).observe(he);
 /* mobile menu */
 const menu=$('#menu'),op=$('#menuOpen');
 if(menu){const set=o=>{menu.classList.toggle('on',o);op.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';$$('main,footer,.bar,.nav').forEach(x=>x.inert=o);(o?$('#menuClose'):op).focus({preventScroll:true})};
@@ -48,7 +51,9 @@ if(form){const mail=/^\S+@\S+\.\S+$/,F=form.elements,btn=$('button[type=submit]'
       $('a',msg).href='mailto:info@auracode.hu?subject='+encodeURIComponent('Ajánlatkérés – '+val('name'))+'&body='+encodeURIComponent(body);
       btn.disabled=false;btn.textContent='Küldés'}
   });
-  const bar=$('.bar');if(bar)new IntersectionObserver(([e])=>bar.classList.toggle('off',e.isIntersecting||e.boundingClientRect.top<0)).observe($('#kapcsolat'));}
+  const bar=$('.bar'),hb=$('main>section .btn');
+  /* the bottom bar steps aside while the hero's own button or the form is on screen */
+  if(bar){let a=false,b=false;const u=()=>bar.classList.toggle('off',a||b);new IntersectionObserver(([e])=>{a=e.isIntersecting||e.boundingClientRect.top<0;u()}).observe($('#kapcsolat'));if(hb)new IntersectionObserver(([e])=>{b=e.isIntersecting;u()}).observe(hb)}}
 /* contact shortcuts */
 const cp=$('#copy');
 if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('info@auracode.hu');cp.textContent='Kimásolva'}catch(e){cp.textContent='info@auracode.hu'}setTimeout(()=>cp.textContent='Cím másolása',2000)});
