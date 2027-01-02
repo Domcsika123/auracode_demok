@@ -8,16 +8,15 @@ if(sb){if(calm)sb.remove();else sb.addEventListener('click',()=>{play=!play;sb.s
 const clock=(el,fn)=>{let seen=false,raf=0,last=0,t=0;const go=()=>{if(!raf&&seen&&play){last=0;raf=requestAnimationFrame(tick)}},tick=n=>{raf=0;t+=last?Math.min(60,n-last):0;last=n;fn(t,n);if(seen&&play)raf=requestAnimationFrame(tick)};
   new IntersectionObserver(([e])=>{seen=e.isIntersecting;go()}).observe(el);subs.push(go)};
 
-/* one sentence, five businesses: full-screen scenes that wipe over each other */
+/* five complete home pages, each in its own colour world, wiping over each other */
 const wb=$('.wb');
 if(wb){const W=$$('.wd',wb),B=$$('.wb-nv div button',wb),lab=$('.wb-nv p',wb),nav=$('.nav');
   /* text, button background, button text */
-  const C=[['#F6DCD0','#F6DCD0','#1A0410'],['#FFD3CC','#FFC9C2','#3A1F42'],['#FFF3EA','#E8762C','#1E0F08'],['#FFFFFF','#FFFFFF','#0B0B0B'],['#FFFFFF','#FFFFFF','#16211B']];
-  const navC=i=>i===2?'#2A1410':i===1?'#2B1133':C[i][0];
+  const C=[['#F8D9CC','#F8D9CC','#2A0612'],['#2A1410','#A84410','#FFF7EF'],['#FFE3C8','#F0B429','#2A123D'],['#0E0F0E','#0E0F0E','#FFFFFF'],['#FFFFFF','#FFFFFF','#16262D']];
   const DUR=4600;let cur=0,t0=0,busy=false,now=0;
   const ready=i=>{const m=$('img',W[i]);m.loading='eager';return m.decode().catch(()=>{})};
   const go=async i=>{if(busy||i===cur)return;busy=true;await ready(i);const a=W[cur],b=W[i];W.forEach(w=>w.classList.remove('in','out'));a.classList.add('out');a.classList.remove('on');b.classList.add('on','in');
-    wb.style.cssText=`--wc:${C[i][0]};--wb:${C[i][1]};--wt:${C[i][2]}`;if(nav)nav.style.cssText=`--wc:${navC(i)};--wb:${navC(i)===C[i][0]?C[i][1]:navC(i)};--wt:${navC(i)===C[i][0]?C[i][2]:'#F7ECE4'}`;
+    wb.style.cssText=`--wc:${C[i][0]};--wb:${C[i][1]};--wt:${C[i][2]}`;if(nav)nav.style.cssText=`--wc:${C[i][0]};--wb:${C[i][1]};--wt:${C[i][2]}`;
     B.forEach((x,j)=>{x.setAttribute('aria-pressed',i===j);$('i',x).style.transform=j<i?'scaleX(1)':''});lab.textContent=B[i].getAttribute('aria-label');cur=i;t0=now;
     setTimeout(()=>{a.classList.remove('out');busy=false;ready((cur+1)%W.length)},calm?0:1300)};
   B.forEach((b,i)=>b.addEventListener('click',()=>{go(i);if(!play)$('i',b).style.transform='scaleX(1)'}));
@@ -67,7 +66,15 @@ if(fl){const sv=$('svg',fl),[bg,fg]=$$('path',sv),dot=$('circle',sv),li=$$('li',
   const T=15000,RUN=.84;
   const show=s=>{fg.style.strokeDashoffset=L-s;const q=bg.getPointAtLength(s);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);
     let now=-1;at.forEach((a,i)=>{if(s>=a-50)now=i});li.forEach((l,i)=>{l.classList.toggle('on',i===now&&s<L-4);l.classList.toggle('ok',i<now||(i===now&&s>=L-4))})};
-  const start=()=>{lay();if(calm)show(L);else clock(fl,t=>show(Math.min(1,(t%T)/(T*RUN))*L));let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;lay();if(calm)show(L)}})};
+  /* on a phone the page travels down with the enquiry, until the last card or until the visitor touches the screen */
+  let ride=false,touched=false,done=false,lap=-1,pos=0,off=0;
+  const stop=()=>{touched=true;ride=false};['touchstart','wheel','keydown','pointerdown'].forEach(e=>addEventListener(e,stop,{passive:true}));
+  const travel=(t,s)=>{const n=Math.floor(t/T);if(n!==lap){lap=n;ride=!touched&&innerWidth<821&&scrollY<8;pos=scrollY}
+    if(!ride)return;if(Math.abs(scrollY-pos)>12){ride=false;return}
+    const y=sv.getBoundingClientRect().top+scrollY+bg.getPointAtLength(s).y-innerHeight*.5;if(y>pos){pos+=(y-pos)*.07;scrollTo({top:pos,behavior:'instant'})}
+    if(s>=L&&y-pos<1){ride=false;done=true}};
+  const start=()=>{lay();if(calm)show(L);else clock(fl,t=>{/* after the ride the finished row stays; it starts again from the top of the page */
+    if(done){if(scrollY>8)return;done=false;off=t;lap=-1}t-=off;const s=Math.min(1,(t%T)/(T*RUN))*L;show(s);travel(t,s)});let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;lay();if(calm)show(L)}})};
   (document.fonts?document.fonts.ready:Promise.resolve()).then(start)}
 
 })();

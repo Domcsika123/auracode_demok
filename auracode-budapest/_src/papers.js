@@ -21,7 +21,7 @@ vec3 cell(float i,vec2 u){vec2 g=vec2(mod(i,4.),floor(i/4.));u=clamp(u,.004,.996
 void main(){vec2 d=abs((uv-.5)*sz)-sz*.5+.06;float r=length(max(d,0.))+min(max(d.x,d.y),0.)-.06;float a=1.-smoothstep(-fwidth(r),fwidth(r)*.3,r);if(a<.02)discard;
 vec2 u=uv;vec3 N=normalize(n);bool bk=!gl_FrontFacing;if(bk){N=-N;u.x=1.-u.x;}
 float v=floor(fi.x/16.),id=floor(fi.x)-v*16.,q=fract(fi.x)*1.0101;vec3 c=mix(cell(id,u),cell(7.+v,u),smoothstep(.35,.9,q));if(bk)c=mix(c,vec3(.985,.97,.94),.86);
-float hl=fi.y;float ink=1.-dot(c,vec3(.333));c=mix(c,mix(vec3(1.,.416,.239),vec3(.08,.085,.08),clamp(ink*1.5,0.,1.)),hl);
+float hl=fi.y;float ink=1.-dot(c,vec3(.333));c=mix(c,mix(vec3(.072,.078,.075),vec3(.98,.96,.92),clamp(ink*1.5,0.,1.)),hl);
 vec3 L=normalize(vec3(.5,.62,.75));float df=max(dot(N,L),0.);c*=mix(vec3(.72,.66,.60),vec3(1.05,1.04,1.025),smoothstep(0.,.9,df));
 c*=mix(1.,mix(.84,1.,smoothstep(0.,.6,hy))*mix(1.,.80,smoothstep(.02,.34,uv.x)),q*od*(1.-fi.y));
 c=mix(c,bg,smoothstep(fr.x,fr.y,fog));o=vec4(c*a,a);}`);
@@ -71,7 +71,7 @@ const setup=()=>{const r=sec.getBoundingClientRect(),d=Math.min(devicePixelRatio
 const slot=i=>{const s=i-(N-1)*(port?.42:.46);return[s*dx,yy,-s*dz]};
 const LOOP=15000;
 function draw(now){raf=0;const gap=last?now-last:0;last=now;if(play)T+=Math.min(50,gap);
-  if(gap&&!calm&&play&&T>3000){slow+=gap;if(++fr===50){if(slow/50>30){if(cap>1){cap=1;setup()}else if(T%LOOP>6000&&T%LOOP<12000)pb.click()}slow=fr=0}}
+  if(gap&&!calm&&play&&T>3000){slow+=gap;if(++fr===50){if(slow/50>36){if(cap>1.5){cap=1.5;setup()}else if(T%LOOP>6000&&T%LOOP<12000)pb.click()}slow=fr=0}}
   const t=T/1000,l=calm?7000:T%LOOP,od=calm?1:sm((l-1500)/2600)*(1-sm((l-12900)/1500));
   const auto=.5+.33*Math.sin(t*.55);focus+=((want??auto)-focus)*(want==null?.03:.14);
   let fi=0,bd=9;for(let i=0;i<N;i++){const e=Math.abs(pr[i]-focus);if(e<bd){bd=e;fi=i+(0)}}

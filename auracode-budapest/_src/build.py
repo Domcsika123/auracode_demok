@@ -143,7 +143,7 @@ def home():
     ts="".join(f'<a class="tile" href="{s}/"><div class="im">{img("",p,"(max-width:820px) 110px, (max-width:1100px) 48vw, 24vw")}</div><h3>{q}</h3><p>{a}</p><span class="lnk">{n}</span></a>' for s,q,a,n,p in tl)
     pr=[("Landing oldal","1 termék vagy szolgáltatás bemutatására","149 990 Ft","119 990 Ft-tól"),("Céges weboldal","Bemutatkozó oldal 4–6 aloldallal","199 990 Ft","159 990 Ft-tól"),("Webshop","Online értékesítés, korlátlan termékkel","249 990 Ft","199 990 Ft-tól")]
     prs="".join(f'<a href="weboldal-keszites/#arak"><h3>{n}</h3><p>{f}</p><span class="amt"><s>{o}</s>{p}</span></a>' for n,f,o,p in pr)
-    m=f'''{HH}<section class="hv ink" data-img="img/w/" data-d="taska-d,joga-d,butor-d,otthon-d,epito-d" data-g="auto,lakoauto,kovacs,homlokzat" data-m="taska,auto,butor,joga,lakoauto,otthon,epito,kovacs,homlokzat"><canvas aria-hidden="true"></canvas><div class="hv-in"><h1>Előbb megmutatjuk. <br><em>Utána döntesz.</em></h1><div class="gap"></div>
+    m=f'''{HH}<section class="hv ink" data-img="img/w/" data-d="taska-d,joga-d,butor-d,otthon-d,epito-d" data-g="auto,lakoauto,kovacs,homlokzat"><canvas aria-hidden="true"></canvas><div class="hv-in"><h1>Előbb megmutatjuk. <br><em>Utána döntesz.</em></h1><div class="gap"></div>
 <div class="und"><p class="t3">Elkészítjük a céged új weboldalának demóját 24 órán belül, ingyen. Ha tetszik, befejezzük. Ha nem, nem tartozol semmivel.</p><div class="cta"><a class="btn" href="#kapcsolat" data-want="Ingyenes demó">Ingyenes demót kérek</a><a class="lnk" href="#munkak">Munkáink</a></div></div></div>{PZ}</section>
 <div class="w"><ul class="facts"><li><b>24 óra</b><span>a demó oldalig</span></li><li><b>1–4 hét</b><span>a kész weboldalig</span></li><li class="hot"><b>−20%</b><span>most minden weboldalra</span></li></ul></div>
 <section class="sec" id="szolgaltatasok"><div class="w">{hd("Hol akad el most a vállalkozásod?","A válasz határozza meg, mit és hogyan építünk.")}<div class="tiles lst">{ts}</div></div></section>
@@ -157,14 +157,13 @@ def home():
 
 # ---------- WEB ----------
 # hero of the web page: one sentence set for five different businesses
-WD=[("joga","Jógastúdió",(1200,2000),900,2000,1250),("haz","Építőipar",(1200,2000),900,2000,1300),("kanape","Bútorbolt",(1200,2000),900,2000,1500),("tetko","Tetoválószalon",(1200,2000),900,2000,1181),("ut","Lakóautó-bérlés",(1200,1920),900,1920,1080)]
+WD=[("joga","Jógastúdió","elegáns."),("butor","Bútorbolt","letisztult."),("taska","Kézműves táska","színes."),("auto","Autókereskedés","merész."),("lakoauto","Lakóautó-bérlés","modern.")]
 def worlds():
     o=""
-    for i,(k,n,ws,m,w,h) in enumerate(WD):
-        f=lambda x:f"../img/v/{k}-{2000 if x==1920 else x}.webp"
-        pic=(f'<source media="(max-width:820px)" srcset="../img/v/{k}-m-{m}.webp">' if m else "")+f'<img src="{f(ws[0])}" srcset="{f(ws[0])} {ws[0]}w, {f(ws[1])} {ws[1]}w" sizes="(max-width:820px) 110vw, 100vw" width="{w}" height="{h}" alt="" {"fetchpriority=high" if i==0 else "loading=lazy"} decoding="async">'
-        t={"joga":"elegáns.","haz":"színes.","kanape":"letisztult.","tetko":"merész.","ut":"modern."}[k]
-        o+=f'<div class="wd {k}{" on" if i==0 else ""}" aria-hidden="true"><picture>{pic}</picture><p class="hl"><span><b>{t}</b></span></p></div>'
+    for i,(k,n,t) in enumerate(WD):
+        f=f"../img/w/{k}"
+        lz="fetchpriority=high" if i==0 else "loading=lazy"
+        o+=f'<div class="wd {k}{" on" if i==0 else ""}" aria-hidden="true"><p class="hl"><span><b>{t}</b></span></p><picture class="pg"><source media="(max-width:820px)" srcset="{f}-m-560.webp 560w, {f}-m-780.webp 780w" sizes="48vw" width="780" height="1688"><img src="{f}-d-800.webp" srcset="{f}-d-800.webp 800w, {f}-d-1600.webp 1600w" sizes="62vw" width="1600" height="1000" alt="" {lz} decoding="async"></picture></div>'
     return o
 def web():
     s=S[0]
@@ -265,7 +264,7 @@ def crm():
     page(s[0],"Egyedi CRM és szoftverfejlesztés kkv-knak | AuraCode",desc,m,ld(s[0],s[1],desc,q)," on sa","papers.js")
 
 os.makedirs(f"{OUT}/assets/fonts",exist_ok=True)
-for f in ("host.woff2","host-hu.woff2","serif.woff2","serif-hu.woff2",*[f"h-{x}.woff2" for x in ("joga","haz","kanape","tetko","ut")]): shutil.copy(f"{HERE}/fonts/{f}",f"{OUT}/assets/fonts/{f}")
+for f in ("host.woff2","host-hu.woff2","serif.woff2","serif-hu.woff2",*[f"h-{x}.woff2" for x in ("joga","taska","kanape","tetko","ut")]): shutil.copy(f"{HERE}/fonts/{f}",f"{OUT}/assets/fonts/{f}")
 [shutil.copy(f"{HERE}/{f}",f"{OUT}/assets/{f}") for f in ("site.js","wall.js","fx.js","papers.js")]; shutil.copy(f"{HERE}/apple-touch-icon.png",f"{OUT}/assets/apple-touch-icon.png")
 open(f"{OUT}/assets/favicon.svg","w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40"><path d="M17 1 33 10v20L17 39 1 30V10z" fill="#141615"/><path d="M12 15.6 7.6 20l4.4 4.4M22 15.6l4.4 4.4-4.4 4.4M19.3 13.4l-4.6 13.2" fill="none" stroke="#FF6A3D" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 home();web();ads();auto();crm();print("built")
