@@ -565,9 +565,10 @@ form .two{column-gap:16px}
   .pv .stp{display:block;top:auto;bottom:14px;right:var(--m);width:44px;height:44px;background-position:16px 50%,23px 50%}
   .pv .stp[aria-pressed=true]{background-position:55% 50%}
   .hv{min-height:0}
-  .hv h1{font-size:min(14vw,calc(var(--hero-h,860px)*.08));line-height:1.04}
-  .gap{flex:none;min-height:0;height:min(52vw,max(176px,calc(var(--hero-h,760px)*.3)));margin-block:30px 26px}
-  .hv-in{padding-bottom:26px}
+  .hv h1{font-size:min(14vw,calc(var(--hero-h,860px)*.077));line-height:1.03}
+  .gap{flex:none;min-height:0;height:min(64vw,max(204px,calc(var(--hero-h,760px)*.345)));margin-block:22px 20px}
+  .hv-in{padding-top:8px;padding-bottom:26px}
+  .hv.flat .gap img{width:auto;height:100%;aspect-ratio:390/844}
   .hv .lnk{display:none}
   .und .cta{margin-top:18px}
   .stp{bottom:auto;top:12px;right:12px;display:none}

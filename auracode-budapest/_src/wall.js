@@ -1,12 +1,12 @@
 /* Home hero: a curved wall of site designs seen from the inside of a cylinder. WebGL2, no library. */
 (()=>{
 const sec=document.querySelector('.hv'),cv=sec.querySelector('canvas'),gap=sec.querySelector('.gap'),pb=sec.querySelector('.stp');
-const base=sec.dataset.img,D=sec.dataset.d.split(','),G=sec.dataset.g.split(',');
+const base=sec.dataset.img,D=sec.dataset.d.split(','),M=sec.dataset.m.split(','),G=sec.dataset.g.split(',');
 const opt={antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'};
 /* without a real GPU the wall is drawn as a still picture */
 const gl=cv.getContext('webgl2',opt),ri=gl&&gl.getExtension('WEBGL_debug_renderer_info'),soft=!!ri&&/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(ri.UNMASKED_RENDERER_WEBGL));
 const calm=soft||matchMedia('(prefers-reduced-motion:reduce)').matches;
-const flat=()=>{sec.classList.add('flat');pb.remove();gap.innerHTML=D.slice(0,3).map(n=>`<img src="${base}${n}-800.webp" alt="" width="800" height="500">`).join('')};
+const flat=()=>{sec.classList.add('flat');pb.remove();gap.innerHTML=innerWidth<600?M.slice(0,3).map(n=>`<img src="${base}${n}-m-560.webp" alt="" width="560" height="1212">`).join(''):D.slice(0,3).map(n=>`<img src="${base}${n}-800.webp" alt="" width="800" height="500">`).join('')};
 if(!gl){flat();return}
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
 const pr=gl.createProgram();
@@ -36,7 +36,8 @@ const size=()=>{const r=sec.getBoundingClientRect(),g=gap.getBoundingClientRect(
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);
   h=g.height;cy=1-2*((g.top-r.top+h/2)/H);
   const s=W<600;if(s!==small){small=s;
-    const names=D.flatMap((n,i)=>[[n+((s?dpr>2:W*dpr>1500)?'-1600':'-800'),1.6],G[i]?[G[i]+'-m-560',390/844]:null]).filter(Boolean);
+    /* phones see phone designs only; the list runs round twice so the curve stays gentle */
+    const names=s?[...M,...M].map(n=>[n+'-m-560',390/844]):D.flatMap((n,i)=>[[n+(W*dpr>1500?'-1600':'-800'),1.6],G[i]?[G[i]+'-m-560',390/844]:null]).filter(Boolean);
     items=names.map(([n,ar])=>({x:tex(n,ar),ar}))}
   const gp=s?12:26,tot=items.reduce((a,i)=>a+i.ar*h+gp,0);R=tot/(2*Math.PI);let a=s?-items[0].ar*h/2/R:-items[0].ar*h/2/R;
   items.forEach(i=>{i.a=a;i.da=i.ar*h/R;a+=i.da+gp/R});
@@ -51,7 +52,7 @@ function draw(now){raf=0;const gapMs=last?now-last:0,dt=Math.min(50,gapMs||16);l
   const q=calm?1:t0?ease((now-t0)/2200):0;
   if(!drag){vel*=Math.pow(.95,dt/16);rot+=vel*dt+(play?-dt*(small?.000032:.000042):0)}
   gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform2f(u.v,W,H);gl.uniform1f(u.R,R);gl.uniform1f(u.P,R*1.04);gl.uniform1f(u.h,h*(.86+.14*q));gl.uniform1f(u.cy,cy);gl.uniform1f(u.rad,small?10:14);gl.uniform1i(u.t,0);
+  gl.uniform2f(u.v,W,H);gl.uniform1f(u.R,R);gl.uniform1f(u.P,R*1.04);gl.uniform1f(u.h,h*(.86+.14*q));gl.uniform1f(u.cy,cy);gl.uniform1f(u.rad,small?13:14);gl.uniform1i(u.t,0);
   let fade=false;
   for(const i of items){if(!i.x.t)continue;let a=nrm(i.a+i.da/2+rot+(1-q)*1.5);if(Math.abs(a)-i.da/2>1.45)continue;
     const al=calm?1:Math.min(1,(now-i.x.on)/500);if(al<1)fade=true;
